@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//A:/**)",
+      "Edit(//A:/**)",
+      "Read(//a/**)",
+      "Edit(//a/**)",
+      "PowerShell(* A:\\*)",
+      "PowerShell(*\"A:\\*)",
+      "Edit(**/_backup/**)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(rm *)",
+      "PowerShell(del *)",
+      "PowerShell(rmdir *)",
+      "PowerShell(rd *)",
+      "PowerShell(erase *)",
+      "PowerShell(Clear-Content *)",
+      "Bash(rm *)",
+      "Bash(rmdir *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "C:\\Users\\vinhn\\.claude\\hooks\\ask-outside-folder.ps1"
+            ],
+            "timeout": 30,
+            "statusMessage": "Checking file is inside Claude's folder..."
+          },
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "C:\\Users\\vinhn\\.claude\\hooks\\backup-before-edit.ps1"
+            ],
+            "timeout": 30,
+            "statusMessage": "Backing up original to _backup/..."
+          }
+        ]
+      }
+    ]
+  }
+}

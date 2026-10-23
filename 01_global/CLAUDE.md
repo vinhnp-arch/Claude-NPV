@@ -18,4 +18,16 @@ Part A comes first; if a task conflicts, stop and ask. Part B adds workspace set
 
 **B4. Revit work** (`.rvt .rfa .rte .dyn`, Dynamo, Revit tools): use `E:\AI\.claude\skills\revit-tools\` (read `SKILL.md`; open `architecture-cad\` only for DWG/CAD files). Defaults: Revit 2027; Dynamo 3.6 CPython (Revit 2021 only if asked); metric output. Standard: `references\revit-standard.md`: `AV_` prefix, Arial width 0.80 (Revit only), Autodesk defaults flagged (never deleted), DWG export keeps AIA mapping (exempt from the 14-layer rule). Never open/save originals, sync with central or relinquish; work on copies. Read-only unless asked; changes in one transaction. With Revit open, run scripts via the **pyRevit agent** (see `SKILL.md`), else the user runs Dynamo. One model at a time. Ask before installing anything (e.g. .NET SDK).
 
-**B5. GitHub sync** (`E:\AI\.claude` ↔ `github.com/vinhnp-arch/Claude-NPV`, private). **Push** = upload: only when the user says so (Rule 6); first show changed files + one-line summary. **Pull** may overwrite local files: show what will change first; if a local file has unpushed edits, back it up to `_backup/` and ask. Never force-push, reset or discard changes. Conflicts: show both versions, user chooses. After editing `C:\Users\vinhn\.claude\CLAUDE.md`, copy it to `E:\AI\.claude\01_global\CLAUDE.md` (reverse after a pull). `_backup/` and `settings.local.json` stay local (`.gitignore`).
+**B5. GitHub sync** (`E:\AI\.claude` ↔ `https://github.com/vinhnp-arch/Claude-NPV`, private). The same setup runs on more than one PC; GitHub is the shared copy.
+- **Pull at session start** when the user asks to sync: run `git -C E:\AI\.claude status` + `git fetch`, show what would change, then pull. If a local file has unpushed edits that would be overwritten, back it up to `_backup/` and ask.
+- **Push** = upload: only when the user says so (Rule 6); first show changed files + a one-line summary, then commit + push.
+- Never force-push, `reset --hard`, `clean`, or discard changes. Conflicts: show both versions, the user chooses.
+- **Global files are mirrored in `E:\AI\.claude_global\`**: `CLAUDE.md`, `settings.json`, `hooks\*.ps1` (live copies in `%USERPROFILE%\.claude\`). After editing a live copy, copy it into `01_global\` before pushing; after a pull that changed `01_global\`, show the diff and copy it to the live location (back up the live file first).
+- Local only (`.gitignore`): every `_backup/`, `settings.local.json`.
+
+**B6. New PC setup** (only when the user asks; ask before installing anything):
+1. Install Git and Claude Code; the user signs in to GitHub in the browser prompt.
+2. `git clone https://github.com/vinhnp-arch/Claude-NPV.git E:\AI\.claude` (if `E:\AI\.claude` already exists, stop and ask).
+3. Copy `01_global\CLAUDE.md`, `settings.json` and `hooks\` into `%USERPROFILE%\.claude\` (back up any existing file first).
+4. If the Windows user name isn't `vinhn` or there is no `E:` drive, update the paths in `settings.json` (hook paths) and in this file, and tell the user.
+5. Open Claude Code with working folder `E:\AI` and check that the skills list shows architecture-cad, revit-tools, parking-arrows, column-paint, guong-cau-loi-placing.
