@@ -22,7 +22,7 @@ Part A comes first; if a task conflicts, stop and ask. Part B adds workspace set
 - **Pull at session start** when the user asks to sync: run `git -C E:\AI\.claude status` + `git fetch`, show what would change, then pull. If a local file has unpushed edits that would be overwritten, back it up to `_backup/` and ask.
 - **Push** = upload: only when the user says so (Rule 6); first show changed files + a one-line summary, then commit + push.
 - Never force-push, `reset --hard`, `clean`, or discard changes. Conflicts: show both versions, the user chooses.
-- **Global files are mirrored in `E:\AI\.claude.claude_global1_global\`**: `CLAUDE.md`, `settings.json`, `hooks\*.ps1` (live copies in `%USERPROFILE%\.claude\`). After editing a live copy, copy it into `01_global\` before pushing; after a pull that changed `01_global\`, show the diff and copy it to the live location (back up the live file first).
+- **Global files are mirrored in `E:\AI\.claude_global\`**: `CLAUDE.md`, `settings.json`, `hooks\*.ps1` (live copies in `%USERPROFILE%\.claude\`). After editing a live copy, copy it into `01_global\` before pushing; after a pull that changed `01_global\`, show the diff and copy it to the live location (back up the live file first).
 - Local only (`.gitignore`): every `_backup/`, `settings.local.json`.
 
 **B6. New PC setup** (only when the user asks; ask before installing anything):
