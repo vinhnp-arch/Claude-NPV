@@ -1,0 +1,114 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dàn trang hoàn thiện"
+        Width="1170" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="12">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,2,6,2"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Margin" Value="0,2,6,2"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Padding" Value="8,6,8,6"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Padding" Value="10,0,10,0"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="14">
+
+        <!-- 1. The views every sheet gets -->
+        <GroupBox Header="1. Views on each sheet (same for every sheet)">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="90"/>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="320"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="#" Foreground="Gray"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="Type" Foreground="Gray"/>
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Name (added after the callout name)" Foreground="Gray"/>
+                    <TextBlock Grid.Row="0" Grid.Column="3" Text="View template (optional)" Foreground="Gray"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="1"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="Floor plan"/>
+                    <TextBox   Grid.Row="1" Grid.Column="2" x:Name="tb_sfx1"/>
+                    <ComboBox  Grid.Row="1" Grid.Column="3" x:Name="cb_tpl1"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="2"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="Floor plan"/>
+                    <TextBox   Grid.Row="2" Grid.Column="2" x:Name="tb_sfx2"/>
+                    <ComboBox  Grid.Row="2" Grid.Column="3" x:Name="cb_tpl2"/>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="3"/>
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="Ceiling plan"/>
+                    <TextBox   Grid.Row="3" Grid.Column="2" x:Name="tb_sfx3"/>
+                    <ComboBox  Grid.Row="3" Grid.Column="3" x:Name="cb_tpl3"/>
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="4"/>
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="Floor plan"/>
+                    <TextBox   Grid.Row="4" Grid.Column="2" x:Name="tb_sfx4"/>
+                    <ComboBox  Grid.Row="4" Grid.Column="3" x:Name="cb_tpl4"/>
+
+                    <StackPanel Grid.Row="1" Grid.Column="4" Grid.RowSpan="4" Margin="14,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Scale  1 :" Margin="0,0,6,0"/>
+                            <TextBox x:Name="tb_scale" Width="50" Text="50"/>
+                        </StackPanel>
+                        <TextBlock Text="Views without a template get this scale. A template that sets its own scale overrides it. Sheets with 3 views use rows 1-3."
+                                   Foreground="Gray" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- 2. The sheets (table built in script.py) -->
+        <GroupBox Header="2. Sheets: one row = one callout = one new sheet">
+            <StackPanel>
+                <Grid x:Name="gd_head"/>
+                <Grid x:Name="gd_shared" Background="#F3EEFF" Margin="0,2,0,4"/>
+                <ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="sp_rows"/>
+                </ScrollViewer>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="+ Add sheet" Click="add_click"/>
+                    <Button Content="+ Add callouts on the active view" Click="add_active_click"/>
+                    <Button Content="Number down from row 1 (sheet number, STT)" Click="number_down_click"/>
+                </StackPanel>
+                <TextBlock Foreground="Gray" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Text="Tick 'same for all' in the purple row to give every sheet that value (the column locks). Lọc lists offer the values already used in the model; you can also type a new one. ⧉ on a row = same callout on other levels: each level you pick gets a row (⊕) with a new callout on that level's floor plan, its views and its own sheet."/>
+            </StackPanel>
+        </GroupBox>
+
+        <TextBlock x:Name="lb_info" Foreground="Gray" Margin="2,0,0,4"/>
+        <TextBlock x:Name="lb_status" Foreground="#C62828" TextWrapping="Wrap" Margin="2,0,0,10"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="bt_create" Content="Create" Width="150" IsDefault="True" Click="create_click"/>
+            <Button Content="Cancel" Width="100" IsCancel="True" Click="cancel_click" Margin="0"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
