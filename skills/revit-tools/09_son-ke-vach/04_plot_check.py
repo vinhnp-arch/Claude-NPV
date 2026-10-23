@@ -46,6 +46,11 @@ if os.path.exists(gp):
                                    zorder=4 if g["kind"] in ("arrow", "bump") else 3))
 else:
     ax.text(0.5, 0.5, "placed_geometry.json missing - run 02 with dump_geometry=true", transform=ax.transAxes, ha="center")
+ref = rows(os.path.join(R, "reference_arrows.csv"))      # 'group' source: the hand-placed arrows of the group
+if ref:
+    ax.scatter([float(r["x"]) for r in ref], [float(r["y"]) for r in ref], s=70 if win else 30, marker="o",
+               facecolors="none", edgecolors="magenta", lw=0.9, zorder=5, label="hand-placed arrows (group)")
+    ax.legend(loc="upper right")
 if CADR:
     b = [float(v) for v in open(os.path.join(CADR, "base.txt")).read().strip().split(",")]
     ar = rows(os.path.join(CADR, "arrows.csv"))

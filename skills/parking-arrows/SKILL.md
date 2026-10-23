@@ -70,7 +70,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File E:\AI\.claude\skills\parking
 1. A pointer shows **every move possible at the next junction** (T from the stem = LR; with straight too = LRS).
 2. **Never point a turn into a dead end.** A dead-end zone (finger, notch, stub) gets an in arrow (S) and an out arrow.
    - **2b.** The out arrow is a turn pointer for the moves at the zone's mouth.
-3. **Ramps:** one arrow in, and one arrow out (a turn pointer for the junction it reaches). **Never an arrow on the ramp** (user 2026-10-22): arrows inside a no-paint (ramp) box are dropped automatically; others the user removes go in `-arrowSkip`.
+3. **Ramps:** one arrow in, and one arrow out (a turn pointer for the junction it reaches). **Never an arrow on the ramp** (user 2026-10-22): arrows inside a no-paint (ramp) box are dropped automatically; others the user removes go in `-arrowSkip`. The pair sits midway between the junction and the ramp mouth, ±1500 mm either side of the centreline. This works for ramp mouths facing **any** direction (N/S added 2026-10-23; before that only E/W, N/S was "CHECK BY HAND").
 4. Two junctions **under 5 m apart**, joining from opposite sides, count as one crossroads (LRS).
 
 **Position**

@@ -16,7 +16,7 @@ All LISP tools run headless with `accoreconsole.exe /i copy.dwg /s run.scr /l en
    - `segments`: `[fromNode, toNode, ax, ay, bx, by]` along aisle centrelines, in preview px (y down);
    - `deadEnds`: `{x, y, dir (going in), mouthDirs, mouth:{x,y,w}}`;
    - `openings`: other openings, as `{x, y, w}`;
-   - `ramps`: `{x, yIn, dirIn, yOut, node}` (E/W ramp mouths only);
+   - `ramps`: `{x, yIn, dirIn, yOut, node}` for an E/W ramp mouth, or `{xIn, yIn, xOut, yOut, dirIn, node}` for any direction (in arrow at xIn/yIn, out arrow at xOut/yOut; `build-network.ps1` writes this form since 2026-10-23);
    - `ref`: `{px, py, mmX, mmY}`, a point with known drawing coordinates, normally X1/Y1 = 0,0.
 4. Run `place-arrows.ps1 -network net.json -pagePng page.png -outPng out.png -outCsv out.csv`.
 5. Check the PNG: arrows inside the aisles, no turn into a dead end, end pairs not crowding a junction. Then show the user.

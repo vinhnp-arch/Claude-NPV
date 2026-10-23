@@ -13,7 +13,7 @@ Phase 2 (column paint, `column-paint`) and phase 3 (convex mirrors, `guong-cau-l
 | File | Runs in | Model | Job |
 |---|---|---|---|
 | `00_build_families.py` | pyRevit agent, `run_modify`, CPython | **modifies** (dry run first) | Setup. Loads families `AV_SKV_Mui ten` (types S L R LR LS RS LRS) and `AV_SKV_Go giam toc` (1600x390). Creates the line styles `AV.SKV Tim Đường`, `AV.SKV Biên Đường`, `AV.SKV Đường Dốc`, `AV.SKV Vạch Qua Đường`. Optional `demo_level` places one of each. |
-| `01_export_geometry.py` | agent, `run_query`, CPython | read-only | For one plan view / level, writes the engine CSVs into a new run folder `NN_<model>_ham<N>\`. |
+| `01_export_geometry.py` | agent, `run_query`, CPython | read-only | For one plan view / level, writes the engine CSVs into a new run folder `NN_<model>_ham<N>\`. Sources: `cad`, `lines`, `group`. |
 | `run-engine.ps1` | PowerShell 5.1 | none | Runs the parking-arrows engine on those CSVs. Writes `arrows.csv`, `bumps.csv`, `paint.csv`, `network-check.png`, `arrows-preview.png`, `report.md`. |
 | `02_place_markings.py` | agent, `run_modify`, CPython | **modifies** (dry run first) | Places everything in **one transaction** `AV_SKV Ham N`. Writes `placed.csv`. With `dump_geometry=true` it also writes `placed_geometry.json`, in a dry run too. |
 | `04_plot_check.py` | `python` (not `-I`) | none | `check-overview.png` / `check-zoom.png` from `placed_geometry.json`. Optionally adds a CAD run's arrows and bumps on top for comparison. |
@@ -35,7 +35,18 @@ Phase 2 (column paint, `column-paint`) and phase 3 (convex mirrors, `guong-cau-l
    - the boundary;
    - the ramp outline;
    - one line per crosswalk, from boundary to boundary. Bars = floor(L/250)+1, centred, like the CAD `CROSSWALK` command.
-3. `auto` (default) = `cad` if a visible DWG has curves on the centreline layer, else `lines`. `export.json` records which one was used.
+3. **`group`: a Revit model group of hand-made markings**, like P5 `H3_SonVach` / `H2_SonVach`. The default name is `H<N>_SonVach*`, ignoring accents and spaces. If several groups match, the selected one is used; otherwise the tool stops and lists their ids (`group=<id>`).
+   - **Centreline**: the line-based families `AV_Vach-Son*` (dashed lines). They stop short of every corner and junction, so each free end is extended to the nearest crossing line within 6.5 m (`skv_common.extend_lines`).
+     - The network uses these joined lines.
+     - The centreline **paint** gets R1500 fillets built at every node (`junction_fillets`): one arc at an L, two at a T (the through line stays whole), four at a crossroads (the "star"). The engine's fillet step then works as with CAD drawings.
+     - The nested `SonVachTron` star groups are counted but not used.
+   - **Boundary**: floors `*KeVach*`. Their sketch is the *outline* of the stripes, so the stripe centre is rebuilt (`band_centres`):
+     - parallel sides one band apart are paired;
+     - corner fillets are paired, concentric or not;
+     - small corner gaps are closed.
+     The band width is detected from the sketch (P5 = **100 mm**) or set with `band_mm`.
+   - The group's own arrows go to `reference_arrows.csv`. `04_plot_check.py` draws them as magenta circles for comparison.
+4. `auto` (default) = `cad` if a visible DWG has curves on the centreline layer, else `lines`. `group` is never picked automatically. `export.json` records which one was used.
 
 **Columns** come from Revit: host and linked Structural Columns and Columns, plus short **structural** walls (< 3 × 10 m, as COLEXPORT). They count when they span level + 0.1…1.5 m. `revit_columns=false` switches this off.
 
@@ -79,7 +90,9 @@ All paint floors are 2 mm thick at +2 mm, non-structural, the same as P5 `1- KeV
 - "Line in Sketch is slightly off axis" (slanted CAD geometry);
 - "floors overlap", only when every floor involved is tagged `AV_SKV Ham N` (bars over stripes, as in CAD).
 
-**Re-runs:** if the level already has `AV_SKV Ham N` elements, `02` stops (like the CAD "block already exists"). It never deletes anything.
+**Model group (user 2026-10-23):** everything `02` places goes into one model group named `son ke vach B<N>` (input `group_name`; `""` = no group). If a model group type of that name already exists, `02` stops before placing anything.
+
+**Re-runs:** if the level already has `AV_SKV Ham N` elements, `02` stops (like the CAD "block already exists"). It never deletes anything. Removing an older run needs the user's explicit OK each time (the one-off 2026-10-23 replace used a scratchpad wrapper: delete the old run's tagged elements and run `02` inside one TransactionGroup = one undo step).
 
 ## Test record
 **2026-10-22, CT5 Hầm 2**: `CT5 Ham 2 test.dwg`, scratchpad copy, linked into a temporary view of the P5 detached copy, dry runs only. Baseline: CAD `run-basement.ps1`, same options, today's engine.
@@ -98,7 +111,71 @@ The small differences come from arcs. The CAD edge exporter reads a polyline arc
 
 The `lines` path (the same aisles drawn as `AV.SKV` detail lines) gave the same CSV counts, 64/64 arrows and 33/33 bumps within 50 mm.
 
-**Not yet tested:** a kept (non-dry) run and the check view picture on a real model; P5 itself, which has no aisle lines or traffic DWG in the model yet.
+**2026-10-23, P5, `group` source**: `FPT P5_A_B3-B1_detached_Doicanensis.rvt`, dry runs only.
+
+| Level | Group | Network | Tool | Hand-placed | Placement |
+|---|---|---|---|---|---|
+| HẦM 3 | `H3_SonVach` | 9 nodes / 11 segments / 2 dead ends | 42 arrows, 14 bumps, 15 paint pieces (14 R1500 fillets) | 44 arrows | 0 CHECK |
+| HẦM 2 | `H2_SonVach` (id 8664357) | 10 / 12 / 2 | 44 arrows, 15 bumps, 15 paint pieces | 46 arrows | not yet run |
+
+HẦM 3 against the hand-placed arrows: 41/44 have a tool arrow within 6 m (34 the same kind), 31 within 3 m (25 the same kind), and 1 tool arrow has no hand arrow near it.
+
+**Ramp rerun, HẦM 3** (user confirmed the east side is the ramp). Mouth and direction come from the model:
+- ramp slab floor 7715615, x 81 147–88 147, y 158 981–178 981, z −11 500 → −7 950;
+- texts "DỐC LÊN HẦM 2" / "DỐC XUỐNG HẦM 3" in view "CHI TIẾT MẶT BẰNG ĐƯỜNG DỐC D1-H3".
+
+Run with `-rampMouths "84697,158981,N" -noPaint "81047,158881,88247,179081"`:
+
+| | Result |
+|---|---|
+| Network | 9 nodes / 11 segments / 1 dead end + the ramp |
+| Output | 40 arrows, 12 bumps (2 dropped within 15 m of the ramp), 15 paint pieces |
+| Placement | 0 CHECK |
+| vs 44 hand arrows | 39 within 6 m (33 the same kind), 31 within 3 m, 1 extra |
+
+Ramp in/out arrows: missing in this first run, because the engine handled only E/W ramp mouths. **Fixed 2026-10-23** (parking-arrows engine extended to N/S, regression unchanged). Rerun:
+- 42 arrows, including ramp in **S** at (86 289, 155 980) heading N in the east lane and ramp out **RS** at (82 672, 155 980) heading S in the west lane;
+- 12 bumps, 0 CHECK;
+- vs the 44 hand arrows: 40 within 6 m (34 the same kind), 31 within 3 m, 2 extra.
+
+The tool puts the ramp pair before the ramp (CAD rule: never on a ramp). The user's own two ramp arrows sit on the ramp slab (y 161–164 m): `Cần xác nhận lại` which is wanted.
+
+Known gaps in this test:
+- (fixed by the ramp rerun above) The east side read as a dead end before `-rampMouths` was given.
+- This copy has no loaded links, so there are no columns: no column shifts and no 5300 narrowing.
+- The group's own `1- KeVach_2mm` floor overlaps the new paint. Revit shows that warning, and the tool leaves it visible because that floor is not one of the tool's elements.
+
+**2026-10-23, first KEPT run (P5 HẦM 3, run `18_p5_h3_ramp_ns`).** The agent policy was set to Ask, and the user approved the prompt in Revit. One undo step `Agent: AV_SKV Ham 3 markings (son ke vach)`. The model copy was **not saved**.
+
+| Created | Count / names |
+|---|---|
+| Families | `AV_SKV_Mui ten`, `AV_SKV_Go giam toc` |
+| Line styles | 4 `AV.SKV` styles |
+| Floor types | `AV_SKV_*` |
+| Instances | 42 arrows, 12 bumps, 15 paint floors |
+| CHECK | 0 |
+| Warnings left | 6 "floors overlap", against the group's own `1- KeVach_2mm` floor (id 8875288) |
+
+Notes:
+- `03_check_view.py`: the user **declined** the new view at the approval prompt (discarded).
+- The capture was instead taken from the existing plan `.HẦM 3` (id 9296345), a read-only capture. Saved under `%APPDATA%\pyRevit\agent\captures\`.
+- Plan `HẦM 3(1)` **hides the Parking category**, so arrows and bumps don't show there; only the paint floors do. Also hidden in: `MẶT BẰNG DT HẦM 3`, `CHI TIẾT MẶT BẰNG ĐƯỜNG DỐC D1-H3`, `HẦM 3(1) Copy 1`, `HẦM 3 Copy 3`, `HẦM 3 Copy 1 Copy 1_pc Copy 1`.
+- The new arrows show light grey (material `AV_SKV_Son mui ten` = grey 128): `Cần xác nhận lại`.
+- The hand-made `H3_SonVach` group was left untouched, so old and new markings now overlap. Hiding or removing the old group is the user's decision.
+- The user then pointed out that a boundary stripe touched a column: this copy had no loaded links, so there were no columns.
+
+**2026-10-23, run `19_p5_h3_cols` KEPT, replacing run 18** (user reloaded the structural link `FPT P5_S_B3-B1`; user OK to delete run 18 "this one instance").
+- Export: 84 columns, all from `FPT P5_S_B3-B1` (`FPT P5_S_L1,2,3`: 0 on this level).
+- Engine: 9 of 20 straight sides at 5300 because of columns; boundary cut 3×, centreline 1×; 5 arrows shifted off columns. 42 arrows, 12 bumps, 17 paint pieces, 0 CHECK.
+- Stripes vs columns (placed geometry): no stripe crosses a column; 1 corner nick of 190 mm² (island corner at col 26117,180781, inside the 15 mm tolerance); island stripes run flush along column faces.
+- One undo step `AV_SKV Ham 3: replace run 18 by run 19 (son ke vach B3)`: deleted the 69 run-18 elements (54 Parking + 15 floors), placed 71 (42 arrows, 12 bumps, 17 floors), grouped as model group **`son ke vach B3`** (id 10441511, level HẦM 3). Model copy not saved.
+- Warnings left: 5 "floors overlap" against the hand group's `1- KeVach_2mm` floor 8875288 (in group `H3_SonVach`), and "group changed outside group edit mode" (harmless, Revit raises it while the new group's floors finish regenerating).
+- User: "the borderline is still overlap with the wall". Measured (solid intersection of the 17 paint floors with every host / linked wall and column): 16 wall overlaps, almost all **exactly 50 mm deep** along wall-faced sides (`WA_M15-TCS180*` island walls, `WS_RC600` east wall), 1 × 339 mm at the NW slanted wall. Cause: the aisles there are ~5600 wall to wall and walls were not obstacles, so the 5500 rule put the 200 stripe 50 mm into the wall.
+
+**2026-10-23, walls as obstacles (run `20_p5_h3_walls`, dry run).** `01` now also exports every wall at the level (host + links, not only short structural walls) as footprint boxes on layer `WALL` / `LINK:WALL` (input `revit_walls`, default true; footprint = the wall solid's bottom face, slanted walls in 250 mm slices). The engine treats them like columns (no engine change).
+- 153 walls → 872 boxes (+ 84 linked columns, 38 linked wall boxes).
+- Road width: 14 of 20 straight sides at 5300 (was 9); boundary cuts 4× (was 3); boundary length 605.0 m (was 605.2), so no stripe was cut away along a wall.
+- Measured again: **0 wall overlaps**; wall-faced stripes now sit about 50 mm off the wall face. Only the 176 mm² column corner nick is left (inside the 15 mm tolerance).
 
 ## Open items
 - Paint and bump colours: materials use the CAD plot colours (8 = grey, 187/150/2 = ochre, 7 = white; bump yellow/black). `Cần xác nhận lại`.
@@ -106,4 +183,4 @@ The `lines` path (the same aisles drawn as `AV.SKV` detail lines) gave the same 
 - Arrow material colour (grey 128): `Cần xác nhận lại`.
 - The line-style naming `AV.SKV …` follows the observed `AV.<Name>` pattern, which is itself `Cần xác nhận lại`.
 - Floor drains / manholes are not wired (same as CAD): `[Chờ bổ sung]`.
-- N/S ramp mouths need `-rampMouths` (engine limitation, same as CAD).
+- Ramps without ramp geometry in the input (as in a P5 `group`) need `-rampMouths "X,Y,DIR"`. Any direction works since 2026-10-23.

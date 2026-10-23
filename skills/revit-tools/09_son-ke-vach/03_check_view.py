@@ -47,7 +47,10 @@ if v.ViewTemplateId != DB.ElementId.InvalidElementId:
 m = 5000.0 * C.MM
 cb = v.CropBox
 inv = cb.Transform.Inverse          # crop box is in the view's own frame (rotated views)
-pts = [inv.OfPoint(DB.XYZ(x, y, 0)) for x in (min(xs) - m, max(xs) + m) for y in (min(ys) - m, max(ys) + m)]
+pts = []                         # plain loops: nested comprehensions lose their inner variable in this runtime
+for x_ in (min(xs) - m, max(xs) + m):
+    for y_ in (min(ys) - m, max(ys) + m):
+        pts.append(inv.OfPoint(DB.XYZ(x_, y_, 0)))
 cb.Min = DB.XYZ(min(p.X for p in pts), min(p.Y for p in pts), cb.Min.Z)
 cb.Max = DB.XYZ(max(p.X for p in pts), max(p.Y for p in pts), cb.Max.Z)
 v.CropBox = cb

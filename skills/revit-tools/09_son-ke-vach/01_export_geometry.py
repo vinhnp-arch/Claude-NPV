@@ -16,10 +16,22 @@ AutoCAD exporters write (columns identical, model millimetres):
 inputs (all optional except level_no):
   level_no    basement number N (used for the run folder and the tag 'AV_SKV Ham N')
   view        plan view name or id; default = active view. Its level is the basement level.
-  source      'auto' (default) | 'cad' | 'lines'
+  source      'auto' (default) | 'cad' | 'lines' | 'group'
                 cad   = DWG linked/imported and visible in the view; layers as in the CAD skill
                 lines = Revit detail lines in the view drawn with the AV.SKV styles (skv_common.STYLE_*)
+                group = a Revit MODEL GROUP holding hand-made markings, like P5 'H3_SonVach' / 'H2_SonVach':
+                        centreline = line-based families matching cl_families (P5: 'AV_Vach-Son_Net-Dut01', the
+                                     dashed centre lines) + the model curves of nested groups (the 'SonVachTron'
+                                     corner / junction stars)
+                        boundary   = floors matching edge_floors (P5: '1- KeVach_2mm'): their sketch is the OUTLINE
+                                     of the 200 mm stripes, so the band centre is rebuilt (skv_common.band_centres)
+                        the group's own arrows / bumps are written to reference_arrows.csv / reference_bumps.csv
+                        to compare the result with
                 auto  = cad if a visible DWG has curves on cl_layer, else lines
+  group       group id, or type name (wildcards ok); default 'H<level_no>_SonVach*' (norm, accents/spaces ignored).
+              Several matches: the selected one wins, else it stops and lists them.
+  cl_families 'AV_Vach-Son*'    edge_floors '*KeVach*'    band_mm = stripe width (default: detected from the
+              sketch, the most common gap between parallel sides 50-300 mm; P5 = 100)   (group source)
   cl_layer    'A-Line'      edge_layer 'A-line2'      ramp_layers '*RAMP*,*DOC*'      cw_layers 'A-Paint,0'
               (full DWG layer name, wildcards ok, case-insensitive; layers of nested xrefs look like 'XR$0$A-Line')
   import_name wildcard on the import's name (e.g. 'giao thong*.dwg') when several DWGs are visible
@@ -27,6 +39,10 @@ inputs (all optional except level_no):
   col_layers  cad source only: also read columns from the DWG - closed outlines on these layers
               (COLEXPORT default '*S-WALL*,*COLUMN*,*COT*'); use when the Revit model has no columns yet
   revit_columns  true (default) = Revit columns + structural wall-columns, host and links; false = skip them
+  revit_walls    true (default) = ALSO every other wall (architectural / long, host and links) at the level, as
+                 footprint boxes on layer 'WALL' / 'LINK:WALL' (slanted / curved walls cut in 250 mm slices).
+                 The engine treats them like columns, so a stripe that would overlap a wall steps in to 5300
+                 (user 2026-10-23: "the borderline is still overlap with the wall"). false = columns only.
   base        'x,y' mm override; default = intersection of grids named X1 and Y1, else 0,0
   run_dir     write into this folder instead of a new numbered one
 """
@@ -72,7 +88,10 @@ if I.get("area"):
     area = [float(s) for s in I["area"].split(",")]
 elif view.CropBoxActive:
     bb = view.CropBox
-    pts = [bb.Transform.OfPoint(DB.XYZ(x, y, 0)) for x in (bb.Min.X, bb.Max.X) for y in (bb.Min.Y, bb.Max.Y)]
+    pts = []                     # plain loops: nested comprehensions lose their inner variable in this runtime
+    for x_ in (bb.Min.X, bb.Max.X):
+        for y_ in (bb.Min.Y, bb.Max.Y):
+            pts.append(bb.Transform.OfPoint(DB.XYZ(x_, y_, 0)))
     area = [min(p.X for p in pts) * C.FT, min(p.Y for p in pts) * C.FT, max(p.X for p in pts) * C.FT, max(p.Y for p in pts) * C.FT]
 
 def inside(x, y):
@@ -119,6 +138,116 @@ def line_curves():
             out.append((want[st], ce.GeometryCurve))
     return out
 
+group_info = {}
+reference = {"arrows": [], "bumps": []}
+paint_cl = []          # group source: centreline paint pieces (a, b, bulge), replacing the CL rows of paths.csv
+
+def find_group():
+    want = I.get("group") or ("H%s_SonVach*" % LEVEL_NO)
+    try:
+        g = doc.GetElement(DB.ElementId(int(want)))
+        if isinstance(g, DB.Group):
+            return g
+    except Exception:
+        pass
+    pat = C.norm(want.replace("*", "")) if "*" not in want.strip("*") else None
+    cands = []
+    for g in DB.FilteredElementCollector(doc).OfClass(DB.Group):
+        if g.Category is None or g.Category.Id != DB.ElementId(DB.BuiltInCategory.OST_IOSModelGroups):
+            continue
+        tn = C.type_name(doc.GetElement(g.GetTypeId()))
+        ok = C.norm(tn).startswith(pat) if pat is not None else C.match_any(tn, want)
+        if ok and "tron" not in C.norm(tn)[len(pat or ""):]:      # not the nested 'SonVachTron' star groups
+            cands.append(g)
+    if len(cands) == 1:
+        return cands[0]
+    sel = set(i.Value for i in uidoc.Selection.GetElementIds())
+    chosen = [g for g in cands if g.Id.Value in sel]
+    if len(chosen) == 1:
+        notes.append("several groups match '%s': used the selected one" % want)
+        return chosen[0]
+    raise Exception("model group '%s': %d matches %s - pass inputs.group = the id"
+                    % (want, len(cands), [(g.Id.Value, C.type_name(doc.GetElement(g.GetTypeId()))) for g in cands]))
+
+def group_curves():
+    """-> [(layer, curve)] : centreline curves on CL, band-centre boundary curves on ED (built as Revit curves)"""
+    g = find_group()
+    clf = I.get("cl_families") or "AV_Vach-Son*"
+    edf = I.get("edge_floors") or "*KeVach*"
+    band = float(I["band_mm"]) if I.get("band_mm") else None          # None = detect from the sketch
+    out, outline = [], []
+    cnt = {"cl_families": 0, "star_curves": 0, "floors": 0, "outline_curves": 0, "nested_groups": 0}
+    def walk(grp, depth):
+        for mid in grp.GetMemberIds():
+            m = doc.GetElement(mid)
+            if isinstance(m, DB.Group):
+                cnt["nested_groups"] += 1
+                walk(m, depth + 1)
+            elif isinstance(m, DB.FamilyInstance):
+                fam = m.Symbol.FamilyName
+                loc = m.Location
+                if isinstance(loc, DB.LocationCurve) and C.match_any(fam, clf):
+                    out.append((CL, loc.Curve)); cnt["cl_families"] += 1
+                elif isinstance(loc, DB.LocationPoint) and m.Category and m.Category.Id == DB.ElementId(DB.BuiltInCategory.OST_Parking):
+                    p = C.xy(loc.Point)
+                    row = {"x": round(p[0], 1), "y": round(p[1], 1), "family": fam, "type": m.Name,
+                           "rot_deg": round(math.degrees(loc.Rotation), 2), "mirrored": int(m.Mirrored),
+                           "hand_x": round(m.HandOrientation.X, 4), "hand_y": round(m.HandOrientation.Y, 4),
+                           "facing_x": round(m.FacingOrientation.X, 4), "facing_y": round(m.FacingOrientation.Y, 4)}
+                    reference["bumps" if "giam toc" in C.norm(fam) or "giamtoc" in C.norm(fam) else "arrows"].append(row)
+            elif isinstance(m, DB.Floor):
+                if not C.match_any(C.type_name(doc.GetElement(m.GetTypeId())), edf):
+                    continue
+                cnt["floors"] += 1
+                sk = doc.GetElement(m.SketchId)
+                for ca in sk.Profile:
+                    for c in ca:
+                        cnt["outline_curves"] += 1
+                        if isinstance(c, DB.Arc):
+                            cc, r, t0, t1 = C.arc_angles(c)
+                            outline.append(("A", cc, r, t0, t1))
+                        elif isinstance(c, DB.Line):
+                            outline.append(("L", C.xy(c.GetEndPoint(0)), C.xy(c.GetEndPoint(1))))
+            elif isinstance(m, DB.CurveElement) and depth > 0:
+                if m.Category is not None and m.Category.Name.startswith("<"):    # <Sketch> members of a floor
+                    continue
+                cnt["star_curves"] += 1          # corner / junction paint 'stars': not used, the engine re-fillets
+    walk(g, 0)
+    Zf = level.ProjectElevation
+    # join the centreline: straight pieces extended to meet at corners / junctions (skv_common.extend_lines)
+    straight = [(C.xy(c.GetEndPoint(0)), C.xy(c.GetEndPoint(1))) for l, c in out if l == CL and isinstance(c, DB.Line)]
+    others = [(l, c) for l, c in out if not (l == CL and isinstance(c, DB.Line))]
+    joined, made = C.extend_lines(straight, reach=float(I.get("cl_reach_mm") or 6500))
+    out = others + [(CL, DB.Line.CreateBound(DB.XYZ(a[0] * C.MM, a[1] * C.MM, Zf), DB.XYZ(b[0] * C.MM, b[1] * C.MM, Zf)))
+                    for a, b in joined if math.hypot(b[0] - a[0], b[1] - a[1]) > 1.0]
+    cnt["centreline_ends_extended"] = len(made)
+    group_info["extensions"] = made
+    # centreline PAINT (paths.csv): R1500 fillets / stars at every junction, as the CAD drawings have them
+    paint_cl[:] = C.junction_fillets([(a, b) for a, b in joined if math.hypot(b[0] - a[0], b[1] - a[1]) > 1.0],
+                                     R=float(I.get("cl_fillet_mm") or 1500))
+    cnt["centreline_paint_pieces"] = len(paint_cl)
+    nb = 0
+    if band is None:
+        band = C.detect_band([s for s in outline if s[0] == "L" and math.hypot(s[2][0] - s[1][0], s[2][1] - s[1][1]) > 20])
+    cnt["band_mm"] = band
+    for a, b, bu in C.band_centres(outline, band=band, tol=min(60.0, band * 0.3)):
+        pa = DB.XYZ(a[0] * C.MM, a[1] * C.MM, Zf); pb = DB.XYZ(b[0] * C.MM, b[1] * C.MM, Zf)
+        try:
+            if abs(bu) < 1e-9:
+                c = DB.Line.CreateBound(pa, pb)
+            else:
+                m_ = C.seg_point(a, b, bu, 0.5)
+                c = DB.Arc.Create(pa, pb, DB.XYZ(m_[0] * C.MM, m_[1] * C.MM, Zf))
+        except Exception:
+            continue
+        out.append((ED, c)); nb += 1
+    cnt["boundary_pieces"] = nb
+    group_info.update({"group_id": g.Id.Value, "group": C.type_name(doc.GetElement(g.GetTypeId())), "counts": cnt,
+                       "reference_arrows": len(reference["arrows"]), "reference_bumps": len(reference["bumps"])})
+    if not nb:
+        notes.append("CHECK no boundary rebuilt from the group's stripe floors (edge_floors '%s', band %d mm)" % (edf, band))
+    return out
+
 src = (I.get("source") or "auto").lower()
 imports = []
 curves = []
@@ -130,11 +259,15 @@ if src == "lines":
     curves = line_curves()
     ramp_match = lambda l: l == "SKV-RAMP"
     cw_lines = [c for l, c in curves if l == "SKV-CW"]
+elif src == "group":
+    curves = group_curves()
+    ramp_match = lambda l: False
+    cw_lines = []
 else:
     ramp_match = lambda l: C.match_any(l, RAMPL)
     cw_lines = []
-is_cl = lambda l: (l == CL) if src == "lines" else C.match_any(l, CL)
-is_ed = lambda l: (l == ED) if src == "lines" else C.match_any(l, ED)
+is_cl = lambda l: (l == CL) if src in ("lines", "group") else C.match_any(l, CL)
+is_ed = lambda l: (l == ED) if src in ("lines", "group") else C.match_any(l, ED)
 
 def pieces(o):
     """curve/polyline -> [(a, b, bulge)] mm"""
@@ -207,11 +340,14 @@ for lay, o in curves:
             ramp_rows.append(row + [oid, "revit-" + src])
         if cl or ed:
             edge_rows.append(row + [out_lay, "revit-" + src])
-    if cl or ed:
+    if (cl and not paint_cl) or ed:
         for a, b, bu in pieces(o):
             if math.hypot(b[0] - a[0], b[1] - a[1]) < 1.0:
                 continue
             path_rows.append([R2(a[0]), R2(a[1]), R2(b[0]), R2(b[1]), round(bu, 8), out_lay, "BYLAYER", oid])
+for a, b, bu in paint_cl:                     # group source: filleted centreline paint (junction_fillets)
+    oid += 1
+    path_rows.append([R2(a[0]), R2(a[1]), R2(b[0]), R2(b[1]), round(bu, 8), CL, "BYLAYER", oid])
 
 if n_symbols:
     notes.append("%d aisle-layer pieces skipped as symbols (small closed outlines < 3 m and what lies inside them)" % n_symbols)
@@ -233,7 +369,7 @@ if src == "lines":
         a = (mx - ux * h, my - uy * h); b = (mx + ux * h, my + uy * h)
         if inside(mx, my):
             cw_rows.append(["array", R1(a[0]), R1(a[1]), R1(b[0]), R1(b[1]), R1(mx), R1(my), R1(2 * h), n, "line%d" % k, C.STYLE_CW])
-else:
+elif src == "cad":
     # DWG blocks are flattened on import (block names are lost): find crosswalks from the geometry instead -
     # >= 5 parallel bars 900-1100 long on cw_layers, centres in a row across the bars at ~250 spacing.
     bars = []
@@ -284,7 +420,11 @@ def add_box(e, tf, lay):
     bb = e.get_BoundingBox(None)
     if bb is None:
         return
-    pts = [tf.OfPoint(DB.XYZ(x, y, z)) for x in (bb.Min.X, bb.Max.X) for y in (bb.Min.Y, bb.Max.Y) for z in (bb.Min.Z, bb.Max.Z)]
+    pts = []
+    for x_ in (bb.Min.X, bb.Max.X):
+        for y_ in (bb.Min.Y, bb.Max.Y):
+            for z_ in (bb.Min.Z, bb.Max.Z):
+                pts.append(tf.OfPoint(DB.XYZ(x_, y_, z_)))
     xs = [p.X * C.FT for p in pts]; ys = [p.Y * C.FT for p in pts]; zs = [p.Z * C.FT for p in pts]
     if max(zs) < z0 or min(zs) > z1:
         return
@@ -294,6 +434,105 @@ def add_box(e, tf, lay):
     cx, cy = (max(xs) + min(xs)) / 2.0, (max(ys) + min(ys)) / 2.0
     if inside(cx, cy):
         col_rows.append([int(round(min(xs))), int(round(min(ys))), int(round(max(xs))), int(round(max(ys))), lay])
+        return True
+    return False
+
+# walls -> footprint boxes. Footprint = the wall solid's bottom face(s) (joins and real thickness included, whatever
+# the location line). An axis-aligned footprint is written as its own box; a slanted / curved one is cut into
+# slices of WALL_SLICE mm along its longest edge and each slice's box is written (a box of the whole slanted wall
+# would block half the aisle).
+WALL_SLICE = 250.0
+_gopt = DB.Options()
+wall_stats = {"walls": 0, "boxes": 0, "no_footprint": 0}
+
+def _clip_half(poly, ux, uy, k, sgn):
+    """keep the part of poly where sgn*(p.u - k) >= 0"""
+    out = []
+    n = len(poly)
+    for i in range(n):
+        p, q = poly[i], poly[(i + 1) % n]
+        vp = sgn * (p[0] * ux + p[1] * uy - k); vq = sgn * (q[0] * ux + q[1] * uy - k)
+        if vp >= 0:
+            out.append(p)
+        if (vp >= 0) != (vq >= 0):
+            f = vp / (vp - vq)
+            out.append((p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f))
+    return out
+
+def _footprints(e, tf):
+    polys = []
+    geo = e.get_Geometry(_gopt)
+    if geo is None:
+        return polys
+    stack = list(geo)
+    while stack:
+        o = stack.pop()
+        if isinstance(o, DB.GeometryInstance):
+            stack += list(o.GetInstanceGeometry())
+            continue
+        if not isinstance(o, DB.Solid) or o.Volume <= 1e-9:
+            continue
+        for f in o.Faces:
+            if not isinstance(f, DB.PlanarFace) or tf.OfVector(f.FaceNormal).Z > -0.99:
+                continue
+            for cl in f.GetEdgesAsCurveLoops():
+                pts = []
+                for c in cl:
+                    for p in list(c.Tessellate())[:-1]:
+                        q = tf.OfPoint(p)
+                        pts.append((q.X * C.FT, q.Y * C.FT))
+                if len(pts) >= 3:
+                    polys.append(pts)
+    return polys
+
+def add_wall(e, tf, lay):
+    bb = e.get_BoundingBox(None)
+    if bb is None:
+        return
+    zs = []
+    for z_ in (bb.Min.Z, bb.Max.Z):
+        zs.append(tf.OfPoint(DB.XYZ(bb.Min.X, bb.Min.Y, z_)).Z * C.FT)
+    if max(zs) < z0 or min(zs) > z1:
+        return
+    polys = _footprints(e, tf)
+    if not polys:
+        wall_stats["no_footprint"] += 1
+        return
+    wall_stats["walls"] += 1
+    for pts in polys:
+        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+        area = 0.0
+        for i in range(len(pts)):
+            area += pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+        area = abs(area) / 2.0
+        bbox_area = (max(xs) - min(xs)) * (max(ys) - min(ys))
+        if bbox_area <= 0:
+            continue
+        pieces = []
+        if area >= 0.95 * bbox_area:
+            pieces.append(pts)                                # axis-aligned: the box is the footprint
+        else:
+            best = (0.0, 1.0, 0.0)                            # longest edge direction
+            for i in range(len(pts)):
+                dx = pts[(i + 1) % len(pts)][0] - pts[i][0]; dy = pts[(i + 1) % len(pts)][1] - pts[i][1]
+                L = math.hypot(dx, dy)
+                if L > best[0]:
+                    best = (L, dx / L, dy / L)
+            ux, uy = best[1], best[2]
+            ss = [p[0] * ux + p[1] * uy for p in pts]
+            k = min(ss)
+            while k < max(ss) - 1.0:
+                part = _clip_half(_clip_half(pts, ux, uy, k, 1.0), ux, uy, k + WALL_SLICE, -1.0)
+                if len(part) >= 3:
+                    pieces.append(part)
+                k += WALL_SLICE
+        for part in pieces:
+            px = [p[0] for p in part]; py = [p[1] for p in part]
+            if max(px) - min(px) < 20 and max(py) - min(py) < 20:
+                continue
+            if inside((max(px) + min(px)) / 2.0, (max(py) + min(py)) / 2.0):
+                col_rows.append([int(round(min(px))), int(round(min(py))), int(round(max(px))), int(round(max(py))), lay])
+                wall_stats["boxes"] += 1
 
 def scan(d, tf, tag):
     for cat, lay in ((DB.BuiltInCategory.OST_StructuralColumns, "S-COLS"), (DB.BuiltInCategory.OST_Columns, "A-COLS"),
@@ -302,8 +541,10 @@ def scan(d, tf, tag):
             if lay == "WALL-COL":
                 # wall-columns = short STRUCTURAL walls only (COLEXPORT reads *S-WALL*), not architectural partitions
                 sp = e.get_Parameter(DB.BuiltInParameter.WALL_STRUCTURAL_SIGNIFICANT)
-                if sp is None or sp.AsInteger() != 1:
-                    continue
+                is_col = sp is not None and sp.AsInteger() == 1 and add_box(e, tf, tag + lay)
+                if not is_col and I.get("revit_walls", True):
+                    add_wall(e, tf, tag + "WALL")              # every other wall: footprint boxes
+                continue
             add_box(e, tf, tag + lay)
 
 links = []
@@ -375,13 +616,19 @@ C.write_csv(os.path.join(run, "paths.csv"), path_rows, ["ax", "ay", "bx", "by", 
 C.write_csv(os.path.join(run, "columns.csv"), cols, ["x0", "y0", "x1", "y1", "layer"])
 C.write_csv(os.path.join(run, "crosswalks.csv"), cw_rows, ["kind", "x1", "y1", "x2", "y2", "cx", "cy", "span", "bars", "handle", "layer"])
 C.write_text(os.path.join(run, "base.txt"), ["%.1f,%.1f" % base])
+REF_F = ["x", "y", "family", "type", "rot_deg", "mirrored", "hand_x", "hand_y", "facing_x", "facing_y"]
+if reference["arrows"]:
+    C.write_csv(os.path.join(run, "reference_arrows.csv"), reference["arrows"], REF_F)
+if reference["bumps"]:
+    C.write_csv(os.path.join(run, "reference_bumps.csv"), reference["bumps"], REF_F)
 summary = {
     "model": doc.Title, "view": view.Name, "view_id": view.Id.Value, "level": level.Name, "level_no": LEVEL_NO,
     "level_elev_mm": round(z_level, 1), "source": src, "imports": imports, "cl_layer": CL, "edge_layer": ED,
     "area": area, "base": base,
     "counts": {"centreline": len(cl_rows), "ramps": len(ramp_rows), "edges": len(edge_rows), "paths": len(path_rows),
                "columns": len(cols), "crosswalks": len(cw_rows)},
-    "links": links, "notes": notes, "run_dir": run,
+    "walls": wall_stats,
+    "links": links, "group": group_info, "notes": notes, "run_dir": run,
 }
 with open(os.path.join(run, "export.json"), "w", encoding="utf-8") as f:
     json.dump(summary, f, ensure_ascii=False, indent=1)

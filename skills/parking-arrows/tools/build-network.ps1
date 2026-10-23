@@ -319,11 +319,19 @@ $jDead = @(); foreach ($d in $dead) {
   $md = $(if ($d.node.grp) { @($groupDirs[$d.node.grp].Keys | Where-Object { $_ -ne $d.dir } | Sort-Object) } else { $d.md0 })
   $jDead += [ordered]@{ x = $mid[0]; y = $mid[1]; dir = $d.dir; mouthDirs = $md; mouth = [ordered]@{ x = $m[0]; y = $m[1]; w = [math]::Round($AISLE_MM / $mmPerPx, 1) }; node = $d.node.name } }
 $jRamp = @(); $LANEpx = $LANE_MM / $mmPerPx
+# rule 3 for every ramp direction (N/S added 2026-10-23, P5 Ham 3 Revit test): the in arrow sits midway between the
+# node and the ramp mouth in the lane going IN (right of travel), the out arrow beside it in the other lane.
+# px frame (y down): travel N = (0,-1), S = (0,1), E = (1,0), W = (-1,0); right of travel = (-dy, dx).
+$PXV = @{ N = @(0, -1); S = @(0, 1); E = @(1, 0); W = @(-1, 0) }
 foreach ($r in $rampOut) {
-  if ($r.dir -ne 'E' -and $r.dir -ne 'W') { Write-Host "ramp at $($r.node.name) runs $($r.dir): place-arrows only handles E/W ramp mouths - CHECK BY HAND"; continue }
-  $a = ToPx $r.pa; $e = ToPx $r.pe; $cy = ($a[1] + $e[1]) / 2
-  $rightY = $(if ($r.dir -eq 'W') { -1 } else { 1 })          # px frame (y down): travelling W, right is up
-  $jRamp += [ordered]@{ x = [math]::Round(($a[0] + $e[0]) / 2, 1); yIn = [math]::Round($cy + $rightY * $LANEpx, 1); dirIn = $r.dir; yOut = [math]::Round($cy - $rightY * $LANEpx, 1); node = $r.node.grp } }
+  if (-not $PXV.ContainsKey($r.dir)) { Write-Host "ramp at $($r.node.name) runs $($r.dir): unknown direction - CHECK BY HAND"; continue }
+  $a = ToPx $r.pa; $e = ToPx $r.pe; $cx = ($a[0] + $e[0]) / 2; $cy = ($a[1] + $e[1]) / 2
+  $tv = $PXV[$r.dir]; $rgx = - $tv[1]; $rgy = $tv[0]
+  $jr = [ordered]@{ dirIn = $r.dir; node = $r.node.grp
+                    xIn = [math]::Round($cx + $rgx * $LANEpx, 1); yIn = [math]::Round($cy + $rgy * $LANEpx, 1)
+                    xOut = [math]::Round($cx - $rgx * $LANEpx, 1); yOut = [math]::Round($cy - $rgy * $LANEpx, 1) }
+  if ($r.dir -eq 'E' -or $r.dir -eq 'W') { $jr.x = [math]::Round($cx, 1) }     # old E/W format (x, yIn, yOut) kept
+  $jRamp += $jr }
 $rp = ToPx @($baseX, $baseY)
 $out = [ordered]@{
   source = $(if ($source) { $source } else { "built by build-network.ps1 from $centreline" })

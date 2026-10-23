@@ -13,7 +13,8 @@
 #                   "mouthDirs":["E","W"],                      # directions open where the zone meets the aisle (rule 2b)
 #                   "mouth": {"x":597, "y":302, "w":70} } ],    # opening centre on the aisle edge + width (rule 16)
 #   "openings": [ {"x":..,"y":..,"w":..} ],                     # other openings to keep arrows off (rule 16)
-#   "ramps":    [ { "x":1255, "yIn":897, "dirIn":"W", "yOut":937, "node":"K" } ],   # horizontal ramp mouths (rule 3)
+#   "ramps":    [ { "x":1255, "yIn":897, "dirIn":"W", "yOut":937, "node":"K" } ],   # ramp mouths (rule 3): old E/W format;
+#               build-network also writes "xIn","xOut" (any direction N/S/E/W) - used when present
 #   "ref":      { "px":255, "py":859, "mmX":0, "mmY":0 }        # optional: a point with known drawing coords (Y up)
 # }
 param([string]$network, [string]$pagePng, [string]$outPng, [string]$outCsv = '')
@@ -115,10 +116,12 @@ foreach ($d in @($net.deadEnds)) { if (-not $d) { continue }             # rules
   if (-not $outT) { $outT = 'S' }
   Add ($d.x + $rx * $LANE) ($d.y + $ry * $LANE) $ix $iy 'S' 'dead-end in'
   Add ($d.x - $rx * $LANE) ($d.y - $ry * $LANE) (-$ix) (-$iy) $outT 'dead-end out' }
-foreach ($r in @($net.ramps)) { if (-not $r) { continue }                # rule 3
+foreach ($r in @($net.ramps)) { if (-not $r) { continue }                # rule 3 (any direction since 2026-10-23)
   $ix = $V[$r.dirIn][0]; $iy = $V[$r.dirIn][1]
-  Add $r.x $r.yIn $ix $iy 'S' 'ramp in'
-  Add $r.x $r.yOut (-$ix) (-$iy) (Moves $r.node (-$ix) (-$iy)) 'ramp out' }
+  # new format: xIn/yIn + xOut/yOut (build-network, all directions); old format: x + yIn/yOut (E/W, traced PDFs)
+  $xi = $(if ($null -ne $r.xIn) { [double]$r.xIn } else { [double]$r.x }); $xo = $(if ($null -ne $r.xOut) { [double]$r.xOut } else { [double]$r.x })
+  Add $xi $r.yIn $ix $iy 'S' 'ramp in'
+  Add $xo $r.yOut (-$ix) (-$iy) (Moves $r.node (-$ix) (-$iy)) 'ramp out' }
 
 # ---- drawing coordinates + AutoCAD block (needs "ref") ----
 foreach ($p in $ptrs) {

@@ -176,6 +176,296 @@ def seg_point(a, b, bulge, t):
     return (cx + r * math.cos(ang), cy + r * math.sin(ang))
 
 
+def arc_angles(arc):
+    """Revit Arc -> (centre mm, radius mm, t0, t1) running counter-clockwise from t0 to t1 (radians, t1 > t0)"""
+    c = xy(arc.Center); r = arc.Radius * FT
+    p0, p1 = xy(arc.GetEndPoint(0)), xy(arc.GetEndPoint(1))
+    if arc.Normal.Z < 0:
+        p0, p1 = p1, p0
+    t0 = math.atan2(p0[1] - c[1], p0[0] - c[0]); t1 = math.atan2(p1[1] - c[1], p1[0] - c[0])
+    while t1 <= t0 + 1e-9:
+        t1 += 2 * math.pi
+    return c, r, t0, t1
+
+
+def extend_lines(lines, reach=6500.0, min_angle_deg=30.0):
+    """Hand-made centrelines (P5: dashed 'AV_Vach-Son_Net-Dut01' lines) stop short of corners and junctions, where
+    separate paint 'stars' are drawn. The engine needs a JOINED centreline (the CAD A-Line runs through), so every
+    free end is extended to the nearest crossing with another line (angle > min_angle) that lies ahead of it within
+    `reach` (build-network NODE_REACH_MM 6500) and on / within `reach` of the other line.
+    lines: [(a, b)] mm -> [(a', b')], plus the list of extensions made (for the report)."""
+    L = [[tuple(a), tuple(b)] for a, b in lines]
+    made = []
+    cosmin = math.cos(math.radians(90 - min_angle_deg))     # |sin(angle)| must exceed sin(min_angle)
+    for i in range(len(L)):
+        for e in (0, 1):
+            a, b = L[i][0], L[i][1]
+            p, q = (b, a) if e == 1 else (a, b)               # p = this end, direction out of the line = p - q
+            li = math.hypot(p[0] - q[0], p[1] - q[1])
+            if li < 1:
+                continue
+            u = ((p[0] - q[0]) / li, (p[1] - q[1]) / li)
+            best = None
+            for j in range(len(L)):
+                if j == i:
+                    continue
+                c, d = L[j]
+                lj = math.hypot(d[0] - c[0], d[1] - c[1])
+                if lj < 1:
+                    continue
+                v = ((d[0] - c[0]) / lj, (d[1] - c[1]) / lj)
+                den = u[0] * v[1] - u[1] * v[0]
+                if abs(den) < math.sin(math.radians(min_angle_deg)):
+                    continue
+                t = ((c[0] - p[0]) * v[1] - (c[1] - p[1]) * v[0]) / den      # along u from p
+                s = ((c[0] - p[0]) * u[1] - (c[1] - p[1]) * u[0]) / den      # along v from c
+                if -1.0 <= t <= reach and -reach <= s <= lj + reach:
+                    if best is None or t < best[0]:
+                        best = (t, (p[0] + u[0] * t, p[1] + u[1] * t))
+            if best is not None and best[0] > 1.0:
+                L[i][1 if e == 1 else 0] = best[1]
+                made.append((round(p[0]), round(p[1]), round(best[0])))
+    return [(tuple(a), tuple(b)) for a, b in L], made
+
+
+def junction_fillets(lines, R=1500.0, max_arm_deg=120.0):
+    """Joined straight centrelines (extend_lines) -> centreline PAINT pieces the way the CAD drawings / P5 hand
+    layouts draw them, so the engine's fillet step (which only re-rounds turns already drawn as arcs) works:
+      L corner   : both lines trimmed back, one R arc
+      T junction : the stem trimmed, two R arcs to the through line, the through line stays whole
+      crossroads : both lines broken at the node, four R arcs (the 'star')
+    Arcs only between neighbouring arms less than max_arm_deg apart. lines: [(a, b)] mm -> [(a, b, bulge)]"""
+    L = [[tuple(a), tuple(b)] for a, b in lines]
+    def sub(p, q): return (p[0] - q[0], p[1] - q[1])
+    def ln(v): return math.hypot(v[0], v[1])
+    def unit(v):
+        l = ln(v); return (v[0] / l, v[1] / l)
+    # nodes: intersections of line pairs that lie on both segments
+    nodes = []
+    for i in range(len(L)):
+        for j in range(i + 1, len(L)):
+            (p, q), (c, d) = L[i], L[j]
+            u, v = sub(q, p), sub(d, c)
+            den = u[0] * v[1] - u[1] * v[0]
+            if abs(den) < 1e-6 * ln(u) * ln(v):
+                continue
+            t = ((c[0] - p[0]) * v[1] - (c[1] - p[1]) * v[0]) / den
+            s = ((c[0] - p[0]) * u[1] - (c[1] - p[1]) * u[0]) / den
+            li, lj = ln(u), ln(v)
+            if -1.0 / li <= t <= 1 + 1.0 / li and -1.0 / lj <= s <= 1 + 1.0 / lj:
+                X = (p[0] + u[0] * t, p[1] + u[1] * t)
+                for n in nodes:
+                    if ln(sub(n["x"], X)) < 5:
+                        n["lines"].update((i, j)); break
+                else:
+                    nodes.append({"x": X, "lines": set((i, j))})
+    cuts = {i: [] for i in range(len(L))}             # per line: (param of a removed stretch start, end) along a->b
+    arcs = []
+    for n in nodes:
+        X = n["x"]
+        arms = []                                      # (angle, unit dir, line index, at_end)
+        for i in n["lines"]:
+            a, b = L[i]
+            for end, other in ((a, b), (b, a)):
+                if ln(sub(other, X)) > 1.0:
+                    at_end = ln(sub(end, X)) < 1.0
+                    if at_end or ln(sub(a, X)) > 1.0 and ln(sub(b, X)) > 1.0:
+                        uu = unit(sub(other, X))
+                        if not any(abs(uu[0] - w[1][0]) < 1e-6 and abs(uu[1] - w[1][1]) < 1e-6 for w in arms):
+                            arms.append((math.atan2(uu[1], uu[0]), uu, i, at_end))
+        arms.sort()
+        cross_node = len(arms) >= 4
+        trim = {}
+        for k in range(len(arms)):
+            a1, a2 = arms[k], arms[(k + 1) % len(arms)]
+            phi = (a2[0] - a1[0]) % (2 * math.pi)
+            if len(arms) < 2 or phi < math.radians(20) or phi > math.radians(max_arm_deg):
+                continue
+            T = R / math.tan(phi / 2.0)
+            P1 = (X[0] + a1[1][0] * T, X[1] + a1[1][1] * T); P2 = (X[0] + a2[1][0] * T, X[1] + a2[1][1] * T)
+            sweep = math.pi - phi                      # arc turns by the deflection; P1 -> P2 is counter-clockwise
+            arcs.append((P1, P2, -math.tan(sweep / 4.0)))
+            for arm in (a1, a2):
+                trim[(arm[2], round(arm[0], 6))] = max(trim.get((arm[2], round(arm[0], 6)), 0.0), T)
+        for arm in arms:
+            T = trim.get((arm[2], round(arm[0], 6)))
+            if T is None:
+                continue
+            i = arm[2]
+            a, b = L[i]
+            if arm[3] or cross_node:                   # line ends here, or crossroads: remove the stretch X..X+T
+                Lt = ln(sub(b, a))
+                tx = ((X[0] - a[0]) * (b[0] - a[0]) + (X[1] - a[1]) * (b[1] - a[1])) / (Lt * Lt)
+                dirn = 1.0 if (arm[1][0] * (b[0] - a[0]) + arm[1][1] * (b[1] - a[1])) > 0 else -1.0
+                t2 = tx + dirn * T / Lt
+                cuts[i].append((min(tx, t2), max(tx, t2)))
+    out = []
+    for i, (a, b) in enumerate(L):
+        keep = [(0.0, 1.0)]
+        for c0, c1 in cuts[i]:
+            nk = []
+            for k0, k1 in keep:
+                if c1 <= k0 or c0 >= k1:
+                    nk.append((k0, k1)); continue
+                if c0 > k0:
+                    nk.append((k0, c0))
+                if c1 < k1:
+                    nk.append((c1, k1))
+            keep = nk
+        for k0, k1 in keep:
+            p = (a[0] + (b[0] - a[0]) * k0, a[1] + (b[1] - a[1]) * k0)
+            q = (a[0] + (b[0] - a[0]) * k1, a[1] + (b[1] - a[1]) * k1)
+            if ln(sub(q, p)) > 1.0:
+                out.append((p, q, 0.0))
+    return out + arcs
+
+
+def detect_band(lines, lo=50.0, hi=300.0):
+    """stripe width = the most common distance (10 mm bins) between parallel, overlapping lines, lo..hi mm
+    (P5 '1- KeVach_2mm' sketches: 100 mm). lines: ('L', a, b)"""
+    from collections import Counter
+    hist = Counter()
+    for i in range(len(lines)):
+        a, b = lines[i][1], lines[i][2]
+        li = math.hypot(b[0] - a[0], b[1] - a[1]); di = ((b[0] - a[0]) / li, (b[1] - a[1]) / li)
+        for j in range(i + 1, len(lines)):
+            c, d = lines[j][1], lines[j][2]
+            lj = math.hypot(d[0] - c[0], d[1] - c[1]); dj = ((d[0] - c[0]) / lj, (d[1] - c[1]) / lj)
+            if abs(di[0] * dj[1] - di[1] * dj[0]) > 0.02:
+                continue
+            o = abs(di[0] * (c[1] - a[1]) - di[1] * (c[0] - a[0]))
+            if lo <= o <= hi:
+                hist[int(round(o / 10.0)) * 10] += 1
+    return float(hist.most_common(1)[0][0]) if hist else 200.0
+
+
+def band_centres(segs, band=None, tol=60.0, join=350.0):
+    """Outline of painted stripes (e.g. the sketch of P5's '1- KeVach_2mm' floor: both sides of every 200 mm band)
+    -> the band CENTRE lines = the aisle boundary the CAD engine expects (it centres its own stripe on it).
+    segs: ('L', a, b) | ('A', centre, r, t0, t1)  (mm; arcs counter-clockwise t0 < t1)
+    Pairs parallel lines band +- tol apart and concentric arcs whose radii differ by band +- tol, keeps the middle
+    over the overlapping stretch, then closes the small gaps at corners (lines extended to meet, else a bridge).
+    -> [(a, b, bulge)]"""
+    out = []                                            # ('L', p, q) / ('A', c, r, t0, t1)
+    L = [s for s in segs if s[0] == "L" and math.hypot(s[2][0] - s[1][0], s[2][1] - s[1][1]) > 20]
+    A = [s for s in segs if s[0] == "A"]
+    if not band:
+        band = detect_band(L)
+        tol = min(tol, band * 0.3)
+    for i in range(len(L)):
+        a, b = L[i][1], L[i][2]
+        li = math.hypot(b[0] - a[0], b[1] - a[1]); di = ((b[0] - a[0]) / li, (b[1] - a[1]) / li)
+        for j in range(i + 1, len(L)):
+            c, d = L[j][1], L[j][2]
+            lj = math.hypot(d[0] - c[0], d[1] - c[1]); dj = ((d[0] - c[0]) / lj, (d[1] - c[1]) / lj)
+            if abs(di[0] * dj[1] - di[1] * dj[0]) > 0.02:
+                continue
+            o1 = di[0] * (c[1] - a[1]) - di[1] * (c[0] - a[0])
+            o2 = di[0] * (d[1] - a[1]) - di[1] * (d[0] - a[0])
+            if abs(o1 - o2) > 20 or not (band - tol <= abs(o1) <= band + tol):
+                continue
+            s1 = (c[0] - a[0]) * di[0] + (c[1] - a[1]) * di[1]
+            s2 = (d[0] - a[0]) * di[0] + (d[1] - a[1]) * di[1]
+            lo, hi = max(0.0, min(s1, s2)), min(li, max(s1, s2))
+            if hi - lo < 50:
+                continue
+            h = (o1 + o2) / 4.0                         # half the offset, towards the partner (left normal = (-dy, dx))
+            n = (-di[1], di[0])
+            out.append(("L", (a[0] + di[0] * lo + n[0] * h, a[1] + di[1] * lo + n[1] * h),
+                             (a[0] + di[0] * hi + n[0] * h, a[1] + di[1] * hi + n[1] * h)))
+    def apt(c, r, t):
+        return (c[0] + r * math.cos(t), c[1] + r * math.sin(t))
+    def dist(p, q):
+        return math.hypot(p[0] - q[0], p[1] - q[1])
+    def circle3(p, q, s):
+        """circle through 3 points -> (centre, r) or None"""
+        ax_, ay_ = p; bx_, by_ = q; cx_, cy_ = s
+        d = 2 * (ax_ * (by_ - cy_) + bx_ * (cy_ - ay_) + cx_ * (ay_ - by_))
+        if abs(d) < 1e-9:
+            return None
+        ux = ((ax_ ** 2 + ay_ ** 2) * (by_ - cy_) + (bx_ ** 2 + by_ ** 2) * (cy_ - ay_) + (cx_ ** 2 + cy_ ** 2) * (ay_ - by_)) / d
+        uy = ((ax_ ** 2 + ay_ ** 2) * (cx_ - bx_) + (bx_ ** 2 + by_ ** 2) * (ax_ - cx_) + (cx_ ** 2 + cy_ ** 2) * (bx_ - ax_)) / d
+        return (ux, uy), math.hypot(ax_ - ux, ay_ - uy)
+    used_arc = set()
+    for i in range(len(A)):
+        ci, ri, a0, a1 = A[i][1], A[i][2], A[i][3], A[i][4]
+        for j in range(i + 1, len(A)):
+            cj, rj, b0, b1 = A[j][1], A[j][2], A[j][3], A[j][4]
+            if math.hypot(ci[0] - cj[0], ci[1] - cj[1]) <= 20 and band - tol <= abs(ri - rj) <= band + tol:
+                for k in (-1, 0, 1):                    # concentric: overlap of the two angle ranges (mod 2 pi)
+                    lo, hi = max(a0, b0 + 2 * math.pi * k), min(a1, b1 + 2 * math.pi * k)
+                    if hi - lo > 1e-3:
+                        out.append(("A", ci, (ri + rj) / 2.0, lo, hi)); used_arc.update((i, j))
+                continue
+            # not concentric (each side of a rounded corner filleted on its own, as in P5): pair when both ends
+            # and the middles are a band apart; the centre arc goes through the three midpoints
+            pi0, pi1, pim = apt(ci, ri, a0), apt(ci, ri, a1), apt(ci, ri, (a0 + a1) / 2)
+            pj0, pj1, pjm = apt(cj, rj, b0), apt(cj, rj, b1), apt(cj, rj, (b0 + b1) / 2)
+            ok = lambda dd: band - tol * 1.5 <= dd <= band + tol * 1.5
+            if not (ok(dist(pim, pjm)) and ok(dist(pi0, pj0)) and ok(dist(pi1, pj1))):
+                continue
+            m0 = ((pi0[0] + pj0[0]) / 2, (pi0[1] + pj0[1]) / 2); m1 = ((pi1[0] + pj1[0]) / 2, (pi1[1] + pj1[1]) / 2)
+            mm = ((pim[0] + pjm[0]) / 2, (pim[1] + pjm[1]) / 2)
+            cr = circle3(m0, mm, m1)
+            if cr is None:
+                out.append(("L", m0, m1)); continue
+            cc, rr = cr
+            t0 = math.atan2(m0[1] - cc[1], m0[0] - cc[0]); t1 = math.atan2(m1[1] - cc[1], m1[0] - cc[0])
+            while t1 <= t0:
+                t1 += 2 * math.pi
+            out.append(("A", cc, rr, t0, t1)); used_arc.update((i, j))
+    # --- endpoints and gap closing
+    def ends(p):
+        if p[0] == "L":
+            return [p[1], p[2]]
+        c, r, t0, t1 = p[1], p[2], p[3], p[4]
+        return [(c[0] + r * math.cos(t0), c[1] + r * math.sin(t0)), (c[0] + r * math.cos(t1), c[1] + r * math.sin(t1))]
+    pieces = [list(p) for p in out]
+    n0 = len(pieces)
+    def close(e1, e2):
+        return math.hypot(e1[0] - e2[0], e1[1] - e2[1])
+    for i in range(n0):
+        for ei in (0, 1):
+            pi = pieces[i]
+            e1 = ends(pi)[ei]
+            # already touching something?
+            if any(close(e1, e) < 2.0 for j, pj in enumerate(pieces) if j != i for e in ends(pj)):
+                continue
+            best = None
+            for j, pj in enumerate(pieces):
+                if j == i:
+                    continue
+                for ej, e2 in enumerate(ends(pj)):
+                    dd = close(e1, e2)
+                    if dd < join and (best is None or dd < best[0]):
+                        best = (dd, j, ej, e2)
+            if best is None:
+                continue
+            dd, j, ej, e2 = best
+            pj = pieces[j]
+            if pi[0] == "L" and pj[0] == "L":
+                p, q = pi[1], pi[2]; u, v = pj[1], pj[2]
+                d1 = (q[0] - p[0], q[1] - p[1]); d2 = (v[0] - u[0], v[1] - u[1])
+                den = d1[0] * d2[1] - d1[1] * d2[0]
+                if abs(den) > 1e-6 * math.hypot(*d1) * math.hypot(*d2):
+                    t = ((u[0] - p[0]) * d2[1] - (u[1] - p[1]) * d2[0]) / den
+                    X = (p[0] + d1[0] * t, p[1] + d1[1] * t)
+                    if close(X, e1) < join and close(X, e2) < join:
+                        pi[1 + ei] = X; pj[1 + ej] = X
+                        continue
+            pieces.append(["L", e1, e2])          # bridge; in the list so its far end counts as touching
+    res = []
+    for p in pieces:
+        if p[0] == "L":
+            if close(p[1], p[2]) > 1.0:
+                res.append((tuple(p[1]), tuple(p[2]), 0.0))
+        else:
+            c, r, t0, t1 = p[1], p[2], p[3], p[4]
+            res.append(((c[0] + r * math.cos(t0), c[1] + r * math.sin(t0)), (c[0] + r * math.cos(t1), c[1] + r * math.sin(t1)),
+                        math.tan((t1 - t0) / 4.0)))
+    return res
+
+
 def seg_length(a, b, bulge):
     d = math.hypot(b[0] - a[0], b[1] - a[1])
     if abs(bulge) < 1e-9:

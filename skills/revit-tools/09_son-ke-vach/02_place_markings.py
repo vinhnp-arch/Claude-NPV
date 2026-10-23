@@ -21,6 +21,8 @@ inputs:
   run_dir        (required) the run folder
   skip           optional list/comma text of: arrows, bumps, paint, crosswalks
   allow_existing true = place even if 'AV_SKV Ham N' elements already exist on the level (default false)
+  group_name     model group holding everything placed (user 2026-10-23), default 'son ke vach B<N>';
+                 "" = no group. Stops before placing if a model group type of that name already exists.
 """
 import importlib, json, math, os
 from pyrevit.api import DB
@@ -49,6 +51,14 @@ existing = C.tagged(doc, level, TAGP)
 if existing and not I.get("allow_existing"):
     raise Exception("level %s already has %d elements tagged '%s' - nothing placed (delete or retag them yourself, "
                     "or pass allow_existing=true)" % (level.Name, len(existing), TAGP))
+
+# model group for everything placed (user 2026-10-23: "group everything ... name the group son ke vach Bx")
+GROUP_NAME = I.get("group_name", u"son ke vach B%s" % N)
+if GROUP_NAME:
+    for gt in DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_IOSModelGroups).WhereElementIsElementType():
+        if gt.Name == GROUP_NAME:
+            raise Exception("a model group '%s' already exists (id %d) - nothing placed (pass another group_name)"
+                            % (GROUP_NAME, gt.Id.Value))
 
 # ---------------------------------------------------------------- families + line styles (own transactions)
 fam = F.ensure_families(doc, app)
@@ -423,6 +433,18 @@ try:
             fl = make_floor(loops, ftypes["edge"], "crosswalk %s" % r.get("handle"))
             if fl is not None:
                 placed.append({"id": fl.Id.Value, "kind": "crosswalk", "type": PAINT_TYPES["edge"][0], "x": round(float(r["cx"])), "y": round(float(r["cy"])), "info": n})
+
+    # one model group with everything placed in this run, named GROUP_NAME
+    group_info = None
+    if GROUP_NAME and placed:
+        from System.Collections.Generic import List
+        gids = List[DB.ElementId]()
+        for p in placed:
+            gids.Add(DB.ElementId(p["id"]))
+        grp = doc.Create.NewGroup(gids)
+        grp.GroupType.Name = GROUP_NAME
+        group_info = {"name": GROUP_NAME, "group_id": grp.Id.Value, "type_id": grp.GroupType.Id.Value,
+                      "members": grp.GetMemberIds().Count}
     t.Commit()
 except Exception:
     if t.HasStarted() and not t.HasEnded():
@@ -454,7 +476,7 @@ if I.get("dump_geometry"):
     with open(os.path.join(RUN, "placed_geometry.json"), "w") as _f:
         json.dump(_geo, _f)
 from collections import Counter
-result = {"level": level.Name, "tag": TAG, "families": fam, "line_styles_created": styles,
+result = {"level": level.Name, "tag": TAG, "group": group_info, "families": fam, "line_styles_created": styles,
           "placed": dict(Counter(p["kind"] for p in placed)), "checks": checks[:40], "n_checks": len(checks),
           "warnings_dismissed": {"off_axis": OFF_AXIS["n"], "own_paint_overlap": OFF_AXIS["overlap"]},
           "first_ids": [p["id"] for p in placed[:5]]}
