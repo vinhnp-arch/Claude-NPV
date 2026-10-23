@@ -1,0 +1,151 @@
+[
+ {
+  "name": "Interior",
+  "categories": [
+   "Ramps",
+   "Stairs",
+   "Floors",
+   "Doors",
+   "Walls"
+  ]
+ },
+ {
+  "name": "SBT-Sàn Kết Cấu",
+  "categories": [
+   "Floors"
+  ]
+ },
+ {
+  "name": "SHT-WC",
+  "categories": [
+   "Floors"
+  ]
+ },
+ {
+  "name": "SHT-Logia",
+  "categories": [
+   "Floors"
+  ]
+ },
+ {
+  "name": "SHT-Chung",
+  "categories": [
+   "Floors"
+  ]
+ },
+ {
+  "name": "Vách Bê tông",
+  "categories": [
+   "Walls"
+  ]
+ },
+ {
+  "name": "Gạch ốp Chung",
+  "categories": [
+   "Walls"
+  ]
+ },
+ {
+  "name": "Dầm Cao 450",
+  "categories": [
+   "Structural Framing"
+  ]
+ },
+ {
+  "name": "SHT-Gỗ Công Nghiệp",
+  "categories": [
+   "Floors"
+  ]
+ },
+ {
+  "name": "Vữa Trát #50",
+  "categories": [
+   "Walls"
+  ]
+ },
+ {
+  "name": "Vữa Trát #75",
+  "categories": [
+   "Walls"
+  ]
+ },
+ {
+  "name": "Len Chân Tường chung",
+  "categories": [
+   "Walls"
+  ]
+ },
+ {
+  "name": "Len Chân Tường Gạch",
+  "categories": [
+   "Walls"
+  ]
+ },
+ {
+  "name": "Len Chân Tường Gỗ",
+  "categories": [
+   "Walls"
+  ]
+ },
+ {
+  "name": "Vữa Lót Rãnh thu nước",
+  "categories": [
+   "Floors"
+  ]
+ },
+ {
+  "name": "Trục + Level- Kiến Trúc-Not",
+  "categories": [
+   "Levels",
+   "Grids"
+  ]
+ },
+ {
+  "name": "Mặt cắt thang-Not",
+  "categories": [
+   "Sections"
+  ]
+ },
+ {
+  "name": "Mặt Cắt Chính-Not",
+  "categories": [
+   "Sections"
+  ]
+ },
+ {
+  "name": "Mặt cắt đường dốc tam cấp-Not",
+  "categories": [
+   "Sections"
+  ]
+ },
+ {
+  "name": "Mặt cắt Chi Tiết Căn Hộ-Not",
+  "categories": [
+   "Sections"
+  ]
+ },
+ {
+  "name": "Mặt đứng chi tiết căn hộ-Not",
+  "categories": [
+   "Elevations"
+  ]
+ },
+ {
+  "name": "Mặt đứng chi tiết thang-Not",
+  "categories": [
+   "Elevations"
+  ]
+ },
+ {
+  "name": "Mặt đứng chi WC-Not",
+  "categories": [
+   "Elevations"
+  ]
+ },
+ {
+  "name": "Mặt cắt chi tiết logia-Not",
+  "categories": [
+   "Sections"
+  ]
+ }
+]

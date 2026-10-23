@@ -1,0 +1,61 @@
+id,level,junction,kind,x,y,lx,ly,rot,why,rule,note
+B1-W1,1,W1,corner,-42493,6493,-42.5,6.5,45,left aisle / ramp (west end),"M7 corner: outer corner, facing into the bend",on aisle edge
+B1-W2,1,W2,corner,-3110,6720,-3.1,6.7,315,ramp (east end) / east aisle,"M7 corner: outer corner, facing into the bend",on column (M12)
+B1-W4,1,W4,corner,-41853,-36853,-41.9,-36.9,135,left aisle / bottom aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B1-W3a,1,W3,hub,-10083,-34413,-10.1,-34.4,135,hub: west loop / ramp D (down) / middle aisle,"Hub: corner facing the centre (ramp traffic: keep both, M11)",on column (M12)
+B1-W3b,1,W3,hub,-3110,-27230,-3.1,-27.2,315,hub: west loop / ramp D (down) / middle aisle,"Hub: corner facing the centre (ramp traffic: keep both, M11)",on column (M12); CHECK M10: view only 4.3 m
+B1-G1a,1,G1,tee,5000,-30630,5.0,-30.6,135,up-to-ground path turns north off the middle aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B1-G1b,1,G1,tee,11000,-31230,11.0,-31.2,225,up-to-ground path turns north off the middle aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B1-G2,1,G2,corner,4212,6288,4.2,6.3,45,up-to-ground path turns east to ramp B,"M7 corner: outer corner, facing into the bend",on aisle edge
+B1-G3a,1,G3,tee,43330,-31500,43.3,-31.5,225,ramp C (from/to B2) meets middle aisle and the down path,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B1-G3b,1,G3,tee,43330,-25500,43.3,-25.5,315,ramp C (from/to B2) meets middle aisle and the down path,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B1-B1,1,B1,corner,42443,-39443,42.4,-39.4,225,down path turns north to ramp C,"M7 corner: outer corner, facing into the bend",on aisle edge
+B2-W1,2,W1,corner,146212,6788,-42.8,6.8,45,left aisle / ramp (west end),"M7 corner: outer corner, facing into the bend",on aisle edge
+B2-W2,2,W2,corner,184162,6162,-4.8,6.2,315,ramp (east end) / east aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B2-W4,2,W4,corner,146631,-36869,-42.4,-36.9,135,left aisle / bottom aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B2-E1a,2,E1,tee,200553,-39732,11.6,-39.7,245,motorbike path leaves the car path (SW),"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B2-E1b,2,E1,tee,198192,-34204,9.2,-34.2,335,motorbike path leaves the car path (SW),"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B2-E2,2,E2,corner,193327,14073,4.3,14.1,45,car path NW corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B2-E3a,2,E3,tee,225500,15470,36.5,15.5,45,ramp down (to B3) leaves the top aisle; motorbike path joins from the east,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B2-E3b,2,E3,tee,231500,12900,42.5,12.9,315,ramp down (to B3) leaves the top aisle; motorbike path joins from the east,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B2-E4,2,E4,corner,198459,-47164,9.5,-47.2,145,ramp exit (westbound) bends north-west (M4: faces cars leaving the ramp),"M7 corner: outer corner, facing into the bend",on aisle edge
+B2-M1,2,M1,corner,173091,-62020,-15.9,-62.0,91,motorbike path corner (west),"M7 corner: outer corner, facing into the bend",on aisle edge
+B2-M3,2,M3,corner,237869,-76369,48.9,-76.4,225,motorbike path corner (south-east),"M7 corner: outer corner, facing into the bend",on aisle edge
+B3-W1,3,W1,corner,324962,5338,-53.0,5.3,45,outer left lane / ramp (west end),"M7 corner: outer corner, facing into the bend",on aisle edge
+B3-W2,3,W2,corner,373177,6477,-4.8,6.5,315,ramp (east end) / east aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B3-W4,3,W4,corner,325537,-36063,-52.5,-36.1,135,outer left lane / bottom aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B3-W5a,3,W5,tee,335000,-36780,-43.0,-36.8,135,inner lane (has arrows) meets bottom aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B3-W5b,3,W5,tee,341000,-36781,-37.0,-36.8,225,inner lane (has arrows) meets bottom aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B3-E1a,3,E1,hub,380820,-29320,2.8,-29.3,45,hub: north path / cross aisle / diagonal / branch to ramp,"Hub: corner facing the centre (ramp traffic: keep both, M11)",on aisle edge
+B3-E1b,3,E1,hub,385888,-34388,7.9,-34.4,225,hub: north path / cross aisle / diagonal / branch to ramp,"Hub: corner facing the centre (ramp traffic: keep both, M11)",on aisle edge
+B3-E2,3,E2,corner,381687,5313,3.7,5.3,45,NW corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B3-E3,3,E3,corner,427303,6303,49.3,6.3,315,NE corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B3-E4a,3,E4,tee,430829,-31300,52.8,-31.3,225,cross aisle meets east aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B3-E4b,3,E4,tee,430829,-25300,52.8,-25.3,315,cross aisle meets east aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B3-E5a,3,E5,tee,430308,-49500,52.3,-49.5,225,ramp exit meets east aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B3-E5b,3,E5,tee,430829,-43500,52.8,-43.5,315,ramp exit meets east aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B3-E6,3,E6,corner,431204,-75904,53.2,-75.9,225,SE corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B3-E8,3,E8,corner,353557,-65114,-24.4,-65.1,96,west corner of the diagonal ring,"M7 corner: outer corner, facing into the bend",on aisle edge
+B3-E9,3,E9,corner,378081,-48419,0.1,-48.4,135,branch turns east onto the ramp (M4: faces cars leaving the ramp),"M7 corner: outer corner, facing into the bend",on aisle edge
+B4-W1,4,W1,corner,514504,6496,-52.5,6.5,45,outer left lane / ramp (west end),"M7 corner: outer corner, facing into the bend",on aisle edge
+B4-W2,4,W2,corner,561790,6490,-5.2,6.5,315,ramp (east end) / east aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B4-W4,4,W4,corner,514319,-34381,-52.7,-34.4,135,outer left lane / bottom aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B4-W3,4,W3,corner,555786,-34413,-11.2,-34.4,225,east aisle / bottom aisle (drawn square: check),"M7 corner: outer corner, facing into the bend",on column (M12)
+B4-W5a,4,W5,tee,524000,-36763,-43.0,-36.8,135,inner lane (has arrows) meets bottom aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B4-W5b,4,W5,tee,530000,-36763,-37.0,-36.8,225,inner lane (has arrows) meets bottom aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B4-E2,4,E2,corner,572178,14922,5.2,14.9,45,NW corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B4-E3,4,E3,corner,614438,12538,47.4,12.5,315,NE corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B4-E5a,4,E5,tee,619616,-48400,52.6,-48.4,225,ramp exit meets east aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B4-E5b,4,E5,tee,619830,-42400,52.8,-42.4,315,ramp exit meets east aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B4-E6,4,E6,corner,619325,-76825,52.3,-76.8,225,SE corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B4-E8,4,E8,corner,542563,-65282,-24.4,-65.3,96,west corner of the diagonal ring,"M7 corner: outer corner, facing into the bend",on aisle edge
+B5-W1a,5,W1,tee,713300,500,-42.7,0.5,135,ramp meets the left aisle (aisle continues north),"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B5-W1b,5,W1,tee,713300,6500,-42.7,6.5,45,ramp meets the left aisle (aisle continues north),"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B5-W2,5,W2,corner,751162,6362,-4.8,6.4,315,ramp (east end) / east aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B5-W4,5,W4,corner,713631,-36869,-42.4,-36.9,135,left aisle / bottom aisle,"M7 corner: outer corner, facing into the bend",on aisle edge
+B5-E2,5,E2,corner,761277,14023,5.3,14.0,45,NW corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B5-E3,5,E3,corner,806858,15358,50.9,15.4,315,NE corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B5-E5a,5,E5,tee,808363,-49300,52.4,-49.3,225,ramp exit meets east aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B5-E5b,5,E5,tee,808829,-43300,52.8,-43.3,315,ramp exit meets east aisle,"T: far side, 3 m off the side-path axis, facing back to it",on aisle edge
+B5-E6,5,E6,corner,808324,-76824,52.3,-76.8,225,SE corner,"M7 corner: outer corner, facing into the bend",on aisle edge
+B5-E8,5,E8,corner,731524,-63977,-24.5,-64.0,96,west corner of the diagonal ring,"M7 corner: outer corner, facing into the bend",on aisle edge

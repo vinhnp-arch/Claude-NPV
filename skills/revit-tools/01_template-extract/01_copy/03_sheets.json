@@ -1,0 +1,527 @@
+{
+ "title_block_types": [
+  {
+   "family": "KhungTen_A1",
+   "type": "KienTruc"
+  },
+  {
+   "family": "BiaTong",
+   "type": "KienTruc"
+  },
+  {
+   "family": "BiaKi",
+   "type": "KienTruc"
+  },
+  {
+   "family": "BiaBoMon",
+   "type": "KienTruc"
+  },
+  {
+   "family": "BiaDanhMucBanVe",
+   "type": "KienTruc"
+  }
+ ],
+ "sheets": [
+  {
+   "number": "A-0.100",
+   "name": "GHI CHÚ CHUNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": [
+    "BẢNG GHI CHÚ VẬT LIỆU, KÝ HIỆU TRONG BẢN VẼ"
+   ]
+  },
+  {
+   "number": "03",
+   "name": "DANH MỤC BẢN VẼ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-1.100",
+   "name": "MẶT BẰNG TỔNG THỂ+ ĐỊNH VỊ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-4.200",
+   "name": "CHI TIẾT THANG MÁY",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-4.100",
+   "name": "CHI TIẾT THANG BỘ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "0",
+   "name": "BÌA TỔNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "01",
+   "name": "BÌA LÓT",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "02",
+   "name": "BÌA BỘ MÔN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-0.103",
+   "name": "CHI TIẾT HOÀN THIỆN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": [
+    "CHI TIẾT HOÀN THIỆN 2"
+   ]
+  },
+  {
+   "number": "A-4.300",
+   "name": "CHI TIẾT ĐƯỜNG DỐC",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-0.102",
+   "name": "CHI TIẾT HOÀN THIỆN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": [
+    "CHI TIẾT HOÀN THIỆN 1"
+   ]
+  },
+  {
+   "number": "A-0.101",
+   "name": "BẢNG CHỈ DẪN VẬT LIỆU HOÀN THIỆN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-0.104",
+   "name": "THÔNG SỐ KĨ THUẬT",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-1.200",
+   "name": "MẶT BẰNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-1.300",
+   "name": "MẶT ĐỨNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-1.400",
+   "name": "MẶT CẮT",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-2.100",
+   "name": "MẶT BẰNG TRẦN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-2.200",
+   "name": "MẶT BẰNG LÁT SÀN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-2.300",
+   "name": "MẶT BẰNG CHỐNG THẤM",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-3.100",
+   "name": "CHI TIẾT ỐP ĐÁ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-6.100",
+   "name": "ĐỊNH VỊ CỬA",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-5.100",
+   "name": "CHI TIẾT CĂN HỘ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-2.400",
+   "name": "MẶT BẰNG CHỐNG MỐI",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-7.100",
+   "name": "ĐỊNH VỊ LAN CAN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-9.100",
+   "name": "CHI TIẾT PHÒNG BÀO VỆ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-3.200",
+   "name": "CHI TIẾT SƠN MÀU",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-6.200",
+   "name": "CHI TIẾT CỬA",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-5.200",
+   "name": "CHI TIẾT VỆ SINH",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-4.400",
+   "name": "CHI TIẾT THANG SẮT",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-7.200",
+   "name": "CHI TIẾT+ CHỐNG KÊ LAN CAN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-8.100",
+   "name": "CHI TIẾT TAM CẤP",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-5.300",
+   "name": "CHI TIẾT BẾP",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-9.200",
+   "name": "CHI TIẾT PHÒNG GOM RÁC",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-9.300",
+   "name": "CHI TIẾT PHÒNG MÁY PHÁT ĐIỆN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-9.400",
+   "name": "CHI TIẾT PHÒNG BƠM",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-9.500",
+   "name": "CHI TIẾT PHÒNG WC CHUNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-8.200",
+   "name": "CHI TIẾT BỒN HOA",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-8.300",
+   "name": "CHI TIẾT SÂN VƯỜN",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "A-9.600",
+   "name": "CHI TIẾT MÁI SẢNH",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "1.101",
+   "name": "MẶT BẰNG ĐỊNH VỊ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-1.200",
+   "name": "MẶT BẰNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "...",
+   "name": "DANH MỤC BẢN VẼ TKCS",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "+++",
+   "name": "DANH MỤC TDPCCC",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "1.100",
+   "name": "MẶT BẰNG TỔNG THỂ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "1.300",
+   "name": "MẶT ĐỨNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "1.200",
+   "name": "MẶT BẰNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-1.100",
+   "name": "MẶT BẰNG TỔNG THỂ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-1.101",
+   "name": "MẶT BẰNG ĐỊNH VỊ",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-1.300",
+   "name": "MẶT ĐỨNG",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-1.400",
+   "name": "MẶT CẮT",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "1.400",
+   "name": "MẶT CẮT",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-3.100",
+   "name": "CHI TIẾT CỬA",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-2.100",
+   "name": "CHI TIẾT THANG- ĐƯỜNG DỐC",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-4.100",
+   "name": "CHI TIẾT P.RÁC-P.BƠM-P.MPĐ...",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  },
+  {
+   "number": "-5.100",
+   "name": "MẶT ĐỨNG TÍNH TOÁN LỖ MỞ- CẮT KT ÔNG GIÓ...",
+   "is_placeholder": false,
+   "title_block": [
+    "KienTruc"
+   ],
+   "views": []
+  }
+ ]
+}

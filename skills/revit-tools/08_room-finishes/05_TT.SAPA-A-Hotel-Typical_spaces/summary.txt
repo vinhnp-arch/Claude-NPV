@@ -1,0 +1,168 @@
+Spaces on Tầng 2: 160 (149 without a Room element)
+
+  Khách + Ăn + Bếp (Living + dining + kitchen) 2
+  Không xác định (Unknown)                 83
+  Phòng khách (Living room)                27
+  Phòng ngủ (Bedroom)                      22
+  Vệ sinh (Toilet / bathroom)              26
+
+  S01 (no room) 0.16 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S02 (no room) 0.16 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S03 (no room) 3.62 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S04 (no room) 3.55 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S05 (no room) 0.36 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S06 (no room) 0.36 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S07 (no room) 0.20 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S08 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S09 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S10 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S11 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S12 (no room) 0.36 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S13 (no room) 0.36 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S14 3 23.43 m2 -> Phòng ngủ (Bedroom) | ok | M_Ban lam viec loai 1; M_Giuong 2x2m; M_Sofa Don 1
+  S15 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S16 (no room) 6.13 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S17 (no room) 3.60 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S18 (no room) 0.33 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S19 (no room) 0.23 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S20 (no room) 3.52 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S21 (no room) 3.65 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S22 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S23 (no room) 0.31 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S24 (no room) 3.48 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S25 (no room) 0.23 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S26 (no room) 22.53 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S27 (no room) 0.26 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S28 (no room) 15.19 m2 -> Không xác định (Unknown) | no furniture | 
+  S29 (no room) 22.24 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S30 (no room) 0.09 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S31 (no room) 0.32 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S32 (no room) 22.95 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 1.1x2m; M_Sofa Don 1; M_TV-Ban lam viec l2
+  S33 6 58.73 m2 -> Khách + Ăn + Bếp (Living + dining + kitchen) | also found bedroom, wc - Cần xác nhận lại | AV-Vách Kính Tắm Một Mặt@; AV-Vách Kính Tắm Một Mặt@; AV_Thoatsan; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); IR_Mirror_02; IR_WashStand_Single_1; M_Ban an 4; M_Bep KS; M_Giuong 2x2m; M_Sofa Don 1; M_Sofa Don 2; M_Sofa Loai 1; M_TV-Ban lam viec; M_Tivi; Shower.Fixture-Delta-T14486
+  S34 (no room) 22.24 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 1.1x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S35 (no room) 0.58 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S36 (no room) 29.91 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Loai 2; M_TV-Ban lam viec
+  S37 13 62.48 m2 -> Khách + Ăn + Bếp (Living + dining + kitchen) | also found bedroom, wc - Cần xác nhận lại | AV-Vách Kính Tắm Một Mặt@; AV-Vách Kính Tắm Một Mặt@; AV_Thoatsan; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); IR_Mirror_02; IR_WashStand_Single_1; M_Ban an 4; M_Bep KS; M_Giuong 2x2m; M_Sofa Don 1; M_Sofa Don 2; M_Sofa Loai 1; M_TV-Ban lam viec; M_Tivi; Shower.Fixture-Delta-T14486
+  S38 (no room) 0.27 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S39 (no room) 0.28 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S40 (no room) 0.61 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S41 (no room) 0.63 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S42 19 4.71 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S43 (no room) 16.59 m2 -> Không xác định (Unknown) | no furniture | 
+  S44 (no room) 21.94 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S45 1 4.44 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S46 (no room) 0.57 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S47 (no room) 0.80 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S48 (no room) 0.72 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S49 (no room) 4.71 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S50 (no room) 4.44 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S51 (no room) 21.92 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S52 (no room) 22.11 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec; M_TV-Ban lam viec
+  S53 (no room) 22.56 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 1.1x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S54 (no room) 22.32 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Giuong don 1; M_TV-Ban lam viec
+  S55 (no room) 0.03 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S56 (no room) 0.09 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S57 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S58 (no room) 0.62 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S59 (no room) 17.69 m2 -> Không xác định (Unknown) | no furniture | 
+  S60 (no room) 0.29 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S61 (no room) 0.90 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S62 (no room) 4.71 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S63 (no room) 5.38 m2 -> Vệ sinh (Toilet / bathroom) | ok | ADA_Shower_Seat_4472; AV-Tay vin tam; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S64 (no room) 0.56 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S65 (no room) 4.71 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S66 (no room) 0.15 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S67 (no room) 0.70 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S68 (no room) 0.70 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S69 (no room) 0.26 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S70 (no room) 137.44 m2 -> Không xác định (Unknown) | no furniture | 
+  S71 (no room) 4.28 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S72 (no room) 4.68 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S73 (no room) 4.68 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S74 (no room) 4.95 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S75 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S76 (no room) 0.62 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S77 (no room) 1.45 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; HAFELE FLOOR DRAIN 58904907; Shower.Fixture-Delta-T14486
+  S78 (no room) 1.49 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; AV_Thoatsan; HAFELE FLOOR DRAIN 58904907; IR_Shower_07
+  S79 (no room) 0.18 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S80 (no room) 0.15 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S81 (no room) 0.51 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S82 (no room) 0.53 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S83 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S84 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S85 18 8.08 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; IR_WashStand_Single cheo; LVF-WC-043
+  S86 16 8.25 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; IR_WashStand_Single cheo; LVF-WC-043
+  S87 (no room) 0.13 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S88 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S89 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S90 (no room) 1.04 m2 -> Không xác định (Unknown) | no furniture | 
+  S91 (no room) 4.68 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S92 (no room) 4.59 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S93 (no room) 4.68 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S94 (no room) 4.59 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S95 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S96 9 132.13 m2 -> Không xác định (Unknown) | no furniture | 
+  S97 (no room) 57.77 m2 -> Phòng khách (Living room) | mixed (bedroom, living) - Cần xác nhận lại | AV_Thoatsan; AV_Thoatsan; M_Giuong 2x2m; M_Giuong tang; M_Sofa Don 1; M_Sofa Don 2; M_Sofa Don 2; M_Sofa Loai 1a; M_Tivi
+  S98 (no room) 49.97 m2 -> Phòng ngủ (Bedroom) | mixed (bedroom, living) - Cần xác nhận lại | AV_Thoatsan; M_Giuong 2x2m; M_Giuong tang; M_Sofa Don 1; M_Sofa Don 2; M_Tivi
+  S99 (no room) 1.04 m2 -> Không xác định (Unknown) | no furniture | 
+  S100 11 1.89 m2 -> Vệ sinh (Toilet / bathroom) | weak evidence - Cần xác nhận lại | AV_Thoatsan
+  S101 (no room) 4.68 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S102 (no room) 5.02 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S103 (no room) 23.35 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S104 (no room) 0.83 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S105 (no room) 0.32 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S106 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S107 (no room) 1.25 m2 -> Không xác định (Unknown) | no furniture | 
+  S108 (no room) 1.29 m2 -> Không xác định (Unknown) | no furniture | 
+  S109 (no room) 23.10 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S110 (no room) 1.00 m2 -> Không xác định (Unknown) | no furniture | 
+  S111 (no room) 0.83 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S112 (no room) 1.09 m2 -> Không xác định (Unknown) | no furniture | 
+  S113 (no room) 0.92 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S114 (no room) 4.68 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S115 (no room) 0.45 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S116 (no room) 1.03 m2 -> Không xác định (Unknown) | no furniture | 
+  S117 (no room) 0.69 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S118 (no room) 0.41 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S119 (no room) 9.80 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_Mirror_02; IR_WashStand_Single_1; IR_WashStand_Single_1; LVF-WC-043; Shower.Fixture-Delta-T14486
+  S120 (no room) 22.61 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S121 (no room) 22.61 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S122 (no room) 4.96 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S123 (no room) 4.96 m2 -> Vệ sinh (Toilet / bathroom) | ok | AV-Vách Kính Tắm Một Mặt@; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; HAFELE FLOOR DRAIN 58904907; IR_Mirror_02; IR_WashStand_Single_1; Shower.Fixture-Delta-T14486
+  S124 5 27.93 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | M_Sofa Loai 1
+  S125 10 3.39 m2 -> Không xác định (Unknown) | no furniture | 
+  S126 (no room) 0.28 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S127 (no room) 22.61 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 1.1x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S128 (no room) 22.61 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 1.1x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S129 (no room) 0.33 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S130 (no room) 0.05 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S131 (no room) 0.30 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S132 (no room) 22.08 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 1.1x2m; M_Giuong 1.1x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S133 (no room) 3.62 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S134 (no room) 0.42 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S135 (no room) 0.40 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S136 (no room) 21.81 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S137 (no room) 21.81 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 1.1x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S138 (no room) 0.26 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S139 (no room) 0.31 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S140 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S141 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S142 (no room) 16.97 m2 -> Phòng ngủ (Bedroom) | ok | M_Giuong 2x2m; M_Sofa Don 1; M_TV-Ban lam viec
+  S143 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S144 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S145 (no room) 18.42 m2 -> Không xác định (Unknown) | no furniture | 
+  S146 (no room) 0.41 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S147 (no room) 0.39 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S148 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S149 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S150 (no room) 3.52 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S151 (no room) 0.02 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S152 (no room) 0.41 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S153 (no room) 0.26 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S154 (no room) 0.40 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S155 (no room) 0.43 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S156 (no room) 0.28 m2 -> Không xác định (Unknown) | too small (< 1.00 m2), ignored | 
+  S157 (no room) 3.52 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S158 (no room) 3.65 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S159 (no room) 3.61 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2
+  S160 (no room) 3.48 m2 -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | AV_Thoatsan; M_Sofa Don 2

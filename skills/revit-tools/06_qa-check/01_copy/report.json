@@ -1,0 +1,1139 @@
+{
+ "model": "copy",
+ "path": "C:\\Users\\vinhn\\AppData\\Local\\Temp\\claude\\E--AI\\fc04bb5a-9940-4f2e-8ad8-88091022c960\\scratchpad\\rte\\copy.rte",
+ "time": "2026-10-21T16:21:09.916960",
+ "revit": "2027",
+ "counts": {
+  "R1": 60,
+  "R2": 10,
+  "R3": 55
+ },
+ "errors": [],
+ "rows": [
+  {
+   "rule": "R1",
+   "category": "Annotation (Callout Heads)",
+   "name": "Callout Head : Metric Callout",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 1,
+   "element_id": 326665
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Door Tags)",
+   "name": "Tag_CuaDi : Tag_CuaDi",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 7,
+   "element_id": 1018873
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Floor Tags)",
+   "name": "Floor_Tag : Section",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 7,
+   "element_id": 328854
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Generic Annotations)",
+   "name": "CatLopCauTao_2d : i-1%",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 64,
+   "element_id": 1011138
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Generic Annotations)",
+   "name": "CatLopCauTao_2d_a : i-1%",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 29,
+   "element_id": 1011140
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Generic Annotations)",
+   "name": "CatLopCauTao_2d_b : i-1%",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 7,
+   "element_id": 1014089
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Generic Annotations)",
+   "name": "KhungVatLieu_2d : KHung Vat Lieu",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 28,
+   "element_id": 1011139
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Generic Annotations)",
+   "name": "Mirror Symbol : Mirror",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 1,
+   "element_id": 330352
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Generic Annotations)",
+   "name": "MuiTenLatSan_2d : Tam Lat",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 1,
+   "element_id": 323684
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Generic Annotations)",
+   "name": "MuiTen_2d : Chi Huong",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 1,
+   "element_id": 327228
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Generic Annotations)",
+   "name": "Slope Arow : i-1%",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 1,
+   "element_id": 331934
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Level Heads)",
+   "name": "Level : SFL",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 0,
+   "element_id": 716915
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Level Heads)",
+   "name": "Level : SFL+FFL",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 0,
+   "element_id": 329830
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Room Tags)",
+   "name": "Room_Tag : Room Tag only Name",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 2,
+   "element_id": 330894
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Section Marks)",
+   "name": "Section Head : Section Head",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 3,
+   "element_id": 331153
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (View Titles)",
+   "name": "View Title_Detail : View Title Detail",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 1,
+   "element_id": 324822
+  },
+  {
+   "rule": "R1",
+   "category": "Annotation (Window Tags)",
+   "name": "Tag_CuaSo : Tag_CuaSo",
+   "problem": "No AV_ prefix (family or type)",
+   "fix": "Rename type/family with AV_ prefix",
+   "used_by": 6,
+   "element_id": 1019160
+  },
+  {
+   "rule": "R1",
+   "category": "Dimension type",
+   "name": "Arrow - 2.5mm Arial",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix",
+   "used_by": 0,
+   "element_id": 269
+  },
+  {
+   "rule": "R1",
+   "category": "Dimension type",
+   "name": "Diagonal - 2.5mm Arial",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix",
+   "used_by": 0,
+   "element_id": 32425
+  },
+  {
+   "rule": "R1",
+   "category": "Dimension type",
+   "name": "Diameter - 2.5mm Arial",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix",
+   "used_by": 0,
+   "element_id": 137225
+  },
+  {
+   "rule": "R1",
+   "category": "Dimension type",
+   "name": "Horizontal",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix",
+   "used_by": 0,
+   "element_id": 56768
+  },
+  {
+   "rule": "R1",
+   "category": "Dimension type",
+   "name": "Horizontal",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix",
+   "used_by": 0,
+   "element_id": 1000541
+  },
+  {
+   "rule": "R1",
+   "category": "Dimension type",
+   "name": "Slope",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix",
+   "used_by": 0,
+   "element_id": 105723
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Analytical Panels",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 1024413
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Brick, Common",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 414
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Bronze",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 529528
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Cast Iron1",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 565178
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Chrome-Noa-Gala",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 594220
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Concrete Masonry Units",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 415
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Concrete, Cast In Situ",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 523
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Copper",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 137434
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Door - Frame/Mullion",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 21116
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Door - Handle",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 21208
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Door - Hardware",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 529534
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Door Handle - Aluminium",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 529532
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Earth",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 519
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Electrical Analytical Loads",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 1024511
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Faucet",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 573851
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Glass, Clear Glazing",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 123311
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Gypsum Wall Board",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 423
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Iron, Ductile",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 137435
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Metal - Paint Finish - Ivory,Glossy",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 632647
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Metal - Stainless Steel",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 427748
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Metal Chrome",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 427750
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Metal Stud Layer",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 416
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "PDS VINYL SKY MAPLE",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 529526
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Paper",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 624858
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Plastic",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 102856
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Plastic - Black",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 632646
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Plywood, Sheathing",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 417
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Poche",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 51455
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Roofing, EPDM Membrane",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 792
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Rubber- Noa- Gala",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 594223
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Softwood, Lumber",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 123310
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Stainless Steel",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 137436
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Steel, Carbon",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 137433
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "System-Zones",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 991330
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "Vapour Retarder",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 421
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "glass material",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 573850
+  },
+  {
+   "rule": "R1",
+   "category": "Material",
+   "name": "metal material",
+   "problem": "No AV_ prefix",
+   "fix": "Rename with AV_ prefix or replace with an AV_ material",
+   "used_by": 0,
+   "element_id": 568822
+  },
+  {
+   "rule": "R2",
+   "category": "Dimension type",
+   "name": "AV_Dim 2.2mm_Cut dim 4mm",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 46,
+   "element_id": 1011181
+  },
+  {
+   "rule": "R2",
+   "category": "Dimension type",
+   "name": "Slope",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 0,
+   "element_id": 105723
+  },
+  {
+   "rule": "R2",
+   "category": "Text type",
+   "name": "AV_Arial_2 mm_Dot",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 2,
+   "element_id": 361
+  },
+  {
+   "rule": "R2",
+   "category": "Text type",
+   "name": "AV_Arial_2 mm_arrow",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 53,
+   "element_id": 317192
+  },
+  {
+   "rule": "R2",
+   "category": "Text type",
+   "name": "AV_Text 2.2mm_Arial",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 25,
+   "element_id": 1011132
+  },
+  {
+   "rule": "R2",
+   "category": "Text type",
+   "name": "AV_Text 3.5mm_Arial",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 31,
+   "element_id": 6914
+  },
+  {
+   "rule": "R2",
+   "category": "Text type",
+   "name": "AV_Text 3.5mm_Arial_Bold",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 1,
+   "element_id": 395043
+  },
+  {
+   "rule": "R2",
+   "category": "Text type",
+   "name": "AV_Text 3mm_bold",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 14,
+   "element_id": 1011169
+  },
+  {
+   "rule": "R2",
+   "category": "Text type",
+   "name": "AV_Text 5mm_Arial",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 4,
+   "element_id": 317214
+  },
+  {
+   "rule": "R2",
+   "category": "Text type",
+   "name": "AV_Text 5mm_Arial-bold",
+   "problem": "Width factor 0.80",
+   "fix": "Set width factor to 1.00",
+   "used_by": 9,
+   "element_id": 336311
+  },
+  {
+   "rule": "R3",
+   "category": "Ceiling type",
+   "name": "600 x 1200mm Grid",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 19847
+  },
+  {
+   "rule": "R3",
+   "category": "Ceiling type",
+   "name": "Generic",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 757
+  },
+  {
+   "rule": "R3",
+   "category": "Ceiling type",
+   "name": "Generic - 300mm",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 19878
+  },
+  {
+   "rule": "R3",
+   "category": "Dimension type",
+   "name": "Diameter Dimension Style",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with an AV_ type",
+   "used_by": 0,
+   "element_id": 382359
+  },
+  {
+   "rule": "R3",
+   "category": "Dimension type",
+   "name": "Linear Dimension Style",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with an AV_ type",
+   "used_by": 405,
+   "element_id": 277
+  },
+  {
+   "rule": "R3",
+   "category": "Dimension type",
+   "name": "Linear Dimension Style",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with an AV_ type",
+   "used_by": 0,
+   "element_id": 288
+  },
+  {
+   "rule": "R3",
+   "category": "Dimension type",
+   "name": "Linear Dimension Style",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with an AV_ type",
+   "used_by": 0,
+   "element_id": 23763
+  },
+  {
+   "rule": "R3",
+   "category": "Dimension type",
+   "name": "Target (Project)",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with an AV_ type",
+   "used_by": 0,
+   "element_id": 21437
+  },
+  {
+   "rule": "R3",
+   "category": "Floor type",
+   "name": "150mm Foundation Slab",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 86313
+  },
+  {
+   "rule": "R3",
+   "category": "Floor type",
+   "name": "Generic 150mm",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 339
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Default",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 23
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Default Floor",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 758
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Default Form",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 111600
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Default Light Source",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 103647
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Default Mass Floor",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 52139
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Default Mass Opening",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 123307
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Default Mass Shade",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 123301
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Default Wall",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 24
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Phase - Demo",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 105006
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Phase - Exist",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 105007
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Phase - New",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 8798
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Phase - Temporary",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 29
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 0-0-0",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 1000788
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 0-0-255",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 594209
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 0-255-0",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 594210
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 0-255-255",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 412035
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 127-0-0",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 1000793
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 127-2551",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 565173
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 128-128-128",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 594208
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 165-0-0",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 322383
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 165-82-82",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 989743
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 192-192-192",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 322382
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 255-0-0",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 322384
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 255-0-255",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 594211
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 255-127-127",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 1000787
+  },
+  {
+   "rule": "R3",
+   "category": "Material",
+   "name": "Render Material 255-255-255",
+   "problem": "Autodesk / system default material",
+   "fix": "Review (keep if used by Revit)",
+   "used_by": 0,
+   "element_id": 322368
+  },
+  {
+   "rule": "R3",
+   "category": "Roof type",
+   "name": "Generic - 400mm",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 335
+  },
+  {
+   "rule": "R3",
+   "category": "Roof type",
+   "name": "Sloped Glazing",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 338
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Architectural Elevation",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9605
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Architectural Plan",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9589
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Architectural Presentation 3D",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 56766
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Architectural Presentation Elevation",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 56767
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Architectural Reflected Ceiling Plan",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9599
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Architectural Section",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9610
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Export to Civil Engineering",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 105778
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Site Plan",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9594
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Site Section",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9615
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Structural Foundation Plan",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 46018
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Structural Framing Elevation",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9625
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Structural Framing Plan",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9619
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Structural Plan",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 405730
+  },
+  {
+   "rule": "R3",
+   "category": "View template",
+   "name": "Structural Section",
+   "problem": "Autodesk default view template",
+   "fix": "Review: use a company template",
+   "used_by": 0,
+   "element_id": 9630
+  },
+  {
+   "rule": "R3",
+   "category": "Wall type",
+   "name": "Exterior - Block on Mtl. Stud",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 54538
+  },
+  {
+   "rule": "R3",
+   "category": "Wall type",
+   "name": "Exterior - Brick Over Block w Metal Stud",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 54537
+  },
+  {
+   "rule": "R3",
+   "category": "Wall type",
+   "name": "Exterior - Brick on Mtl. Stud",
+   "problem": "Autodesk default type",
+   "fix": "Review: replace with a company type",
+   "used_by": 0,
+   "element_id": 397
+  }
+ ]
+}

@@ -1,0 +1,667 @@
+[
+ {
+  "category": "Balusters",
+  "family": "M_Baluster - Square",
+  "type": "25mm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Callout Heads",
+  "family": "Callout Head",
+  "type": "Metric Callout",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Curtain Panels",
+  "family": "System Panel",
+  "type": "12mm",
+  "width": 0.0,
+  "height": 0.0
+ },
+ {
+  "category": "Curtain Panels",
+  "family": "System Panel",
+  "type": "Wall",
+  "width": 0.0,
+  "height": 0.0
+ },
+ {
+  "category": "Curtain Wall Mullions",
+  "family": "Rectangular Mullion",
+  "type": "Đố nổi-65x150mm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Detail Items",
+  "family": "Break Line",
+  "type": "AV_Break Line",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Detail Items",
+  "family": "Brick - UK Standard",
+  "type": "Running Section",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Detail Items",
+  "family": "detail khung xuong chim",
+  "type": "detail khung xuong chim",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Door Tags",
+  "family": "Door_Tag",
+  "type": "AV_Door Tag",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Door Tags",
+  "family": "Door_Tag_Full",
+  "type": "AV_Door Tag_Full",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Door Tags",
+  "family": "Tag_CuaDi",
+  "type": "Tag_CuaDi",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Doors",
+  "family": "CuaChongChay_1Canh",
+  "type": "Kỹ thuật-800x2200",
+  "width": "800",
+  "height": "2200"
+ },
+ {
+  "category": "Doors",
+  "family": "CuaChongChay_1Canh",
+  "type": "Thang bộ-1200x2200",
+  "width": "1200",
+  "height": "2200"
+ },
+ {
+  "category": "Doors",
+  "family": "CuaChongChay_2Canh",
+  "type": "Kỹ thuật-1600x2200",
+  "width": "1600",
+  "height": "2200"
+ },
+ {
+  "category": "Doors",
+  "family": "CuaGoCongNghiep",
+  "type": "900x2200",
+  "width": "900",
+  "height": "2200"
+ },
+ {
+  "category": "Doors",
+  "family": "CuaGoCongNghiep_WC",
+  "type": "770X2200",
+  "width": "770",
+  "height": "2200"
+ },
+ {
+  "category": "Doors",
+  "family": "CuaNhomKinh_2CanhMoLua",
+  "type": "2400x2700",
+  "width": "2400",
+  "height": "2700"
+ },
+ {
+  "category": "Doors",
+  "family": "CuaNhom_1Canh_MoQuay",
+  "type": "900x2200",
+  "width": "900",
+  "height": "2200"
+ },
+ {
+  "category": "Elevation Marks",
+  "family": "Elevation Mark Body",
+  "type": "Filled Arrow",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Elevation Marks",
+  "family": "Elevation Mark Pointer",
+  "type": "Detail Number",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Elevation Marks",
+  "family": "Elevation Mark Pointer",
+  "type": "Detail Number and View Name",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Elevation Marks",
+  "family": "Elevation Mark Pointer",
+  "type": "Filled Arrow",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Floor Tags",
+  "family": "Floor_Tag",
+  "type": "Section",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "BanAn_4",
+  "type": "1200",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "BanAn_6",
+  "type": "AV-Bàn Ăn Sáu",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "BanHoc",
+  "type": "AV-Bàn học",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "BanTra",
+  "type": "AV-Bàn Trà Nhỏ",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "GiuongNgu",
+  "type": "1200x2000",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "GiuongNgu",
+  "type": "1600x2000",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "KeTV",
+  "type": "Kệ tivi",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "SofaThang_3Ghe_BanTron",
+  "type": "AV-Sofa thẳng 3 ghế-bàn tròn",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "TabDauGiuong",
+  "type": "AV-Tab đầu giường",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "TuAo",
+  "type": "AV-Tủ áo-2D",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "TuGiay",
+  "type": "1 Nét chéo",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "TuGiay",
+  "type": "2 Nét chéo",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "TuGiay",
+  "type": "Không nét chéo",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture",
+  "family": "TuGiay",
+  "type": "Nét tam giác",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture Systems",
+  "family": "BepDon",
+  "type": "AV-Bếp đơn 2D",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture Systems",
+  "family": "Bep_2d",
+  "type": "G4-Bếp 2D",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture Systems",
+  "family": "ChauRuaDoi",
+  "type": "AV-Chậu rửa đôi 2D",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture Systems",
+  "family": "TuLanh_1Canh",
+  "type": "850",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture Systems",
+  "family": "TuLanh_2Canh",
+  "type": "920",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Furniture Tags",
+  "family": "Funiture_Tag",
+  "type": "AV_Funiture Tag",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Generic Annotations",
+  "family": "CatLopCauTao_2d",
+  "type": "i-1%",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Generic Annotations",
+  "family": "CatLopCauTao_2d_a",
+  "type": "i-1%",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Generic Annotations",
+  "family": "CatLopCauTao_2d_b",
+  "type": "i-1%",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Generic Annotations",
+  "family": "KhungVatLieu_2d",
+  "type": "KHung Vat Lieu",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Generic Annotations",
+  "family": "Mirror Symbol",
+  "type": "Mirror",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Generic Annotations",
+  "family": "MuiTenLatSan_2d",
+  "type": "Tam Lat",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Generic Annotations",
+  "family": "MuiTen_2d",
+  "type": "Chi Huong",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Generic Annotations",
+  "family": "Slope Arow",
+  "type": "i-1%",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Grid Heads",
+  "family": "Grid Head_Circle",
+  "type": "AV_Grid Head - Circle",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Level Heads",
+  "family": "Level",
+  "type": "SFL",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Level Heads",
+  "family": "Level",
+  "type": "SFL+FFL",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "BepChuL",
+  "type": "AV-Bếp Chữ L 2D",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "BepThang",
+  "type": "AV-Bếp Thẳng 2D",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "Lavabo",
+  "type": "1000x600",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "Lavabo_BanAm",
+  "type": "900x470",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "LoGiay",
+  "type": "Type 1",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "MayGiat",
+  "type": "AV-Máy Giặt",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "MocAo",
+  "type": "AV-Móc áo",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "PheuThuSan",
+  "type": "100",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "Shower",
+  "type": "Sen Tắm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "ThanhVatKhan",
+  "type": "AV-Thanh vắt khăn",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "VachTamKinh_ChuL",
+  "type": "1000",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "VachTamKinh_Goc",
+  "type": "900x900",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "VachTamKinh_Thang",
+  "type": "1000",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "family": "VoiRua",
+  "type": "AV-Vòi Rửa Logia",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Profiles",
+  "family": "M_Circular Handrail",
+  "type": "30mm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Profiles",
+  "family": "M_Fascia-Flat",
+  "type": "19 x 235mm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Profiles",
+  "family": "M_Gutter - Bevel",
+  "type": "125 x 125mm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Profiles",
+  "family": "M_Rectangular Handrail",
+  "type": "50 x 50mm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Profiles",
+  "family": "M_Slab Edge-Thickened",
+  "type": "600 x 300mm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Profiles",
+  "family": "Profile_DoKinhNoi",
+  "type": "65 x 150mm",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Room Tags",
+  "family": "Room_Tag",
+  "type": "Room Tag only Name",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Section Marks",
+  "family": "Section Head",
+  "type": "Section Head",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Section Marks",
+  "family": "Section Tail_Filled",
+  "type": "AV_Section Tail_Filled",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Spot Elevation Symbols",
+  "family": "Spot Elevation",
+  "type": "AV_Spot Elevation",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Spot Elevation Symbols",
+  "family": "Spot Elevation Celling",
+  "type": "AV_Spot Elevation Celling",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Stair Landing Tags",
+  "family": "Stair Landing Tag",
+  "type": "AV_Stair Landing Tag",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Supports",
+  "family": "M_Support - Metal - Circular",
+  "type": "M_Support - Metal - Circular",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Title Blocks",
+  "family": "BiaBoMon",
+  "type": "KienTruc",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Title Blocks",
+  "family": "BiaDanhMucBanVe",
+  "type": "KienTruc",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Title Blocks",
+  "family": "BiaKi",
+  "type": "KienTruc",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Title Blocks",
+  "family": "BiaTong",
+  "type": "KienTruc",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Title Blocks",
+  "family": "KhungTen_A1",
+  "type": "KienTruc",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "View Titles",
+  "family": "View Title",
+  "type": "AV_View Title",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "View Titles",
+  "family": "View Title_Detail",
+  "type": "View Title Detail",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Window Tags",
+  "family": "Tag_CuaSo",
+  "type": "Tag_CuaSo",
+  "width": null,
+  "height": null
+ },
+ {
+  "category": "Windows",
+  "family": "CuaNhomKinh_MoLat2CanhTren_FixDuoi",
+  "type": "1800x2300",
+  "width": "1800",
+  "height": "2300"
+ },
+ {
+  "category": "Windows",
+  "family": "CuaNhomKinh_MoLat2GocTren_FixGiua",
+  "type": "2400x2300",
+  "width": "2400",
+  "height": "2300"
+ },
+ {
+  "category": "Windows",
+  "family": "CuaNhomKinh_MoLatCanhTren_FixDuoi",
+  "type": "900x2300",
+  "width": "900",
+  "height": "2300"
+ },
+ {
+  "category": "Windows",
+  "family": "CuaNhomKinh_MoLatGoc2_Chia4",
+  "type": "2400x2300",
+  "width": "2400",
+  "height": "2300"
+ },
+ {
+  "category": "Windows",
+  "family": "CuaNhomKinh_MoLatGoc2_ChiaDoiDoc",
+  "type": "2400x2300",
+  "width": "2400",
+  "height": "2300"
+ },
+ {
+  "category": "Windows",
+  "family": "CuaNhomKinh_MoLua2CanhTren_FixDuoi",
+  "type": "1800x1300",
+  "width": "1800",
+  "height": "1300"
+ }
+]

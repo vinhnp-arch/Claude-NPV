@@ -1,0 +1,15 @@
+Room recognition: TT.SAPA-A-Hotel-Typical
+Placed rooms: 11 | unplaced/unenclosed (skipped): 7 | furniture outside rooms: 22
+
+Detected types:
+  Không xác định (Unknown)                 7
+  Vệ sinh (Toilet / bathroom)              4
+
+Rooms to check (7):
+  10 KT Điện [Tầng 2] -> Không xác định (Unknown) | no furniture | 
+  11 KT Nước [Tầng 2] -> Không xác định (Unknown) | no furniture | 
+  16 Room [Tầng 2] -> Không xác định (Unknown) | no furniture | 
+  18 Room [Tầng 2] -> Không xác định (Unknown) | no furniture | 
+  3 Room [Tầng 2] -> Không xác định (Unknown) | no furniture | 
+  5 Room [Tầng 2] -> Không xác định (Unknown) | no furniture | 
+  9 Room [Tầng 2] -> Không xác định (Unknown) | no furniture | 

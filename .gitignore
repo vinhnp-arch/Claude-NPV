@@ -1,0 +1,4 @@
+# Local-only files (not uploaded)
+_backup/
+**/_backup/
+settings.local.json

@@ -1,0 +1,35 @@
+{
+  "source": "Basement arrow test.pdf page 1 (CT1 Mat bang tang ham 3), traced 2026-10-13; corrected with the user's sketch.",
+  "previewWidth": 2000,
+  "mmPerPx": 84.0,
+  "ref": { "px": 450, "py": 1020, "mmX": 0, "mmY": 0, "note": "grid X1/Y1 intersection taken as 0,0; traced from the PDF, about +-1 px (+-84 mm)" },
+  "nodes": {
+    "N1":  ["S","E"],
+    "N2":  ["W","E","S"],
+    "N3":  ["W","S"],
+    "N4":  ["N","S","E"],
+    "N5":  ["N","S","W","E"],
+    "N6":  ["N","S","E"],
+    "N7":  ["N","S","W"],
+    "N9":  ["N","S","E"],
+    "N10": ["W","S"],
+    "N11": ["N","E"],
+    "N12": ["W","E","N"],
+    "N13": ["W","E","N"],
+    "N14": ["W","N"]
+  },
+  "segments": [
+    ["N1","N2", 412,246, 808,246], ["N2","N3", 808,246, 1400,246], ["N1","N4", 412,246, 412,410],
+    ["N4","N11", 412,410, 412,1061], ["N4","N5", 412,410, 808,410], ["N2","N5", 808,246, 808,410],
+    ["N5","N6", 808,410, 808,564], ["N6","N9", 808,564, 808,700], ["N9","N12", 808,700, 808,1061],
+    ["N3","N7", 1400,246, 1400,564], ["N7","N14", 1400,564, 1400,1061], ["N6","N7", 808,564, 1400,564],
+    ["N9","N10", 808,700, 1008,700], ["N10","N13", 1008,700, 1008,1061], ["N11","N12", 412,1061, 808,1061],
+    ["N12","N13", 808,1061, 1008,1061], ["N13","N14", 1008,1061, 1400,1061]
+  ],
+  "deadEnds": [
+    {"x":530,  "y":645, "dir":"E"},
+    {"x":1083, "y":703, "dir":"E"}
+  ],
+  "ramps": [ {"x":905, "yIn":446, "dirIn":"E", "yOut":397, "node":"N5"} ],
+  "notes": "N5 east = ramp mouth. West-aisle middle pair: the first test moved it by hand to y=780 to clear the pocket mouth; the tool puts it at the segment middle."
+}

@@ -1,0 +1,3 @@
+Model: copy
+Issues: 116  {"R1": 60, "R2": 1, "R3": 55}
+Errors: 0

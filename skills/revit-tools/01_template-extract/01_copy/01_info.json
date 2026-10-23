@@ -1,0 +1,57 @@
+{
+ "title": "copy",
+ "path": "C:\\Users\\vinhn\\AppData\\Local\\Temp\\claude\\E--AI\\fc04bb5a-9940-4f2e-8ad8-88091022c960\\scratchpad\\rte\\copy.rte",
+ "is_family": false,
+ "workshared": false,
+ "length_unit": "autodesk.unit.unit:millimeters-1.0.1",
+ "length_accuracy": 1.0,
+ "phases": [
+  "Existing",
+  "New Construction"
+ ],
+ "levels": [
+  {
+   "name": "Tầng 1",
+   "elevation_mm": 0.0
+  },
+  {
+   "name": "Tầng 2",
+   "elevation_mm": 3300.0
+  },
+  {
+   "name": "Tầng 3",
+   "elevation_mm": 6600.0
+  },
+  {
+   "name": "Hầm",
+   "elevation_mm": -7100.0
+  }
+ ],
+ "project_information": {
+  "Route Analysis Settings": null,
+  "Category": "Project Information",
+  "Organization Name": "",
+  "Organization Description": "",
+  "Building Name": "TÊN CÔNG TRÌNH",
+  "Author": "",
+  "IfcSite GUID": null,
+  "IfcBuilding GUID": null,
+  "IfcProject GUID": null,
+  "Design Option": "-1",
+  "Project Issue Date": "Issue Date",
+  "Project Status": "Project Status",
+  "Client Name": "TÊN CĐT",
+  "Project Address": "ĐỊA ĐIỂM XÂY DỰNG",
+  "Project Name": "TÊN DỰ ÁN",
+  "Project Number": "0001",
+  "Family Name": null,
+  "Type Name": null,
+  "Giai đoạn": "TKBVTC",
+  "Tên Hồ Sơ": "TÊN HỒ SƠ",
+  "Hạng Mục": "KIẾN TRÚC",
+  "TempLPar_ARUtils": null,
+  "tmpARUtils-Length": null,
+  "Sheet Perfix": null,
+  "Client Address": "ĐỊA CHỈ CĐT"
+ }
+}

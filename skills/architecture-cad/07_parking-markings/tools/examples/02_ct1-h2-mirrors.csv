@@ -1,0 +1,25 @@
+id,junction,x,y,rot,why,note
+J1a,J1,-106307,-174184,45,T: spine meets top perimeter,no column within 3.5 m: placed on aisle edge
+J1b,J1,-100307,-174184,315,T: spine meets top perimeter,no column within 3.5 m: placed on aisle edge
+J2a,J2,-139357,-193731,135,T: west arm meets left perimeter,no column within 3.5 m: placed on aisle edge
+J2b,J2,-139357,-187731,45,T: west arm meets left perimeter,no column within 3.5 m: placed on aisle edge
+J4a,J4,-48512,-194931,225,T: ramp aisle meets right perimeter,no column within 3.5 m: placed on aisle edge
+J4b,J4,-50455,-188931,315,T: ramp aisle meets right perimeter,no column within 3.5 m: placed on aisle edge
+J5a,J5,-108027,-206976,135,T: aisle y-203.7 meets spine,"moved 2.0 m onto column/wall at (-108.4,-206.8); shifted 0.50 m off a parking bay"
+J5b,J5,-106057,-200726,45,T: aisle y-203.7 meets spine,no column within 3.5 m: placed on aisle edge
+J6a,J6,-49187,-206726,225,T: aisle y-203.7 meets right perimeter,no column within 3.5 m: placed on aisle edge
+J6b,J6,-48844,-200726,315,T: aisle y-203.7 meets right perimeter,no column within 3.5 m: placed on aisle edge
+J7a,J7,-106117,-218941,135,T: aisle y-215.1 meets spine,"moved 0.8 m onto column/wall at (-106.3,-220.4)"
+J7b,J7,-106057,-212141,45,T: aisle y-215.1 meets spine,no column within 3.5 m: placed on aisle edge
+J8a,J8,-89447,-212391,45,T: aisle x-86.5 meets aisle y-215.1,on column
+J8b,J8,-83702,-212391,315,T: aisle x-86.5 meets aisle y-215.1,on column
+J9a,J9,-106307,-248239,135,T: spine meets bottom perimeter,no column within 3.5 m: placed on aisle edge
+J9b,J9,-100307,-248239,225,T: spine meets bottom perimeter,no column within 3.5 m: placed on aisle edge
+J10a,J10,-89502,-248239,135,T: aisle x-86.5 meets bottom perimeter,no column within 3.5 m: placed on aisle edge
+J10b,J10,-83502,-248239,225,T: aisle x-86.5 meets bottom perimeter,no column within 3.5 m: placed on aisle edge
+J3a,J3,-108477,-193981,135,Crossroads at ramp aisle: SW corner (main route = ramp traffic),"moved 2.6 m onto column/wall at (-109.9,-193.7)"
+J3b,J3,-106057,-187981,45,Crossroads at ramp aisle: NW corner (main route = ramp traffic),no column within 3.5 m: placed on aisle edge
+R1a,Ramp W,-98457,-187631,45,"Ramp west mouth, faces cars leaving westward",on column
+R1b,Ramp W,-98357,-195431,135,"Ramp west mouth, faces cars leaving westward",on column
+R2a,Ramp E,-59402,-187631,315,"Ramp east mouth, faces cars leaving eastward",on column
+R2b,Ramp E,-58847,-197026,225,"Ramp east mouth, faces cars leaving eastward",on column

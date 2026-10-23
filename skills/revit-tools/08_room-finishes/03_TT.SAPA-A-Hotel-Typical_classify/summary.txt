@@ -1,0 +1,17 @@
+Room recognition: TT.SAPA-A-Hotel-Typical
+Placed rooms: 11 | unplaced/unenclosed (skipped): 7 | furniture outside rooms: 273
+
+Detected types:
+  Khách + Ăn + Bếp (Living + dining + kitchen) 2
+  Không xác định (Unknown)                 2
+  Phòng khách (Living room)                1
+  Phòng ngủ (Bedroom)                      1
+  Vệ sinh (Toilet / bathroom)              5
+
+Rooms to check (6):
+  10 KT Điện [Tầng 2] -> Không xác định (Unknown) | no furniture | 
+  11 KT Nước [Tầng 2] -> Vệ sinh (Toilet / bathroom) | weak evidence - Cần xác nhận lại | AV_Thoatsan
+  13 Room [Tầng 2] -> Khách + Ăn + Bếp (Living + dining + kitchen) | also found bedroom, wc - Cần xác nhận lại | AV-Vách Kính Tắm Một Mặt@; AV-Vách Kính Tắm Một Mặt@; AV_Thoatsan; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); IR_Mirror_02; IR_WashStand_Single_1; M_Ban an 4; M_Bep KS; M_Giuong 2x2m; M_Sofa Don 1; M_Sofa Don 2; M_Sofa Loai 1; M_TV-Ban lam viec; M_Tivi; Shower.Fixture-Delta-T14486
+  5 Room [Tầng 2] -> Phòng khách (Living room) | weak evidence - Cần xác nhận lại | M_Sofa Loai 1
+  6 Room [Tầng 2] -> Khách + Ăn + Bếp (Living + dining + kitchen) | also found bedroom, wc - Cần xác nhận lại | AV-Vách Kính Tắm Một Mặt@; AV-Vách Kính Tắm Một Mặt@; AV_Thoatsan; COTTO Toilet One Piece S-Trap Hercules Curve C101927(CV9); IR_Mirror_02; IR_WashStand_Single_1; M_Ban an 4; M_Bep KS; M_Giuong 2x2m; M_Sofa Don 1; M_Sofa Don 2; M_Sofa Loai 1; M_TV-Ban lam viec; M_Tivi; Shower.Fixture-Delta-T14486
+  9 Room [Tầng 2] -> Không xác định (Unknown) | no furniture | 

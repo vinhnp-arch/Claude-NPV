@@ -1,0 +1,58 @@
+;;; ------------------------------------------------------------
+;;; Command: GRIDBASE  -  find the grid X1 / Y1 intersection (the base point of all arrow/paint tables)
+;;; Modifies drawing: NO (read-only). Runs in accoreconsole.
+;;;   (setq *GB-PATTERN* "Truc*")   model-space inserts to search (the grid block; wildcards ok; default "Truc*,*Luoi*")
+;;;   (setq *GB-AREA* '(x0 y0 x1 y1)) optional: only bubbles inside this model area (several levels in one drawing)
+;;; Grid bubbles are nested inserts with an attribute "X1" / "Y1" (or a TEXT/MTEXT "X1"/"Y1"); the bubble's insertion
+;;; point lies on the grid line. Base = (x of an X1 bubble, y of a Y1 bubble), all in model coordinates.
+;;; Output: <drawing folder>\base.txt  "x,y"  + the candidates found (so a person can check).
+;;; ------------------------------------------------------------
+(defun _gb-xf (p ins ang sx sy / x y)
+  (setq x (* sx (car p)) y (* sy (cadr p)))
+  (list (+ (car ins) (- (* x (cos ang)) (* y (sin ang)))) (+ (cadr ins) (+ (* x (sin ang)) (* y (cos ang))))))
+(defun _gb-walk (bname ins ang sx sy depth / e ed a ad v)
+  (setq e (tblobjname "BLOCK" bname))
+  (while (setq e (entnext e))
+    (setq ed (entget e))
+    (cond
+      ((and (= (cdr (assoc 0 ed)) "INSERT") (= 1 (cdr (assoc 66 ed))))
+       (setq a (entnext e))
+       (while (and a (= (cdr (assoc 0 (setq ad (entget a)))) "ATTRIB"))
+         (setq v (strcase (cdr (assoc 1 ad))))
+         (if (member v '("X1" "Y1")) (setq *gb* (cons (list v (_gb-xf (cdr (assoc 10 ed)) ins ang sx sy)) *gb*)))
+         (setq a (entnext a)))
+       (if (< depth 4) (_gb-walk (cdr (assoc 2 ed)) (_gb-xf (cdr (assoc 10 ed)) ins ang sx sy) (+ ang (cdr (assoc 50 ed)))
+                                 (* sx (cdr (assoc 41 ed))) (* sy (cdr (assoc 42 ed))) (1+ depth))))
+      ((member (cdr (assoc 0 ed)) '("TEXT" "MTEXT"))
+       (setq v (strcase (cdr (assoc 1 ed))))
+       (if (member v '("X1" "Y1")) (setq *gb-t* (cons (list v (_gb-xf (cdr (assoc 10 ed)) ins ang sx sy)) *gb-t*))))
+      ((and (= (cdr (assoc 0 ed)) "INSERT") (< depth 4))
+       (_gb-walk (cdr (assoc 2 ed)) (_gb-xf (cdr (assoc 10 ed)) ins ang sx sy) (+ ang (cdr (assoc 50 ed)))
+                 (* sx (cdr (assoc 41 ed))) (* sy (cdr (assoc 42 ed))) (1+ depth))))))
+(defun _gb-in (p) (and (>= (car p) (nth 0 *GB-AREA*)) (<= (car p) (nth 2 *GB-AREA*)) (>= (cadr p) (nth 1 *GB-AREA*)) (<= (cadr p) (nth 3 *GB-AREA*))))
+(defun c:GRIDBASE ( / pats pat ss i ed src xs ys bx by f)
+  ;; the basement grid ("Truc tang ...") first; column-grid blocks only as a fallback (they nest tower grids with their own X1)
+  (setq pats (if *GB-PATTERN* (list *GB-PATTERN*) '("Truc*" "*Luoi*")) *gb* nil *gb-t* nil)
+  (while (and pats (not *gb*) (not *gb-t*))
+    (setq pat (car pats) pats (cdr pats))
+    (if (setq ss (ssget "_X" '((0 . "INSERT") (410 . "Model"))))
+      (progn (setq i 0)
+        (repeat (sslength ss)
+          (setq ed (entget (ssname ss i)) i (1+ i))
+          (if (wcmatch (strcase (cdr (assoc 2 ed))) (strcase pat))
+            (_gb-walk (cdr (assoc 2 ed)) (cdr (assoc 10 ed)) (cdr (assoc 50 ed)) (cdr (assoc 41 ed)) (cdr (assoc 42 ed)) 0))))))
+  ;; several levels in one drawing: keep only bubbles inside *GB-AREA* '(x0 y0 x1 y1) (2026-10-20, TH 3 levels)
+  (if *GB-AREA*
+    (setq *gb* (vl-remove-if-not '(lambda (c) (_gb-in (cadr c))) *gb*)
+          *gb-t* (vl-remove-if-not '(lambda (c) (_gb-in (cadr c))) *gb-t*)))
+  (setq src (if *gb* *gb* *gb-t*))                       ; prefer bubble attributes, else plain texts
+  (foreach c src
+    (if (= (car c) "X1") (setq xs (cons (car (cadr c)) xs)))
+    (if (= (car c) "Y1") (setq ys (cons (cadr (cadr c)) ys))))
+  (foreach c src (princ (strcat "\nGRIDBASE candidate " (car c) " at " (rtos (car (cadr c)) 2 0) "," (rtos (cadr (cadr c)) 2 0))))
+  (if (and xs ys)
+    (progn (setq bx (car xs) by (car ys))
+      (setq f (open (strcat (getvar "DWGPREFIX") "base.txt") "w")) (write-line (strcat (rtos bx 2 1) "," (rtos by 2 1)) f) (close f)
+      (princ (strcat "\nGRIDBASE: X1/Y1 = " (rtos bx 2 1) "," (rtos by 2 1) (if *gb* "" " (from texts - check)"))))
+    (princ "\nGRIDBASE: X1 / Y1 not found - set *GB-PATTERN* to the grid block name"))
+  (princ))

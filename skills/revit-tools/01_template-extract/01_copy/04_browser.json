@@ -1,0 +1,22 @@
+{
+ "all": [
+  "all",
+  "all",
+  "not on sheets",
+  "Phase",
+  "Discipline",
+  "Type/Discipline",
+  "Issue Date",
+  "Drawn By",
+  "Sheet Prefix",
+  "View_KienTruc",
+  "all",
+  "KienTruc_TKBVTC",
+  "KienTruc_TKCS",
+  "KienTruc_PCCC",
+  "all"
+ ],
+ "current_views": "View_KienTruc",
+ "current_sheets": "KienTruc_TKBVTC",
+ "current_schedules": "all"
+}

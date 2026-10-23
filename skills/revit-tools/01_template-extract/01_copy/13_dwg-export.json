@@ -1,0 +1,6513 @@
+[
+ {
+  "setup": "AV-Export Cad",
+  "layer_mapping": "AIA",
+  "file_version": "R2007",
+  "shared_coords": false,
+  "merged_views": true,
+  "export_of_solids": "Polymesh",
+  "colors": "IndexColors",
+  "line_scaling": "PaperSpace",
+  "text_treatment": "Exact",
+  "layers": [
+   {
+    "category": "Adaptive Points",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-SYMB",
+    "color": 150,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Adaptive Points",
+    "subcategory": "Lines",
+    "special": "Default",
+    "layer": "A-ANNO-SYMB",
+    "color": 150,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Adaptive Points",
+    "subcategory": "Planes",
+    "special": "Default",
+    "layer": "A-ANNO-SYMB",
+    "color": 150,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Adaptive Points",
+    "subcategory": "Points",
+    "special": "Default",
+    "layer": "A-ANNO-SYMB",
+    "color": 150,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Air Terminal Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-CDFF-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Air Terminals",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-CDFF",
+    "color": 50,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Beam Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM-ANLY-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Beams",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM-ANLY",
+    "color": 10,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Beams",
+    "subcategory": "End Segment",
+    "special": "Default",
+    "layer": "S-BEAM-ANLY",
+    "color": 10,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Beams",
+    "subcategory": "Local Coordinate System",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Beams",
+    "subcategory": "Start Segment",
+    "special": "Default",
+    "layer": "S-BEAM-ANLY",
+    "color": 10,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Brace Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BRAC-ANLY-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Braces",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BRCG-ANLY",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Braces",
+    "subcategory": "End Segment",
+    "special": "Default",
+    "layer": "S-BRCG-ANLY",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Braces",
+    "subcategory": "Local Coordinate System",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Braces",
+    "subcategory": "Start Segment",
+    "special": "Default",
+    "layer": "S-BRCG-ANLY",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Column Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-COLS-ANLY-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Columns",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-COLS-ANLY",
+    "color": 52,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Columns",
+    "subcategory": "Base Segment",
+    "special": "Default",
+    "layer": "S-COLS-ANLY",
+    "color": 52,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Columns",
+    "subcategory": "Local Coordinate System",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Columns",
+    "subcategory": "Top Segment",
+    "special": "Default",
+    "layer": "S-COLS-ANLY",
+    "color": 52,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Floor Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-SLAB-ANLY-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Floors",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-SLAB-ANLY",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Floors",
+    "subcategory": "Local Coordinate System",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Foundation Slabs",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN-ANLY",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Foundation Slabs",
+    "subcategory": "Local Coordinate System",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Isolated Foundation Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN-ANLY-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Isolated Foundations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN-ANLY",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Link Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LINK-ANLY-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Links",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LINK-ANLY",
+    "color": 1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Node Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-NODE-ANLY-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Nodes",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-NODE-ANLY",
+    "color": 1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Pipe Connections",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE-ANLY",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Pipe Connections",
+    "subcategory": "Connection Line Symbol",
+    "special": "Default",
+    "layer": "P-PIPE-ANLY",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Slab Foundation Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN-ANLY-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Spaces",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Analytical Spaces",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Analytical Surfaces",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Air Openings",
+    "special": "Default",
+    "layer": "Air Openings",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Air Surfaces",
+    "special": "Default",
+    "layer": "Air Surfaces",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Ceilings",
+    "special": "Default",
+    "layer": "Ceilings",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Exterior Walls",
+    "special": "Default",
+    "layer": "Exterior Walls",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Fixed Skylights",
+    "special": "Default",
+    "layer": "Fixed Skylights",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Fixed Windows",
+    "special": "Default",
+    "layer": "Fixed Windows",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Interior Floors",
+    "special": "Default",
+    "layer": "Interior Floors",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Interior Walls",
+    "special": "Default",
+    "layer": "Interior Walls",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Non-sliding Doors",
+    "special": "Default",
+    "layer": "Non-sliding Doors",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Operable Skylights",
+    "special": "Default",
+    "layer": "Operable Skylights",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Operable Windows",
+    "special": "Default",
+    "layer": "Operable Windows",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Raised Floors",
+    "special": "Default",
+    "layer": "Raised Floors",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Roofs",
+    "special": "Default",
+    "layer": "Roofs",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Shades",
+    "special": "Default",
+    "layer": "Shades",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Slabs on Grade",
+    "special": "Default",
+    "layer": "Slabs on Grade",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Sliding Doors",
+    "special": "Default",
+    "layer": "Sliding Doors",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Underground Ceilings",
+    "special": "Default",
+    "layer": "Underground Ceilings",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Underground Slabs",
+    "special": "Default",
+    "layer": "Underground Slabs",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Surfaces",
+    "subcategory": "Underground Walls",
+    "special": "Default",
+    "layer": "Underground Walls",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Wall Foundation Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN-ANLY-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Wall Foundations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN-ANLY",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Wall Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-WALL-ANLY-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Walls",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-WALL-ANLY",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analytical Walls",
+    "subcategory": "Local Coordinate System",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Analyze As",
+    "color": -1,
+    "cut_layer": "Analyze As",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "Foundation",
+    "special": "Default",
+    "layer": "Foundation",
+    "color": -1,
+    "cut_layer": "Foundation",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "Gravity",
+    "special": "Default",
+    "layer": "Gravity",
+    "color": -1,
+    "cut_layer": "Gravity",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "Gravity and Lateral",
+    "special": "Default",
+    "layer": "Gravity and Lateral",
+    "color": -1,
+    "cut_layer": "Gravity and Lateral",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "Hanger",
+    "special": "Default",
+    "layer": "Hanger",
+    "color": -1,
+    "cut_layer": "Hanger",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "Lateral",
+    "special": "Default",
+    "layer": "Lateral",
+    "color": -1,
+    "cut_layer": "Lateral",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "Not for analysis",
+    "special": "Default",
+    "layer": "Not for analysis",
+    "color": -1,
+    "cut_layer": "Not for analysis",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "One-Way",
+    "special": "Default",
+    "layer": "One-Way",
+    "color": -1,
+    "cut_layer": "One-Way",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "Slab on Grade",
+    "special": "Default",
+    "layer": "Slab on Grade",
+    "color": -1,
+    "cut_layer": "Slab on Grade",
+    "cut_color": -1
+   },
+   {
+    "category": "Analyze As",
+    "subcategory": "Two-Way",
+    "special": "Default",
+    "layer": "Two-Way",
+    "color": -1,
+    "cut_layer": "Two-Way",
+    "cut_color": -1
+   },
+   {
+    "category": "Anchor Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Anchor Tags",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Area Load Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD-CASE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Area Polylines",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-AREA-BNDY",
+    "color": 1,
+    "cut_layer": "A-AREA-BNDY",
+    "cut_color": -1
+   },
+   {
+    "category": "Area Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-AREA-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Areas",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-AREA",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Areas",
+    "subcategory": "Color Fill",
+    "special": "Default",
+    "layer": "A-AREA-PATT",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Assembly Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-TEXT",
+    "color": 131,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Bolt Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Bolt Tags",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Boundary Conditions",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BNDY",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Brace in Plan View Symbols",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BRAC-SYMB",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Cable Tray Fitting Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-IDEN",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Cable Tray Fittings",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-CABL-TRAY",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Cable Tray Fittings",
+    "subcategory": "Center line",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-CNTR",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Cable Tray Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-IDEN",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Cable Trays",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-CABL-TRAY",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Cable Trays",
+    "subcategory": "Center line",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-CNTR",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Cable Trays",
+    "subcategory": "Drop",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-ANNO",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Cable Trays",
+    "subcategory": "Rise",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-ANNO",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Callouts",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-SYMB",
+    "color": 150,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Casework",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Q-CASE",
+    "color": 31,
+    "cut_layer": "Q-CASE",
+    "cut_color": 31
+   },
+   {
+    "category": "Casework",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "Q-CASE-HDLN",
+    "color": 31,
+    "cut_layer": "Q-CASE-HDLN",
+    "cut_color": 31
+   },
+   {
+    "category": "Casework Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Q-CASE-IDEN",
+    "color": 5,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Ceiling Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-CLNG-IDEN",
+    "color": 151,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Ceiling Tags",
+    "subcategory": "CHAN TAG",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-CLNG",
+    "color": 13,
+    "cut_layer": "A-CLNG",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-CLNG-HDLN",
+    "color": 13,
+    "cut_layer": "A-CLNG-HDLN",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Common Edges",
+    "special": "Default",
+    "layer": "A-CLNG",
+    "color": 13,
+    "cut_layer": "A-CLNG",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Cut Pattern",
+    "special": "Default",
+    "layer": "A-CLNG-PATT",
+    "color": 13,
+    "cut_layer": "A-CLNG-PATT",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Finish 1 [4]",
+    "special": "Default",
+    "layer": "A-CLNG-FNSH",
+    "color": 13,
+    "cut_layer": "A-CLNG-FNSH",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Finish 2 [5]",
+    "special": "Default",
+    "layer": "A-CLNG-FNSH",
+    "color": 13,
+    "cut_layer": "A-CLNG-FNSH",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Membrane Layer",
+    "special": "Default",
+    "layer": "A-CLNG",
+    "color": 13,
+    "cut_layer": "A-CLNG",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Structure [1]",
+    "special": "Default",
+    "layer": "A-CLNG",
+    "color": 13,
+    "cut_layer": "A-CLNG",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Substrate [2]",
+    "special": "Default",
+    "layer": "A-CLNG",
+    "color": 13,
+    "cut_layer": "A-CLNG",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Surface Pattern",
+    "special": "Default",
+    "layer": "A-CLNG-PATT",
+    "color": 13,
+    "cut_layer": "A-CLNG-PATT",
+    "cut_color": 13
+   },
+   {
+    "category": "Ceilings",
+    "subcategory": "Thermal/Air Layer [3]",
+    "special": "Default",
+    "layer": "A-CLNG",
+    "color": 13,
+    "cut_layer": "A-CLNG",
+    "cut_color": 13
+   },
+   {
+    "category": "Color Fill Legends",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-LEGN",
+    "color": 5,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Columns",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-COT KIEN TRUC",
+    "color": 251,
+    "cut_layer": "A-COT KIEN TRUC",
+    "cut_color": 251
+   },
+   {
+    "category": "Columns",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-COLS-HDLN",
+    "color": 251,
+    "cut_layer": "A-COLS-HDLN",
+    "cut_color": 251
+   },
+   {
+    "category": "Communication Device Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-COMM-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Communication Devices",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-COMM",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Conduit Fitting Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-POWR-CNDT-IDEN",
+    "color": 130,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Conduit Fittings",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-POWR-CNDT",
+    "color": 130,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Conduit Fittings",
+    "subcategory": "Center line",
+    "special": "Default",
+    "layer": "E-POWR-CNTR",
+    "color": 130,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Conduit Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-POWR-CNDT-IDEN",
+    "color": 130,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Conduits",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-POWR-CNDT",
+    "color": 130,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Conduits",
+    "subcategory": "Center line",
+    "special": "Default",
+    "layer": "E-POWR-CNTR",
+    "color": 130,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Conduits",
+    "subcategory": "Drop",
+    "special": "Default",
+    "layer": "E-POWR-DROP",
+    "color": 130,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Conduits",
+    "subcategory": "Rise",
+    "special": "Default",
+    "layer": "E-POWR-RISE",
+    "color": 130,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Connection Symbols",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-ANNO-SYMB",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Constraints",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-NOTE",
+    "color": 2,
+    "cut_layer": "G-ANNO-NOTE",
+    "cut_color": -1
+   },
+   {
+    "category": "Contour Labels",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "C-TOPO-LABL",
+    "color": 7,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Curtain Panel Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-GLAZ-IDEN",
+    "color": 152,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Curtain Panels",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "DOOR",
+    "color": 144,
+    "cut_layer": "DOOR",
+    "cut_color": 144
+   },
+   {
+    "category": "Curtain Panels",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-GLAZ-CURT-HDLN",
+    "color": 51,
+    "cut_layer": "A-GLAZ-CURT-HDLN",
+    "cut_color": 51
+   },
+   {
+    "category": "Curtain Panels",
+    "subcategory": "Glass",
+    "special": "Default",
+    "layer": "A-GLAZ-CURT",
+    "color": 144,
+    "cut_layer": "A-GLAZ-CURT",
+    "cut_color": 144
+   },
+   {
+    "category": "Curtain System Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-GLAZ-IDEN",
+    "color": 152,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Curtain Systems",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-GLAZ-CURT",
+    "color": 144,
+    "cut_layer": "A-GLAZ-CURT",
+    "cut_color": 144
+   },
+   {
+    "category": "Curtain Systems",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-GLAZ-CURT-HDLN",
+    "color": 51,
+    "cut_layer": "A-GLAZ-CURT-HDLN",
+    "cut_color": 51
+   },
+   {
+    "category": "Curtain Systems",
+    "subcategory": "Curtain System Grids",
+    "special": "Default",
+    "layer": "A-GLAZ-CURT",
+    "color": 144,
+    "cut_layer": "A-GLAZ-CURT",
+    "cut_color": 144
+   },
+   {
+    "category": "Curtain Wall Mullions",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-GLAZ-CWMG",
+    "color": 51,
+    "cut_layer": "A-GLAZ-CWMG",
+    "cut_color": 51
+   },
+   {
+    "category": "Curtain Wall Mullions",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-GLAZ-CWMG-HDLN",
+    "color": 50,
+    "cut_layer": "A-GLAZ-CWMG-HDLN",
+    "cut_color": 50
+   },
+   {
+    "category": "Custom 1",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Custom 1",
+    "color": -1,
+    "cut_layer": "Custom 1",
+    "cut_color": -1
+   },
+   {
+    "category": "Custom 2",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Custom 2",
+    "color": -1,
+    "cut_layer": "Custom 2",
+    "cut_color": -1
+   },
+   {
+    "category": "Custom 3",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Custom 3",
+    "color": -1,
+    "cut_layer": "Custom 3",
+    "cut_color": -1
+   },
+   {
+    "category": "Data Device Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-DATA-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Data Devices",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-DATA",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Detail Item Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-DETL-IDEN",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Detail Items",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-DETL-GENF",
+    "color": 251,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Detail Items",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-DETL-GENF-HDLN",
+    "color": 251,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Detail Items",
+    "subcategory": "Heavy Lines",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Detail Items",
+    "subcategory": "Light Lines",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Detail Items",
+    "subcategory": "Medium Lines",
+    "special": "Default",
+    "layer": "A-DETL-MEDM",
+    "color": 251,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Dimensions",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-DIMS",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Dimensions",
+    "subcategory": "Automatic Sketch Dimensions",
+    "special": "Default",
+    "layer": "A-ANNO-DIMS",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Displacement Path",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Door Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-DOOR-IDEN",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Door Tags",
+    "subcategory": "Enter new name here",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Door Tags",
+    "subcategory": "Medium Line",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Door Tags",
+    "subcategory": "North Line",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Door Tags",
+    "subcategory": "Thin Line",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Doors",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-DOOR",
+    "color": 163,
+    "cut_layer": "A-DOOR",
+    "cut_color": 163
+   },
+   {
+    "category": "Doors",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-DOOR-HDLN",
+    "color": 163,
+    "cut_layer": "A-DOOR-HDLN",
+    "cut_color": 163
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Architrave",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Elevation Swing",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Frame/Mullion",
+    "special": "Default",
+    "layer": "A-DOOR-FRAM",
+    "color": 163,
+    "cut_layer": "A-DOOR-FRAM",
+    "cut_color": 163
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Glass",
+    "special": "Default",
+    "layer": "A-DOOR-GLAZ",
+    "color": 163,
+    "cut_layer": "A-DOOR-GLAZ",
+    "cut_color": 163
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Hardware",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Ironmongery",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Moulding/Architrave",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Opening",
+    "special": "Default",
+    "layer": "A-DOOR-OPNG",
+    "color": 163,
+    "cut_layer": "A-DOOR-OPNG",
+    "cut_color": 163
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Panel",
+    "special": "Default",
+    "layer": "A-DOOR",
+    "color": 163,
+    "cut_layer": "A-DOOR",
+    "cut_color": 163
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Plan Swing",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Doors",
+    "subcategory": "Structural Opening",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Accessories",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Accessory Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Color Fill",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-PATT",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Color Fill Legends",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-LEGN",
+    "color": 5,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Fitting Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Fittings",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Fittings",
+    "subcategory": "Center line",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-CNTR",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Insulation Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Insulations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Lining Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Linings",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Placeholders",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Duct Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Ducts",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Ducts",
+    "subcategory": "Center line",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-CNTR",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Ducts",
+    "subcategory": "Drop",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-ANNO",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Ducts",
+    "subcategory": "Rise",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-ANNO",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Electrical Equipment",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-ELEC-EQPM",
+    "color": 71,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Electrical Equipment",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "E-ELEC-EQPM-HDLN",
+    "color": 91,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Electrical Equipment Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-ELE-QPM-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Electrical Fixture Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-ELEC-FIXT-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Electrical Fixtures",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-ELEC-FIXT",
+    "color": 91,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Electrical Fixtures",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "E-ELEC-FIXT-HDLN",
+    "color": 91,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Elevations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Entourage",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-DETL-GENF",
+    "color": 251,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Entourage",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-DETL-GENF-HDLN",
+    "color": 251,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Fabrication Service",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Fabrication Service",
+    "color": -1,
+    "cut_layer": "Fabrication Service",
+    "cut_color": -1
+   },
+   {
+    "category": "Fabrication Service",
+    "subcategory": "Undefined",
+    "special": "Default",
+    "layer": "Undefined",
+    "color": -1,
+    "cut_layer": "Undefined",
+    "cut_color": -1
+   },
+   {
+    "category": "Fire Alarm Device Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-FIRE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Fire Alarm Devices",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-FIRE",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Fire Rating",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Fire Rating",
+    "color": -1,
+    "cut_layer": "Fire Rating",
+    "cut_color": -1
+   },
+   {
+    "category": "Flex Duct Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Flex Ducts",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Flex Ducts",
+    "subcategory": "Center line",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-CNTR",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Flex Ducts",
+    "subcategory": "Pattern",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-PATT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Flex Pipe Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Flex Pipes",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Flex Pipes",
+    "subcategory": "Center Line",
+    "special": "Default",
+    "layer": "P-PIPE-CNTR",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Flex Pipes",
+    "subcategory": "Pattern",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Floor Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-FLOR-IDEN",
+    "color": 11,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Floor Tags",
+    "subcategory": "NET DAM",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Floors",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-FLOR",
+    "color": 251,
+    "cut_layer": "A-FLOR",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-FLOR-HDLN",
+    "color": 251,
+    "cut_layer": "A-FLOR-HDLN",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Common Edges",
+    "special": "Default",
+    "layer": "A-FLOR-OTLN",
+    "color": 251,
+    "cut_layer": "A-FLOR-MCUT",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Cut Pattern",
+    "special": "Default",
+    "layer": "A-FLOR-PATT",
+    "color": 251,
+    "cut_layer": "A-FLOR-PATT",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Finish 1 [4]",
+    "special": "Default",
+    "layer": "A-FLOR-FNSH",
+    "color": 251,
+    "cut_layer": "A-FLOR-FNSH",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Finish 2 [5]",
+    "special": "Default",
+    "layer": "A-FLOR-FNSH",
+    "color": 251,
+    "cut_layer": "A-FLOR-FNSH",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Interior Edges",
+    "special": "Default",
+    "layer": "A-FLOR",
+    "color": 251,
+    "cut_layer": "A-FLOR",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Membrane Layer",
+    "special": "Default",
+    "layer": "A-FLOR-FNSH",
+    "color": 251,
+    "cut_layer": "A-FLOR-FNSH",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Slab Edges",
+    "special": "Default",
+    "layer": "A-FLOR-OTLN",
+    "color": 251,
+    "cut_layer": "A-FLOR-MCUT",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Structure [1]",
+    "special": "Default",
+    "layer": "A-FLOR-FNSH",
+    "color": 251,
+    "cut_layer": "A-FLOR-FNSH",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Substrate [2]",
+    "special": "Default",
+    "layer": "A-FLOR-FNSH",
+    "color": 251,
+    "cut_layer": "A-FLOR-FNSH",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Surface Pattern",
+    "special": "Default",
+    "layer": "A-FLOR-PATT",
+    "color": 251,
+    "cut_layer": "A-FLOR-PATT",
+    "cut_color": 251
+   },
+   {
+    "category": "Floors",
+    "subcategory": "Thermal/Air Layer [3]",
+    "special": "Default",
+    "layer": "A-FLOR-FNSH",
+    "color": 251,
+    "cut_layer": "A-FLOR-FNSH",
+    "cut_color": 251
+   },
+   {
+    "category": "Foundation Span Direction Symbol",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN-SYMB",
+    "color": 1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Function",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Function",
+    "color": -1,
+    "cut_layer": "Function",
+    "cut_color": -1
+   },
+   {
+    "category": "Function",
+    "subcategory": "Core-shaft",
+    "special": "Default",
+    "layer": "Core-shaft",
+    "color": -1,
+    "cut_layer": "Core-shaft",
+    "cut_color": -1
+   },
+   {
+    "category": "Function",
+    "subcategory": "Exterior",
+    "special": "Default",
+    "layer": "Exterior",
+    "color": -1,
+    "cut_layer": "Exterior",
+    "cut_color": -1
+   },
+   {
+    "category": "Function",
+    "subcategory": "Foundation",
+    "special": "Default",
+    "layer": "Foundation",
+    "color": -1,
+    "cut_layer": "Foundation",
+    "cut_color": -1
+   },
+   {
+    "category": "Function",
+    "subcategory": "Interior",
+    "special": "Default",
+    "layer": "Interior",
+    "color": -1,
+    "cut_layer": "Interior",
+    "cut_color": -1
+   },
+   {
+    "category": "Function",
+    "subcategory": "Retaining",
+    "special": "Default",
+    "layer": "Retaining",
+    "color": -1,
+    "cut_layer": "Retaining",
+    "cut_color": -1
+   },
+   {
+    "category": "Function",
+    "subcategory": "Soffit",
+    "special": "Default",
+    "layer": "Soffit",
+    "color": -1,
+    "cut_layer": "Soffit",
+    "cut_color": -1
+   },
+   {
+    "category": "Furniture",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "I-FURN",
+    "color": 144,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Furniture",
+    "subcategory": "0",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Furniture",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "I-FURN-HDLN",
+    "color": 144,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Furniture",
+    "subcategory": "Overhead Lines",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Furniture System Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "I-FURN-PNLS-IDEN",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Furniture Systems",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "I-FURN-PNLS",
+    "color": 86,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Furniture Systems",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "I-FURN-PNLS-HDLN",
+    "color": 86,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Furniture Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "I-FURN-IDEN",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Generic Annotations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-NOTE",
+    "color": 131,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Generic Annotations",
+    "subcategory": "Centerline",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Generic Model Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-GENM-IDEN",
+    "color": 13,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Generic Models",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-GENM",
+    "color": 13,
+    "cut_layer": "A-GENM",
+    "cut_color": 13
+   },
+   {
+    "category": "Generic Models",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-GENM-HDLN",
+    "color": 13,
+    "cut_layer": "A-GENM-HDLN",
+    "cut_color": 13
+   },
+   {
+    "category": "Grid Heads",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-GRID-IDEN",
+    "color": 1,
+    "cut_layer": "S-GRID-IDEN",
+    "cut_color": -1
+   },
+   {
+    "category": "Grids",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-GRID",
+    "color": 1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Hole Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Hole Tags",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "HVAC Zones",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-ZONE",
+    "color": 51,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "HVAC Zones",
+    "subcategory": "Boundary",
+    "special": "Default",
+    "layer": "M-ZONE-BNDY",
+    "color": 51,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "HVAC Zones",
+    "subcategory": "Color Fill",
+    "special": "Default",
+    "layer": "M-ZONE-PATT",
+    "color": 51,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-IMPT",
+    "color": 8,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "0",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "A-GENM1",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "A-Material",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "ASHADE",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "cromat",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "DEFPOINTS",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "flexo",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "L-SITE1",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "logo red",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "Logo xam",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "sortida",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Imports in Families",
+    "subcategory": "Viewport",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Internal Area Load Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD-CASE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Internal Line Load Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD-CASE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Internal Point Load Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD-CASE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Keynote Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-KEYN",
+    "color": 231,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Level",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Level",
+    "color": -1,
+    "cut_layer": "Level",
+    "cut_color": -1
+   },
+   {
+    "category": "Level",
+    "subcategory": "Hầm",
+    "special": "Default",
+    "layer": "Hầm",
+    "color": -1,
+    "cut_layer": "Hầm",
+    "cut_color": -1
+   },
+   {
+    "category": "Level",
+    "subcategory": "Tầng 1",
+    "special": "Default",
+    "layer": "Tầng 1",
+    "color": -1,
+    "cut_layer": "Tầng 1",
+    "cut_color": -1
+   },
+   {
+    "category": "Level",
+    "subcategory": "Tầng 2",
+    "special": "Default",
+    "layer": "Tầng 2",
+    "color": -1,
+    "cut_layer": "Tầng 2",
+    "cut_color": -1
+   },
+   {
+    "category": "Level",
+    "subcategory": "Tầng 3",
+    "special": "Default",
+    "layer": "Tầng 3",
+    "color": -1,
+    "cut_layer": "Tầng 3",
+    "cut_color": -1
+   },
+   {
+    "category": "Level Heads",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL",
+    "color": 51,
+    "cut_layer": "A-FLOR-LEVL",
+    "cut_color": -1
+   },
+   {
+    "category": "Levels",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL",
+    "color": 51,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lighting Device Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-LITE-IDEN",
+    "color": 33,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lighting Devices",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-LITE",
+    "color": 33,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lighting Fixture Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-LITE-EQPM-IDEN",
+    "color": 33,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lighting Fixtures",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-LITE-EQPM",
+    "color": 33,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lighting Fixtures",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "E-LITE-EQPM-HDLN",
+    "color": 30,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lighting Fixtures",
+    "subcategory": "Light Source",
+    "special": "Default",
+    "layer": "E-LITE-EQPM",
+    "color": 33,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Line Load Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD-CASE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-DETL",
+    "color": 90,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Area Boundary>",
+    "special": "Default",
+    "layer": "A-AREA-BNDY",
+    "color": 1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Axis of Rotation>",
+    "special": "Default",
+    "layer": "A-ANNO-NPLT",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Beyond>",
+    "special": "Default",
+    "layer": "A-DETL-MBND",
+    "color": 5,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Centerline>",
+    "special": "Default",
+    "layer": "A-DETL-CNTR",
+    "color": 5,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Demolished>",
+    "special": "Default",
+    "layer": "A-DETL-DEMO",
+    "color": 6,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Fabric Envelope>",
+    "special": "Default",
+    "layer": "A-DETL",
+    "color": 90,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Fabric Sheets>",
+    "special": "Default",
+    "layer": "A-DETL",
+    "color": 90,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-DETL-HDLN",
+    "color": 90,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Hidden>",
+    "special": "Default",
+    "layer": "A-DETL-HDLN",
+    "color": 90,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Insulation Batting Lines>",
+    "special": "Default",
+    "layer": "A-DETL",
+    "color": 90,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Lines>",
+    "special": "Default",
+    "layer": "A-DETL",
+    "color": 90,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Medium Lines>",
+    "special": "Default",
+    "layer": "A-DETL-MEDM",
+    "color": 251,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Overhead>",
+    "special": "Default",
+    "layer": "A-FLOR-OVHD",
+    "color": 1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Room Separation>",
+    "special": "Default",
+    "layer": "A-AREA",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Sketch>",
+    "special": "Default",
+    "layer": "A-ANNO-NPLT",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Space Separation>",
+    "special": "Default",
+    "layer": "M-AREA",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Thin Lines>",
+    "special": "Default",
+    "layer": "A-DETL-THIN",
+    "color": 151,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "<Wide Lines>",
+    "special": "Default",
+    "layer": "A-DETL-WIDE",
+    "color": 214,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Chỉ Giới Xây Dựng Khối Tháp.W6",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Chỉ giới xây Dựng Khối Đế.W6",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Chỉ Giới Đường Đỏ.W6",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Nét Cắt.W3",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Nét Hatch Lát Sàn",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Nét Khuất.W1",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Nét Thấy.W1",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Nét Trục Định Vị.W1",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Lines",
+    "subcategory": "AV.Ranh Giới Đất Xây Dựng.W6",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Mass",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-MASS",
+    "color": 70,
+    "cut_layer": "A-MASS",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-MASS-HDLN",
+    "color": 70,
+    "cut_layer": "A-MASS-HDLN",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Form",
+    "special": "Default",
+    "layer": "A-MASS",
+    "color": 70,
+    "cut_layer": "A-MASS",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Gridlines",
+    "special": "Default",
+    "layer": "A-MASS-GRID",
+    "color": 70,
+    "cut_layer": "A-MASS-GRID",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Exterior Wall",
+    "special": "Default",
+    "layer": "A-MASS-WALL",
+    "color": 70,
+    "cut_layer": "A-MASS-WALL",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Floor",
+    "special": "Default",
+    "layer": "A-MASS-FLOR",
+    "color": 70,
+    "cut_layer": "A-MASS-FLOR",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Glazing",
+    "special": "Default",
+    "layer": "A-MASS-GLAZ",
+    "color": 70,
+    "cut_layer": "A-MASS-GLAZ",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Interior Wall",
+    "special": "Default",
+    "layer": "A-MASS-WALL",
+    "color": 70,
+    "cut_layer": "A-MASS-WALL",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Opening",
+    "special": "Default",
+    "layer": "A-MASS",
+    "color": 70,
+    "cut_layer": "A-MASS",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Roof",
+    "special": "Default",
+    "layer": "A-MASS-ROOF",
+    "color": 70,
+    "cut_layer": "A-MASS-ROOF",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Shade",
+    "special": "Default",
+    "layer": "A-MASS",
+    "color": 70,
+    "cut_layer": "A-MASS",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Skylight",
+    "special": "Default",
+    "layer": "A-MASS",
+    "color": 70,
+    "cut_layer": "A-MASS",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Mass Zone",
+    "special": "Default",
+    "layer": "A-MASS-ZONE",
+    "color": 70,
+    "cut_layer": "A-MASS-ZONE",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Nodes",
+    "special": "Default",
+    "layer": "A-MASS",
+    "color": 70,
+    "cut_layer": "A-MASS",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Pattern Fill",
+    "special": "Default",
+    "layer": "A-MASS-PATT",
+    "color": 70,
+    "cut_layer": "A-MASS-PATT",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass",
+    "subcategory": "Pattern Lines",
+    "special": "Default",
+    "layer": "A-MASS-PATT",
+    "color": 70,
+    "cut_layer": "A-MASS-PATT",
+    "cut_color": 70
+   },
+   {
+    "category": "Mass Floor Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-MASS-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Mass Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-MASS-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Matchline",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-MATC",
+    "color": 214,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Material for Model Behavior",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Material for Model Behavior",
+    "color": -1,
+    "cut_layer": "Material for Model Behavior",
+    "cut_color": -1
+   },
+   {
+    "category": "Material for Model Behavior",
+    "subcategory": "Concrete",
+    "special": "Default",
+    "layer": "Concrete",
+    "color": -1,
+    "cut_layer": "Concrete",
+    "cut_color": -1
+   },
+   {
+    "category": "Material for Model Behavior",
+    "subcategory": "Other",
+    "special": "Default",
+    "layer": "Other",
+    "color": -1,
+    "cut_layer": "Other",
+    "cut_color": -1
+   },
+   {
+    "category": "Material for Model Behavior",
+    "subcategory": "Precast Concrete",
+    "special": "Default",
+    "layer": "Precast Concrete",
+    "color": -1,
+    "cut_layer": "Precast Concrete",
+    "cut_color": -1
+   },
+   {
+    "category": "Material for Model Behavior",
+    "subcategory": "Steel",
+    "special": "Default",
+    "layer": "Steel",
+    "color": -1,
+    "cut_layer": "Steel",
+    "cut_color": -1
+   },
+   {
+    "category": "Material for Model Behavior",
+    "subcategory": "Wood",
+    "special": "Default",
+    "layer": "Wood",
+    "color": -1,
+    "cut_layer": "Wood",
+    "cut_color": -1
+   },
+   {
+    "category": "Material Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-IDEN",
+    "color": 131,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Mechanical Equipment",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-EQPM",
+    "color": 88,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Mechanical Equipment",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "M-EQPM-HDLN",
+    "color": 88,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Mechanical Equipment Set Boundary Lines",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Mechanical Equipment Set Boundary Lines",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Mechanical Equipment Set Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Mechanical Equipment Set Tags",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Mechanical Equipment Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-EQPM-IDEN",
+    "color": 50,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Containment",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-CABL-TRAY",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Containment",
+    "subcategory": "Center Line",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-CNTR",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Containment",
+    "subcategory": "Drop",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-ANNO",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Containment",
+    "subcategory": "Rise",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-ANNO",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Containment",
+    "subcategory": "Symbology",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-ANNO",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Containment Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-CABL-TRAY-IDEN",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Ductwork",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Ductwork",
+    "subcategory": "Center Line",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-CNTR",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Ductwork",
+    "subcategory": "Drop",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-ANNO",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Ductwork",
+    "subcategory": "Insulation",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Ductwork",
+    "subcategory": "Lining",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Ductwork",
+    "subcategory": "Rise",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Ductwork",
+    "subcategory": "Symbology",
+    "special": "Default",
+    "layer": "M-HVAC-DUCT-ANNO",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Ductwork Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-HVAC_DUCT-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Hanger Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Z-MNTG-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Hangers",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Z-MNTG",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Pipework",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Pipework",
+    "subcategory": "Center Line",
+    "special": "Default",
+    "layer": "P-PIPE-CNTR",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Pipework",
+    "subcategory": "Drop",
+    "special": "Default",
+    "layer": "P-PIPE-ANNO",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Pipework",
+    "subcategory": "Insulation",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Pipework",
+    "subcategory": "Rise",
+    "special": "Default",
+    "layer": "P-PIPE-ANNO",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Pipework",
+    "subcategory": "Symbology",
+    "special": "Default",
+    "layer": "P-PIPE-ANNO",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "MEP Fabrication Pipework Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Multi-Category Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ANNO-IDEN",
+    "color": 131,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Nurse Call Device Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-NURS-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Nurse Call Devices",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-NURS",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Panel Schedule Graphics",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SCHD",
+    "color": 231,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Parking",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "C-PRKG",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Parking",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "C-PRKG-HDLN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Parking",
+    "subcategory": "Parking Layout",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Parking",
+    "subcategory": "Reference Line",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Parking",
+    "subcategory": "Stripe",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Parking Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "C-PRKG-IDEN",
+    "color": 70,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Part Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-PART-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Parts",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-PART",
+    "color": 2,
+    "cut_layer": "A-PART",
+    "cut_color": 2
+   },
+   {
+    "category": "Parts",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-PART-HDLN",
+    "color": 2,
+    "cut_layer": "A-PART-HDLN",
+    "cut_color": 2
+   },
+   {
+    "category": "Phase Created",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Phase Created",
+    "color": -1,
+    "cut_layer": "Phase Created",
+    "cut_color": -1
+   },
+   {
+    "category": "Phase Created",
+    "subcategory": "Existing",
+    "special": "Default",
+    "layer": "Existing",
+    "color": -1,
+    "cut_layer": "Existing",
+    "cut_color": -1
+   },
+   {
+    "category": "Phase Created",
+    "subcategory": "New Construction",
+    "special": "Default",
+    "layer": "New Construction",
+    "color": -1,
+    "cut_layer": "New Construction",
+    "cut_color": -1
+   },
+   {
+    "category": "Phase Demolished",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Phase Demolished",
+    "color": -1,
+    "cut_layer": "Phase Demolished",
+    "cut_color": -1
+   },
+   {
+    "category": "Phase Demolished",
+    "subcategory": "Existing",
+    "special": "Default",
+    "layer": "Existing",
+    "color": -1,
+    "cut_layer": "Existing",
+    "cut_color": -1
+   },
+   {
+    "category": "Phase Demolished",
+    "subcategory": "New Construction",
+    "special": "Default",
+    "layer": "New Construction",
+    "color": -1,
+    "cut_layer": "New Construction",
+    "cut_color": -1
+   },
+   {
+    "category": "Phase Demolished",
+    "subcategory": "None",
+    "special": "Default",
+    "layer": "None",
+    "color": -1,
+    "cut_layer": "None",
+    "cut_color": -1
+   },
+   {
+    "category": "Phase Status",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Phase Status",
+    "color": -1,
+    "cut_layer": "Phase Status",
+    "cut_color": -1
+   },
+   {
+    "category": "Phase Status",
+    "subcategory": "Demolished",
+    "special": "Default",
+    "layer": "D",
+    "color": 3,
+    "cut_layer": "D",
+    "cut_color": 3
+   },
+   {
+    "category": "Phase Status",
+    "subcategory": "Existing",
+    "special": "Default",
+    "layer": "E",
+    "color": 3,
+    "cut_layer": "E",
+    "cut_color": 3
+   },
+   {
+    "category": "Phase Status",
+    "subcategory": "New",
+    "special": "Default",
+    "layer": "N",
+    "color": 2,
+    "cut_layer": "N",
+    "cut_color": 2
+   },
+   {
+    "category": "Phase Status",
+    "subcategory": "Temporary",
+    "special": "Default",
+    "layer": "T",
+    "color": 2,
+    "cut_layer": "T",
+    "cut_color": 2
+   },
+   {
+    "category": "Pipe Accessories",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Accessory Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Color Fill",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-PIPE-PATT",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Color Fill Legends",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-PIPE-LEGN",
+    "color": 5,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Fitting Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Fittings",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Fittings",
+    "subcategory": "Center line",
+    "special": "Default",
+    "layer": "P-PIPE-CNTR",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Insulation Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Insulations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Placeholders",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipe Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipes",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipes",
+    "subcategory": "Center Line",
+    "special": "Default",
+    "layer": "P-PIPE-CNTR",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipes",
+    "subcategory": "Drop",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipes",
+    "subcategory": "Hydraulic Separation Symbols",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Pipes",
+    "subcategory": "Rise",
+    "special": "Default",
+    "layer": "P-PIPE",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Plan Region",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-NPLT",
+    "color": 191,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Planting",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "L-PLNT",
+    "color": 34,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Planting",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "L-PLNT-HDLN",
+    "color": 34,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Planting Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "L-PLNT-IDEN",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Plate Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Plate Tags",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Plumbing Fixture Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-SANR-FIXT-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Plumbing Fixtures",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "P-SANR-FIXT",
+    "color": 88,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Plumbing Fixtures",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "P-SANR-FIXT-HDLN",
+    "color": 88,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Point Load Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD-CASE-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Profile Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Profile Tags",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Property Line Segment Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "C-PROP-LINE-IDEN",
+    "color": 91,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Property Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "C-PROP-IDEN",
+    "color": 91,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Railing Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Railings",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "<Above> Handrails",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "<Above> Railings Cut Line",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL-MBND",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL-MBND",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "<Above> Top Rails",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL-HDLN",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL-HDLN",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "Balusters",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "Handrails",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "Rails",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "Supports",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "Terminations",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Railings",
+    "subcategory": "Top Rails",
+    "special": "Default",
+    "layer": "A-FLOR-HRAL",
+    "color": 163,
+    "cut_layer": "A-FLOR-HRAL",
+    "cut_color": 163
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL",
+    "color": 51,
+    "cut_layer": "A-FLOR-LEVL",
+    "cut_color": 51
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL-HDLN",
+    "color": 1,
+    "cut_layer": "A-FLOR-LEVL-HDLN",
+    "cut_color": 1
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "Down Arrow",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL-ANNO",
+    "color": 2,
+    "cut_layer": "A-FLOR-LEVL-ANNO",
+    "cut_color": 2
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "DOWN text",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL-TEXT",
+    "color": 2,
+    "cut_layer": "A-FLOR-LEVL-TEXT",
+    "cut_color": 2
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "Ramps Beyond Cut Line",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL-MBND",
+    "color": 5,
+    "cut_layer": "A-FLOR-LEVL-MBND",
+    "cut_color": 5
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "Stringers",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL",
+    "color": 51,
+    "cut_layer": "A-FLOR-LEVL",
+    "cut_color": 51
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "Stringers Beyond Cut Line",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL-MBND",
+    "color": 5,
+    "cut_layer": "A-FLOR-LEVL-MBND",
+    "cut_color": 5
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "Up Arrow",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL-ANNO",
+    "color": 2,
+    "cut_layer": "A-FLOR-LEVL-ANNO",
+    "cut_color": 2
+   },
+   {
+    "category": "Ramps",
+    "subcategory": "UP text",
+    "special": "Default",
+    "layer": "A-FLOR-LEVL-TEXT",
+    "color": 2,
+    "cut_layer": "A-FLOR-LEVL-TEXT",
+    "cut_color": 2
+   },
+   {
+    "category": "Raster Images",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-REFR",
+    "color": 1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Reference Lines",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Reference Planes",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Reference Points",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Reference Points",
+    "subcategory": "Lines",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Reference Points",
+    "subcategory": "Planes",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Reference Points",
+    "subcategory": "Points",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Revision Cloud Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-REVC-IDEN",
+    "color": 71,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Revision Clouds",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-REVC",
+    "color": 71,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Roads",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "C-ROAD",
+    "color": 133,
+    "cut_layer": "C-ROAD",
+    "cut_color": 133
+   },
+   {
+    "category": "Roads",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "C-ROAD-HDLN",
+    "color": 130,
+    "cut_layer": "C-ROAD-HDLN",
+    "cut_color": 130
+   },
+   {
+    "category": "Roof Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ROOF-IDEN",
+    "color": 132,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Roof Tags",
+    "subcategory": "net tag",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-ROOF",
+    "color": 132,
+    "cut_layer": "A-ROOF",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-ROOF-HDLN",
+    "color": 130,
+    "cut_layer": "A-ROOF-HDLN",
+    "cut_color": 130
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Common Edges",
+    "special": "Default",
+    "layer": "A-ROOF",
+    "color": 132,
+    "cut_layer": "A-ROOF",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Curtain Roof Grids",
+    "special": "Default",
+    "layer": "A-ROOF-GRID",
+    "color": 131,
+    "cut_layer": "A-ROOF-GRID",
+    "cut_color": 131
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Cut Pattern",
+    "special": "Default",
+    "layer": "A-ROOF-PATT",
+    "color": 132,
+    "cut_layer": "A-ROOF-PATT",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Fascias",
+    "special": "Default",
+    "layer": "A-ROOF-OTLN",
+    "color": 132,
+    "cut_layer": "A-ROOF-MCUT",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Finish 1 [4]",
+    "special": "Default",
+    "layer": "A-ROOF-FNSH",
+    "color": 132,
+    "cut_layer": "A-ROOF-FNSH",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Finish 2 [5]",
+    "special": "Default",
+    "layer": "A-ROOF-FNSH",
+    "color": 132,
+    "cut_layer": "A-ROOF-FNSH",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Gutters",
+    "special": "Default",
+    "layer": "A-ROOF-OTLN",
+    "color": 132,
+    "cut_layer": "A-ROOF-MCUT",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Interior Edges",
+    "special": "Default",
+    "layer": "A-ROOF",
+    "color": 132,
+    "cut_layer": "A-ROOF",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Membrane Layer",
+    "special": "Default",
+    "layer": "A-ROOF",
+    "color": 132,
+    "cut_layer": "A-ROOF",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Roof Soffits",
+    "special": "Default",
+    "layer": "A-ROOF-OTLN",
+    "color": 132,
+    "cut_layer": "A-ROOF-MCUT",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Structure [1]",
+    "special": "Default",
+    "layer": "A-ROOF",
+    "color": 132,
+    "cut_layer": "A-ROOF",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Substrate [2]",
+    "special": "Default",
+    "layer": "A-ROOF",
+    "color": 132,
+    "cut_layer": "A-ROOF",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Surface Pattern",
+    "special": "Default",
+    "layer": "A-ROOF-PATT",
+    "color": 132,
+    "cut_layer": "A-ROOF-PATT",
+    "cut_color": 132
+   },
+   {
+    "category": "Roofs",
+    "subcategory": "Thermal/Air Layer [3]",
+    "special": "Default",
+    "layer": "A-ROOF",
+    "color": 132,
+    "cut_layer": "A-ROOF",
+    "cut_color": 132
+   },
+   {
+    "category": "Room Polylines",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-AREA-BNDY",
+    "color": 1,
+    "cut_layer": "A-AREA-BNDY",
+    "cut_color": -1
+   },
+   {
+    "category": "Room Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-AREA-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Rooms",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-AREA",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Rooms",
+    "subcategory": "Color Fill",
+    "special": "Default",
+    "layer": "A-AREA-PATT",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Schedule Graphics",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SCHD",
+    "color": 231,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Scope Boxes",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Section Boxes",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Sections",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Security Device Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-SERT-IDEN",
+    "color": 181,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Security Devices",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-SERT",
+    "color": 181,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Shear Stud Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Shear Stud Tags",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Site",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "L-SITE",
+    "color": 91,
+    "cut_layer": "L-SITE",
+    "cut_color": 91
+   },
+   {
+    "category": "Site",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "L-SITE-HDLN",
+    "color": 91,
+    "cut_layer": "L-SITE-HDLN",
+    "cut_color": 91
+   },
+   {
+    "category": "Site",
+    "subcategory": "Landscape",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Site",
+    "subcategory": "Pads",
+    "special": "Default",
+    "layer": "C-BLDG-PADS",
+    "color": 91,
+    "cut_layer": "C-BLDG-PADS",
+    "cut_color": 91
+   },
+   {
+    "category": "Site",
+    "subcategory": "Property Lines",
+    "special": "Default",
+    "layer": "C-PROP-LINE",
+    "color": 91,
+    "cut_layer": "C-PROP-LINE",
+    "cut_color": 91
+   },
+   {
+    "category": "Site",
+    "subcategory": "Stripe",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Site",
+    "subcategory": "Utilities",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Site Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "L-SITE-IDEN",
+    "color": 91,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Space Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-AREA-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Spaces",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-AREA",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Spaces",
+    "subcategory": "Color Fill",
+    "special": "Default",
+    "layer": "M-AREA-PATT",
+    "color": 32,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Span Direction Symbol",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FLOR-SYMB",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Specialty Equipment",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Q-SPCQ",
+    "color": 91,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Specialty Equipment",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "Q-SPCQ-HDLN",
+    "color": 91,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Specialty Equipment",
+    "subcategory": "Bathroom fixture",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Specialty Equipment",
+    "subcategory": "Locksets",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Specialty Equipment Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Q-SPCQ-IDEN",
+    "color": 132,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Spot Coordinates",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-DIMS",
+    "color": 111,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Spot Elevations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-DIMS",
+    "color": 111,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Spot Slopes",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-DIMS",
+    "color": 111,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Sprinkler Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "F-SPRN-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Sprinklers",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "F-SPRN",
+    "color": 3,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Landing Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-STRS-IDEN",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Paths",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-STRS-IDEN",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Paths",
+    "subcategory": "<Above> Up Arrows",
+    "special": "Default",
+    "layer": "S-STRS-ANNO",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Paths",
+    "subcategory": "Down Arrows",
+    "special": "Default",
+    "layer": "S-STRS-ANNO",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Paths",
+    "subcategory": "DOWN Text",
+    "special": "Default",
+    "layer": "S-STRS-TEXT",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Paths",
+    "subcategory": "Up Arrows",
+    "special": "Default",
+    "layer": "S-STRS-ANNO",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Paths",
+    "subcategory": "UP Text",
+    "special": "Default",
+    "layer": "S-STRS-TEXT",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Run Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-STRS-IDEN",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Support Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-STRS-IDEN",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-STRS-IDEN",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stair Tread/Riser Numbers",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-STRS-ANNO",
+    "color": 31,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-STRS",
+    "color": 160,
+    "cut_layer": "NET CAT",
+    "cut_color": 10
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "<Above> Cut Marks",
+    "special": "Default",
+    "layer": "S-STRS-MBND",
+    "color": 160,
+    "cut_layer": "S-STRS-MBND",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "<Above> Nosing Lines",
+    "special": "Default",
+    "layer": "S-STRS-MBND",
+    "color": 160,
+    "cut_layer": "S-STRS-MBND",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "<Above> Outlines",
+    "special": "Default",
+    "layer": "S-STRS-MBND",
+    "color": 160,
+    "cut_layer": "S-STRS-MBND",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "<Above> Riser Lines",
+    "special": "Default",
+    "layer": "S-STRS-MBND",
+    "color": 160,
+    "cut_layer": "S-STRS-MBND",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "<Above> Supports",
+    "special": "Default",
+    "layer": "S-STRS-MBND",
+    "color": 160,
+    "cut_layer": "S-STRS-MBND",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "S-STRS-HDLN",
+    "color": 160,
+    "cut_layer": "S-STRS-HDLN",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "Cut Marks",
+    "special": "Default",
+    "layer": "S-STRS-MBND",
+    "color": 160,
+    "cut_layer": "S-STRS-MBND",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "Nosing Lines",
+    "special": "Default",
+    "layer": "S-STRS",
+    "color": 160,
+    "cut_layer": "S-STRS",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "Outlines",
+    "special": "Default",
+    "layer": "S-STRS",
+    "color": 160,
+    "cut_layer": "S-STRS",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "Riser Lines",
+    "special": "Default",
+    "layer": "S-STRS",
+    "color": 160,
+    "cut_layer": "S-STRS",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "Supports",
+    "special": "Default",
+    "layer": "S-STRS",
+    "color": 160,
+    "cut_layer": "S-STRS",
+    "cut_color": 160
+   },
+   {
+    "category": "Stairs",
+    "subcategory": "Treads/Risers",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Annotations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-ANNO",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Area Reinforcement",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR",
+    "color": 171,
+    "cut_layer": "S-RBAR",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Area Reinforcement",
+    "subcategory": "Boundary",
+    "special": "Default",
+    "layer": "S-RBAR-BNDY",
+    "color": 171,
+    "cut_layer": "S-RBAR-BNDY",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Area Reinforcement Symbols",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR-SYMB",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Area Reinforcement Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Beam System Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Beam Systems",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Column Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-COLS-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Columns",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-COLS",
+    "color": 10,
+    "cut_layer": "S-COLS",
+    "cut_color": 10
+   },
+   {
+    "category": "Structural Columns",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "S-COLS-HDLN",
+    "color": 10,
+    "cut_layer": "S-COLS-HDLN",
+    "cut_color": 10
+   },
+   {
+    "category": "Structural Columns",
+    "subcategory": "Hidden Faces",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Columns",
+    "subcategory": "Location Lines",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Columns",
+    "subcategory": "Rigid Links",
+    "special": "Default",
+    "layer": "S-COLS",
+    "color": 10,
+    "cut_layer": "S-COLS",
+    "cut_color": 10
+   },
+   {
+    "category": "Structural Columns",
+    "subcategory": "Stick Symbols",
+    "special": "Default",
+    "layer": "S-COLS-SYMB",
+    "color": 171,
+    "cut_layer": "S-COLS-SYMB",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Connection Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FSTN-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FSTN",
+    "color": 2,
+    "cut_layer": "S-FSTN",
+    "cut_color": 2
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Anchors",
+    "special": "Default",
+    "layer": "S-FSTN",
+    "color": 2,
+    "cut_layer": "S-FSTN",
+    "cut_color": 2
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Bolts",
+    "special": "Default",
+    "layer": "S-FSTN",
+    "color": 2,
+    "cut_layer": "S-FSTN",
+    "cut_color": 2
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Holes",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Modifiers",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Others",
+    "special": "Default",
+    "layer": "S-FSTN",
+    "color": 2,
+    "cut_layer": "S-FSTN",
+    "cut_color": 2
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Plates",
+    "special": "Default",
+    "layer": "S-FSTN",
+    "color": 2,
+    "cut_layer": "S-FSTN",
+    "cut_color": 2
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Profiles",
+    "special": "Default",
+    "layer": "S-FSTN",
+    "color": 2,
+    "cut_layer": "S-FSTN",
+    "cut_color": 2
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Reference",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Shear Studs",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Symbol",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Connections",
+    "subcategory": "Welds",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Fabric Areas",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-AREA",
+    "color": 171,
+    "cut_layer": "S-AREA",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Fabric Areas",
+    "subcategory": "Boundary",
+    "special": "Default",
+    "layer": "S-AREA-BNDY",
+    "color": 171,
+    "cut_layer": "S-AREA-BNDY",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Fabric Reinforcement",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR",
+    "color": 171,
+    "cut_layer": "S-RBAR",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Fabric Reinforcement",
+    "subcategory": "Boundary",
+    "special": "Default",
+    "layer": "S-RBAR-BNDY",
+    "color": 171,
+    "cut_layer": "S-RBAR-BNDY",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Fabric Reinforcement",
+    "subcategory": "Fabric Wire",
+    "special": "Default",
+    "layer": "S-RBAR",
+    "color": 171,
+    "cut_layer": "S-RBAR",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Fabric Reinforcement Symbols",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR-SYMB",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Fabric Reinforcement Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Foundation Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Foundations",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-FNDN",
+    "color": 32,
+    "cut_layer": "S-FNDN",
+    "cut_color": 32
+   },
+   {
+    "category": "Structural Foundations",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "S-FNDN-HDLN",
+    "color": 4,
+    "cut_layer": "S-FNDN-HDLN",
+    "cut_color": 4
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "S-BEAM-HDLN",
+    "color": 1,
+    "cut_layer": "S-BEAM-HDLN",
+    "cut_color": 1
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Chord",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Girder",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Hidden Faces",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Horizontal Bracing",
+    "special": "Default",
+    "layer": "S-BRCG",
+    "color": 32,
+    "cut_layer": "S-BRCG",
+    "cut_color": 32
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Joist",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Kicker Bracing",
+    "special": "Default",
+    "layer": "S-BRCG",
+    "color": 32,
+    "cut_layer": "S-BRCG",
+    "cut_color": 32
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Location Lines",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Other",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Purlin",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Rigid Links",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Stick Symbols",
+    "special": "Default",
+    "layer": "S-BEAM-SYMB",
+    "color": 2,
+    "cut_layer": "S-BEAM-SYMB",
+    "cut_color": 2
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Vertical Bracing",
+    "special": "Default",
+    "layer": "S-BRCG",
+    "color": 32,
+    "cut_layer": "S-BRCG",
+    "cut_color": 32
+   },
+   {
+    "category": "Structural Framing",
+    "subcategory": "Web",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Framing Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Internal Loads",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Internal Loads",
+    "subcategory": "Internal Area Loads",
+    "special": "Default",
+    "layer": "S-LOAD-AREA",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Internal Loads",
+    "subcategory": "Internal Line Loads",
+    "special": "Default",
+    "layer": "S-LOAD-LINE",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Internal Loads",
+    "subcategory": "Internal Point Loads",
+    "special": "Default",
+    "layer": "S-LOAD-POIN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD-CASE",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "Accidental Loads",
+    "special": "Default",
+    "layer": "S-LOAD-ACCI",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "Dead Loads",
+    "special": "Default",
+    "layer": "S-LOAD-DEAD",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "Live Loads",
+    "special": "Default",
+    "layer": "S-LOAD-LIVE",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "Roof Live Loads",
+    "special": "Default",
+    "layer": "S-LOAD-ROOF",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "Seismic Loads",
+    "special": "Default",
+    "layer": "S-LOAD-SEIS",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "Snow Loads",
+    "special": "Default",
+    "layer": "S-LOAD-SNOW",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "Temperature Loads",
+    "special": "Default",
+    "layer": "S-LOAD-TEMP",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Load Cases",
+    "subcategory": "Wind Loads",
+    "special": "Default",
+    "layer": "S-LOAD-WIND",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Loads",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-LOAD",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Loads",
+    "subcategory": "Area Loads",
+    "special": "Default",
+    "layer": "S-LOAD-AREA",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Loads",
+    "subcategory": "Line Loads",
+    "special": "Default",
+    "layer": "S-LOAD-LINE",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Loads",
+    "subcategory": "Point Loads",
+    "special": "Default",
+    "layer": "S-LOAD-POIN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Path Reinforcement",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR",
+    "color": 171,
+    "cut_layer": "S-RBAR",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Path Reinforcement",
+    "subcategory": "Boundary",
+    "special": "Default",
+    "layer": "S-RBAR-BNDY",
+    "color": 171,
+    "cut_layer": "S-RBAR-BNDY",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Path Reinforcement Symbols",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR-SYMB",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Path Reinforcement Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Rebar",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR",
+    "color": 171,
+    "cut_layer": "S-RBAR",
+    "cut_color": 171
+   },
+   {
+    "category": "Structural Rebar",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Rebar Coupler Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Rebar Couplers",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Rebar Couplers",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Rebar Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-RBAR-IDEN",
+    "color": 171,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Stiffener Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Stiffeners",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM",
+    "color": 12,
+    "cut_layer": "S-BEAM",
+    "cut_color": 12
+   },
+   {
+    "category": "Structural Stiffeners",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Truss Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-BEAM-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Trusses",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "S-TRUS",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Trusses",
+    "subcategory": "Stick Symbols",
+    "special": "Default",
+    "layer": "S-TRUS-SYMB",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Structural Usage",
+    "color": -1,
+    "cut_layer": "Structural Usage",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Bearing",
+    "special": "Default",
+    "layer": "Bearing",
+    "color": -1,
+    "cut_layer": "Bearing",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Chord",
+    "special": "Default",
+    "layer": "Chord",
+    "color": -1,
+    "cut_layer": "Chord",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Girder",
+    "special": "Default",
+    "layer": "Girder",
+    "color": -1,
+    "cut_layer": "Girder",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Horizontal Bracing",
+    "special": "Default",
+    "layer": "Horizontal Bracing",
+    "color": -1,
+    "cut_layer": "Horizontal Bracing",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Joist",
+    "special": "Default",
+    "layer": "Joist",
+    "color": -1,
+    "cut_layer": "Joist",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Kicker Bracing",
+    "special": "Default",
+    "layer": "Kicker Bracing",
+    "color": -1,
+    "cut_layer": "Kicker Bracing",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Non-bearing",
+    "special": "Default",
+    "layer": "Non-bearing",
+    "color": -1,
+    "cut_layer": "Non-bearing",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Other",
+    "special": "Default",
+    "layer": "Other",
+    "color": -1,
+    "cut_layer": "Other",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Purlin",
+    "special": "Default",
+    "layer": "Purlin",
+    "color": -1,
+    "cut_layer": "Purlin",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Retaining",
+    "special": "Default",
+    "layer": "Retaining",
+    "color": -1,
+    "cut_layer": "Retaining",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Shear",
+    "special": "Default",
+    "layer": "Shear",
+    "color": -1,
+    "cut_layer": "Shear",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Structural combined",
+    "special": "Default",
+    "layer": "Structural combined",
+    "color": -1,
+    "cut_layer": "Structural combined",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Vertical Bracing",
+    "special": "Default",
+    "layer": "Vertical Bracing",
+    "color": -1,
+    "cut_layer": "Vertical Bracing",
+    "cut_color": -1
+   },
+   {
+    "category": "Structural Usage",
+    "subcategory": "Web",
+    "special": "Default",
+    "layer": "Web",
+    "color": -1,
+    "cut_layer": "Web",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "System Classification",
+    "color": -1,
+    "cut_layer": "System Classification",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Domestic Cold Water",
+    "special": "Default",
+    "layer": "Domestic Cold Water",
+    "color": -1,
+    "cut_layer": "Domestic Cold Water",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Domestic Hot Water",
+    "special": "Default",
+    "layer": "Domestic Hot Water",
+    "color": -1,
+    "cut_layer": "Domestic Hot Water",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Exhaust Air",
+    "special": "Default",
+    "layer": "Exhaust Air",
+    "color": -1,
+    "cut_layer": "Exhaust Air",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Fire Protection Dry",
+    "special": "Default",
+    "layer": "Fire Protection Dry",
+    "color": -1,
+    "cut_layer": "Fire Protection Dry",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Fire Protection Other",
+    "special": "Default",
+    "layer": "Fire Protection Other",
+    "color": -1,
+    "cut_layer": "Fire Protection Other",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Fire Protection Pre-Action",
+    "special": "Default",
+    "layer": "Fire Protection Pre-Action",
+    "color": -1,
+    "cut_layer": "Fire Protection Pre-Action",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Fire Protection Wet",
+    "special": "Default",
+    "layer": "Fire Protection Wet",
+    "color": -1,
+    "cut_layer": "Fire Protection Wet",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Hydronic Return",
+    "special": "Default",
+    "layer": "Hydronic Return",
+    "color": -1,
+    "cut_layer": "Hydronic Return",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Hydronic Supply",
+    "special": "Default",
+    "layer": "Hydronic Supply",
+    "color": -1,
+    "cut_layer": "Hydronic Supply",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Other",
+    "special": "Default",
+    "layer": "Other",
+    "color": -1,
+    "cut_layer": "Other",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Other Air",
+    "special": "Default",
+    "layer": "Other Air",
+    "color": -1,
+    "cut_layer": "Other Air",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Return Air",
+    "special": "Default",
+    "layer": "Return Air",
+    "color": -1,
+    "cut_layer": "Return Air",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Sanitary",
+    "special": "Default",
+    "layer": "Sanitary",
+    "color": -1,
+    "cut_layer": "Sanitary",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Supply Air",
+    "special": "Default",
+    "layer": "Supply Air",
+    "color": -1,
+    "cut_layer": "Supply Air",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Undefined",
+    "special": "Default",
+    "layer": "Undefined",
+    "color": -1,
+    "cut_layer": "Undefined",
+    "cut_color": -1
+   },
+   {
+    "category": "System Classification",
+    "subcategory": "Vent",
+    "special": "Default",
+    "layer": "Vent",
+    "color": -1,
+    "cut_layer": "Vent",
+    "cut_color": -1
+   },
+   {
+    "category": "System Name",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "System Name",
+    "color": -1,
+    "cut_layer": "System Name",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "System Type",
+    "color": -1,
+    "cut_layer": "System Type",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Domestic Cold Water",
+    "special": "Default",
+    "layer": "Domestic Cold Water",
+    "color": -1,
+    "cut_layer": "Domestic Cold Water",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Domestic Hot Water",
+    "special": "Default",
+    "layer": "Domestic Hot Water",
+    "color": -1,
+    "cut_layer": "Domestic Hot Water",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Exhaust Air",
+    "special": "Default",
+    "layer": "Exhaust Air",
+    "color": -1,
+    "cut_layer": "Exhaust Air",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Fire Protection Dry",
+    "special": "Default",
+    "layer": "Fire Protection Dry",
+    "color": -1,
+    "cut_layer": "Fire Protection Dry",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Fire Protection Other",
+    "special": "Default",
+    "layer": "Fire Protection Other",
+    "color": -1,
+    "cut_layer": "Fire Protection Other",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Fire Protection Pre-Action",
+    "special": "Default",
+    "layer": "Fire Protection Pre-Action",
+    "color": -1,
+    "cut_layer": "Fire Protection Pre-Action",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Fire Protection Wet",
+    "special": "Default",
+    "layer": "Fire Protection Wet",
+    "color": -1,
+    "cut_layer": "Fire Protection Wet",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Hydronic Return",
+    "special": "Default",
+    "layer": "Hydronic Return",
+    "color": -1,
+    "cut_layer": "Hydronic Return",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Hydronic Supply",
+    "special": "Default",
+    "layer": "Hydronic Supply",
+    "color": -1,
+    "cut_layer": "Hydronic Supply",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Other",
+    "special": "Default",
+    "layer": "Other",
+    "color": -1,
+    "cut_layer": "Other",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Return Air",
+    "special": "Default",
+    "layer": "Return Air",
+    "color": -1,
+    "cut_layer": "Return Air",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Sanitary",
+    "special": "Default",
+    "layer": "Sanitary",
+    "color": -1,
+    "cut_layer": "Sanitary",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Supply Air",
+    "special": "Default",
+    "layer": "Supply Air",
+    "color": -1,
+    "cut_layer": "Supply Air",
+    "cut_color": -1
+   },
+   {
+    "category": "System Type",
+    "subcategory": "Vent",
+    "special": "Default",
+    "layer": "Vent",
+    "color": -1,
+    "cut_layer": "Vent",
+    "cut_color": -1
+   },
+   {
+    "category": "Telephone Device Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-COMM-IDEN",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Telephone Devices",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-COMM",
+    "color": 2,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Text Notes",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-TEXT",
+    "color": 50,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Title Blocks",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-TTLB",
+    "color": 6,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Title Blocks",
+    "subcategory": "<Medium Lines>",
+    "special": "Default",
+    "layer": "G-ANNO-TTLB-MEDM",
+    "color": 33,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Title Blocks",
+    "subcategory": "<Thin Lines>",
+    "special": "Default",
+    "layer": "G-ANNO-TTLB-THIN",
+    "color": 151,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Title Blocks",
+    "subcategory": "<Wide Lines>",
+    "special": "Default",
+    "layer": "G-ANNO-TTLB-WIDE",
+    "color": 214,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Title Blocks",
+    "subcategory": "Defpoints",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Title Blocks",
+    "subcategory": "khung$0$Kkten CT6B$0$KHUNGTEN",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Topography",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "C-TOPO",
+    "color": 7,
+    "cut_layer": "C-TOPO",
+    "cut_color": 7
+   },
+   {
+    "category": "Topography",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "C-TOPO-HDLN",
+    "color": 1,
+    "cut_layer": "C-TOPO-HDLN",
+    "cut_color": 1
+   },
+   {
+    "category": "Topography",
+    "subcategory": "Boundary Point",
+    "special": "Default",
+    "layer": "C-TOPO-BNDY",
+    "color": 7,
+    "cut_layer": "C-TOPO-BNDY",
+    "cut_color": 7
+   },
+   {
+    "category": "Topography",
+    "subcategory": "Interior Point",
+    "special": "Default",
+    "layer": "C-TOPO-SPOT",
+    "color": 7,
+    "cut_layer": "C-TOPO-SPOT",
+    "cut_color": 7
+   },
+   {
+    "category": "Topography",
+    "subcategory": "Primary Contours",
+    "special": "Default",
+    "layer": "C-TOPO-MAJR",
+    "color": 7,
+    "cut_layer": "C-TOPO-MAJR",
+    "cut_color": 7
+   },
+   {
+    "category": "Topography",
+    "subcategory": "Secondary Contours",
+    "special": "Default",
+    "layer": "C-TOPO-MINR",
+    "color": 7,
+    "cut_layer": "C-TOPO-MINR",
+    "cut_color": 7
+   },
+   {
+    "category": "Topography",
+    "subcategory": "Triangulation Edges",
+    "special": "Default",
+    "layer": "C-TINN",
+    "color": 7,
+    "cut_layer": "C-TINN",
+    "cut_color": 7
+   },
+   {
+    "category": "Underlay",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "-UNDERLAY",
+    "color": 1,
+    "cut_layer": "-UNDERLAY",
+    "cut_color": 1
+   },
+   {
+    "category": "View Reference",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-SYMB",
+    "color": 82,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "View Titles",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-TTLB",
+    "color": 6,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "View Titles",
+    "subcategory": "View Title 02",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "View Type",
+    "color": -1,
+    "cut_layer": "View Type",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "3D View",
+    "special": "Default",
+    "layer": "3D View",
+    "color": -1,
+    "cut_layer": "3D View",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "Drafting View",
+    "special": "Default",
+    "layer": "Drafting View",
+    "color": -1,
+    "cut_layer": "Drafting View",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "Elevation",
+    "special": "Default",
+    "layer": "Elevation",
+    "color": -1,
+    "cut_layer": "Elevation",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "Floor Plan",
+    "special": "Default",
+    "layer": "Floor Plan",
+    "color": -1,
+    "cut_layer": "Floor Plan",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "Legend",
+    "special": "Default",
+    "layer": "Legend",
+    "color": -1,
+    "cut_layer": "Legend",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "Reflected Ceiling Plan",
+    "special": "Default",
+    "layer": "Reflected Ceiling Plan",
+    "color": -1,
+    "cut_layer": "Reflected Ceiling Plan",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "Section",
+    "special": "Default",
+    "layer": "Section",
+    "color": -1,
+    "cut_layer": "Section",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "Sheet",
+    "special": "Default",
+    "layer": "Sheet",
+    "color": -1,
+    "cut_layer": "Sheet",
+    "cut_color": -1
+   },
+   {
+    "category": "View Type",
+    "subcategory": "Structural Plan",
+    "special": "Default",
+    "layer": "Structural Plan",
+    "color": -1,
+    "cut_layer": "Structural Plan",
+    "cut_color": -1
+   },
+   {
+    "category": "Viewports",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "G-ANNO-NPLT",
+    "color": 191,
+    "cut_layer": "G-ANNO-NPLT",
+    "cut_color": -1
+   },
+   {
+    "category": "Wall Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-WALL-IDEN",
+    "color": 211,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Walls",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-WALL",
+    "color": 160,
+    "cut_layer": "CUT-WALL",
+    "cut_color": 255
+   },
+   {
+    "category": "Walls",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-WALL-HDLN",
+    "color": 110,
+    "cut_layer": "A-WALL-HDLN",
+    "cut_color": 110
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Common Edges",
+    "special": "Default",
+    "layer": "A-WALL",
+    "color": 160,
+    "cut_layer": "Cut tuong",
+    "cut_color": 255
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Curtain Wall Grids",
+    "special": "Default",
+    "layer": "A-GLAZ-GRID",
+    "color": 2,
+    "cut_layer": "A-GLAZ-GRID",
+    "cut_color": 2
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Cut Pattern",
+    "special": "Default",
+    "layer": "A-WALL-PATT",
+    "color": 251,
+    "cut_layer": "A-WALL-PATT",
+    "cut_color": 251
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Finish 1 [4]",
+    "special": "Default",
+    "layer": "A-WALL-FNSH",
+    "color": 251,
+    "cut_layer": "A-WALL-FNSH",
+    "cut_color": 251
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Finish 2 [5]",
+    "special": "Default",
+    "layer": "A-WALL-FNSH",
+    "color": 251,
+    "cut_layer": "A-WALL-FNSH",
+    "cut_color": 251
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Membrane Layer",
+    "special": "Default",
+    "layer": "A-WALL",
+    "color": 160,
+    "cut_layer": "Cut tuong",
+    "cut_color": 255
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Structure [1]",
+    "special": "Default",
+    "layer": "A-WALL",
+    "color": 160,
+    "cut_layer": "Cut tuong",
+    "cut_color": 255
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Substrate [2]",
+    "special": "Default",
+    "layer": "A-WALL",
+    "color": 160,
+    "cut_layer": "Cut tuong",
+    "cut_color": 255
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Surface Pattern",
+    "special": "Default",
+    "layer": "A-WALL-PATT",
+    "color": 251,
+    "cut_layer": "A-WALL-PATT",
+    "cut_color": 251
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Thermal/Air Layer [3]",
+    "special": "Default",
+    "layer": "A-WALL",
+    "color": 160,
+    "cut_layer": "A-WALL",
+    "cut_color": 160
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Wall Sweep - Cornice",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "Cut tuong",
+    "cut_color": 255
+   },
+   {
+    "category": "Walls",
+    "subcategory": "Wall Sweeps",
+    "special": "Default",
+    "layer": "A-WALL",
+    "color": 160,
+    "cut_layer": "Cut tuong",
+    "cut_color": 255
+   },
+   {
+    "category": "Walls",
+    "subcategory": "",
+    "special": "InteriorWall",
+    "layer": "I-WALL",
+    "color": 160,
+    "cut_layer": "I-WALL",
+    "cut_color": 160
+   },
+   {
+    "category": "Walls",
+    "subcategory": "",
+    "special": "ExteriorWall",
+    "layer": "A-WALL",
+    "color": 160,
+    "cut_layer": "A-WALL",
+    "cut_color": 160
+   },
+   {
+    "category": "Walls",
+    "subcategory": "",
+    "special": "FoundationWall",
+    "layer": "S-FNDN",
+    "color": 32,
+    "cut_layer": "S-FNDN",
+    "cut_color": 32
+   },
+   {
+    "category": "Walls",
+    "subcategory": "",
+    "special": "RetainingWall",
+    "layer": "L-SITE-WALL",
+    "color": 31,
+    "cut_layer": "L-SITE-WALL",
+    "cut_color": 31
+   },
+   {
+    "category": "Weld Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Weld Tags",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Window Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-GLAZ-IDEN",
+    "color": 152,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Windows",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "A-GLAZ",
+    "color": 163,
+    "cut_layer": "A-GLAZ",
+    "cut_color": 163
+   },
+   {
+    "category": "Windows",
+    "subcategory": "<Hidden Lines>",
+    "special": "Default",
+    "layer": "A-GLAZ-HDLN",
+    "color": 163,
+    "cut_layer": "A-GLAZ-HDLN",
+    "cut_color": 163
+   },
+   {
+    "category": "Windows",
+    "subcategory": "Elevation Swing",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Windows",
+    "subcategory": "Frame/Mullion",
+    "special": "Default",
+    "layer": "A-GLAZ",
+    "color": 163,
+    "cut_layer": "A-GLAZ",
+    "cut_color": 163
+   },
+   {
+    "category": "Windows",
+    "subcategory": "Glass",
+    "special": "Default",
+    "layer": "A-GLAZ",
+    "color": 163,
+    "cut_layer": "A-GLAZ",
+    "cut_color": 163
+   },
+   {
+    "category": "Windows",
+    "subcategory": "Moulding",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Windows",
+    "subcategory": "Opening",
+    "special": "Default",
+    "layer": "A-GLAZ",
+    "color": 163,
+    "cut_layer": "A-GLAZ",
+    "cut_color": 163
+   },
+   {
+    "category": "Windows",
+    "subcategory": "Plan Swing",
+    "special": "Default",
+    "layer": "",
+    "color": -1,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Windows",
+    "subcategory": "Sill/Head",
+    "special": "Default",
+    "layer": "A-GLAZ-SILL",
+    "color": 163,
+    "cut_layer": "A-GLAZ-SILL",
+    "cut_color": 163
+   },
+   {
+    "category": "Windows",
+    "subcategory": "Trim",
+    "special": "Default",
+    "layer": "A-GLAZ",
+    "color": 163,
+    "cut_layer": "A-GLAZ",
+    "cut_color": 163
+   },
+   {
+    "category": "Wire Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-WIRE-IDEN",
+    "color": 181,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Wires",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "E-WIRE",
+    "color": 181,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Wires",
+    "subcategory": "Home Run Arrows",
+    "special": "Default",
+    "layer": "E-WIRE",
+    "color": 181,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Wires",
+    "subcategory": "Wire Tick Marks",
+    "special": "Default",
+    "layer": "E-WIRE",
+    "color": 181,
+    "cut_layer": "",
+    "cut_color": -1
+   },
+   {
+    "category": "Workset",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "Workset",
+    "color": -1,
+    "cut_layer": "Workset",
+    "cut_color": -1
+   },
+   {
+    "category": "Workset",
+    "subcategory": "Workset1",
+    "special": "Default",
+    "layer": "Workset1",
+    "color": -1,
+    "cut_layer": "Workset1",
+    "cut_color": -1
+   },
+   {
+    "category": "Zone Tags",
+    "subcategory": "",
+    "special": "Default",
+    "layer": "M-ZONE-IDEN",
+    "color": 151,
+    "cut_layer": "",
+    "cut_color": -1
+   }
+  ]
+ }
+]

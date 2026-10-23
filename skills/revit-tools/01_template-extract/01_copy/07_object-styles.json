@@ -1,0 +1,11950 @@
+[
+ {
+  "category": "Temporary Structures",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Temporary Structures",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Electrical Analytical Power Source",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Section Boxes",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "View Titles",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "View Titles",
+  "subcategory": "View Title 02",
+  "type": "Annotation",
+  "lw_projection": 2,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Abutment Pile Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pier Foundation Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Systems",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Systems",
+  "subcategory": "Reference Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Expansion Joint Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Audio Visual Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "AV_SanGoCongNghiep"
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Fascias",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "AV_SanGoCongNghiep"
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Thermal/Air Layer",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Substrate",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Interior Edges",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Roof Soffits",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "AV_SanGoCongNghiep"
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Finish 1",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Cut Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Finish 2",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Membrane Layer",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Common Edges",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Gutters",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "AV_SanGoCongNghiep"
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Curtain Roof Grids",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Surface Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roofs",
+  "subcategory": "Structure",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Tray Fittings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Tray Fittings",
+  "subcategory": "Center line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Landscape",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Stripe",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Survey Point",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   59,
+   189
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Utilities",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Property Lines",
+  "type": "Model",
+  "lw_projection": 3,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Double dash",
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Property Line Segments",
+  "type": "Internal",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Project Base Point",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   59,
+   189
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Internal Origin",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Site",
+  "subcategory": "Pads",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain Systems",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain Systems",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Curtain Systems",
+  "subcategory": "Curtain System Grids",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Level Heads",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mechanical Equipment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Fire Protection",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Fire Protection",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Mechanical Equipment Sets",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 0,
+  "lw_cut": null,
+  "color": [
+   0,
+   145,
+   201
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Loads",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Loads",
+  "subcategory": "Line Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Loads",
+  "subcategory": "Area Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Loads",
+  "subcategory": "Point Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Area Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Floor"
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Thermal/Air Layer",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Substrate",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Finish 1",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Cut Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Finish 2",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Membrane Layer",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Slab Edges",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Floor"
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Split Lines",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Common Edges",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Surface Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Structure",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floors",
+  "subcategory": "Folding Lines",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Fittings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Fittings",
+  "subcategory": "Center line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Brace in Plan View Symbols",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 2,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Hidden",
+  "material": null
+ },
+ {
+  "category": "Parking Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Furniture",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Furniture",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "AV.Nét Khuất.W1",
+  "material": null
+ },
+ {
+  "category": "Furniture",
+  "subcategory": "0",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Furniture",
+  "subcategory": "Hidden Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "AV.Nét Khuất.W1",
+  "material": null
+ },
+ {
+  "category": "Furniture",
+  "subcategory": "Overhead Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Long Dash",
+  "material": null
+ },
+ {
+  "category": "Railing Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Schedule Graphics",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Load Areas",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Thermal/Air Layer",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Substrate",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Finish 1",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Cut Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Finish 2",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Membrane Layer",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Common Edges",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Surface Pattern",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceilings",
+  "subcategory": "Structure",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Linings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Node Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Coordination Model",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Sprinklers",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Conduit Runs",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Path Reinforcement Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mechanical Equipment Set Boundary Lines",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   145,
+   201
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Foundation Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Path Reinforcement Symbols",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Abutment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Pipe Segment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Ancillary Framing Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Handrail Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Multi-Rebar Annotations",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Data Exchanges",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Spaces",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   200,
+   200
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Hardscape",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Hardscape",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Duct Accessory Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Property Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Paths",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Paths",
+  "subcategory": "<Above> Up Arrows",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Stair Paths",
+  "subcategory": "Down Arrows",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Paths",
+  "subcategory": "UP Text",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Paths",
+  "subcategory": "Up Arrows",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Paths",
+  "subcategory": "DOWN Text",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Generic Models",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Generic Models",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Hangers",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Spot Elevations",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Connection Symbols",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 2,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lighting Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Columns",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Columns",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Shaft Openings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Shaft Openings",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Conduit Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "Viewport",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   128,
+   128
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "A-Column",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 255-0-0"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "sortida",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Rubber- Noa- Gala"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "0",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 255-255-255"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "S-BEAM",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 165-0-0"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "A-Symbol",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 0-255-0"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "A-GENM1",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   136,
+   68,
+   68
+  ],
+  "pattern_projection": null,
+  "material": "Cast Iron1"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "cromat",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": null,
+  "pattern_projection": null,
+  "material": "Chrome-Noa-Gala"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "A-GENM",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 165-82-82"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "-KHAO-5000-TEXT",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 255-255-255"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "L-SITE1",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   127,
+   255,
+   127
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 127-2551"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "ASHADE",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 255-255-255"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "Hien Trang",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   127,
+   127
+  ],
+  "pattern_projection": null,
+  "material": "Render Material 255-127-127"
+ },
+ {
+  "category": "Imports in Families",
+  "subcategory": "flexo",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Chrome-Noa-Gala"
+ },
+ {
+  "category": "Guide Grid",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   145,
+   201
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Parking",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Parking",
+  "subcategory": "Parking Layout",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": null,
+  "color": [
+   0,
+   145,
+   201
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Parking",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Parking",
+  "subcategory": "Stripe",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Parking",
+  "subcategory": "Reference Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Center",
+  "material": null
+ },
+ {
+  "category": "Views",
+  "subcategory": null,
+  "type": "Internal",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipes",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipes",
+  "subcategory": "Hydraulic Separation Symbols",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": null,
+  "color": [
+   0,
+   174,
+   240
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipes",
+  "subcategory": "Drop",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipes",
+  "subcategory": "Center Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipes",
+  "subcategory": "Rise",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Area Reinforcement Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Rebar Set Toggle",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Member Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar Couplers",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar Couplers",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Pipework Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Run Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mechanical Control Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mechanical Control Devices",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Piping Systems",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Piping Systems",
+  "subcategory": "Reference Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roads",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roads",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Zone Equipment",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Audio Visual Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Audio Visual Devices",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Toposolid Link Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Plumbing Fixture Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Analytical Loads",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 8,
+  "lw_cut": null,
+  "color": [
+   94,
+   94,
+   205
+  ],
+  "pattern_projection": "Dash dot dot",
+  "material": "Electrical Analytical Loads"
+ },
+ {
+  "category": "Electrical Analytical Loads",
+  "subcategory": "Reference Lines",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Analytical Loads",
+  "subcategory": "Interior Fill",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Analytical Loads",
+  "subcategory": "Boundary",
+  "type": "AnalyticalModel",
+  "lw_projection": 6,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mechanical Equipment",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mechanical Equipment",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Air Systems",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vibration Damper Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Model Group Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Span Direction Symbol",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Form"
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Floor",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Mass Floor"
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Pattern Fill",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Exterior Wall",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Form",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Form"
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Roof",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Skylight",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Opening",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Pattern Lines",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   127
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Gridlines",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Nodes",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Shade",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Interior Wall",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Glazing",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass",
+  "subcategory": "Mass Zone",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain Grids",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Medical Equipment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Decks",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Decks",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Pipe Accessory Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Weld Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analysis Results",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Insulation Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analysis Display Style",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   192,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Cross Bracing Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Trays",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Trays",
+  "subcategory": "Drop",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Trays",
+  "subcategory": "Center line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Trays",
+  "subcategory": "Rise",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Routing Preferences",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Raster Images",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Landing Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Section Line",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   255
+  ],
+  "pattern_projection": "Dash - Tight",
+  "material": null
+ },
+ {
+  "category": "Section Line",
+  "subcategory": "Broken Section Line",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dot",
+  "material": null
+ },
+ {
+  "category": "Internal Point Load Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Data Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Crop Boundaries Special",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 0,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mechanical Equipment Set Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Crop Boundaries",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 0,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork Stiffener Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Placeholders",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Kicker Bracing",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Center",
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Chord",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Primary",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Stick Symbols",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Hidden Faces",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Hidden",
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Plan Bracing",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Secondary",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Vertical Bracing",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Location Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   128,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Tertiary",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dot 2mm",
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Other",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Framing",
+  "subcategory": "Web",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pier Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Signage Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Alignments",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Reference Lines",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Lining Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Road Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Fixtures",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Fixtures",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Toposolid Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Signage",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Signage",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Stair Support Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Pipe Connections",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   174,
+   240
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Analytical Pipe Connections",
+  "subcategory": "Connection Line Symbol",
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   174,
+   240
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Flex Pipes",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Flex Pipes",
+  "subcategory": "Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Flex Pipes",
+  "subcategory": "Center Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Column Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Grid Heads",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Planting Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Insulations",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "View References",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "HVAC Zones",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "HVAC Zones",
+  "subcategory": "Reference Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "HVAC Zones",
+  "subcategory": "Interior Fill",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "HVAC Zones",
+  "subcategory": "Boundary",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "HVAC Zones",
+  "subcategory": "Color Fill",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Slab Edge Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Area Based Load Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Furniture Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Data Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Hardscape Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Rebar Shape",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Links",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Revision Cloud Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "<Above> Cut Marks",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "Treads/Risers",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "<Above> Riser Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "Supports",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "<Above> Supports",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "Nosing Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "<Above> Outlines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "Cut Marks",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "Outlines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "<Above> Nosing Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "Landings",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "Riser Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Stairs",
+  "subcategory": "Runs",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ducts",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ducts",
+  "subcategory": "Drop",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ducts",
+  "subcategory": "Center line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ducts",
+  "subcategory": "Rise",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Food Service Equipment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Masking Region",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Hole Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Stiffeners",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Stiffeners",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Curtain Wall Mullions",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain Wall Mullions",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Text Notes",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Project Information",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "System-Zone Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mechanical Control Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Property Line Segment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Alignment Station Label Sets",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Conduit Fitting Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Wall Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Nurse Call Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Furniture System Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Detail Item Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Wires",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Wires",
+  "subcategory": "Wire Tick Marks",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Wires",
+  "subcategory": "Home Run Arrows",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Roofs",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   38,
+   15,
+   153
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Operable Windows",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   178,
+   229,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Ceilings",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   191,
+   178,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Sliding Doors",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   178,
+   178
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Raised Floors",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   101,
+   81,
+   204
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Exterior Walls",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   133,
+   178,
+   44
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Underground Ceilings",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   178,
+   111,
+   44
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Air Openings",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   255,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Fixed Skylights",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   178,
+   229,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Slabs on Grade",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   101,
+   81,
+   204
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Interior Floors",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   101,
+   81,
+   204
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Non-sliding Doors",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   178,
+   178
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Fixed Windows",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   178,
+   229,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Interior Walls",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   195,
+   229,
+   126
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Air Surfaces",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   190,
+   210,
+   220
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Underground Slabs",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   178,
+   111,
+   44
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Shades",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   144,
+   146,
+   138
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Underground Walls",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   178,
+   111,
+   44
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Surfaces",
+  "subcategory": "Operable Skylights",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   178,
+   229,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Line Load Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Spaces",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Spaces",
+  "subcategory": "Interior",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Spaces",
+  "subcategory": "Reference",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Spaces",
+  "subcategory": "Color Fill",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Generic Model Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Gutter Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pier Pile Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Air Terminal Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Rebar",
+  "subcategory": "Splice Location Lines",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": 4,
+  "color": [
+   0,
+   128,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar",
+  "subcategory": "Distribution Path",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": 6,
+  "color": [
+   0,
+   128,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar",
+  "subcategory": "Concrete Edges",
+  "type": "Model",
+  "lw_projection": 3,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "RVT Link Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar Bending Details",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Assembly Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Framing",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Framing",
+  "subcategory": "Arches",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Framing",
+  "subcategory": "Primarys",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Framing",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Bridge Framing",
+  "subcategory": "Trusses",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Framing",
+  "subcategory": "Diaphragms",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Framing",
+  "subcategory": "Cross Bracing",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Entourage",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Entourage",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Duct Placeholders",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Accessories",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain System Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Elevations",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Casework Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Flex Duct Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Dimensions",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Dimensions",
+  "subcategory": "Automatic Sketch Dimensions",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Area Load Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Point Load Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Plumbing Equipment",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Plumbing Equipment",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Levels",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Plate Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": "<Thin Lines>",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": "khung$0$Kkten CT6B$0$KHUNGTEN",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": "Khung ten$0$Khung ten$0$khung$0$Kkten CT6B$0$KHUNGTEN",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": "Defpoints",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   128,
+   128,
+   128
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": "<Wide Lines>",
+  "type": "Annotation",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": "<Medium Lines>",
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": "A-Symbol",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Title Blocks",
+  "subcategory": "Hien Trang",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   127,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Rebar Coupler Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Sprinkler Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vertical Circulation",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vertical Circulation",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Electrical Analytical Transfer Switch",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Color Fill Legends",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Energy Analysis Surfaces",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Energy Analysis Surfaces",
+  "subcategory": "Underground",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Energy Analysis Surfaces",
+  "subcategory": "Interior",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Energy Analysis Surfaces",
+  "subcategory": "Opening",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Energy Analysis Surfaces",
+  "subcategory": "Shades",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Energy Analysis Surfaces",
+  "subcategory": "Exterior",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Areas",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Areas",
+  "subcategory": "Interior Fill",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Areas",
+  "subcategory": "Reference",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Areas",
+  "subcategory": "Color Fill",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "Sill/Head",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   128,
+   128,
+   128
+  ],
+  "pattern_projection": "AV.Nét Khuất.W1",
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "Elevation Swing",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Centre",
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "Plan Swing",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "Trim",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "Moulding",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "Opening",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "Frame/Mullion",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Windows",
+  "subcategory": "Glass",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "AV_Glass"
+ },
+ {
+  "category": "MEP Fabrication Pipework",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Pipework",
+  "subcategory": "Drop",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Pipework",
+  "subcategory": "Insulation",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Pipework",
+  "subcategory": "Symbology",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Pipework",
+  "subcategory": "Center Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Pipework",
+  "subcategory": "Rise",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Deck Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Fire Protection Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Duct Segment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Members",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   247,
+   150,
+   70
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Members",
+  "subcategory": "Local Coordinate System",
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   128,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Members",
+  "subcategory": "Cross Section",
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   247,
+   150,
+   70
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Food Service Equipment",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Food Service Equipment",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Elevation Marks",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Foundation Span Direction Symbol",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Containment",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Containment",
+  "subcategory": "Drop",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Containment",
+  "subcategory": "Symbology",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Containment",
+  "subcategory": "Center Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Containment",
+  "subcategory": "Rise",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Revision Clouds",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": "Up Arrow",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": "Stringers",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": "DOWN text",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": "UP text",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": "Down Arrow",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": "Stringers Beyond Cut Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Ramps",
+  "subcategory": "Ramps Beyond Cut Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Alignment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Analytical Bus",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   128,
+   128,
+   128
+  ],
+  "pattern_projection": "AV.Nét Khuất.W1",
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Architrave",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Door - Frame/Mullion"
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Moulding/Architrave",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Ironmongery",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Door - Handle"
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Panel",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Elevation Swing",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Centre",
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Plan Swing",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Structural Opening",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Opening",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Frame/Mullion",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Hardware",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Doors",
+  "subcategory": "Glass",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "AV_Glass"
+ },
+ {
+  "category": "Displacement Path",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Cable Tray Fitting Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Multi-Category Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Fire Alarm Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Telephone Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Area Reinforcement Symbols",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Telephone Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Color Fill Legends",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Plumbing Fixtures",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "AV.Nét Khuất.W1",
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Containment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Trusses",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Trusses",
+  "subcategory": "Stick Symbols",
+  "type": "Annotation",
+  "lw_projection": 6,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Specialty Equipment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Communication Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Area Reinforcement",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Area Reinforcement",
+  "subcategory": "Boundary",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Casework",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Casework",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Detail Items",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Detail Items",
+  "subcategory": "Heavy Lines",
+  "type": "Model",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Detail Items",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Detail Items",
+  "subcategory": "Medium Lines",
+  "type": "Model",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Detail Items",
+  "subcategory": "Light Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Generic Annotations",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Generic Annotations",
+  "subcategory": "Centerline",
+  "type": "Annotation",
+  "lw_projection": 2,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Centre",
+  "material": null
+ },
+ {
+  "category": "Duct Fitting Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Schedules",
+  "subcategory": null,
+  "type": "Internal",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Reference Points",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   118,
+   50,
+   133
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Reference Points",
+  "subcategory": "Points",
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   118,
+   50,
+   133
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Reference Points",
+  "subcategory": "Lines",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   118,
+   50,
+   133
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Reference Points",
+  "subcategory": "Planes",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   118,
+   50,
+   133
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Fabric Areas",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Fabric Areas",
+  "subcategory": "Boundary",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Internal Loads",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Internal Loads",
+  "subcategory": "Internal Line Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Internal Loads",
+  "subcategory": "Internal Point Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Internal Loads",
+  "subcategory": "Internal Area Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pier Column Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Specialty Equipment",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Specialty Equipment",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Specialty Equipment",
+  "subcategory": "Bathroom fixture",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Specialty Equipment",
+  "subcategory": "Locksets",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Bronze"
+ },
+ {
+  "category": "Site Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Panel Schedules",
+  "subcategory": null,
+  "type": "Internal",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "System-Zones",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 8,
+  "lw_cut": null,
+  "color": [
+   94,
+   94,
+   205
+  ],
+  "pattern_projection": "Dash dot dot",
+  "material": "System-Zones"
+ },
+ {
+  "category": "System-Zones",
+  "subcategory": "Boundary",
+  "type": "AnalyticalModel",
+  "lw_projection": 8,
+  "lw_cut": null,
+  "color": [
+   94,
+   94,
+   205
+  ],
+  "pattern_projection": "Dash dot dot",
+  "material": "System-Zones"
+ },
+ {
+  "category": "System-Zones",
+  "subcategory": "Color Fill",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Line Boundary Conditions Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Sheets",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vibration Management Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Callouts",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Insulations",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceiling Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ceiling Tags",
+  "subcategory": "CHAN TAG",
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Expansion Joints",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Expansion Joints",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Path of Travel Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Panel Schedule Graphics",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Panel Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Equipment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Area Boundary Conditions Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Grids",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Grids",
+  "subcategory": "Multi-segmented Grid",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Link Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "View Reference",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Building Type Settings",
+  "subcategory": null,
+  "type": "Internal",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Reference Planes",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": "Aligning Line",
+  "material": null
+ },
+ {
+  "category": "Bridge Diaphragm Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork",
+  "subcategory": "Drop",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork",
+  "subcategory": "Insulation",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork",
+  "subcategory": "Symbology",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork",
+  "subcategory": "Center Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork",
+  "subcategory": "Rise",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork",
+  "subcategory": "Lining",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Spot Slopes",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Switch System",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Wall"
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Wall Sweep - Cornice",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Wall"
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Thermal/Air Layer",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Non-Core Layers",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Substrate",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Finish 1",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Wall Sweeps",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Cut Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Finish 2",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Membrane Layer",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Curtain Wall Grids",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Common Edges",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Surface Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Walls",
+  "subcategory": "Structure",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain Panels",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain Panels",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Curtain Panels",
+  "subcategory": "Glass",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "AV_Glass"
+ },
+ {
+  "category": "Structural Truss Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Viewports",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 0,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Cable Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lighting Fixtures",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lighting Fixtures",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Lighting Fixtures",
+  "subcategory": "Light Source",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   255,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Light Source"
+ },
+ {
+  "category": "Spot Elevation Symbols",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Section Marks",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Section Marks",
+  "subcategory": "<Thin Lines>",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Section Marks",
+  "subcategory": "Section-Detail",
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Section Marks",
+  "subcategory": "<Wide Lines>",
+  "type": "Annotation",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Section Marks",
+  "subcategory": "<Medium Lines>",
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain Wall Mullion Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pier Wall Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Temporary Structure Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Equipment",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Equipment",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Water Loops",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Conduit Fittings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Conduit Fittings",
+  "subcategory": "Center line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Callout Boundary",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash - Tight",
+  "material": null
+ },
+ {
+  "category": "Callout Boundary",
+  "subcategory": "Callout Leader Line",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   166,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Nét Trục Định Vị.W1",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   128,
+   128,
+   128
+  ],
+  "pattern_projection": "AV.Trục Định Vị.W6",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Thin Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Area Boundary>",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": null,
+  "color": [
+   128,
+   0,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "NÉT MẢNH",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "KT-NetManh",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash - Tight",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "3 LW",
+  "type": "Model",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Centerline>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Center",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Path of Travel Lines>",
+  "type": "Model",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   166,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Chỉ giới xây Dựng Khối Đế.W6",
+  "type": "Model",
+  "lw_projection": 8,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   255
+  ],
+  "pattern_projection": "AV.Chỉ Giới Xây Dựng Khối Đế.W6",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Chỉ Giới Đường Đỏ.W6",
+  "type": "Model",
+  "lw_projection": 8,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   0
+  ],
+  "pattern_projection": "AV.Chỉ Giới Đường Đỏ.W6",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Sketch>",
+  "type": "Model",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "Khe Co Dãn Nhiệt",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": null,
+  "color": [
+   128,
+   0,
+   0
+  ],
+  "pattern_projection": "Hidden 0.75",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "NETMANH",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Wide Lines>",
+  "type": "Model",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Fabric Sheets>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   64,
+   64,
+   64
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Insulation Batting Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "Chống Thấm",
+  "type": "Model",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   255
+  ],
+  "pattern_projection": "ALP_Hidden",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Medium Lines>",
+  "type": "Model",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Hidden>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Hidden",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "1 LW",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Nét Cắt.W3",
+  "type": "Model",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Ranh Giới Đất Xây Dựng.W6",
+  "type": "Model",
+  "lw_projection": 8,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Chỉ Giới Xây Dựng Khối Tháp.W6",
+  "type": "Model",
+  "lw_projection": 8,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   255
+  ],
+  "pattern_projection": "AV.Chỉ Giới Xây Dựng Khối Tháp.W6",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Demolished>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Demolished",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Nét Thấy.W1",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Area Based Load Boundary>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Room Separation>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Space Separation>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   166,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "NÉT ĐỨT",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "LAUD_Hidden-1mm",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Beyond>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Fabric Envelope>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   127,
+   127,
+   127
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Nét Hatch Lát Sàn",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   128,
+   128,
+   128
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Nét Khuất.W1",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "AV.Nét Khuất.W1",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Axis of Rotation>",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   255
+  ],
+  "pattern_projection": "Center",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "<Overhead>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Nét chống thấm",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   128
+  ],
+  "pattern_projection": "AV.Nét Khuất.W1",
+  "material": null
+ },
+ {
+  "category": "Lines",
+  "subcategory": "AV.Len Gỗ Chân Tường",
+  "type": "Model",
+  "lw_projection": 4,
+  "lw_cut": null,
+  "color": [
+   128,
+   0,
+   128
+  ],
+  "pattern_projection": "AV.Trục Định Vị.W1",
+  "material": null
+ },
+ {
+  "category": "Roof Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roof Tags",
+  "subcategory": "net tag",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Piers",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Piers",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Piers",
+  "subcategory": "Pier Caps",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Piers",
+  "subcategory": "Pier Walls",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Wall"
+ },
+ {
+  "category": "Piers",
+  "subcategory": "Pier Piles",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Piers",
+  "subcategory": "Pier Columns",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Piers",
+  "subcategory": "Pier Towers",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Piers",
+  "subcategory": "Pier Foundations",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Planting",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Planting",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Flex Ducts",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Flex Ducts",
+  "subcategory": "Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Flex Ducts",
+  "subcategory": "Center line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Annotations",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Truss Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Fittings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Fittings",
+  "subcategory": "Center line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Callout Heads",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Callout Heads",
+  "subcategory": "Callout Heads 02",
+  "type": "Annotation",
+  "lw_projection": 2,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Point Clouds",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Rooms",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Rooms",
+  "subcategory": "Interior Fill",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Rooms",
+  "subcategory": "Reference",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Rooms",
+  "subcategory": "Color Fill",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Fabric Reinforcement Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Part Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Ductwork Stiffeners",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Sheet Collections",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Medical Equipment",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Medical Equipment",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "RVT Links",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Air Terminals",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Sub-divisions",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Thermal/Air Layer",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 5,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Substrate",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 5,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Primary Contours",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Finish 1",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 5,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Cut Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Finish 2",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 5,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Membrane Layer",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 5,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Toposolid Links",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Split Lines",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Common Edges",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Surface Pattern",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Structure",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 5,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Folding Lines",
+  "type": "Model",
+  "lw_projection": 2,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Toposolid",
+  "subcategory": "Secondary Contours",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Framing Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Shear Stud Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Keynote Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Internal Area Load Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Topography",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Earth"
+ },
+ {
+  "category": "Topography",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Topography",
+  "subcategory": "Primary Contours",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Topography",
+  "subcategory": "Interior Point",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Topography",
+  "subcategory": "Boundary Point",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Topography",
+  "subcategory": "Topography Links",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Topography",
+  "subcategory": "Triangulation Edges",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   128,
+   128,
+   128
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Topography",
+  "subcategory": "Secondary Contours",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Beam Systems",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Zone Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Plan Region",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Framing Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floor Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Floor Tags",
+  "subcategory": "NET DAM",
+  "type": "Annotation",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Spot Coordinates",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": "Live Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   198,
+   30
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": "Accidental Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   128,
+   64
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": "Snow Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   130,
+   127,
+   119
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": "Wind Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   188,
+   226
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": "Temperature Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   45,
+   0,
+   142
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": "Seismic Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   219,
+   40,
+   165
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": "Dead Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   128,
+   0,
+   128
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Load Cases",
+  "subcategory": "Roof Live Loads",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   148,
+   223,
+   109
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Annotation Crop Boundary Special",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 0,
+  "lw_cut": null,
+  "color": [
+   0,
+   255,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Space Type Settings",
+  "subcategory": null,
+  "type": "Internal",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Parts",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Parts",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Cameras",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Contour Labels",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Roof Soffit Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Rebar Cover References",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 2,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": "Rebar Cover Lines",
+  "material": null
+ },
+ {
+  "category": "Abutments",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Abutments",
+  "subcategory": "Abutment Foundations",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Abutments",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Abutments",
+  "subcategory": "Approach Slabs",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Abutments",
+  "subcategory": "Abutment Walls",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": "Default Wall"
+ },
+ {
+  "category": "Abutments",
+  "subcategory": "Abutment Piles",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Approach Slab Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Entourage Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Plumbing Equipment Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Fixture Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Space Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Mass Floor Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bearings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bearings",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Tendon Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bearing Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bolt Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Wall Sweep Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Security Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Ancillary Framing",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Profile Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Analytical Load Set",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Door Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Door Tags",
+  "subcategory": "Line tag pccc",
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Door Tags",
+  "subcategory": "Thin Line",
+  "type": "Annotation",
+  "lw_projection": 2,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Door Tags",
+  "subcategory": "Medium Line",
+  "type": "Annotation",
+  "lw_projection": 4,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Door Tags",
+  "subcategory": "Enter new name here",
+  "type": "Annotation",
+  "lw_projection": -1,
+  "lw_cut": null,
+  "color": null,
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Door Tags",
+  "subcategory": "North Line",
+  "type": "Annotation",
+  "lw_projection": 7,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Types",
+  "subcategory": null,
+  "type": "Internal",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Fitting Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Alignment Station Labels",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pier Tower Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Accessories",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Insulation Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "MEP Fabrication Hanger Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lighting Fixture Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Pipe Segments",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Circuits",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Fire Alarm Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Curtain Panel Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Window Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Path Reinforcement",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Path Reinforcement",
+  "subcategory": "Boundary",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Assemblies",
+  "subcategory": null,
+  "type": "Internal",
+  "lw_projection": 0,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Lighting Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Beam System Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Adaptive Points",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Adaptive Points",
+  "subcategory": "Points",
+  "type": "Annotation",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Adaptive Points",
+  "subcategory": "Lines",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   145,
+   201
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Adaptive Points",
+  "subcategory": "Planes",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   145,
+   201
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Anchor Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Sections",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Bridge Cables",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Fabric Reinforcement",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Fabric Reinforcement",
+  "subcategory": "Fabric Wire",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Fabric Reinforcement",
+  "subcategory": "Boundary",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Fascia Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Tread/Riser Numbers",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Tread/Riser Numbers",
+  "subcategory": "<Above> Stair Tread/Riser Numbers",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Stair Tread/Riser Numbers",
+  "subcategory": "<Below> Stair Tread/Riser Numbers",
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Column Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Foundations",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Foundations",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Security Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Nodes",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 3,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Openings",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   247,
+   150,
+   70
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connection Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Symbol",
+  "type": "Model",
+  "lw_projection": -1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   255,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Plates",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Bolts",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Shear Studs",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Welds",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Others",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Profiles",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Holes",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Modifiers",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Reference",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Connections",
+  "subcategory": "Anchors",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Tendons",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Tendons",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Abutment Foundation Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Materials",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pier Cap Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Color Fill Legends",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Boundary Conditions",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Boundary Conditions",
+  "subcategory": "Point Boundary Conditions",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Boundary Conditions",
+  "subcategory": "Line Boundary Conditions",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Boundary Conditions",
+  "subcategory": "Area Boundary Conditions",
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Conduits",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Conduits",
+  "subcategory": "Drop",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Conduits",
+  "subcategory": "Center line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Conduits",
+  "subcategory": "Rise",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Panels",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   247,
+   150,
+   70
+  ],
+  "pattern_projection": null,
+  "material": "Analytical Panels"
+ },
+ {
+  "category": "Analytical Panels",
+  "subcategory": "Local Coordinate System",
+  "type": "AnalyticalModel",
+  "lw_projection": 5,
+  "lw_cut": null,
+  "color": [
+   0,
+   128,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Opening Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Scope Boxes",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": "Aligning Line",
+  "material": null
+ },
+ {
+  "category": "Pipe Color Fill",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Tray Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Material Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Fabric Reinforcement Symbols",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Cable Tray Runs",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Columns",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Columns",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Structural Columns",
+  "subcategory": "Stick Symbols",
+  "type": "Model",
+  "lw_projection": 6,
+  "lw_cut": 6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Columns",
+  "subcategory": "Hidden Faces",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Hidden",
+  "material": null
+ },
+ {
+  "category": "Structural Columns",
+  "subcategory": "Location Lines",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   128,
+   255
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Model Groups",
+  "subcategory": null,
+  "type": "Internal",
+  "lw_projection": 0,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Top Rail Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Matchline",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 8,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Communication Devices",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Analytical Duct Segments",
+  "subcategory": null,
+  "type": "AnalyticalModel",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Room Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Ramp Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Abutment Wall Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Render Regions",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   255,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Internal Line Load Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Annotation Crop Boundary",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 0,
+  "lw_cut": null,
+  "color": [
+   0,
+   255,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Point Boundary Conditions Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pipe Segments",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   127,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Pad Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Structural Stiffener Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 3,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "Balusters",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "Terminations",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "Supports",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "Top Rails",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "<Above> Handrails",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "<Above> Railings Cut Line",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "<Above> Top Rails",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Overhead",
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "Rails",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Railings",
+  "subcategory": "Handrails",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 2,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Furniture Systems",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Furniture Systems",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Wire Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Nurse Call Device Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Flex Pipe Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vibration Management",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vibration Management",
+  "subcategory": "<Hidden Lines>",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": "Dash",
+  "material": null
+ },
+ {
+  "category": "Vibration Management",
+  "subcategory": "Vibration Isolators",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vibration Management",
+  "subcategory": "Vibration Dampers",
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": 1,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Duct Color Fill",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vibration Isolator Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Vertical Circulation Tags",
+  "subcategory": null,
+  "type": "Annotation",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Filled region",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ },
+ {
+  "category": "Electrical Analytical Transformer",
+  "subcategory": null,
+  "type": "Model",
+  "lw_projection": 1,
+  "lw_cut": null,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "pattern_projection": null,
+  "material": null
+ }
+]

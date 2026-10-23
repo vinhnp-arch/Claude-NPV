@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(.claude/skills/architecture-cad/**)",
+      "Edit(.claude/skills/architecture-cad/**)"
+    ],
+    "ask": [
+      "Edit(.claude/settings.json)"
+    ]
+  }
+}

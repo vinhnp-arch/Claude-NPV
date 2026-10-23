@@ -1,0 +1,79 @@
+[
+ {
+  "name": "DANH MỤC BẢN VẼ THIẾT KẾ BẢN VẼ THI CÔNG",
+  "category": "Sheets",
+  "fields": [
+   "STT Bản Vẽ",
+   "Sheet Number",
+   "Sheet Name",
+   "Drawn By",
+   "Lọc Giai Đoạn Hồ Sơ",
+   "Lọc Thư Mục Sheet"
+  ]
+ },
+ {
+  "name": "THỐNG KÊ CỬA ĐI",
+  "category": "Doors",
+  "fields": [
+   "Description",
+   "Type Mark",
+   "Width",
+   "Height",
+   "Count",
+   "Level"
+  ]
+ },
+ {
+  "name": "THỐNG KÊ CỬA SỔ",
+  "category": "Windows",
+  "fields": [
+   "Description",
+   "Type Mark",
+   "Width",
+   "Height",
+   "Count",
+   "Level"
+  ]
+ },
+ {
+  "name": "DANH MỤC BẢN VẼ THIẾT KẾ CƠ SỞ",
+  "category": "Sheets",
+  "fields": [
+   "STT Bản Vẽ",
+   "KÝ HIỆU BẢN VẼ",
+   "Sheet Name",
+   "Drawn By",
+   "Lọc Giai Đoạn Hồ Sơ",
+   "Lọc Thư Mục Sheet"
+  ]
+ },
+ {
+  "name": "DANH MỤC BẢN VẼ PCCC",
+  "category": "Sheets",
+  "fields": [
+   "STT Bản Vẽ",
+   "KÝ HIỆU BẢN VẼ",
+   "Sheet Name",
+   "Drawn By",
+   "Lọc Giai Đoạn Hồ Sơ",
+   "Lọc Thư Mục Sheet"
+  ]
+ },
+ {
+  "name": "BẢNG CHỈ DẪN VẬT LIỆU HOÀN THIỆN",
+  "category": "Rooms",
+  "fields": [
+   "Location",
+   "Number",
+   "Name",
+   "Floor Finish",
+   "Floor comment",
+   "Base Finish",
+   "Base Offset",
+   "Wall Finish",
+   "Wall comment",
+   "Ceiling Finish",
+   "Celling comment"
+  ]
+ }
+]

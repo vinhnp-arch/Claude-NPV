@@ -1,0 +1,8 @@
+Room recognition: copy
+Placed rooms: 1 | unplaced/unenclosed (skipped): 25 | furniture outside rooms: 33
+
+Detected types:
+  Không xác định (Unknown)                 1
+
+Rooms to check (1):
+  M.R-001 Sảnh chung cư tầng 1 [Tầng 1] -> Không xác định (Unknown) | no furniture | 

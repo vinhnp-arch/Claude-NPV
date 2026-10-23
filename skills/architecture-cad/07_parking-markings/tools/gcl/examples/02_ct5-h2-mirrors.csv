@@ -1,0 +1,29 @@
+id,junction,x,y,rot,why,note
+J3a,J3,163000,-76451,45,T: middle aisle x166.5 (main) leaves top aisle,moved 1.4 m onto column/wall; shifted 0.50 m off a bay
+J3b,J3,169601,-75851,315,T: middle aisle x166.5 (main) leaves top aisle,moved 1.3 m onto column/wall
+J7a,J7,237498,-77600,315,T: top aisle meets right aisle,no column within 2 m: on aisle edge
+J7b,J7,237498,-83600,225,T: top aisle meets right aisle,no column within 2 m: on aisle edge
+J8a,J8,127421,-108200,135,T: middle cross aisle leaves west aisle,moved 0.4 m onto column/wall
+J8b,J8,127721,-101561,45,T: middle cross aisle leaves west aisle,moved 0.6 m onto column/wall
+J15a,J15,171100,-132850,225,T: middle aisle x168.1 meets bottom aisle,no column within 2 m: on aisle edge
+J15b,J15,165100,-132850,135,T: middle aisle x168.1 meets bottom aisle,no column within 2 m: on aisle edge
+J6a,J6,212011,-76451,45,Crossroads top aisle / ramp aisle / finger (key corner for main traffic),moved 1.4 m onto column/wall
+J6b,J6,218601,-84501,225,Crossroads top aisle / ramp aisle / finger (opposite corner),moved 1.4 m onto column/wall
+J10a,J10,172992,-113192,225,Crossroads middle aisle / cross aisle (key corner for main traffic),no column within 2 m: on aisle edge
+J10b,J10,163401,-101801,45,Crossroads middle aisle / cross aisle (opposite corner),moved 0.6 m onto column/wall
+J12a,J12,218541,-105611,315,Crossroads cross aisle / ramp aisle (key corner for main traffic),moved 1.6 m onto column/wall
+J12b,J12,212414,-112610,135,Crossroads cross aisle / ramp aisle (opposite corner),no column within 2 m: on aisle edge
+J2a,J2,155500,-84551,225,Dead-end finger north of top aisle (kept per M1: unsure -> keep both),moved 1.2 m onto column/wall
+J2b,J2,149500,-84601,135,Dead-end finger north of top aisle (kept per M1: unsure -> keep both),moved 1.3 m onto column/wall
+J4a,J4,176100,-84551,225,Dead-end finger north of top aisle (kept per M1: unsure -> keep both),moved 1.2 m onto column/wall
+J4b,J4,170100,-84551,135,Dead-end finger north of top aisle (kept per M1: unsure -> keep both),moved 0.5 m onto column/wall
+J5a,J5,195286,-84601,225,Dead-end finger north of top aisle (kept per M1: unsure -> keep both),moved 1.3 m onto column/wall
+J5b,J5,189200,-84551,135,Dead-end finger north of top aisle (kept per M1: unsure -> keep both),moved 1.2 m onto column/wall
+J9a,J9,169294,-89700,315,Dead-end notch west of middle aisle (kept per M1),no column within 2 m: on aisle edge
+J9b,J9,169351,-96081,225,Dead-end notch west of middle aisle (kept per M1),moved 0.4 m onto column/wall
+J11a,J11,186400,-112611,225,Dead-end notch north of cross aisle (kept per M1),no column within 2 m: on aisle edge
+J11b,J11,180400,-112612,135,Dead-end notch north of cross aisle (kept per M1),no column within 2 m: on aisle edge
+C1,C1,130584,-80684,45,Corner 90 deg top-left (M7),no column within 2 m: on aisle edge
+C13,C13,235742,-110942,225,Corner 90 deg cross aisle -> right aisle (M7),no column within 2 m: on aisle edge
+C14,C14,128573,-131127,135,Corner 90 deg bottom-left (M7),no column within 2 m: on aisle edge
+C16,C16,216619,-130719,225,Corner 90 deg ramp -> ramp aisle; also covers ramp exit (M4/M8: no separate ramp mirrors),no column within 2 m: on aisle edge

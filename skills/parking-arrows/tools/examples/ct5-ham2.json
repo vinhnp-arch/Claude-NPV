@@ -1,0 +1,38 @@
+{
+  "source": "CT5.pdf page 1 (CT5 Mat bang tang ham 2), traced 2026-10-13. User: arrow types look right.",
+  "previewWidth": 2000,
+  "mmPerPx": 84.2,
+  "ref": { "px": 255, "py": 859, "mmX": 0, "mmY": 0, "note": "grid X1/Y1 intersection taken as 0,0; traced from the PDF, about +-1 px (+-85 mm)" },
+  "nodes": {
+    "NW": ["S","E"],
+    "A":  ["W","E","S"],
+    "B":  ["W","E","S"],
+    "C":  ["W","S"],
+    "D":  ["N","S","E"],
+    "EF": ["N","S","W","E"],
+    "G":  ["N","S","W","E"],
+    "H":  ["N","W"],
+    "I":  ["N","E"],
+    "J":  ["N","W"],
+    "K":  ["N","W"]
+  },
+  "segments": [
+    ["NW","A", 335,335, 762,335], ["A","B", 762,335, 1340,335], ["B","C", 1340,335, 1573,335],
+    ["NW","D", 335,335, 335,627], ["D","I", 335,627, 335,920], ["D","EF", 335,627, 762,627],
+    ["A","EF", 762,335, 762,627], ["EF","J", 762,683, 762,920], ["EF","G", 762,683, 1340,683],
+    ["G","H", 1340,683, 1573,683], ["B","G", 1340,335, 1340,683], ["C","H", 1573,335, 1573,683],
+    ["G","K", 1340,683, 1340,912], ["I","J", 335,920, 762,920]
+  ],
+  "deadEnds": [
+    {"x":597,  "y":240, "dir":"N", "mouthDirs":["E","W"],     "mouth":{"x":597,  "y":302, "w":66}},
+    {"x":840,  "y":240, "dir":"N", "mouthDirs":["E","W"],     "mouth":{"x":840,  "y":302, "w":70}},
+    {"x":1067, "y":240, "dir":"N", "mouthDirs":["E","W"],     "mouth":{"x":1067, "y":302, "w":66}},
+    {"x":1340, "y":240, "dir":"N", "mouthDirs":["E","W","S"], "mouth":{"x":1340, "y":302, "w":70}},
+    {"x":1573, "y":240, "dir":"N", "mouthDirs":["W","S"],     "mouth":{"x":1573, "y":302, "w":66}},
+    {"x":680,  "y":488, "dir":"W", "mouthDirs":["N","S"],     "mouth":{"x":730,  "y":488, "w":66}},
+    {"x":962,  "y":565, "dir":"N", "mouthDirs":["E","W"],     "mouth":{"x":962,  "y":650, "w":66}},
+    {"x":868,  "y":922, "dir":"E", "mouthDirs":["W","N"]}
+  ],
+  "ramps": [ {"x":1255, "yIn":897, "dirIn":"W", "yOut":937, "node":"K"} ],
+  "notes": "EF = staggered junction (H2 joins from the west at y 627, H3 from the east at y 683, 4.7 m apart) treated as one crossroads (rule 4). Fingers at the top are dead ends."
+}

@@ -1,0 +1,126 @@
+﻿rule,category,name,problem,fix,used_by,element_id
+R1,Annotation (Callout Heads),Callout Head : Metric Callout,No AV_ prefix (family or type),Rename type/family with AV_ prefix,1,326665
+R1,Annotation (Door Tags),Tag_CuaDi : Tag_CuaDi,No AV_ prefix (family or type),Rename type/family with AV_ prefix,7,1018873
+R1,Annotation (Floor Tags),Floor_Tag : Section,No AV_ prefix (family or type),Rename type/family with AV_ prefix,7,328854
+R1,Annotation (Generic Annotations),CatLopCauTao_2d : i-1%,No AV_ prefix (family or type),Rename type/family with AV_ prefix,64,1011138
+R1,Annotation (Generic Annotations),CatLopCauTao_2d_a : i-1%,No AV_ prefix (family or type),Rename type/family with AV_ prefix,29,1011140
+R1,Annotation (Generic Annotations),CatLopCauTao_2d_b : i-1%,No AV_ prefix (family or type),Rename type/family with AV_ prefix,7,1014089
+R1,Annotation (Generic Annotations),KhungVatLieu_2d : KHung Vat Lieu,No AV_ prefix (family or type),Rename type/family with AV_ prefix,28,1011139
+R1,Annotation (Generic Annotations),Mirror Symbol : Mirror,No AV_ prefix (family or type),Rename type/family with AV_ prefix,1,330352
+R1,Annotation (Generic Annotations),MuiTenLatSan_2d : Tam Lat,No AV_ prefix (family or type),Rename type/family with AV_ prefix,1,323684
+R1,Annotation (Generic Annotations),MuiTen_2d : Chi Huong,No AV_ prefix (family or type),Rename type/family with AV_ prefix,1,327228
+R1,Annotation (Generic Annotations),Slope Arow : i-1%,No AV_ prefix (family or type),Rename type/family with AV_ prefix,1,331934
+R1,Annotation (Level Heads),Level : SFL,No AV_ prefix (family or type),Rename type/family with AV_ prefix,0,716915
+R1,Annotation (Level Heads),Level : SFL+FFL,No AV_ prefix (family or type),Rename type/family with AV_ prefix,0,329830
+R1,Annotation (Room Tags),Room_Tag : Room Tag only Name,No AV_ prefix (family or type),Rename type/family with AV_ prefix,2,330894
+R1,Annotation (Section Marks),Section Head : Section Head,No AV_ prefix (family or type),Rename type/family with AV_ prefix,3,331153
+R1,Annotation (View Titles),View Title_Detail : View Title Detail,No AV_ prefix (family or type),Rename type/family with AV_ prefix,1,324822
+R1,Annotation (Window Tags),Tag_CuaSo : Tag_CuaSo,No AV_ prefix (family or type),Rename type/family with AV_ prefix,6,1019160
+R1,Dimension type,Arrow - 2.5mm Arial,No AV_ prefix,Rename with AV_ prefix,0,269
+R1,Dimension type,Diagonal - 2.5mm Arial,No AV_ prefix,Rename with AV_ prefix,0,32425
+R1,Dimension type,Diameter - 2.5mm Arial,No AV_ prefix,Rename with AV_ prefix,0,137225
+R1,Dimension type,Horizontal,No AV_ prefix,Rename with AV_ prefix,0,56768
+R1,Dimension type,Horizontal,No AV_ prefix,Rename with AV_ prefix,0,1000541
+R1,Dimension type,Slope,No AV_ prefix,Rename with AV_ prefix,0,105723
+R1,Material,Analytical Panels,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,1024413
+R1,Material,"Brick, Common",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,414
+R1,Material,Bronze,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,529528
+R1,Material,Cast Iron1,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,565178
+R1,Material,Chrome-Noa-Gala,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,594220
+R1,Material,Concrete Masonry Units,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,415
+R1,Material,"Concrete, Cast In Situ",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,523
+R1,Material,Copper,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,137434
+R1,Material,Door - Frame/Mullion,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,21116
+R1,Material,Door - Handle,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,21208
+R1,Material,Door - Hardware,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,529534
+R1,Material,Door Handle - Aluminium,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,529532
+R1,Material,Earth,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,519
+R1,Material,Electrical Analytical Loads,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,1024511
+R1,Material,Faucet,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,573851
+R1,Material,"Glass, Clear Glazing",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,123311
+R1,Material,Gypsum Wall Board,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,423
+R1,Material,"Iron, Ductile",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,137435
+R1,Material,"Metal - Paint Finish - Ivory,Glossy",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,632647
+R1,Material,Metal - Stainless Steel,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,427748
+R1,Material,Metal Chrome,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,427750
+R1,Material,Metal Stud Layer,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,416
+R1,Material,PDS VINYL SKY MAPLE,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,529526
+R1,Material,Paper,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,624858
+R1,Material,Plastic,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,102856
+R1,Material,Plastic - Black,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,632646
+R1,Material,"Plywood, Sheathing",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,417
+R1,Material,Poche,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,51455
+R1,Material,"Roofing, EPDM Membrane",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,792
+R1,Material,Rubber- Noa- Gala,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,594223
+R1,Material,"Softwood, Lumber",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,123310
+R1,Material,Stainless Steel,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,137436
+R1,Material,"Steel, Carbon",No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,137433
+R1,Material,System-Zones,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,991330
+R1,Material,Vapour Retarder,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,421
+R1,Material,glass material,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,573850
+R1,Material,metal material,No AV_ prefix,Rename with AV_ prefix or replace with an AV_ material,0,568822
+R2,Dimension type,AV_Dim 2.2mm_Cut dim 4mm,Width factor 0.80,Set width factor to 1.00,46,1011181
+R2,Dimension type,Slope,Width factor 0.80,Set width factor to 1.00,0,105723
+R2,Text type,AV_Arial_2 mm_Dot,Width factor 0.80,Set width factor to 1.00,2,361
+R2,Text type,AV_Arial_2 mm_arrow,Width factor 0.80,Set width factor to 1.00,53,317192
+R2,Text type,AV_Text 2.2mm_Arial,Width factor 0.80,Set width factor to 1.00,25,1011132
+R2,Text type,AV_Text 3.5mm_Arial,Width factor 0.80,Set width factor to 1.00,31,6914
+R2,Text type,AV_Text 3.5mm_Arial_Bold,Width factor 0.80,Set width factor to 1.00,1,395043
+R2,Text type,AV_Text 3mm_bold,Width factor 0.80,Set width factor to 1.00,14,1011169
+R2,Text type,AV_Text 5mm_Arial,Width factor 0.80,Set width factor to 1.00,4,317214
+R2,Text type,AV_Text 5mm_Arial-bold,Width factor 0.80,Set width factor to 1.00,9,336311
+R3,Ceiling type,600 x 1200mm Grid,Autodesk default type,Review: replace with a company type,0,19847
+R3,Ceiling type,Generic,Autodesk default type,Review: replace with a company type,0,757
+R3,Ceiling type,Generic - 300mm,Autodesk default type,Review: replace with a company type,0,19878
+R3,Dimension type,Diameter Dimension Style,Autodesk default type,Review: replace with an AV_ type,0,382359
+R3,Dimension type,Linear Dimension Style,Autodesk default type,Review: replace with an AV_ type,405,277
+R3,Dimension type,Linear Dimension Style,Autodesk default type,Review: replace with an AV_ type,0,288
+R3,Dimension type,Linear Dimension Style,Autodesk default type,Review: replace with an AV_ type,0,23763
+R3,Dimension type,Target (Project),Autodesk default type,Review: replace with an AV_ type,0,21437
+R3,Floor type,150mm Foundation Slab,Autodesk default type,Review: replace with a company type,0,86313
+R3,Floor type,Generic 150mm,Autodesk default type,Review: replace with a company type,0,339
+R3,Material,Default,Autodesk / system default material,Review (keep if used by Revit),0,23
+R3,Material,Default Floor,Autodesk / system default material,Review (keep if used by Revit),0,758
+R3,Material,Default Form,Autodesk / system default material,Review (keep if used by Revit),0,111600
+R3,Material,Default Light Source,Autodesk / system default material,Review (keep if used by Revit),0,103647
+R3,Material,Default Mass Floor,Autodesk / system default material,Review (keep if used by Revit),0,52139
+R3,Material,Default Mass Opening,Autodesk / system default material,Review (keep if used by Revit),0,123307
+R3,Material,Default Mass Shade,Autodesk / system default material,Review (keep if used by Revit),0,123301
+R3,Material,Default Wall,Autodesk / system default material,Review (keep if used by Revit),0,24
+R3,Material,Phase - Demo,Autodesk / system default material,Review (keep if used by Revit),0,105006
+R3,Material,Phase - Exist,Autodesk / system default material,Review (keep if used by Revit),0,105007
+R3,Material,Phase - New,Autodesk / system default material,Review (keep if used by Revit),0,8798
+R3,Material,Phase - Temporary,Autodesk / system default material,Review (keep if used by Revit),0,29
+R3,Material,Render Material 0-0-0,Autodesk / system default material,Review (keep if used by Revit),0,1000788
+R3,Material,Render Material 0-0-255,Autodesk / system default material,Review (keep if used by Revit),0,594209
+R3,Material,Render Material 0-255-0,Autodesk / system default material,Review (keep if used by Revit),0,594210
+R3,Material,Render Material 0-255-255,Autodesk / system default material,Review (keep if used by Revit),0,412035
+R3,Material,Render Material 127-0-0,Autodesk / system default material,Review (keep if used by Revit),0,1000793
+R3,Material,Render Material 127-2551,Autodesk / system default material,Review (keep if used by Revit),0,565173
+R3,Material,Render Material 128-128-128,Autodesk / system default material,Review (keep if used by Revit),0,594208
+R3,Material,Render Material 165-0-0,Autodesk / system default material,Review (keep if used by Revit),0,322383
+R3,Material,Render Material 165-82-82,Autodesk / system default material,Review (keep if used by Revit),0,989743
+R3,Material,Render Material 192-192-192,Autodesk / system default material,Review (keep if used by Revit),0,322382
+R3,Material,Render Material 255-0-0,Autodesk / system default material,Review (keep if used by Revit),0,322384
+R3,Material,Render Material 255-0-255,Autodesk / system default material,Review (keep if used by Revit),0,594211
+R3,Material,Render Material 255-127-127,Autodesk / system default material,Review (keep if used by Revit),0,1000787
+R3,Material,Render Material 255-255-255,Autodesk / system default material,Review (keep if used by Revit),0,322368
+R3,Roof type,Generic - 400mm,Autodesk default type,Review: replace with a company type,0,335
+R3,Roof type,Sloped Glazing,Autodesk default type,Review: replace with a company type,0,338
+R3,View template,Architectural Elevation,Autodesk default view template,Review: use a company template,0,9605
+R3,View template,Architectural Plan,Autodesk default view template,Review: use a company template,0,9589
+R3,View template,Architectural Presentation 3D,Autodesk default view template,Review: use a company template,0,56766
+R3,View template,Architectural Presentation Elevation,Autodesk default view template,Review: use a company template,0,56767
+R3,View template,Architectural Reflected Ceiling Plan,Autodesk default view template,Review: use a company template,0,9599
+R3,View template,Architectural Section,Autodesk default view template,Review: use a company template,0,9610
+R3,View template,Export to Civil Engineering,Autodesk default view template,Review: use a company template,0,105778
+R3,View template,Site Plan,Autodesk default view template,Review: use a company template,0,9594
+R3,View template,Site Section,Autodesk default view template,Review: use a company template,0,9615
+R3,View template,Structural Foundation Plan,Autodesk default view template,Review: use a company template,0,46018
+R3,View template,Structural Framing Elevation,Autodesk default view template,Review: use a company template,0,9625
+R3,View template,Structural Framing Plan,Autodesk default view template,Review: use a company template,0,9619
+R3,View template,Structural Plan,Autodesk default view template,Review: use a company template,0,405730
+R3,View template,Structural Section,Autodesk default view template,Review: use a company template,0,9630
+R3,Wall type,Exterior - Block on Mtl. Stud,Autodesk default type,Review: replace with a company type,0,54538
+R3,Wall type,Exterior - Brick Over Block w Metal Stud,Autodesk default type,Review: replace with a company type,0,54537
+R3,Wall type,Exterior - Brick on Mtl. Stud,Autodesk default type,Review: replace with a company type,0,397
