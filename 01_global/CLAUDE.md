@@ -36,6 +36,7 @@ Part A comes first; if a task conflicts, stop and ask. Part B adds workspace set
 **B7. Skill log** (Google Sheet "Claude Skill Log", ID `1V9uy1lv7xaaqyx3kk8TnnG5-RGkxKpi6CF6FUQO6hkU`; scheduled task `daily-skill-log`, 9:00 PM daily, Auto mode).
 - Tabs: **Skills** (Skill | What it does for you | Use it when you… | Size (files) | Last updated) and **Log** (Date | Skill name | Abilities | Changes on the day). Rows are only added when a skill changed that day; never delete or rewrite old rows unless asked.
 - **Write for an architect, not a programmer:** plain words about what changed for the user; no file/script names, code terms or test counts; "•" bullets, max ~5 per skill; unclear reason → `Cần xác nhận lại`.
-- **Each skill keeps a changelog** at `references\01_changelog.md` (date + plain one-line entry per change), so the log has a source. `revit-tools` has none yet: create it the next time that skill is edited.
-- **Each skill has a colour** (conditional format on the skill name, both tabs): architecture-cad blue, column-paint orange, guong-cau-loi-placing green, parking-arrows yellow, revit-tools purple. New skill → add a Skills row and a new colour rule, and tell the user.
+- **Each skill keeps a changelog** at `references\01_changelog.md` (date + plain one-line entry per change), so the log has a source. revit-tools entries name the section folder they touch.
+- **revit-tools sections are tracked separately**: each `NN_` folder is its own row, named `revit-tools › NN Short name` (e.g. `revit-tools › 12 AutoDim`), listed under the `revit-tools` row. A new section → add its row there.
+- **Each skill has a colour** (conditional format on the skill name, both tabs): architecture-cad blue, column-paint orange, guong-cau-loi-placing green, parking-arrows yellow, revit-tools purple (its sections a lighter purple). New skill → add a Skills row and a new colour rule, and tell the user.
 - Changing the task or the sheet layout: ask first.
