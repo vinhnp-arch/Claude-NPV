@@ -1,0 +1,206 @@
+{
+ "text_types": [
+  {
+   "name": "AV_Arial_2 mm_Dot",
+   "font": "Arial",
+   "size": "2.0000 mm",
+   "width_factor": "0.8",
+   "bold": "No",
+   "color": 0,
+   "line_weight": "1",
+   "background": "Transparent"
+  },
+  {
+   "name": "AV_Text 3.5mm_Arial",
+   "font": "Arial",
+   "size": "3.5000 mm",
+   "width_factor": "0.8",
+   "bold": "No",
+   "color": 0,
+   "line_weight": "1",
+   "background": "Transparent"
+  },
+  {
+   "name": "AV_Arial_2 mm_arrow",
+   "font": "Arial",
+   "size": "2.0000 mm",
+   "width_factor": "0.8",
+   "bold": "No",
+   "color": 0,
+   "line_weight": "1",
+   "background": "Transparent"
+  },
+  {
+   "name": "AV_Text 5mm_Arial",
+   "font": "Arial",
+   "size": "5.0000 mm",
+   "width_factor": "0.8",
+   "bold": "No",
+   "color": 0,
+   "line_weight": "1",
+   "background": "Transparent"
+  },
+  {
+   "name": "AV_Text 5mm_Arial-bold",
+   "font": "Arial",
+   "size": "5.0000 mm",
+   "width_factor": "0.8",
+   "bold": "Yes",
+   "color": 0,
+   "line_weight": "1",
+   "background": "Transparent"
+  },
+  {
+   "name": "AV_Text 3.5mm_Arial_Bold",
+   "font": "Arial",
+   "size": "3.5000 mm",
+   "width_factor": "0.8",
+   "bold": "Yes",
+   "color": 0,
+   "line_weight": "1",
+   "background": "Transparent"
+  },
+  {
+   "name": "AV_Text 2.2mm_Arial",
+   "font": "Arial",
+   "size": "2.2000 mm",
+   "width_factor": "0.8",
+   "bold": "No",
+   "color": 0,
+   "line_weight": "1",
+   "background": "Transparent"
+  },
+  {
+   "name": "AV_Text 3mm_bold",
+   "font": "Arial",
+   "size": "3.0000 mm",
+   "width_factor": "0.8",
+   "bold": "Yes",
+   "color": 0,
+   "line_weight": "1",
+   "background": "Transparent"
+  }
+ ],
+ "dimension_types": [
+  {
+   "name": "Arrow - 2.5mm Arial",
+   "style": "Radial",
+   "font": "Arial",
+   "text_size": "2.5000 mm",
+   "width_factor": "1",
+   "tick_mark": "Arrow 10mm fill",
+   "line_weight": "1",
+   "color": 0
+  },
+  {
+   "name": "Linear Dimension Style",
+   "style": "Linear",
+   "font": "Arial",
+   "text_size": "2.3813 mm",
+   "width_factor": "1",
+   "tick_mark": "Arrowhead",
+   "line_weight": "1",
+   "color": 16741179
+  },
+  {
+   "name": "Linear Dimension Style",
+   "style": "Linear",
+   "font": "Arial",
+   "text_size": "2.3813 mm",
+   "width_factor": "1",
+   "tick_mark": "Arrowhead",
+   "line_weight": "1",
+   "color": 16741179
+  },
+  {
+   "name": "Target (Project)",
+   "style": "SpotElevation",
+   "font": "Arial",
+   "text_size": "2.4000 mm",
+   "width_factor": "1",
+   "tick_mark": "Arrow Filled 20 Degree",
+   "line_weight": "1",
+   "color": 0
+  },
+  {
+   "name": "Linear Dimension Style",
+   "style": "Linear",
+   "font": "Arial",
+   "text_size": "6.3500 mm",
+   "width_factor": "1",
+   "tick_mark": "Arrowhead",
+   "line_weight": "1",
+   "color": 16741179
+  },
+  {
+   "name": "Diagonal - 2.5mm Arial",
+   "style": "Angular",
+   "font": "Arial",
+   "text_size": "2.5000 mm",
+   "width_factor": "1",
+   "tick_mark": "Diagonal 0.75mm",
+   "line_weight": "1",
+   "color": 0
+  },
+  {
+   "name": "Horizontal",
+   "style": "SpotCoordinate",
+   "font": "Arial",
+   "text_size": "2.4000 mm",
+   "width_factor": "1",
+   "tick_mark": "Arrow Filled 20 Degree",
+   "line_weight": "1",
+   "color": 0
+  },
+  {
+   "name": "Slope",
+   "style": "SpotSlope",
+   "font": "Arial",
+   "text_size": "2.0000 mm",
+   "width_factor": "0.8",
+   "tick_mark": "Arrow 10mm fill",
+   "line_weight": "1",
+   "color": 0
+  },
+  {
+   "name": "Diameter - 2.5mm Arial",
+   "style": "Diameter",
+   "font": "Arial",
+   "text_size": "2.5000 mm",
+   "width_factor": "1",
+   "tick_mark": "Arrow Filled 15 Degree",
+   "line_weight": "1",
+   "color": 0
+  },
+  {
+   "name": "Diameter Dimension Style",
+   "style": "Diameter",
+   "font": "Arial",
+   "text_size": "2.5000 mm",
+   "width_factor": "1",
+   "tick_mark": "Arrowhead",
+   "line_weight": "1",
+   "color": 16741179
+  },
+  {
+   "name": "Horizontal",
+   "style": "AlignmentStationLabel",
+   "font": "Arial",
+   "text_size": "2.5000 mm",
+   "width_factor": "1",
+   "tick_mark": null,
+   "line_weight": "1",
+   "color": 0
+  },
+  {
+   "name": "AV_Dim 2.2mm_Cut dim 4mm",
+   "style": "Linear",
+   "font": "Arial",
+   "text_size": "2.2000 mm",
+   "width_factor": "0.8",
+   "tick_mark": "Diagonal 1mm",
+   "line_weight": "1",
+   "color": 0
+  }
+ ]
+}

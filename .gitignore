@@ -2,3 +2,5 @@
 _backup/
 **/_backup/
 settings.local.json
+__pycache__/
+*.pyc

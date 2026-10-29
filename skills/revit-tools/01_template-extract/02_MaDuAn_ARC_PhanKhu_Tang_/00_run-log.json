@@ -1,0 +1,21 @@
+{
+ "time": "2026-10-29T09:39:12.046699",
+ "revit": "2027",
+ "counts": {
+  "01_info.json": 9,
+  "02_views.json": 228,
+  "03_sheets.json": 2,
+  "04_browser.json": 4,
+  "05_system-types.json": 4,
+  "06_families.json": 95,
+  "07_object-styles.json": 854,
+  "08_patterns.json": 2,
+  "09_annotation-types.json": 2,
+  "10_filters.json": 24,
+  "11_parameters.json": 24,
+  "12_schedules.json": 6,
+  "13_dwg-export.json": 1,
+  "14_materials.json": 85
+ },
+ "errors": []
+}

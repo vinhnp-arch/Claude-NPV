@@ -1,0 +1,6 @@
+title: Hoàn thiện phòng
+tooltip: "Room finishes on the active plan view. Floor plan: labels each room's finish floor (FA_FF_...) with its keynote, and builds a finish floor (type you pick, offset from the model) for rooms without one. Ceiling plan: the same with ceilings. Rooms already labelled are left alone. Ctrl+Z undoes the whole run.\n\nHoàn thiện phòng trên mặt bằng đang mở. Mặt bằng sàn: ghi chú keynote cho sàn hoàn thiện (FA_FF_...) của từng phòng, và tạo sàn hoàn thiện (chọn kiểu) cho phòng chưa có. Mặt bằng trần: tương tự với trần. Phòng đã có ghi chú được giữ nguyên. Ctrl+Z để hoàn tác. Chọn ngôn ngữ English / Tiếng Việt trong cửa sổ."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

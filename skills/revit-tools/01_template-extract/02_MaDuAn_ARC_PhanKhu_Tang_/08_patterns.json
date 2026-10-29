@@ -1,0 +1,1097 @@
+{
+ "line_patterns": [
+  {
+   "name": "Long Dash",
+   "segments_mm": [
+    [
+     "Dash",
+     9.53
+    ],
+    [
+     "Space",
+     4.76
+    ]
+   ]
+  },
+  {
+   "name": "Dash",
+   "segments_mm": [
+    [
+     "Dash",
+     3.17
+    ],
+    [
+     "Space",
+     3.17
+    ]
+   ]
+  },
+  {
+   "name": "Loose dash",
+   "segments_mm": [
+    [
+     "Dash",
+     3.17
+    ],
+    [
+     "Space",
+     6.35
+    ]
+   ]
+  },
+  {
+   "name": "Centre",
+   "segments_mm": [
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dash",
+     15.87
+    ],
+    [
+     "Space",
+     4.76
+    ]
+   ]
+  },
+  {
+   "name": "Double dash",
+   "segments_mm": [
+    [
+     "Dash",
+     15.87
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     4.76
+    ]
+   ]
+  },
+  {
+   "name": "Triple dash",
+   "segments_mm": [
+    [
+     "Dash",
+     15.87
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     4.76
+    ]
+   ]
+  },
+  {
+   "name": "Dash dot",
+   "segments_mm": [
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     4.76
+    ]
+   ]
+  },
+  {
+   "name": "Dash dot dot",
+   "segments_mm": [
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     4.76
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     4.76
+    ]
+   ]
+  },
+  {
+   "name": "Dot",
+   "segments_mm": [
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     4.76
+    ]
+   ]
+  },
+  {
+   "name": "Overhead",
+   "segments_mm": [
+    [
+     "Dash",
+     2.38
+    ],
+    [
+     "Space",
+     1.59
+    ]
+   ]
+  },
+  {
+   "name": "Hidden",
+   "segments_mm": [
+    [
+     "Dash",
+     4.76
+    ],
+    [
+     "Space",
+     2.38
+    ]
+   ]
+  },
+  {
+   "name": "Demolished",
+   "segments_mm": [
+    [
+     "Dash",
+     3.2
+    ],
+    [
+     "Space",
+     1.6
+    ]
+   ]
+  },
+  {
+   "name": "Grid Line",
+   "segments_mm": [
+    [
+     "Dash",
+     12.7
+    ],
+    [
+     "Space",
+     3.17
+    ],
+    [
+     "Dash",
+     3.17
+    ],
+    [
+     "Space",
+     3.17
+    ]
+   ]
+  },
+  {
+   "name": "Aligning Line",
+   "segments_mm": [
+    [
+     "Dash",
+     3.17
+    ],
+    [
+     "Space",
+     3.17
+    ]
+   ]
+  },
+  {
+   "name": "Center",
+   "segments_mm": [
+    [
+     "Dash",
+     12.0
+    ],
+    [
+     "Space",
+     6.0
+    ],
+    [
+     "Dash",
+     6.0
+    ],
+    [
+     "Space",
+     6.0
+    ]
+   ]
+  },
+  {
+   "name": "Dot 1mm",
+   "segments_mm": [
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "Dot 2mm",
+   "segments_mm": [
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     2.0
+    ]
+   ]
+  },
+  {
+   "name": "Rebar Cover Lines",
+   "segments_mm": [
+    [
+     "Dash",
+     1.6
+    ],
+    [
+     "Space",
+     1.6
+    ]
+   ]
+  },
+  {
+   "name": "A-Dash",
+   "segments_mm": [
+    [
+     "Dash",
+     1.0
+    ],
+    [
+     "Space",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "Hidden 0.75",
+   "segments_mm": [
+    [
+     "Dash",
+     0.75
+    ],
+    [
+     "Space",
+     0.75
+    ]
+   ]
+  },
+  {
+   "name": "IB_Hidden",
+   "segments_mm": [
+    [
+     "Dash",
+     1.0
+    ],
+    [
+     "Space",
+     0.7
+    ]
+   ]
+  },
+  {
+   "name": "LAUD_Hidden-1.5mm",
+   "segments_mm": [
+    [
+     "Dash",
+     1.5
+    ],
+    [
+     "Space",
+     0.7
+    ]
+   ]
+  },
+  {
+   "name": "LAUD_Hidden-1mm",
+   "segments_mm": [
+    [
+     "Dash",
+     1.0
+    ],
+    [
+     "Space",
+     0.53
+    ]
+   ]
+  },
+  {
+   "name": "NET DUT-1.2-0.6",
+   "segments_mm": [
+    [
+     "Dash",
+     1.2
+    ],
+    [
+     "Space",
+     0.6
+    ],
+    [
+     "Dash",
+     1.2
+    ],
+    [
+     "Space",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "Dash - Tight",
+   "segments_mm": [
+    [
+     "Dash",
+     1.2
+    ],
+    [
+     "Space",
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "Dash Raum",
+   "segments_mm": [
+    [
+     "Dash",
+     1.0
+    ],
+    [
+     "Space",
+     1.0
+    ],
+    [
+     "Dash",
+     1.0
+    ],
+    [
+     "Space",
+     1.0
+    ],
+    [
+     "Dash",
+     1.0
+    ],
+    [
+     "Space",
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "AV.Trục Định Vị.W6",
+   "segments_mm": [
+    [
+     "Dash",
+     2.0
+    ],
+    [
+     "Space",
+     1.0
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "Hidden - Small",
+   "segments_mm": [
+    [
+     "Dash",
+     1.59
+    ],
+    [
+     "Space",
+     0.79
+    ]
+   ]
+  },
+  {
+   "name": "AV.Chỉ Giới Đường Đỏ.W6",
+   "segments_mm": [
+    [
+     "Dash",
+     2.5
+    ],
+    [
+     "Space",
+     2.5
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     2.5
+    ]
+   ]
+  },
+  {
+   "name": "AV.Chỉ Giới Xây Dựng Khối Đế.W6",
+   "segments_mm": [
+    [
+     "Dash",
+     2.5
+    ],
+    [
+     "Space",
+     2.5
+    ]
+   ]
+  },
+  {
+   "name": "AV.Chỉ Giới Xây Dựng Khối Tháp.W6",
+   "segments_mm": [
+    [
+     "Dash",
+     2.5
+    ],
+    [
+     "Space",
+     2.5
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     2.5
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     2.5
+    ]
+   ]
+  },
+  {
+   "name": "AV.Nét Khuất.W1",
+   "segments_mm": [
+    [
+     "Dash",
+     1.0
+    ],
+    [
+     "Space",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "AEC_Dash Dot 3mm",
+   "segments_mm": [
+    [
+     "Dash",
+     3.0
+    ],
+    [
+     "Space",
+     2.0
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     2.0
+    ]
+   ]
+  },
+  {
+   "name": "AV-Net Dut Callout",
+   "segments_mm": [
+    [
+     "Dash",
+     1.1
+    ],
+    [
+     "Space",
+     0.8
+    ]
+   ]
+  },
+  {
+   "name": "AV-Net Dut Section",
+   "segments_mm": [
+    [
+     "Dash",
+     1.8
+    ],
+    [
+     "Space",
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "Hidden 1.5",
+   "segments_mm": [
+    [
+     "Dash",
+     1.5
+    ],
+    [
+     "Space",
+     0.7
+    ]
+   ]
+  },
+  {
+   "name": "Long dash",
+   "segments_mm": [
+    [
+     "Dash",
+     18.0
+    ],
+    [
+     "Space",
+     6.0
+    ]
+   ]
+  },
+  {
+   "name": "AV.Trục Định Vị.W1",
+   "segments_mm": [
+    [
+     "Dash",
+     2.0
+    ],
+    [
+     "Space",
+     1.0
+    ],
+    [
+     "Dot",
+     0.0
+    ],
+    [
+     "Space",
+     1.0
+    ]
+   ]
+  },
+  {
+   "name": "0 Dash",
+   "segments_mm": [
+    [
+     "Dash",
+     0.6
+    ],
+    [
+     "Space",
+     0.6
+    ]
+   ]
+  },
+  {
+   "name": "IMPORT-CENTER",
+   "segments_mm": [
+    [
+     "Dash",
+     31.75
+    ],
+    [
+     "Space",
+     6.35
+    ],
+    [
+     "Dash",
+     6.35
+    ],
+    [
+     "Space",
+     6.35
+    ]
+   ]
+  },
+  {
+   "name": "ALP_Hidden",
+   "segments_mm": [
+    [
+     "Dash",
+     3.0
+    ],
+    [
+     "Space",
+     1.5
+    ]
+   ]
+  }
+ ],
+ "fill_patterns": [
+  {
+   "name": "<Solid fill>",
+   "target": "Drafting",
+   "solid": true
+  },
+  {
+   "name": "Diagonal up",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Diagonal down",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Horizontal",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Vertical",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Crosshatch",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Diagonal cross-hatch",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Crosshatch 1.5mm",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Diagonal up 1.5mm",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Block 225x450",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Brick 75x225",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Sand",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Diagonal crosshatch 1.5mm",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Diagonal down 1MM",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Horizontal 1.5mm",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Plastic",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Sand - Dense",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Steel",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Triangles",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Vertical 1.5mm",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "150mm Squares",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Block 225x225",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "100mm Horizontal",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "100mm Squares",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "150mm Horizontal",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "50mm Horizontal",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "50mm Squares",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "200mm Squares",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "250mm Squares",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Parquet 152mm",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Diagonal crosshatch",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "75mm Horizontal",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "75mm vertical",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Brickwork",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Herringbone 100x200",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "AV_600x1200",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "AV_600x600",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Brick Soldier Course",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Aluminum",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Gypsum-Plaster",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Insulation - Rigid",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Masonry - Brick",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Masonry - Concrete  Block",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Wood - Finish",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Plywood",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Wood 1",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Wood 2",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Wood Board",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Wood Board Wide",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "AV_BTCT",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Da Tu Nhien",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "EARTH",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Glass",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Grass",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Chat long",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Earth1",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "GLASS1",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "glass2",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Concrete",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "ANSI36",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Be tong da",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Diagonal crosshatch 0.5mm",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "300x300",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "AV_300x600",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "Wood_1",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "VCT PATTERN",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Be tong da 1/25",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "20 vetical",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "hack tran",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "AV_BT DA",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "CARO 1",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "Sand - Dense2",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "ALP_BeTong to",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "DOTS",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "AV_Cat",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "woodface",
+   "target": "Drafting",
+   "solid": false
+  },
+  {
+   "name": "caro chéo",
+   "target": "Model",
+   "solid": false
+  },
+  {
+   "name": "ACOTEC 5",
+   "target": "Drafting",
+   "solid": false
+  }
+ ]
+}

@@ -313,16 +313,20 @@ def analyse(a):
         # R3b (user's CT5 corrections, 2026-10-20): a column that TOUCHES a wall is not marked at all
         c["touch"] = a.touch_mm > 0 and (any(True for _ in ib.query((b[0] - a.touch_mm, b[1] - a.touch_mm, b[2] + a.touch_mm, b[3] + a.touch_mm)))
                                          or (a.touch_run and bool(runs)))   # variant: a wall (plaster too) runs away from any face
+        # user's per-project list (--force "x,y;..."): columns the user wants marked although a drawing quirk touches them
+        if any(b[0] - 50 <= fx <= b[2] + 50 and b[1] - 50 <= fy <= b[3] + 50 for fx, fy in FORCE):
+            c["inwall"] = False; c["touch"] = 0; c["forced"] = True
         c["faces"] = []
         if c["inwall"] or c["touch"]:
             continue
         for f, (ang, (nx, ny)) in FACES.items():
-            if any(True for _ in ib.query(strip(b, f, 0, BLOCK_MM))):
+            forced = c.get("forced", False)                                # user's -force columns: all 4 faces (user 2026-10-25)
+            if not forced and any(True for _ in ib.query(strip(b, f, 0, BLOCK_MM))):
                 continue                                                   # R2
             (px, py), _ = face_geom(b, f)
             qx, qy = px + nx * PROBE_MM, py + ny * PROBE_MM
             ix, iy = int((qx - area[0]) / CELL), int((qy - area[1]) / CELL)
-            if not (0 <= iy < park.shape[0] and 0 <= ix < park.shape[1] and park[iy, ix]):
+            if not forced and not (0 <= iy < park.shape[0] and 0 <= ix < park.shape[1] and park[iy, ix]):
                 continue                                                   # R4
             tip = (px + nx * TIP_GAP * k, py + ny * TIP_GAP * k)
             tris.append({"col": ci, "face": f, "x": tip[0], "y": tip[1], "ang": ang})
@@ -475,4 +479,7 @@ if __name__ == "__main__":
     ap.add_argument("--touch-run", dest="touch_run", type=int, default=0)
     ap.add_argument("--close-mm", dest="close_mm", type=float, default=CLOSE_MM)
     ap.add_argument("--extra-walls", dest="extra_walls", default="")
-    analyse(ap.parse_args())
+    ap.add_argument("--force", default="")   # "x,y;..." columns to mark despite rules 3/3b (user 2026-10-25, 150TH B2)
+    _a = ap.parse_args()
+    FORCE = [tuple(float(v) for v in p.split(",")) for p in _a.force.split(";") if "," in p]
+    analyse(_a)

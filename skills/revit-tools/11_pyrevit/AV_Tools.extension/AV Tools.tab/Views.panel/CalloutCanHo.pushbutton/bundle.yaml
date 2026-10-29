@@ -1,0 +1,6 @@
+title: Callout căn hộ
+tooltip: "Callout căn hộ. One callout per apartment from a Rentable area plan. The crop is the apartment's rentable boundary simplified to fewer corners (it only grows outward, nothing is cut off), plus an optional 0-200 mm offset. Named like CĂN HỘ P5-04.01 ĐIỂN HÌNH TẦNG 4-18. Ctrl+Z undoes the whole run.\n\nTạo callout cho từng căn hộ từ mặt bằng diện tích (Rentable). Vùng cắt theo đường bao diện tích thuê, đã giảm bớt góc (chỉ nới ra ngoài, không cắt mất căn hộ), có thể offset 0-200 mm. Ctrl+Z để hoàn tác. Chọn ngôn ngữ English / Tiếng Việt trong cửa sổ."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

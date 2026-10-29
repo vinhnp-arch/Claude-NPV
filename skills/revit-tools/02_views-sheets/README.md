@@ -1,5 +1,7 @@
 # 02 — Views, sheets, browser
 
+> **2026-10-29: naming replaced.** The current template is `MaDuAn_ARC_PhanKhu_Tang_.rte`. For view templates, views, sheet names and numbering, follow [`../references/02_naming.md`](../references/02_naming.md) (82 templates `ACD.NN_…` / `AF.NN_…`; sheets `ACD.NN.NN`; sheet browser `KienTruc`). The tables below describe the **old** `TEMP.KIEN TRUC.rte` and are kept for history. Units, levels, phases, title blocks and parameters are unchanged.
+
 Source: `01_template-extract/01_copy/02_views.json`, `03_sheets.json`, `04_browser.json`.
 
 ## Project setup in the template

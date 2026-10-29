@@ -19,12 +19,15 @@ LIB = r"E:\AI\.claude\skills\revit-tools\11_pyrevit\AV_Tools.extension\lib"
 if LIB not in sys.path:
     sys.path.insert(0, LIB)
 
+import av_dan_trang_text
 import av_dan_trang
-try:                                   # always use the latest saved version of the module
+try:                                   # always use the latest saved version of the modules
     import importlib
+    av_dan_trang_text = importlib.reload(av_dan_trang_text)
     av_dan_trang = importlib.reload(av_dan_trang)
 except Exception:
-    av_dan_trang = reload(av_dan_trang)  # noqa: F821  (IronPython 2.7)
+    av_dan_trang_text = reload(av_dan_trang_text)  # noqa: F821  (IronPython 2.7)
+    av_dan_trang = reload(av_dan_trang)            # noqa: F821
 
 try:
     _inputs = inputs                   # injected by the agent run

@@ -67,6 +67,7 @@ Not installed: ODA File Converter (by the user's decision) and shapely. Use the 
 | `05_drawing-titles/` | Bilingual VN/EN titles | none |
 | `06_symbols/` | Symbol blocks | none |
 | `08_cleanup/` | Prepare a user's DWG for Claude (run on a copy) | `cleanup-for-claude.lsp` → `CLEANCAD` (ACA check + Export to AutoCAD, purge, audit, summary), `PLANOUT` (one DWG per plan, same coordinates) |
+| `09_grid-viewport/` | Revit-style grid bubbles (`TRUCDV`) at viewport edges, in paper space, from the grid xref; re-run updates them | `grid-viewport.lsp` → `TDV` (asks for the grid xref name) |
 
 - The setup commands only **add** missing items and **report** differences. They never change or delete existing layers or styles.
 - Sheet names and sheet numbering are **out of scope**.

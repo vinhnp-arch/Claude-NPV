@@ -1,9 +1,10 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Dàn trang hoàn thiện"
-        Width="1170" SizeToContent="Height"
-        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Width="1300" SizeToContent="Height" MinWidth="700" MinHeight="420"
+        ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" FontSize="12">
+    <!-- All visible texts are set from av_dan_trang_text.py (EN / VI) by script.py -->
     <Window.Resources>
         <Style TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center"/>
@@ -28,87 +29,134 @@
         </Style>
     </Window.Resources>
 
-    <StackPanel Margin="14">
+    <!-- v1.9: resizable; the bottom bar (estimate, status, Create / Cancel) is always visible,
+         everything above it scrolls when the window is smaller than its content -->
+    <DockPanel Margin="14">
+    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+        <TextBlock x:Name="lb_info" Foreground="Gray" TextWrapping="Wrap" Margin="2,0,0,4"/>
+        <TextBlock x:Name="lb_status" Foreground="#C62828" TextWrapping="Wrap" Margin="2,0,0,10"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="bt_create" Width="150" IsDefault="True" Click="create_click"/>
+            <Button x:Name="bt_cancel" Width="100" IsCancel="True" Click="cancel_click" Margin="0"/>
+        </StackPanel>
+    </StackPanel>
+    <ScrollViewer x:Name="sv_main" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+    <StackPanel>
+
+        <!-- language switch -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,6">
+            <TextBlock x:Name="lb_lang" Margin="0,0,8,0"/>
+            <RadioButton x:Name="rb_en" Content="English" GroupName="lang" Margin="0,0,12,0"
+                         VerticalAlignment="Center" Checked="lang_changed"/>
+            <RadioButton x:Name="rb_vi" Content="Tiếng Việt" GroupName="lang"
+                         VerticalAlignment="Center" Checked="lang_changed"/>
+        </StackPanel>
 
         <!-- 1. The views every sheet gets -->
-        <GroupBox Header="1. Views on each sheet (same for every sheet)">
-            <StackPanel>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="30"/>
-                        <ColumnDefinition Width="90"/>
-                        <ColumnDefinition Width="220"/>
-                        <ColumnDefinition Width="320"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="#" Foreground="Gray"/>
-                    <TextBlock Grid.Row="0" Grid.Column="1" Text="Type" Foreground="Gray"/>
-                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Name (added after the callout name)" Foreground="Gray"/>
-                    <TextBlock Grid.Row="0" Grid.Column="3" Text="View template (optional)" Foreground="Gray"/>
-
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="1"/>
-                    <TextBlock Grid.Row="1" Grid.Column="1" Text="Floor plan"/>
-                    <TextBox   Grid.Row="1" Grid.Column="2" x:Name="tb_sfx1"/>
-                    <ComboBox  Grid.Row="1" Grid.Column="3" x:Name="cb_tpl1"/>
-
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="2"/>
-                    <TextBlock Grid.Row="2" Grid.Column="1" Text="Floor plan"/>
-                    <TextBox   Grid.Row="2" Grid.Column="2" x:Name="tb_sfx2"/>
-                    <ComboBox  Grid.Row="2" Grid.Column="3" x:Name="cb_tpl2"/>
-
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="3"/>
-                    <TextBlock Grid.Row="3" Grid.Column="1" Text="Ceiling plan"/>
-                    <TextBox   Grid.Row="3" Grid.Column="2" x:Name="tb_sfx3"/>
-                    <ComboBox  Grid.Row="3" Grid.Column="3" x:Name="cb_tpl3"/>
-
-                    <TextBlock Grid.Row="4" Grid.Column="0" Text="4"/>
-                    <TextBlock Grid.Row="4" Grid.Column="1" Text="Floor plan"/>
-                    <TextBox   Grid.Row="4" Grid.Column="2" x:Name="tb_sfx4"/>
-                    <ComboBox  Grid.Row="4" Grid.Column="3" x:Name="cb_tpl4"/>
-
-                    <StackPanel Grid.Row="1" Grid.Column="4" Grid.RowSpan="4" Margin="14,0,0,0">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Scale  1 :" Margin="0,0,6,0"/>
-                            <TextBox x:Name="tb_scale" Width="50" Text="50"/>
-                        </StackPanel>
-                        <TextBlock Text="Views without a template get this scale. A template that sets its own scale overrides it. Sheets with 3 views use rows 1-3."
-                                   Foreground="Gray" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        <GroupBox x:Name="gb_sec1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <!-- view rows (built in script.py): #, plan type, name, template, ✕ -->
+                <StackPanel Grid.Column="0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="#" Foreground="Gray" Width="30"/>
+                        <TextBlock x:Name="lb_c_type" Foreground="Gray" Width="130"/>
+                        <TextBlock x:Name="lb_c_vtype" Foreground="Gray" Width="196"/>
+                        <TextBlock x:Name="lb_c_name" Foreground="Gray" Width="186"/>
+                        <TextBlock x:Name="lb_c_tpl" Foreground="Gray" Width="256"/>
                     </StackPanel>
-                </Grid>
-            </StackPanel>
+                    <StackPanel x:Name="sp_vrows"/>
+                    <StackPanel Orientation="Horizontal" Margin="30,4,0,0">
+                        <Button x:Name="bt_add_view" Click="add_view_click"/>
+                        <TextBlock x:Name="lb_views_hint" Foreground="Gray"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="14,18,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="lb_scale" Margin="0,0,6,0"/>
+                        <TextBox x:Name="tb_scale" Width="50" Text="50"/>
+                    </StackPanel>
+                    <TextBlock x:Name="lb_scale_hint" Foreground="Gray" TextWrapping="Wrap" Margin="0,4,0,6"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="lb_crop" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="cb_crop" Width="250" IsEditable="True" IsTextSearchEnabled="True"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <TextBlock x:Name="lb_vp" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="cb_vp" Width="250"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
         </GroupBox>
 
         <!-- 2. The sheets (table built in script.py) -->
-        <GroupBox Header="2. Sheets: one row = one callout = one new sheet">
+        <GroupBox x:Name="gb_sec2">
             <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <TextBlock x:Name="lb_tb" Margin="0,0,6,0"/>
+                    <ComboBox x:Name="cb_tb" Width="360" SelectionChanged="tb_changed"/>
+                    <TextBlock x:Name="lb_area" Foreground="Gray" Margin="6,0,0,0"/>
+                </StackPanel>
                 <Grid x:Name="gd_head"/>
                 <Grid x:Name="gd_shared" Background="#F3EEFF" Margin="0,2,0,4"/>
                 <ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto">
                     <StackPanel x:Name="sp_rows"/>
                 </ScrollViewer>
                 <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                    <Button Content="+ Add sheet" Click="add_click"/>
-                    <Button Content="+ Add callouts on the active view" Click="add_active_click"/>
-                    <Button Content="Number down from row 1 (sheet number, STT)" Click="number_down_click"/>
+                    <Button x:Name="bt_add" Click="add_click"/>
+                    <Button x:Name="bt_add_active" Click="add_active_click"/>
+                    <Button x:Name="bt_sort" Click="sort_click"/>
+                    <Button x:Name="bt_number" Click="number_down_click"/>
                 </StackPanel>
-                <TextBlock Foreground="Gray" TextWrapping="Wrap" Margin="0,6,0,0"
-                           Text="Tick 'same for all' in the purple row to give every sheet that value (the column locks). Lọc lists offer the values already used in the model; you can also type a new one. ⧉ on a row = same callout on other levels: each level you pick gets a row (⊕) with a new callout on that level's floor plan, its views and its own sheet."/>
+                <TextBlock x:Name="lb_hint2" Foreground="Gray" TextWrapping="Wrap" Margin="0,6,0,0"/>
             </StackPanel>
         </GroupBox>
 
-        <TextBlock x:Name="lb_info" Foreground="Gray" Margin="2,0,0,4"/>
-        <TextBlock x:Name="lb_status" Foreground="#C62828" TextWrapping="Wrap" Margin="2,0,0,10"/>
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="bt_create" Content="Create" Width="150" IsDefault="True" Click="create_click"/>
-            <Button Content="Cancel" Width="100" IsCancel="True" Click="cancel_click" Margin="0"/>
-        </StackPanel>
+        <!-- 3. Side column on every sheet: location plan, legend, schedule (v1.3) -->
+        <GroupBox x:Name="gb_sec3">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <CheckBox x:Name="ck_loc" VerticalAlignment="Center" Width="170" Click="loc_changed"/>
+                    <TextBlock x:Name="lb_loc_vt" Margin="0,0,6,0"/>
+                    <ComboBox x:Name="cb_loc_vt" Width="200"/>
+                    <TextBlock x:Name="lb_loc_tpl" Margin="10,0,6,0"/>
+                    <ComboBox x:Name="cb_loc_tpl" Width="270"/>
+                    <TextBlock x:Name="lb_loc_txt" Margin="10,0,6,0"/>
+                    <ComboBox x:Name="cb_loc_txt" Width="220"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <!-- legends: first one + extra rows (built in script.py) -->
+                    <StackPanel VerticalAlignment="Top">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="lb_legend" Width="170"/>
+                            <ComboBox x:Name="cb_legend" Width="330" IsEditable="True" IsTextSearchEnabled="True"/>
+                            <Button x:Name="bt_add_legend" Content="+" Width="26" Padding="0" Click="add_legend_click"/>
+                        </StackPanel>
+                        <StackPanel x:Name="sp_legends" Margin="170,0,0,0"/>
+                    </StackPanel>
+                    <!-- schedules: first one + extra rows -->
+                    <StackPanel VerticalAlignment="Top" Margin="10,0,0,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="lb_sched" Width="100"/>
+                            <ComboBox x:Name="cb_sched" Width="330" IsEditable="True" IsTextSearchEnabled="True"/>
+                            <Button x:Name="bt_add_sched" Content="+" Width="26" Padding="0" Click="add_sched_click"/>
+                        </StackPanel>
+                        <StackPanel x:Name="sp_scheds" Margin="100,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock x:Name="lb_hint3" Foreground="Gray" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button x:Name="bt_preview" Click="preview_click"/>
+                    <TextBlock x:Name="lb_layout" Foreground="Gray"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
     </StackPanel>
+    </ScrollViewer>
+    </DockPanel>
 </Window>

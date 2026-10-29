@@ -176,6 +176,8 @@ Notes:
 - 153 walls → 872 boxes (+ 84 linked columns, 38 linked wall boxes).
 - Road width: 14 of 20 straight sides at 5300 (was 9); boundary cuts 4× (was 3); boundary length 605.0 m (was 605.2), so no stripe was cut away along a wall.
 - Measured again: **0 wall overlaps**; wall-faced stripes now sit about 50 mm off the wall face. Only the 176 mm² column corner nick is left (inside the 15 mm tolerance).
+- **KEPT** (user OK, approved in Revit): one undo step `AV_SKV Ham 3: replace run 19 by run 20 (son ke vach B3)`. Deleted the run-19 group type (instance + 71 elements + Revit's hidden group-definition copy) and, with the user's OK, a dimension (id 10444638) in `HẦM 3(1)` that measured the run-19 markings. Placed 71 (42 arrows, 12 bumps, 17 floors) as model group **`son ke vach B3`** (id 10455635). Verified: 0 elements of runs 18/19 left, 0 wall overlaps in the model. Model copy not saved.
+- Note: deleting a model group type removes about twice its member count of ids, because Revit keeps a hidden copy of the group definition; check the deleted ids against the run's id range before committing (one-off scratchpad wrapper `21_replace_group.py`).
 
 ## Open items
 - Paint and bump colours: materials use the CAD plot colours (8 = grey, 187/150/2 = ochre, 7 = white; bump yellow/black). `Cần xác nhận lại`.

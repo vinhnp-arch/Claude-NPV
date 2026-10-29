@@ -15,7 +15,8 @@ param([Parameter(Mandatory)][string]$dwg, [Parameter(Mandatory)][int]$level, [Pa
       [string]$columns = '*S-Cot vach',
       [string]$walls = '*$0$A-Wall,*$0$A-Material,*$0$A-line1,*$0$A-line2,*$0$A-Line,*$0$A-WALL HIDDEN,*$0$A-Vua trat',
       [string]$blockers = '', [string]$grid = '', [double]$scale = 200, [string]$layer = 'A-SYMBOL', [string]$outName = '',
-      [string]$reference = '')   # training only: JSON of the user's triangles, prints the agreement
+      [string]$reference = '',
+      [string]$force = '')   # "x,y;..." columns the user wants marked despite a touching line (rules 3/3b)   # training only: JSON of the user's triangles, prints the agreement
 $ErrorActionPreference = 'Stop'
 $T = $PSScriptRoot; $TL = $T.Replace('\', '/')
 $B = (Resolve-Path (Join-Path $T '..\blocks')).Path.Replace('\', '/')
@@ -112,6 +113,7 @@ $args2 = @("$T\analyse.py", '--dxf', $dxf, "--area=$area", '--level', $label, '-
            "--walls=$walls", '--scale', "$scale")
 if ($blockers) { $args2 += @('--blockers', $blockers) }
 if ($grid) { $args2 += @('--grid', $grid) }
+if ($force) { $args2 += @("--force=$force") }
 if ($zones) { $args2 += @('--zones', $zones) }
 if ($reference) { $args2 += @('--reference', $reference) }
 if ($extraWalls) { $args2 += @('--extra-walls', $extraWalls) }

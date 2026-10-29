@@ -1,5 +1,5 @@
 title: Dàn trang hoàn thiện
-tooltip: Dàn trang hoàn thiện. Copies a callout 3 or 4 times (Tường xây, Lát sàn, Trần, Chi tiết) at 1:50 and lays the copies out in a grid on one new sheet. Ctrl+Z undoes it.
+tooltip: Dàn trang hoàn thiện (v1.8). For each callout, makes 1 to 9 copies (floor or ceiling plans of the view type you pick, e.g. Tường xây, Lát sàn, Trần, Chi tiết) and lays them out on a new sheet, with an optional location plan, legends and schedules; many sheets at once; drag-and-drop layout preview; English / Tiếng Việt. Ctrl+Z undoes the whole run.
 author: revit-tools (Claude)
 context: doc-project
 engine:

@@ -1,0 +1,129 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dàn trang hoàn thiện"
+        Width="1170" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI" FontSize="12">
+    <!-- All visible texts are set from av_dan_trang_text.py (EN / VI) by script.py -->
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,2,6,2"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Margin" Value="0,2,6,2"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Padding" Value="8,6,8,6"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="Padding" Value="10,0,10,0"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="14">
+
+        <!-- language switch -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,6">
+            <TextBlock x:Name="lb_lang" Margin="0,0,8,0"/>
+            <RadioButton x:Name="rb_en" Content="English" GroupName="lang" Margin="0,0,12,0"
+                         VerticalAlignment="Center" Checked="lang_changed"/>
+            <RadioButton x:Name="rb_vi" Content="Tiếng Việt" GroupName="lang"
+                         VerticalAlignment="Center" Checked="lang_changed"/>
+        </StackPanel>
+
+        <!-- 1. The views every sheet gets -->
+        <GroupBox x:Name="gb_sec1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="320"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="#" Foreground="Gray"/>
+                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="lb_c_type" Foreground="Gray"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" x:Name="lb_c_name" Foreground="Gray"/>
+                <TextBlock Grid.Row="0" Grid.Column="3" x:Name="lb_c_tpl" Foreground="Gray"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="1"/>
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="lb_t1"/>
+                <TextBox   Grid.Row="1" Grid.Column="2" x:Name="tb_sfx1"/>
+                <ComboBox  Grid.Row="1" Grid.Column="3" x:Name="cb_tpl1"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="2"/>
+                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="lb_t2"/>
+                <TextBox   Grid.Row="2" Grid.Column="2" x:Name="tb_sfx2"/>
+                <ComboBox  Grid.Row="2" Grid.Column="3" x:Name="cb_tpl2"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="3"/>
+                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="lb_t3"/>
+                <TextBox   Grid.Row="3" Grid.Column="2" x:Name="tb_sfx3"/>
+                <ComboBox  Grid.Row="3" Grid.Column="3" x:Name="cb_tpl3"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="4"/>
+                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="lb_t4"/>
+                <TextBox   Grid.Row="4" Grid.Column="2" x:Name="tb_sfx4"/>
+                <ComboBox  Grid.Row="4" Grid.Column="3" x:Name="cb_tpl4"/>
+
+                <StackPanel Grid.Row="1" Grid.Column="4" Grid.RowSpan="4" Margin="14,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="lb_scale" Margin="0,0,6,0"/>
+                        <TextBox x:Name="tb_scale" Width="50" Text="50"/>
+                    </StackPanel>
+                    <TextBlock x:Name="lb_scale_hint" Foreground="Gray" TextWrapping="Wrap" Margin="0,4,0,6"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="lb_crop" Margin="0,0,6,0"/>
+                        <ComboBox x:Name="cb_crop" Width="250" IsEditable="True" IsTextSearchEnabled="True"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- 2. The sheets (table built in script.py) -->
+        <GroupBox x:Name="gb_sec2">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <TextBlock x:Name="lb_tb" Margin="0,0,6,0"/>
+                    <ComboBox x:Name="cb_tb" Width="360" SelectionChanged="tb_changed"/>
+                    <TextBlock x:Name="lb_area" Foreground="Gray" Margin="6,0,0,0"/>
+                </StackPanel>
+                <Grid x:Name="gd_head"/>
+                <Grid x:Name="gd_shared" Background="#F3EEFF" Margin="0,2,0,4"/>
+                <ScrollViewer MaxHeight="330" VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="sp_rows"/>
+                </ScrollViewer>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button x:Name="bt_add" Click="add_click"/>
+                    <Button x:Name="bt_add_active" Click="add_active_click"/>
+                    <Button x:Name="bt_number" Click="number_down_click"/>
+                </StackPanel>
+                <TextBlock x:Name="lb_hint2" Foreground="Gray" TextWrapping="Wrap" Margin="0,6,0,0"/>
+            </StackPanel>
+        </GroupBox>
+
+        <TextBlock x:Name="lb_info" Foreground="Gray" TextWrapping="Wrap" Margin="2,0,0,4"/>
+        <TextBlock x:Name="lb_status" Foreground="#C62828" TextWrapping="Wrap" Margin="2,0,0,10"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="bt_create" Width="150" IsDefault="True" Click="create_click"/>
+            <Button x:Name="bt_cancel" Width="100" IsCancel="True" Click="cancel_click" Margin="0"/>
+        </StackPanel>
+    </StackPanel>
+</Window>

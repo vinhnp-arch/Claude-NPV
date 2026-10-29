@@ -1,0 +1,4382 @@
+[
+ {
+  "name": "Tầng 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 200,
+  "detail_level": "Fine",
+  "view_template": "Floor Plan",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #50",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #75",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 1",
+  "type": "CeilingPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "Ceiling Plan",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 2",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "Floor Plan",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #50",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #75",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 2",
+  "type": "CeilingPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": "Ceiling Plan",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "North",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": "Architectural Elevation",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "East",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": "Architectural Elevation",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "West",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": "Architectural Elevation",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "Site",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "Floor Plan",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #50",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #75",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Architectural Plan",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Site Plan",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Architectural Reflected Ceiling Plan",
+  "type": "CeilingPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Architectural Elevation",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Architectural Section",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Site Section",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Structural Framing Plan",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Structural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Structural Framing Elevation",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Structural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Structural Section",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Medium",
+  "view_template": null,
+  "discipline": "Structural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Structural Foundation Plan",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Structural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Architectural Presentation 3D",
+  "type": "ThreeD",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Medium",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Architectural Presentation Elevation",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Medium",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "South",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": "Architectural Elevation",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "Export to Civil Engineering",
+  "type": "ThreeD",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Interior",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "BẢNG GHI CHÚ VẬT LIỆU, KÝ HIỆU TRONG BẢN VẼ",
+  "type": "Legend",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "GHI CHÚ CHUNG",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT CẮT A-A",
+  "type": "Section",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "AF.03_MatCat",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TẦNG 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG HOÀN THIỆN SÀN",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.09_MatBangHoanThienSan",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Gạch ốp Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường Gạch",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường Gỗ",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐỊNH VỊ CỬA TẦNG 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "AF.07_MatBangDinhViCua",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Gạch ốp Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐỊNH VỊ TƯỜNG XÂY CĂN HỘ CH01",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.2_MatBangMatBangTuongXayCanHo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt cắt Chi Tiết Căn Hộ-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi tiết căn hộ-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TƯỜNG XÂY+ ĐỊNH VỊ THIẾT BỊ WC01",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.6_MatBangMatBangTuongXayWc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TRẦN TẦNG",
+  "type": "CeilingPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.10_MatBangHoanThienTran",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "{3D}",
+  "type": "ThreeD",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "ACD.09_MatBangHoanThienSan",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Gạch ốp Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường Gạch",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường Gỗ",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.1_MatBangChiTietCanHo",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt cắt Chi Tiết Căn Hộ-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi tiết căn hộ-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "DANH MỤC BẢN VẼ",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG TỔNG THỂ+ ĐỊNH VỊ",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "DANH MỤC BẢN VẼ THIẾT KẾ BẢN VẼ THI CÔNG",
+  "type": "Schedule",
+  "is_template": false,
+  "scale": null,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "THỐNG KÊ CỬA ĐI",
+  "type": "Schedule",
+  "is_template": false,
+  "scale": null,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "THỐNG KÊ CỬA SỔ",
+  "type": "Schedule",
+  "is_template": false,
+  "scale": null,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "AF.03_MatCat",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.10_MatBangHoanThienTran",
+  "type": "CeilingPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.11_MatCatChiTietLogiaCanHo",
+  "type": "CeilingPlan",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt cắt Chi Tiết Căn Hộ-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi tiết căn hộ-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.8_MatBangMatBangHoanThienTranWc",
+  "type": "CeilingPlan",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": true
+   }
+  ]
+ },
+ {
+  "name": "AF.05_MatCatChiTietThangBo",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 1",
+  "type": "EngineeringPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "Structural Plan",
+  "discipline": "Coordination",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 2",
+  "type": "EngineeringPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": "Structural Plan",
+  "discipline": "Coordination",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐỊNH VỊ",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 200,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.02_MatBangDinhVi",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 200,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT THANG MÁY",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT THANG BỘ",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "BÌA TỔNG",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "BÌA LÓT",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "BÌA BỘ MÔN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT HOÀN THIỆN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "QUY ĐỊNH CHUNG",
+  "type": "Legend",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "Structural Plan",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Structural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Floor Plan",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #50",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #75",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 3",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": "Floor Plan",
+  "discipline": "Coordination",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #50",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Trát #75",
+    "visible": true
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Ceiling Plan",
+  "type": "CeilingPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 3",
+  "type": "CeilingPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Coarse",
+  "view_template": "Ceiling Plan",
+  "discipline": "Coordination",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 3",
+  "type": "EngineeringPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "Structural Plan",
+  "discipline": "Coordination",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Dầm Cao 450",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT ĐƯỜNG DỐC",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "ACD.11.5_MatCatChiTietCanHo",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT HOÀN THIỆN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "BẢNG CHỈ DẪN VẬT LIỆU HOÀN THIỆN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG CHỐNG THẤM",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.19.1_MatBangChongTham",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.19.1_MatBangChongTham",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.18_MatBangChongChayLan",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT ĐỨNG",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT CẮT",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG TRẦN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG LÁT SÀN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG CHỐNG THẤM",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT ỐP ĐÁ",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "ĐỊNH VỊ CỬA",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT CĂN HỘ",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG CHỐNG MỐI",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "ĐỊNH VỊ LAN CAN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT PHÒNG BÀO VỆ",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT SƠN MÀU",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT CỬA",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT THANG SẮT",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT+ CHỐNG KÊ LAN CAN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT TAM CẤP",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT BẾP",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT PHÒNG GOM RÁC",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT PHÒNG MÁY PHÁT ĐIỆN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT PHÒNG BƠM",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT PHÒNG WC CHUNG",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT BỒN HOA",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT SÂN VƯỜN",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT MÁI SẢNH",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT HOÀN THIỆN 1",
+  "type": "Legend",
+  "is_template": false,
+  "scale": 5,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT HOÀN THIỆN 2",
+  "type": "Legend",
+  "is_template": false,
+  "scale": 5,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "DANH MỤC BẢN VẼ THIẾT KẾ CƠ SỞ",
+  "type": "Schedule",
+  "is_template": false,
+  "scale": null,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "DANH MỤC BẢN VẼ TKCS",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "DANH MỤC TDPCCC",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG TỔNG THỂ",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG ĐỊNH VỊ",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT ĐỨNG",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "MẶT CẮT",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT THANG BO",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT THANG MAY",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT DUONG DOC",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "CHI TIẾT CỬA",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "DANH MỤC BẢN VẼ PCCC",
+  "type": "Schedule",
+  "is_template": false,
+  "scale": null,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "BẢNG CHỈ DẪN VẬT LIỆU HOÀN THIỆN",
+  "type": "Schedule",
+  "is_template": false,
+  "scale": null,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": "New Construction",
+  "filters": []
+ },
+ {
+  "name": "MẶT BẰNG CHỐNG MỐI",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.20_MatBangChongMoi",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.20_MatBangChongMoi",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "SonMauMatDung",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG THANG BỘ ST01 TẦNG 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.05_MatBangChiTietThangBo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐƯỜNG DỐC D1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.06_MatBangChiTietDuongDoc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.06_MatBangChiTietDuongDoc",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐỊNH VỊ LAN CAN TẦNG 2",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.14.1_MatBangDinhViLanCanLouver",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.14.1_MatBangDinhViLanCanLouver",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG CHI TIẾT TAM CẤP TC01",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.15.1_MatBangTamCapDuongDoc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG XÂY BỒN CÂY SV01",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.22.1_MatBangBonCay",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG LÁT SÀN NHÀ BẢO VỆ",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.17.2_MatBangLatSanPhongKyThuat",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.17.2_MatBangLatSanPhongKyThuat",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG MÁI SẢNH",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.16.1 MatBangChiTietMaiSanh",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG LÁT SÀN CĂN HỘ CH01",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.3_MatBangMatBangHoanThienSanCanHo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt cắt Chi Tiết Căn Hộ-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi tiết căn hộ-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TRẦN CĂN HỘ CH01",
+  "type": "CeilingPlan",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.4_MatBangMatBangHoanThienTranCanHo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT D1",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.12_MatCatChiTietLoGia",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.12_MatCatChiTietLoGia",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "WC01- MẶT ĐỨNG DIỆN TƯỜNG A",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.9_MatDungDienTuongWc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.9_MatDungDienTuongWc",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.6_MatBangMatBangTuongXayWc",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG LÁT SÀN+ ĐỊNH VỊ LỖ MỞ WC01",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.7_MatBanBangHoanThienSanWc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG LOGIA",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.10_MatBanBangHoanThienSanLoGia",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.7_MatBanBangHoanThienSanWc",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.10_MatBanBangHoanThienSanLoGia",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.05_MatBangChiTietThangBo",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG THANG MÁY TẦNG 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.04_MatBangChiTietThangMay",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT A-A THANG ST01",
+  "type": "Section",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "AF.05_MatCatChiTietThangBo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.05_ChiTietThangBo",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT A-A THANG MÁY",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.04_MatCatChiTietThangMay",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.04_MatCatChiTietThangMay",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT A-A ĐƯỜNG DỐC D1",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.06_MatCatChiTietDuongDoc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.06_MatCatChiTietDuongDoc",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.06_ChiTietDuongDoc",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.15.1_MatBangTamCapDuongDoc",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT TAM CẤP TC01",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.15.2_MatCatTamCap",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.15.2_MatCatTamCap",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT DD",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.06_ChiTietDuongDoc",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT TB",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.05_ChiTietThangBo",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT TM",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.04_MatBangChiTietThangMay",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT CH",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.0_ChiTietChungCanHo",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.0_ChiTietChungCanHo",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT CỬA",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "AF.07_ChiTietCua",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.07_ChiTietCua",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.07_MatBangDinhViCua",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Gạch ốp Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT ĐỨNG TRỤC 1-10",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "AF.02_MatDung",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.02_MatDung",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.22.1_MatBangBonCay",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TƯỜNG XÂY NHÀ BẢO VỆ",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.17.1_MatBangPhongKyThuat",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.17.1_MatBangPhongKyThuat",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT A-A NHÀ BẢO VỆ",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.17.3_MatCatChiTietPhongKyThuat",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.17.3_MatCatChiTietPhongKyThuat",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.16.1 MatBangChiTietMaiSanh",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT MÁI SẢNH",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.16.2_MatCatMaiSanh",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.16.2_MatCatMaiSanh",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT MS",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.16.0_ChiTietMaiSanh",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.16.0_ChiTietMaiSanh",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.2_MatBangMatBangTuongXayCanHo",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt cắt Chi Tiết Căn Hộ-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi tiết căn hộ-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.3_MatBangMatBangHoanThienSanCanHo",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt cắt Chi Tiết Căn Hộ-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi tiết căn hộ-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.11.4_MatBangMatBangHoanThienTranCanHo",
+  "type": "CeilingPlan",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.04_MatBangChiTietThangMay",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT ĐỨNG TRỤC 1-10 (TKCS)",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.02_MatDung",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT ĐỨNG TRỤC 1-10 (PCCC)",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "AF.02_MatDung",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT CẮT A-A (PCCC)",
+  "type": "Section",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.03_MatCat",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT CẮT A-A (TKCS)",
+  "type": "Section",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.03_MatCat",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐỊNH VỊ Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 200,
+  "detail_level": "Fine",
+  "view_template": "AF.02_MatBangDinhVi",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "PHÒNG KỸ THUẬT",
+  "type": "DrawingSheet",
+  "is_template": false,
+  "scale": 1,
+  "detail_level": "Undefined",
+  "view_template": null,
+  "discipline": null,
+  "phase": null,
+  "filters": []
+ },
+ {
+  "name": "AF.01_MatBangChinh",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.01_MatBangChinh",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TỔNG THỂ Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 200,
+  "detail_level": "Fine",
+  "view_template": "AF.01_MatBangTongThe",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TỔNG THỂ Copy 1 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 200,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "AF.01_MatBangTongThe",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 200,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "Tầng 2 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "AF.01_MatBangChinh",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TẦNG 1 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.02_MatDung",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.03_MatCat",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT TM Copy 1",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.04_MatBangChiTietThangMay",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.04_MatBangChiTietThangMay",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG THANG MÁY TẦNG 1 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.04_MatBangChiTietThangMay",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT A-A THANG MÁY Copy 1",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.04_MatCatChiTietThangMay",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.04_MatCatChiTietThangMay",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT TB Copy 1",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.05_ChiTietThangBo",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.05_ChiTietThangBo",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG THANG BỘ ST01 TẦNG 1 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.05_MatBangChiTietThangBo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.05_MatBangChiTietThangBo",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT A-A THANG ST01 Copy 1",
+  "type": "Section",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "ACD.05_MatCatChiTietThangBo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.05_MatCatChiTietThangBo",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT DD Copy 1",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.06_ChiTietDuongDoc",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.06_ChiTietDuongDoc",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐƯỜNG DỐC D1 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.06_MatBangChiTietDuongDoc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.06_MatBangChiTietDuongDoc",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT A-A ĐƯỜNG DỐC D1 Copy 1",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.06_MatCatChiTietDuongDoc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.06_MatCatChiTietDuongDoc",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐỊNH VỊ CỬA TẦNG 1 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.07_MatBangDinhViCua",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Gạch ốp Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.07_MatBangDinhViCua",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Gạch ốp Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CHI TIẾT CỬA Copy 1",
+  "type": "DraftingView",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.07_ChiTietCua",
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.07_ChiTietCua",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TƯỜNG XÂY",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.08_MatBangTuongXay",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Gạch ốp Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.08_MatBangTuongXay",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Gạch ốp Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG CĂN HỘ",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.1_MatBangChiTietCanHo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt cắt Chi Tiết Căn Hộ-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi tiết căn hộ-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TRẦN TẦNG Copy 1",
+  "type": "CeilingPlan",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.8_MatBangMatBangHoanThienTranWc",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": true
+   }
+  ]
+ },
+ {
+  "name": "CẮT D1 Copy 1 Copy 1",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.5_MatCatChiTietCanHo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TRẦN LOGIA",
+  "type": "CeilingPlan",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "ACD.11.11_MatCatChiTietLogiaCanHo",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt cắt Chi Tiết Căn Hộ-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi tiết căn hộ-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TƯỜNG XÂY+ ĐỊNH VỊ THIẾT BỊ WC01 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.12.1_MatBangMatBangTuongXayWcChung",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.12.1_MatBangMatBangTuongXayWcChung",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG LÁT SÀN+ ĐỊNH VỊ LỖ MỞ WC01 Copy 1",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.12.2_MatBanBangHoanThienSanWcChung",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.12.2_MatBanBangHoanThienSanWcChung",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG TRẦN TẦNG Copy 1 Copy 1",
+  "type": "CeilingPlan",
+  "is_template": false,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": "ACD.12.3_MatBangMatBangHoanThienTranWcChung",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": true
+   }
+  ]
+ },
+ {
+  "name": "ACD.12.3_MatBangMatBangHoanThienTranWcChung",
+  "type": "CeilingPlan",
+  "is_template": true,
+  "scale": 50,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": true
+   }
+  ]
+ },
+ {
+  "name": "WC01- MẶT ĐỨNG DIỆN TƯỜNG A Copy 1",
+  "type": "Elevation",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.12.4_MatDungDienTuongWcChung",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.12.4_MatDungDienTuongWcChung",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG ĐỊNH VỊ THIẾT BỊ BỂ BƠI",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.13.1_MatBangMatBangBeBoi",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG LÁT SÀN BỂ BƠI",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.13.2_MatBanBangHoanThienSanBeBoi",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.13.2_MatBanBangHoanThienSanBeBoi",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.13.1_MatBangMatBangBeBoi",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt đứng chi WC-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "CẮT TAM CẤP TC01 Copy 1",
+  "type": "Section",
+  "is_template": false,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": "ACD.13.3_MatCatChiTietBeBoi",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.13.3_MatCatChiTietBeBoi",
+  "type": "Elevation",
+  "is_template": true,
+  "scale": 25,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG CHONG CHAY LAN",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.18_MatBangChongChayLan",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Chung",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "MẶT BẰNG SƠN KE VACH",
+  "type": "FloorPlan",
+  "is_template": false,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": "ACD.21_MatBangSonKeVach",
+  "discipline": "Architectural",
+  "phase": "New Construction",
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ },
+ {
+  "name": "ACD.21_MatBangSonKeVach",
+  "type": "FloorPlan",
+  "is_template": true,
+  "scale": 100,
+  "detail_level": "Fine",
+  "view_template": null,
+  "discipline": "Architectural",
+  "phase": null,
+  "filters": [
+   {
+    "filter": "SBT-Sàn Kết Cấu",
+    "visible": true
+   },
+   {
+    "filter": "SHT-WC",
+    "visible": true
+   },
+   {
+    "filter": "SHT-Logia",
+    "visible": true
+   },
+   {
+    "filter": "Vách Bê tông",
+    "visible": true
+   },
+   {
+    "filter": "Len Chân Tường chung",
+    "visible": false
+   },
+   {
+    "filter": "Vữa Lót Rãnh thu nước",
+    "visible": true
+   },
+   {
+    "filter": "Trục + Level- Kiến Trúc-Not",
+    "visible": false
+   },
+   {
+    "filter": "Mặt Cắt Chính-Not",
+    "visible": false
+   }
+  ]
+ }
+]

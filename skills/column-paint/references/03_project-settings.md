@@ -22,6 +22,8 @@
   - **B3** adds `Xref-Mat bang ham B3$0$S-Cot vach,Xref-Mat bang ham B3$0$A-Column`, where the wastewater-tank (Bể XLNT) walls are drawn. Adding them removes only the 4 tank columns.
 - B3 file: `Mat bang ham B3 new.dwg` (purged by the user). Its 469 nested ACA walls don't convert, so step 1b (below) runs.
 - Results: B1 79 columns / 315 triangles · B2 76 / 304 · B3 79 / 316. No CHECK notes.
+- **B2 v2 (2026-10-25, user):** the X4 and X6 columns on axis Y16 must be marked. A stray line on `Loi thang B2$0$A-Wall` and the motorbike-strip outline on `Xref-Mat bang ham B2$0$A-Material` touched them. Use `-force "600,-900;9775,-900"` → 78 columns / 310 triangles, saved as `01_son cot\07_…B2 - son cot v2.dwg`. Run on the 2026-10-20 source copy, because the B2 file has been restructured since.
+- **v2 folder `04_son cot v2\` (2026-10-25):** the X8/Y11 column must count too (B1 and B2): add `25205,-20400` to `-force`. B1 80 columns / 317 triangles · B2 79 / 313.
 
 ## ACA walls that won't convert (step 1b of `run-column-paint.ps1`, automatic)
 When `-EXPORTTOAUTOCAD` writes no file, the script:

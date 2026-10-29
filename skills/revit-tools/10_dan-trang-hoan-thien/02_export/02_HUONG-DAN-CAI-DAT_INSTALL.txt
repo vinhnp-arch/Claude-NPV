@@ -1,0 +1,71 @@
+DÀN TRANG HOÀN THIỆN - pyRevit tool, version 1.1 (2026-10-24)
+=============================================================
+
+TIẾNG VIỆT
+----------
+Cần có
+  - Revit 2024 trở lên (đã thử trên Revit 2027).
+  - pyRevit đã cài (đã thử với pyRevit 7.0).
+
+Cài đặt
+  1. Giải nén file zip.
+  2. Mở File Explorer, dán đường dẫn sau vào thanh địa chỉ rồi Enter:
+        %APPDATA%\pyRevit\Extensions
+     (nếu chưa có thư mục Extensions thì tạo mới).
+  3. Chép cả thư mục "AV_Tools.extension" vào đó.
+  4. Trong Revit: tab pyRevit > Reload. Tab "AV Tools" xuất hiện,
+     nút ở mục Sheets > "Dàn trang hoàn thiện".
+
+Dùng
+  - Một cửa sổ: chọn callout, 3 hoặc 4 view, khung tên, kiểu nét viền crop,
+    số hiệu / tên sheet, Lọc Giai Đoạn Hồ Sơ, Lọc Thư Mục Sheet, STT.
+    Nút ⧉ trên một dòng = cùng callout ở tầng khác.
+  - Đổi ngôn ngữ English / Tiếng Việt ở góc trên cửa sổ.
+  - Tool chỉ TẠO view và sheet mới, không xóa hay sửa gì có sẵn.
+    Ctrl+Z một lần là hoàn tác toàn bộ lần chạy.
+  - Nên lưu mô hình trước khi chạy lô lớn (cửa sổ sẽ cảnh báo khi lô lớn
+    hoặc máy thiếu bộ nhớ).
+
+Lưu ý với dự án khác
+  - Khung tên: chọn trong cửa sổ, vùng vẽ được đọc tự động từ khung tên.
+  - Nếu dự án không có tham số sheet "Lọc Giai Đoạn Hồ Sơ", "Lọc Thư Mục Sheet"
+    hoặc "STT", các ô đó được bỏ qua (có ghi chú).
+  - Nếu không có kiểu viewport "AV-Title No Line", dùng kiểu mặc định của Revit.
+
+Gỡ bỏ
+  Xóa thư mục %APPDATA%\pyRevit\Extensions\AV_Tools.extension rồi pyRevit > Reload.
+
+
+ENGLISH
+-------
+Needs
+  - Revit 2024 or newer (tested on Revit 2027).
+  - pyRevit installed (tested with pyRevit 7.0).
+
+Install
+  1. Unzip the file.
+  2. In File Explorer, paste this in the address bar and press Enter:
+        %APPDATA%\pyRevit\Extensions
+     (create the Extensions folder if it isn't there).
+  3. Copy the whole "AV_Tools.extension" folder into it.
+  4. In Revit: pyRevit tab > Reload. The "AV Tools" tab appears;
+     the button is Sheets > "Dàn trang hoàn thiện".
+
+Use
+  - One window: callout, 3 or 4 views, title block, crop border line pattern,
+    sheet number / name, Lọc Giai Đoạn Hồ Sơ, Lọc Thư Mục Sheet, STT.
+    ⧉ on a row = the same callout on other levels.
+  - English / Tiếng Việt switch at the top of the window.
+  - The tool only CREATES new views and sheets; it never deletes or edits
+    existing ones. One Ctrl+Z undoes the whole run.
+  - Save your model before a big batch (the window warns about big batches
+    and low memory).
+
+On other projects
+  - Title block: pick it in the window; its drawing area is read automatically.
+  - If the project has no "Lọc Giai Đoạn Hồ Sơ", "Lọc Thư Mục Sheet" or "STT"
+    sheet parameter, those fields are skipped (with a note).
+  - Without the "AV-Title No Line" viewport type, Revit's default type is used.
+
+Remove
+  Delete %APPDATA%\pyRevit\Extensions\AV_Tools.extension, then pyRevit > Reload.

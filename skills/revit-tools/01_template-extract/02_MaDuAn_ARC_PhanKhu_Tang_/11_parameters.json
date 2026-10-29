@@ -1,0 +1,242 @@
+[
+ {
+  "name": "Occupant",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:identityData-1.0.0",
+  "shared": false,
+  "categories": [
+   "Rooms"
+  ]
+ },
+ {
+  "name": "Lọc View",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Views"
+  ]
+ },
+ {
+  "name": "Giai đoạn",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:phasing-1.0.0",
+  "shared": true,
+  "categories": [
+   "Project Information"
+  ]
+ },
+ {
+  "name": "Tên Hồ Sơ",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Project Information"
+  ]
+ },
+ {
+  "name": "Hạng Mục",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "",
+  "shared": true,
+  "categories": [
+   "Project Information"
+  ]
+ },
+ {
+  "name": "TempLPar_ARUtils",
+  "binding": "instance",
+  "data_type": "autodesk.spec.aec:length-2.0.0",
+  "group": "",
+  "shared": true,
+  "categories": [
+   "Project Information"
+  ]
+ },
+ {
+  "name": "tmpARUtils-Length",
+  "binding": "instance",
+  "data_type": "autodesk.spec.aec:length-2.0.0",
+  "group": "",
+  "shared": true,
+  "categories": [
+   "Project Information"
+  ]
+ },
+ {
+  "name": "STT Bản Vẽ",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.int64-2.0.0",
+  "group": "",
+  "shared": false,
+  "categories": [
+   "Sheets"
+  ]
+ },
+ {
+  "name": "Sheet Perfix",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Project Information"
+  ]
+ },
+ {
+  "name": "Lọc Giai Đoạn Hồ Sơ",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Sheets"
+  ]
+ },
+ {
+  "name": "Lọc Thư Mục Sheet",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Sheets"
+  ]
+ },
+ {
+  "name": "Lọc View 1",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Views"
+  ]
+ },
+ {
+  "name": "Số lượng",
+  "binding": "type",
+  "data_type": "autodesk.spec:spec.int64-2.0.0",
+  "group": "",
+  "shared": false,
+  "categories": [
+   "Parking"
+  ]
+ },
+ {
+  "name": "Client Address",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "",
+  "shared": true,
+  "categories": [
+   "Project Information"
+  ]
+ },
+ {
+  "name": "Location",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:identityData-1.0.0",
+  "shared": true,
+  "categories": [
+   "Rooms"
+  ]
+ },
+ {
+  "name": "Celling comment",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Rooms"
+  ]
+ },
+ {
+  "name": "Floor comment",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Rooms"
+  ]
+ },
+ {
+  "name": "Wall comment",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Rooms"
+  ]
+ },
+ {
+  "name": "Hạng Mục",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Sheets"
+  ]
+ },
+ {
+  "name": "Phần 1",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Sheets"
+  ]
+ },
+ {
+  "name": "Phần 2",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Sheets"
+  ]
+ },
+ {
+  "name": "Phần 3",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Sheets"
+  ]
+ },
+ {
+  "name": "Phần 4",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Sheets"
+  ]
+ },
+ {
+  "name": "Tên Bộ Môn",
+  "binding": "instance",
+  "data_type": "autodesk.spec:spec.string-2.0.0",
+  "group": "autodesk.parameter.group:text-1.0.0",
+  "shared": true,
+  "categories": [
+   "Sheets"
+  ]
+ }
+]

@@ -1,0 +1,6 @@
+title: AutoDim
+tooltip: "AutoDim. Adds dimension strings to the active plan view (grids, outer walls with door/window openings, interior walls along a picked line, room width/depth, or selected elements). Works with linked models. Ctrl+Z undoes the whole run.\n\nTự động ghi kích thước cho mặt bằng đang mở (trục, tường ngoài và lỗ cửa, tường trong theo đường chọn, kích thước phòng, hoặc đối tượng đang chọn). Gồm cả file liên kết. Ctrl+Z để hoàn tác. Chọn ngôn ngữ English / Tiếng Việt trong cửa sổ."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

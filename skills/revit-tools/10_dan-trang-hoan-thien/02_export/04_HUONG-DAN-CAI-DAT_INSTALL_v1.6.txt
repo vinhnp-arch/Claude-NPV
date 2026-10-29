@@ -1,0 +1,103 @@
+DÀN TRANG HOÀN THIỆN - pyRevit tool, version 1.6 (2026-10-26)
+=============================================================
+
+TIẾNG VIỆT
+----------
+Cần có
+  - Revit 2024 trở lên (đã thử trên Revit 2027).
+  - pyRevit đã cài (đã thử với pyRevit 7.0).
+
+Cài đặt
+  1. Giải nén file zip.
+  2. Mở File Explorer, dán đường dẫn sau vào thanh địa chỉ rồi Enter:
+        %APPDATA%\pyRevit\Extensions
+     (nếu chưa có thư mục Extensions thì tạo mới).
+  3. Chép cả thư mục "AV_Tools.extension" vào đó.
+     Nếu đã cài bản cũ (1.1): chép đè lên, chọn "Replace" cho các file trùng tên.
+  4. Trong Revit: tab pyRevit > Reload. Tab "AV Tools" xuất hiện,
+     nút ở mục Sheets > "Dàn trang hoàn thiện".
+
+Dùng
+  1. Các view trên mỗi sheet: tên, view template, tỉ lệ, kiểu nét viền crop,
+     kiểu viewport.
+  2. Sheet: mỗi dòng = một callout = một sheet mới (số hiệu, tên, Lọc Giai Đoạn
+     Hồ Sơ, Lọc Thư Mục Sheet, STT). Nút ⧉ = cùng callout ở tầng khác.
+     ▲ ▼ đổi thứ tự dòng; "Sắp xếp theo callout" xếp 1, 2 … 10;
+     "Đánh số tiếp" đánh lại số hiệu sheet.
+  3. Cột bên phải trên mọi sheet: mặt bằng vị trí (khung đỏ nét đứt + tên căn hộ),
+     legend, bảng thống kê (nút + để thêm nhiều cái).
+     "Xem trước / sắp xếp bố cục…": kéo các khung đến vị trí mong muốn rồi
+     "Lưu bố cục" (dùng cho mọi sheet), hoặc "Bố cục tự động".
+  - Đổi ngôn ngữ English / Tiếng Việt ở góc trên cửa sổ.
+  - Tool chỉ TẠO view và sheet mới, không xóa hay sửa gì có sẵn.
+    Ctrl+Z một lần là hoàn tác toàn bộ lần chạy.
+  - Nên lưu mô hình trước khi chạy lô lớn (cửa sổ báo thời gian dự kiến và
+    cảnh báo khi lô lớn hoặc máy thiếu bộ nhớ).
+
+Mẹo cho nhanh
+  - Mặt bằng vị trí làm mỗi sheet chậm hơn vì Revit vẽ cả mặt bằng tầng.
+    Dùng một view template nhẹ cho nó: sao chép template mặt bằng, ẩn
+    "Revit Links" trong Visibility/Graphics, Detail Level = Coarse
+    (đã đo: nhanh gấp khoảng 2 lần). Ở dự án FPT P5 là "AV_MatBangViTri".
+
+Lưu ý với dự án khác
+  - Khung tên: chọn trong cửa sổ, vùng vẽ được đọc tự động từ khung tên.
+  - Nếu dự án không có tham số sheet "Lọc Giai Đoạn Hồ Sơ", "Lọc Thư Mục Sheet"
+    hoặc "STT", các ô đó được bỏ qua (có ghi chú).
+  - Kiểu viewport, view template, legend, bảng thống kê: chọn từ những gì
+    có trong dự án.
+  - Bố cục đã lưu và các lựa chọn được nhớ riêng trên máy của mỗi người.
+
+Gỡ bỏ
+  Xóa thư mục %APPDATA%\pyRevit\Extensions\AV_Tools.extension rồi pyRevit > Reload.
+
+
+ENGLISH
+-------
+Needs
+  - Revit 2024 or newer (tested on Revit 2027).
+  - pyRevit installed (tested with pyRevit 7.0).
+
+Install
+  1. Unzip the file.
+  2. In File Explorer, paste this in the address bar and press Enter:
+        %APPDATA%\pyRevit\Extensions
+     (create the Extensions folder if it isn't there).
+  3. Copy the whole "AV_Tools.extension" folder into it.
+     If an older version (1.1) is installed: copy over it and choose "Replace".
+  4. In Revit: pyRevit tab > Reload. The "AV Tools" tab appears;
+     the button is Sheets > "Dàn trang hoàn thiện".
+
+Use
+  1. Views on each sheet: names, view templates, scale, crop border pattern,
+     viewport type.
+  2. Sheets: one row = one callout = one new sheet (number, name, Lọc Giai Đoạn
+     Hồ Sơ, Lọc Thư Mục Sheet, STT). ⧉ = the same callout on other levels.
+     ▲ ▼ move a row; "Sort by callout" sorts 1, 2 … 10;
+     "Number down" renumbers the sheets.
+  3. Side column on every sheet: location plan (red dashed box + apartment name),
+     legends, schedules (+ adds more).
+     "Preview / arrange layout…": drag the boxes where you want them, then
+     "Save layout" (used for every sheet), or "Automatic layout".
+  - English / Tiếng Việt switch at the top of the window.
+  - The tool only CREATES new views and sheets; it never deletes or edits
+    existing ones. One Ctrl+Z undoes the whole run.
+  - Save your model before a big batch (the window shows the expected time
+    and warns about big batches and low memory).
+
+Speed tip
+  - A location plan makes each sheet slower because Revit draws the whole floor.
+    Give it a light view template: copy a floor plan template, hide
+    "Revit Links" in Visibility/Graphics, Detail Level = Coarse
+    (measured: about 2 x faster). In the FPT P5 project it is "AV_MatBangViTri".
+
+On other projects
+  - Title block: pick it in the window; its drawing area is read automatically.
+  - If the project has no "Lọc Giai Đoạn Hồ Sơ", "Lọc Thư Mục Sheet" or "STT"
+    sheet parameter, those fields are skipped (with a note).
+  - Viewport types, view templates, legends and schedules: pick from what the
+    project has.
+  - Saved layouts and choices are remembered on each person's own PC.
+
+Remove
+  Delete %APPDATA%\pyRevit\Extensions\AV_Tools.extension, then pyRevit > Reload.
