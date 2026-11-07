@@ -3,6 +3,11 @@
 Button **NPV_Tool → Annotate → AutoDim** (Revit 2027, pyRevit IronPython).
 **Modifies the model:** adds linear dimensions to the **chosen plan views** (the open plan, or several views, see below). The whole run is one undo step (Ctrl+Z). It never edits or deletes existing elements.
 
+## Linked models: room mode (2026-10-31)
+- Room mode without selected rooms now also takes the **rooms of the visible linked models** on the view's level (`_linked_rooms`); a linked room whose point lies inside a room of the open model is left out (no double strings). Grids, walls, columns and openings already came from links.
+- P4: the open model has 52 rooms of its own, none in the lift callout `TM2_ … TẦNG 3-20`; the L3 link has 6 there. Dry run: 3 room widths made, the others "already dimensioned" or "no bounding wall on one side" (lift shafts).
+- Tested 2026-10-31 on FPT P4_A_Site_detached (the open model is only the site; every floor, apartment and structure model is a link, 26 link instances), TẦNG 3, dry runs / previews only, IronPython (button engine). A linked level counts as the open model's level when within **300 mm** in height (`LINK_LEVEL_TOL_MM`, `Cần xác nhận lại`).
+
 ## Which views (section 1 of the window, added 2026-10-24)
 | Choice | Views dimensioned | When it's available |
 |---|---|---|

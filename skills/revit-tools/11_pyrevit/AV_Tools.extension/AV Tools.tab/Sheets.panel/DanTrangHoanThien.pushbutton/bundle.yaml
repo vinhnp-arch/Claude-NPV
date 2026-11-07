@@ -1,5 +1,5 @@
 title: Dàn trang hoàn thiện
-tooltip: Dàn trang hoàn thiện (v1.8). For each callout, makes 1 to 9 copies (floor or ceiling plans of the view type you pick, e.g. Tường xây, Lát sàn, Trần, Chi tiết) and lays them out on a new sheet, with an optional location plan, legends and schedules; many sheets at once; drag-and-drop layout preview; English / Tiếng Việt. Ctrl+Z undoes the whole run.
+tooltip: Dàn trang hoàn thiện (v2.3). Step by step (one sheet, one or several levels) or Multi sheet (a table, many sheets at once). For each callout it makes the finishing views (floor / ceiling plans of the view type you pick, sections and elevations if wanted) and lays them out on a new or existing sheet, with an optional location plan or keyplan, legends and schedules. Presets, company ISO naming, warning for callouts already done. English / Tiếng Việt. Ctrl+Z undoes the whole run.
 author: revit-tools (Claude)
 context: doc-project
 engine:

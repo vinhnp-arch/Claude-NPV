@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """Dàn trang hoàn thiện: for one or many callouts, copies each callout 3 or 4 times (Tường xây, Lát sàn, Trần, Chi tiết) and lays the copies out on a new sheet per callout (chosen title block, optional crop border line pattern), with the sheet's Lọc Giai Đoạn Hồ Sơ, Lọc Thư Mục Sheet and STT. English / Tiếng Việt. Ctrl+Z undoes everything."""
 import re
+import time
 
 from pyrevit import revit, DB, forms, script
 from System import Int64
-from System.Windows import GridLength, Thickness, FontWeights, VerticalAlignment, SystemParameters
+from System.Windows import GridLength, Thickness, FontWeights, VerticalAlignment, SystemParameters, Visibility
 from System.Windows.Media import Brushes
 from System.Windows.Controls import (Grid, ColumnDefinition, ComboBox, TextBox, TextBlock,
                                      Button, CheckBox, DockPanel, Dock, StackPanel, Orientation)
@@ -13,6 +14,7 @@ from av_dan_trang_preview import PreviewWindow
 from av_dan_trang_draw import DrawWindow, read_plan
 
 import av_dan_trang as core
+import av_naming as nm
 from av_dan_trang_text import T, plural
 
 TITLE = u"Dàn trang hoàn thiện"
@@ -20,8 +22,8 @@ P_GD, P_TM, P_STT = core.SHEET_PARAMS
 
 # sheet table columns (px): callout, views, number, name, Lọc GĐ, Lọc TM, STT, sections / elevations,
 # other levels, remove, up, down
-COLS = [250, 70, 115, 185, 160, 165, 70, 76, 30, 30, 26, 26]
-HEAD_KEYS = ["h_callout", "h_views", "h_number", "h_name", None, None, None, "h_extra", None, None, None, None]
+COLS = [250, 70, 115, 240, 160, 165, 70, 76, 30, 30, 26, 26]      # v2.9: code + name in column 3
+HEAD_KEYS = ["h_callout", "h_views", "h_number", "h_code_name", None, None, None, "h_extra", None, None, None, None]
 MAX_VIEWS = 9           # view rows in section 1 (more rarely fits a sheet)
 
 
@@ -215,18 +217,31 @@ class SheetRow(object):
     def __init__(self, win, callout=None, copy_from=None, level=None, plans=None, host=None):
         self.win = win
         self.auto_name = True           # sheet name follows the callout until the user types one
+        self.code_auto = True           # v2.9: code follows the callout name until the user types one
         self._setting = False
         self.copy_from = copy_from
         self.level = level
         self.plans = plans or []
+        self.group = None           # v2.10 "together": [(level, plans, host)] copied onto this sheet
+        self.group_own = True       # … and the callout's own views are on it too
         self.lab_level = None
         g = make_grid()
         g.Margin = Thickness(0, 1, 0, 1)
         self.grid = g
 
         if copy_from is None:
-            self.cb_callout = put(g, ComboBox(), 0)
+            dp0 = DockPanel()                   # v2.10: "+ N levels" mark for a sheet with several levels
+            self.lab_group = TextBlock()
+            self.lab_group.Foreground = Brushes.DarkMagenta
+            self.lab_group.Margin = Thickness(4, 0, 2, 0)
+            self.lab_group.VerticalAlignment = VerticalAlignment.Center
+            self.lab_group.Visibility = Visibility.Collapsed
+            DockPanel.SetDock(self.lab_group, Dock.Right)
+            dp0.Children.Add(self.lab_group)
+            self.cb_callout = ComboBox()
             self.cb_callout.ItemsSource = win.callout_labels()
+            dp0.Children.Add(self.cb_callout)
+            put(g, dp0, 0)
             self.cb_host = None
         else:
             dp = DockPanel()
@@ -236,9 +251,13 @@ class SheetRow(object):
             DockPanel.SetDock(self.lab_level, Dock.Left)
             dp.Children.Add(self.lab_level)
             self.cb_host = ComboBox()
-            self.cb_host.ItemsSource = [p.Name for p in self.plans]
+            # v2.7: the level's plans + "(new plan)" (made by the tool; see "Plan for callouts")
+            self.cb_host.ItemsSource = [p.Name for p in self.plans] + [T(win.lang, "new_plan_item")]
             ids = [p.Id for p in self.plans]
-            self.cb_host.SelectedIndex = ids.index(host.Id) if host is not None and host.Id in ids else 0
+            if host is not None and host.Id in ids:
+                self.cb_host.SelectedIndex = ids.index(host.Id)
+            else:
+                self.cb_host.SelectedIndex = len(self.plans)       # (new plan)
             dp.Children.Add(self.cb_host)
             put(g, dp, 0)
             self.cb_callout = None
@@ -246,7 +265,15 @@ class SheetRow(object):
         self.cb_views.ItemsSource = win.count_items()
         self.cb_views.SelectedIndex = len(win.vrows) - 1          # all views by default
         self.tb_number = put(g, TextBox(), 2)
-        self.tb_name = put(g, TextBox(), 3)
+        dp_nm = DockPanel()                         # v2.9: code (for the name pattern) + sheet name
+        self.tb_code = TextBox()
+        self.tb_code.Width = 52
+        self.tb_code.Margin = Thickness(0, 0, 3, 0)
+        DockPanel.SetDock(self.tb_code, Dock.Left)
+        dp_nm.Children.Add(self.tb_code)
+        self.tb_name = TextBox()
+        dp_nm.Children.Add(self.tb_name)
+        put(g, dp_nm, 3)
         self.cb_gd = put(g, editable_combo(win.gd_values), 4)
         self.cb_tm = put(g, editable_combo(win.tm_values), 5)
         self.tb_stt = put(g, TextBox(), 6)
@@ -281,6 +308,7 @@ class SheetRow(object):
         self.bt_dn.Click += self.move_down
         self.cb_views.SelectionChanged += win.refresh_status
         self.tb_name.TextChanged += self.name_typed
+        self.tb_code.TextChanged += self.code_typed
         self.tb_number.TextChanged += win.refresh_status
         self.apply_language()
 
@@ -291,7 +319,7 @@ class SheetRow(object):
                 if callout.Id in ids:
                     self.cb_callout.SelectedIndex = ids.index(callout.Id)
         else:
-            self.set_auto_name(level.Name)
+            self.refresh_name()
 
     def extra_ticked(self, sender, args):
         try:
@@ -321,6 +349,7 @@ class SheetRow(object):
         self.bt_rm.ToolTip = T(lang, "tip_remove")
         self.bt_up.ToolTip = T(lang, "tip_up")
         self.bt_dn.ToolTip = T(lang, "tip_down")
+        self.tb_code.ToolTip = T(lang, "nm_code_h")
         if self.cb_callout is not None:
             set_items_keep_index(self.cb_callout, self.win.callout_labels())
         if self.lab_level is not None:
@@ -330,6 +359,63 @@ class SheetRow(object):
     def is_level_row(self):
         return self.copy_from is not None
 
+    def set_group(self, entries, own=True):
+        """v2.10: this sheet also gets these levels [(level, plans, host)] ([] / None = one level again)."""
+        self.group = list(entries) if entries else None
+        self.group_own = own
+        if self.group or not own:
+            names = self.level_names()
+            self.lab_group.Text = u"[%s]" % core.level_span_text(names)     # the levels on this sheet
+            self.lab_group.ToolTip = T(self.win.lang, "grp_tip", u", ".join(names))
+            self.lab_group.Visibility = Visibility.Visible
+        else:
+            self.lab_group.Visibility = Visibility.Collapsed
+        self.bt_lv.IsEnabled = not self.group and own
+
+    def level_names(self):
+        """Levels on this sheet, low to high (v2.10: several for a "together" sheet; v2.12: a typical
+        run of the height rule counts with its first and last level)."""
+        src = self.callout()
+        if self.level is not None:
+            lv = [self.level]
+        elif not self.group and self.group_own:
+            lv = [src.GenLevel] if (src is not None and src.GenLevel is not None) else []
+        else:
+            lv = [e[0] for e in (self.group or [])]
+            if self.group_own and src is not None and src.GenLevel is not None:
+                lv.append(src.GenLevel)
+        for l in list(lv):
+            lv += list(self.win.h_span.get(l.Id.Value) or [])
+        seen, out = set(), []
+        for l in sorted(lv, key=lambda x: x.Elevation):
+            if l.Name not in seen:
+                seen.add(l.Name)
+                out.append(l.Name)
+        return out
+
+    def group_job(self):
+        """core.run "levels" for a "together" sheet (low to high), number of new callouts."""
+        src = self.callout()
+        if src is None:
+            return [], 0
+        own = src.GenLevel
+        items = []
+        if self.group_own:
+            items.append((own.Elevation if own is not None else 0.0, {"callout_id": int(src.Id.Value)}))
+        n_new = 0
+        new_host = self.win.host_choice("floor") == "new"
+        for lv, plans, host in (self.group or []):
+            if own is not None and lv.Id == own.Id:
+                continue
+            if host is not None and not new_host:
+                e = {"copy_from_id": int(src.Id.Value), "host_plan_id": int(host.Id.Value)}
+            else:
+                e = {"copy_from_id": int(src.Id.Value), "host_plan_id": 0, "level_id": int(lv.Id.Value)}
+            items.append((lv.Elevation, e))
+            n_new += 1
+        items.sort(key=lambda x: x[0])
+        return [e for _, e in items], n_new
+
     def callout(self):
         """Existing callout of a normal row (None for a level row or nothing picked)."""
         if self.cb_callout is None:
@@ -338,23 +424,54 @@ class SheetRow(object):
         return self.win.callouts[i] if 0 <= i < len(self.win.callouts) else None
 
     def host(self):
-        """Floor plan that will hold the new callout (level rows only)."""
+        """Floor plan that will hold the new callout (level rows only); None = "(new plan)" or nothing."""
         if self.cb_host is None:
             return None
         i = self.cb_host.SelectedIndex
         return self.plans[i] if 0 <= i < len(self.plans) else None
 
-    def set_auto_name(self, level_name):
-        if self.auto_name:
-            self._setting = True
-            self.tb_name.Text = (core.SHEET_NAME_PREFIX + u" " + level_name).strip()
+    def new_plan(self):
+        """v2.7: level row set to "(new plan)" (the host plan is made by the tool)."""
+        return self.cb_host is not None and self.cb_host.SelectedIndex == len(self.plans)
+
+    def source_name(self):
+        """Name of the callout this sheet is about (a level row: the one it copies)."""
+        src = self.copy_from if self.copy_from is not None else self.callout()
+        return src.Name if src is not None else u""
+
+    def level_name(self):
+        if self.level is not None:
+            return self.level.Name
+        src = self.callout()
+        return src.GenLevel.Name if (src is not None and src.GenLevel is not None) else u""
+
+    def refresh_name(self):
+        """v2.9: code from the callout name (until typed) and the sheet name (until typed): the name
+        pattern when it is on, else the prefix + level name as before."""
+        on = self.win.nm_on()
+        self.tb_code.IsEnabled = on
+        self._setting = True
+        try:
+            if self.code_auto:
+                c = core.callout_code(self.source_name())
+                if text_of(self.tb_code) != c:
+                    self.tb_code.Text = c
+            if self.auto_name:
+                nm_ = self.win.auto_sheet_name(self)
+                if (self.tb_name.Text or u"") != nm_:
+                    self.tb_name.Text = nm_
+        finally:
             self._setting = False
 
     def callout_changed(self, sender, args):
-        src = self.callout()
-        if src is not None:
-            self.set_auto_name(src.GenLevel.Name if src.GenLevel is not None else u"")
+        self.code_auto = True           # v2.9: another callout -> its own code
+        self.refresh_name()
         self.win.refresh_status()
+
+    def code_typed(self, sender, args):
+        if not self._setting:
+            self.code_auto = False
+            self.refresh_name()
 
     def copy_levels(self, sender, args):
         self.win.copy_to_levels(self)
@@ -374,13 +491,19 @@ class SheetRow(object):
 
     def sort_key(self):
         """Callout name (numbers as numbers); a level row sorts right after its source callout,
-        lowest level first; rows without a callout go last."""
+        lowest level first; rows without a callout go last. v2.10: sheets of one callout split by
+        levels keep their order (lowest level first)."""
         if self.copy_from is not None:
             return (0, natural_key(self.copy_from.Name), 1, self.level.Elevation)
         src = self.callout()
         if src is None:
             return (1, [], 0, 0.0)
-        return (0, natural_key(src.Name), 0, 0.0)
+        if self.group or not self.group_own:
+            lv = [e[0].Elevation for e in (self.group or [])]
+            if self.group_own and src.GenLevel is not None:
+                lv.append(src.GenLevel.Elevation)
+            return (0, natural_key(src.Name), 0, min(lv) if lv else 0.0)
+        return (0, natural_key(src.Name), 0, src.GenLevel.Elevation if src.GenLevel is not None else 0.0)
 
 
 # ---------------------------------------------------------------------------
@@ -406,6 +529,8 @@ class DanTrangWindow(forms.WPFWindow):
             self.lang = "en"
         # sheet numbers read once (the model can't change while this window is open)
         self.existing_numbers = set(s.SheetNumber for s in DB.FilteredElementCollector(doc).OfClass(DB.ViewSheet))
+        self.placed = core.placed_view_sheets(doc)     # v2.3: callouts that already have their sheet
+        self.done_cache = {}
 
         # --- callouts: selected / open one first, then last used, then those on the active view
         guess = core.callout_from_context(doc, uidoc)
@@ -471,6 +596,23 @@ class DanTrangWindow(forms.WPFWindow):
         self.cb_vp.ItemsSource = self.vp_items()
         last_vp = remembered("viewport_type", core.DEFAULTS["viewport_type"])
         self.cb_vp.SelectedIndex = 1 + self.vp_types.index(last_vp) if last_vp in self.vp_types else 0
+        # v2.7: host plans for new callouts (floor: level rows; ceiling: ceiling views)
+        self._host_want = {"floor": remembered("host_floor", "existing"), "ceiling": remembered("host_ceiling", "existing")}
+        # v2.9: sheet names by pattern + numbers left free after each sheet
+        self.ck_nm.IsChecked = bool(remembered("nm_on", False))
+        self.tb_nm_mid.Text = u"%s" % remembered("nm_mid", core.NAME_MID_DEFAULT)
+        self.tb_nm_gap.Text = u"%s" % remembered("nm_gap", 0)
+        self.tb_nm_type.Text = u"%s" % (remembered("nm_type", u"") or u"")      # v2.13
+        self.tb_nm_type.TextChanged += self.nm_changed
+        self.tb_nm_mid.TextChanged += self.nm_changed
+        self.tb_nm_gap.TextChanged += self.nm_changed
+        self.h_span, self.h_label = {}, {}     # v2.12 height rule: level id -> [first, last] / 'TẦNG 4-19'
+        # v2.10: "Same levels for all…" mode + levels per sheet (0 = Auto)
+        self._lv_mode0 = remembered("lv_mode", "each")
+        try:
+            self._lv_per0 = int(remembered("lv_per_sheet", 0) or 0)
+        except Exception:
+            self._lv_per0 = 0
 
         # --- section 3: side column (location plan, legend, schedule), same on every sheet
         self.legends = core.list_legends(doc)
@@ -532,20 +674,120 @@ class DanTrangWindow(forms.WPFWindow):
         if labels:
             self.cb_tb.SelectedIndex = pick     # reads its drawing area (tb_changed)
 
-        if self.lang == "vi":
-            self.rb_vi.IsChecked = True
-        else:
-            self.rb_en.IsChecked = True
+        self.cb_lang.SelectedIndex = 1 if self.lang == "vi" else 0
+        try:
+            from System import Uri
+            from System.Windows.Media.Imaging import BitmapImage
+            self.img_icon.Source = BitmapImage(Uri(script.get_bundle_file("icon.png")))
+        except Exception:
+            pass
+        self.back_wizard = False
+        self.reload = False
+        self.preset_names = []
+        # v2.3 "Follow ISO settings" (same remembered keys as the step-by-step window)
+        self._iso_busy = True
+        self.iso_stages = [s[0] for s in nm.STAGES if nm.stage_usable(s[0])]
+        self.cb_stage.ItemsSource = [u"%s  ·  %s" % (s[0], s[1]) for s in nm.STAGES if nm.stage_usable(s[0])]
+        st = remembered("wz_stage", u"ACD") or u"ACD"
+        self.cb_stage.SelectedIndex = self.iso_stages.index(st) if st in self.iso_stages else (0 if self.iso_stages else -1)
+        self.fill_folders(remembered("wz_folder", u"") or u"")
+        self.ck_iso.IsChecked = bool(remembered("wz_iso", False)) and bool(self.iso_stages)
+        self.ck_iso.IsEnabled = bool(self.iso_stages)
+        self._iso_busy = False
         self.ready = True
         self.apply_language()
         if not self.callouts:
             self.lb_status.Text = T(self.lang, "st_no_callouts")
             self.bt_create.IsEnabled = False
-        self.add_row(guess if guess is not None else (self.callouts[0] if self.callouts else None))
+        # v2.6: callouts just made with "Make callouts…": one row (= one sheet) each, in the order made
+        pend = []
+        for i in PENDING_CALLOUTS:
+            for v in self.callouts:
+                if int(v.Id.Value) == int(i):
+                    pend.append(v)
+                    break
+        del PENDING_CALLOUTS[:]
+        if pend:
+            # in name order (LÕI THANG 1, 2, 3 …); each sheet named after its own callout, since the
+            # usual "prefix + level" would give every sheet the same name (Cần xác nhận lại).
+            # v2.9: with the name pattern on, the pattern names them (code from the callout name).
+            pend.sort(key=lambda v: natural_key(v.Name))
+            for v in pend:
+                row = self.add_row(v)
+                if not self.nm_on():
+                    row._setting = True
+                    row.tb_name.Text = (core.SHEET_NAME_PREFIX + u" " + v.Name).strip()
+                    row._setting = False
+        else:
+            self.add_row(guess if guess is not None else (self.callouts[0] if self.callouts else None))
+        if not self.iso_folder():           # ISO: suggest a folder from the first row's callout
+            self._iso_busy = True
+            self.fill_folders(u"")
+            self._iso_busy = False
+            self.refresh_status()
+
+    # --- v2.9 sheet names by pattern
+    def nm_on(self):
+        try:
+            return bool(self.ck_nm.IsChecked)
+        except Exception:
+            return False
+
+    def nm_gap(self):
+        try:
+            return max(0, int(text_of(self.tb_nm_gap) or u"0"))
+        except ValueError:
+            return 0
+
+    def row_kinds(self, row):
+        """Kinds of the views this row's sheet gets (the first N view rows of section 1)."""
+        n = self.view_count(row)
+        return [r.kind() for r in self.vrows[:n]]
+
+    def auto_sheet_name(self, row):
+        if self.nm_on():
+            return core.pattern_sheet_name(text_of(self.tb_nm_mid), text_of(row.tb_code), self.row_kinds(row),
+                                           row.level_names(), text_of(self.tb_nm_type))
+        if not row.is_level_row() and (row.group or not row.group_own):      # v2.10: several levels
+            return (core.SHEET_NAME_PREFIX + u" " + core.level_range_text(row.level_names())).strip()
+        lab = self.h_label.get(row.level.Id.Value if row.level is not None else -1)     # v2.12 typical run
+        if lab:
+            return (core.SHEET_NAME_PREFIX + u" " + lab).strip()
+        return (core.SHEET_NAME_PREFIX + u" " + row.level_name()).strip()
+
+    def nm_changed(self, sender=None, args=None):
+        if not self.ready:
+            return
+        self.tb_nm_mid.IsEnabled = self.nm_on()
+        self.tb_nm_type.IsEnabled = self.nm_on()
+        self.refresh_status()
+
+    def show_nm_example(self):
+        if not self.nm_on() or not self.rows:
+            self.lb_nm_info.Text = T(self.lang, "nm_on_h") if not self.nm_on() else u""
+            return
+        r = self.rows[0]
+        self.lb_nm_info.Text = T(self.lang, "nm_example", self.auto_sheet_name(r))
 
     # --- language-dependent lists
     def callout_labels(self):
-        return [T(self.lang, "callout_on", v.Name, p) for v, p in zip(self.callouts, self.callout_parents)]
+        out = []
+        for v, p in zip(self.callouts, self.callout_parents):
+            lab = T(self.lang, "callout_on", v.Name, p)
+            done = self.done_for(v)
+            if done:
+                lab += T(self.lang, "done_mark", u", ".join(done))
+            out.append(lab)
+        return out
+
+    def done_for(self, v):
+        """Sheet numbers that already hold this callout's views (v2.3): views named after the callout
+        + one of the view names in section 1 (or VỊ TRÍ). Cached per callout and view names."""
+        sfx = tuple(r.suffix() for r in getattr(self, "vrows", []))
+        key = (v.Id.Value, sfx)
+        if key not in self.done_cache:
+            self.done_cache[key] = core.done_sheets(self.placed, v.Name, sfx)
+        return self.done_cache[key]
 
     def tpl_items(self, kind):
         return [T(self.lang, "none_tpl")] + (self.ceil_t if kind == "ceiling" else self.plan_t)
@@ -756,6 +998,13 @@ class DanTrangWindow(forms.WPFWindow):
             c.IsEnabled = on
         self.refresh_status()
 
+    def host_choice(self, which):
+        """v2.7: 'existing' | 'new' for "floor" / "ceiling"."""
+        cb = getattr(self, "cb_host_" + which, None)
+        if cb is not None and cb.SelectedIndex in (0, 1):
+            return "new" if cb.SelectedIndex == 1 else "existing"
+        return "new" if (getattr(self, "_host_want", {}) or {}).get(which) == "new" else "existing"
+
     def vp_choice(self):
         """'' (Revit's default type) or a viewport type name."""
         i = self.cb_vp.SelectedIndex
@@ -767,7 +1016,25 @@ class DanTrangWindow(forms.WPFWindow):
             return
         L = self.lang
         self.lb_lang.Text = T(L, "lang_label")
-        self.gb_sec1.Header = T(L, "sec1")
+        self.lb_mode.Text = u"·  " + T(L, "wz_batch")
+        self.bt_back_wizard.Content = T(L, "tb_back")
+        self.ck_iso.Content = T(L, "wz2_iso")
+        self.ck_iso.ToolTip = T(L, "wz2_iso_h")
+        self.ck_nm.Content = T(L, "nm_on")              # v2.9
+        self.ck_nm.ToolTip = T(L, "nm_on_h")
+        self.lb_nm_mid.Text = T(L, "nm_mid")
+        self.lb_nm_type.Text = T(L, "nm_type")             # v2.13
+        self.tb_nm_type.ToolTip = T(L, "nm_type_h")
+        self.lb_nm_gap.Text = T(L, "nm_gap")
+        self.tb_nm_gap.ToolTip = T(L, "nm_gap_h")
+        self.lb_nm_gap.ToolTip = T(L, "nm_gap_h")
+        self.lb_stage.Text = T(L, "wz2_stage")
+        self.lb_folder.Text = T(L, "wz2_folder")
+        self.lb_preset.Text = T(L, "preset_label")
+        self.bt_preset_save.Content = T(L, "preset_save")
+        self.bt_preset_del.Content = T(L, "preset_del")
+        self.fill_presets()
+        self.gb_sec1.Text = T(L, "sec1")
         self.lb_c_type.Text = T(L, "col_type")
         self.lb_c_vtype.Text = T(L, "col_vtype")
         self.lb_c_name.Text = T(L, "col_name")
@@ -784,8 +1051,16 @@ class DanTrangWindow(forms.WPFWindow):
         if typed:
             self.cb_crop.Text = typed
         self.lb_vp.Text = T(L, "vp_type")
+        self.lb_host_floor.Text = T(L, "host_floor")
+        self.lb_host_ceiling.Text = T(L, "host_ceiling")
+        for which in ("floor", "ceiling"):
+            cb = getattr(self, "cb_host_" + which)
+            keep = self.host_choice(which)
+            cb.ItemsSource = [T(L, "host_existing"), T(L, "host_new")]
+            cb.SelectedIndex = 1 if keep == "new" else 0
+            cb.ToolTip = T(L, "host_tip")
         set_items_keep_index(self.cb_vp, self.vp_items())
-        self.gb_sec3.Header = T(L, "sec3")
+        self.gb_sec3.Text = T(L, "sec3")
         self.ck_loc.Content = T(L, "loc_on")
         self.lb_loc_tpl.Text = T(L, "loc_tpl")
         self.lb_loc_vt.Text = T(L, "loc_vt")
@@ -810,7 +1085,7 @@ class DanTrangWindow(forms.WPFWindow):
         self.bt_add_sched.ToolTip = T(L, "tip_add_sched")
         self.bt_preview.Content = T(L, "btn_preview")
         self.show_layout_state()
-        self.gb_sec2.Header = T(L, "sec2")
+        self.gb_sec2.Text = T(L, "sec2")
         self.lb_tb.Text = T(L, "titleblock")
         self.show_area()
         for tb, key in zip(self.head_cells, HEAD_KEYS):
@@ -821,7 +1096,24 @@ class DanTrangWindow(forms.WPFWindow):
             ck.ToolTip = T(L, "same_tip")
         self.bt_add.Content = T(L, "btn_add")
         self.bt_add_active.Content = T(L, "btn_add_active")
+        self.bt_fixup.Content = T(L, "btn_fixup")         # v2.8
+        self.bt_fixup.ToolTip = T(L, "tip_fixup")
         self.bt_number.Content = T(L, "btn_number")
+        self.bt_same_lv.Content = T(L, "btn_same_lv")          # v2.10
+        self.bt_same_lv.ToolTip = T(L, "tip_same_lv")
+        self.bt_same_lv_h.Content = T(L, "btn_same_lv_h")      # v2.12
+        self.bt_same_lv_h.ToolTip = T(L, "wz_lv_height_h")
+        self.lb_lv_mode.Text = T(L, "lv_mode_lb")
+        self.lb_lv_per.Text = T(L, "lv_per_lb")
+        i = self.cb_lv_mode.SelectedIndex
+        self.cb_lv_mode.ItemsSource = [T(L, "lv_each"), T(L, "lv_together")]
+        self.cb_lv_mode.SelectedIndex = i if i >= 0 else (1 if self._lv_mode0 == "together" else 0)
+        i = self.cb_lv_per.SelectedIndex
+        self.cb_lv_per.ItemsSource = [T(L, "lv_auto")] + [u"%d" % n for n in range(1, 13)]
+        self.cb_lv_per.SelectedIndex = i if i >= 0 else max(0, min(12, self._lv_per0))
+        for r in getattr(self, "rows", []):
+            if not r.is_level_row() and (r.group or not r.group_own):
+                r.set_group(r.group, r.group_own)
         self.bt_sort.Content = T(L, "btn_sort")
         self.lb_hint2.Text = T(L, "hint2")
         self.bt_cancel.Content = T(L, "btn_cancel")
@@ -830,10 +1122,170 @@ class DanTrangWindow(forms.WPFWindow):
         self.refresh_status()
 
     def lang_changed(self, sender, args):
-        new = "vi" if self.rb_vi.IsChecked else "en"
+        new = "vi" if self.cb_lang.SelectedIndex == 1 else "en"
         if new != self.lang:
             self.lang = new
             self.apply_language()
+
+    # --- v2.3 "Follow ISO settings" (company naming, lib/av_naming.py)
+    def iso_stage(self):
+        i = self.cb_stage.SelectedIndex
+        return self.iso_stages[i] if 0 <= i < len(self.iso_stages) else u""
+
+    def iso_folder(self):
+        folders = nm.FOLDERS.get(self.iso_stage()) or []
+        i = self.cb_folder.SelectedIndex
+        return folders[i] if 0 <= i < len(folders) else u""
+
+    def fill_folders(self, keep):
+        """Folders of the picked stage; keep `keep`, else suggest one from the first row's callout name."""
+        folders = nm.FOLDERS.get(self.iso_stage()) or []
+        keep = nm.OLD_SPELLING.get(keep, keep)
+        if keep not in folders:
+            c = self.rows[0].callout() if self.rows else None
+            keep = nm.suggest_folder(self.iso_stage(), c.Name if c is not None else u"")
+        self.cb_folder.ItemsSource = folders
+        self.cb_folder.SelectedIndex = folders.index(keep) if keep in folders else -1
+
+    def iso_on(self):
+        return bool(self.ck_iso.IsChecked) and bool(self.iso_stage())
+
+    def iso_settings(self):
+        return {"wz_iso": bool(self.ck_iso.IsChecked), "wz_stage": self.iso_stage(), "wz_folder": self.iso_folder()}
+
+    def iso_changed(self, sender, args):
+        if self._iso_busy or not self.ready:
+            return
+        if sender is self.cb_stage:
+            self._iso_busy = True
+            self.fill_folders(self.iso_folder())
+            self._iso_busy = False
+        self.refresh_status()
+
+    def apply_iso(self):
+        """With the switch on: every row's sheet number = the next free '<stage>.<folder NN>.<NN>' (in row
+        order, locked), Lọc Giai Đoạn / Lọc Thư Mục the same for all sheets (locked), Number down off.
+        Off: everything editable again (the numbers stay as they are)."""
+        if self._iso_busy:
+            return
+        self._iso_busy = True
+        try:
+            on = self.iso_on()
+            self.cb_stage.IsEnabled = on
+            self.cb_folder.IsEnabled = on
+            self.bt_number.IsEnabled = not on
+            for ck, cs in ((self.ck_gd, self.cs_gd), (self.ck_tm, self.cs_tm)):
+                ck.IsEnabled = not on
+                cs.IsEnabled = not on
+            folder = self.iso_folder()
+            for row in self.rows:
+                row.tb_number.IsReadOnly = on and bool(folder)
+                row.tb_number.Background = Brushes.WhiteSmoke if (on and folder) else Brushes.White
+            if not on:
+                self.lb_iso_info.Text = u""
+                return
+            if not folder:
+                self.lb_iso_info.Text = T(self.lang, "wz2_pick_folder")
+                return
+            st = nm.stage(self.iso_stage())
+            taken = list(self.existing_numbers)
+            nums = []
+            gap = self.nm_gap()
+            for row in self.rows:
+                n = nm.next_sheet_number(taken, self.iso_stage(), folder)
+                taken.append(n)
+                nums.append(n)
+                for k in range(1, gap + 1):         # v2.9: numbers left free for hand-made sheets
+                    b = core.bump_number(n, k)
+                    if b:
+                        taken.append(b)
+                if text_of(row.tb_number) != n:
+                    row.tb_number.Text = n
+            self.ck_gd.IsChecked = True
+            self.ck_tm.IsChecked = True
+            self.cs_gd.Text = st[2] if st else u""
+            self.cs_tm.Text = folder
+            self.apply_shared()
+            self.lb_iso_info.Text = T(self.lang, "tb_iso_vals", nums[0] if nums else u"–",
+                                      nums[-1] if nums else u"–", self.cs_gd.Text or u"–", folder)
+        finally:
+            self._iso_busy = False
+
+    # --- v2.3 presets (named setups, shared with the step-by-step window)
+    def settings_now(self):
+        """The window's setup as remembered keys (what a preset keeps; no sheet-specific values)."""
+        try:
+            scale = int(text_of(self.tb_scale))
+        except ValueError:
+            scale = core.DEFAULTS["scale"]
+        legends = self.side_values("legend")[0]
+        scheds = self.side_values("sched")[0]
+        try:
+            count = int(self.cs_views.SelectedItem)
+        except Exception:
+            count = len(self.vrows)
+        out = {"scale": scale, "count": count, "titleblock": self.cb_tb.SelectedItem or u"",
+               "crop_pattern": self.crop_choice() or u"", "viewport_type": self.vp_choice(),
+               "host_floor": self.host_choice("floor"), "host_ceiling": self.host_choice("ceiling"),
+               "loc_on": bool(self.ck_loc.IsChecked),
+               "loc_tpl": self.cb_loc_tpl.SelectedItem if self.cb_loc_tpl.SelectedIndex > 0 else u"",
+               "loc_vt": self.cb_loc_vt.SelectedItem if self.cb_loc_vt.SelectedIndex > 0 else u"",
+               "loc_txt": self.cb_loc_txt.SelectedItem or u"",
+               "legends": legends, "schedules": scheds,
+               "legend": legends[0] if legends else u"", "schedule": scheds[0] if scheds else u"",
+               "layout": self.layout, "same_views": bool(self.ck_views.IsChecked),
+               "same_gd": bool(self.ck_gd.IsChecked), "same_tm": bool(self.ck_tm.IsChecked),
+               "val_gd": combo_value(self.cs_gd), "val_tm": combo_value(self.cs_tm),
+               "view_rows": [[r.suffix(), r.template() or u"", r.kind(), r.view_type()] for r in self.vrows],
+               "extra_settings": self.extra_settings,
+               "nm_on": self.nm_on(), "nm_mid": text_of(self.tb_nm_mid), "nm_gap": self.nm_gap(),
+               "nm_type": text_of(self.tb_nm_type),
+               "lv_mode": self.lv_mode(), "lv_per_sheet": max(0, self.cb_lv_per.SelectedIndex)}
+        out.update(self.iso_settings())
+        return out
+
+    def fill_presets(self):
+        self.preset_names = PRESETS.names()
+        self._preset_busy = True
+        self.cb_preset.ItemsSource = [T(self.lang, "preset_none")] + self.preset_names
+        cur = PRESETS.current()
+        self.cb_preset.SelectedIndex = 1 + self.preset_names.index(cur) if cur in self.preset_names else 0
+        self._preset_busy = False
+
+    def preset_picked(self, sender, args):
+        if getattr(self, "_preset_busy", False) or not self.ready:
+            return
+        i = self.cb_preset.SelectedIndex
+        if 1 <= i <= len(self.preset_names) and PRESETS.apply(self.preset_names[i - 1]):
+            self.reload = True
+            self.Close()
+
+    def preset_save_click(self, sender, args):
+        L = self.lang
+        name = forms.ask_for_string(default=u"", prompt=T(L, "preset_ask"), title=TITLE)
+        name = (name or u"").strip()
+        if not name:
+            return
+        PRESETS.save(name, self.settings_now())
+        self.fill_presets()
+        self.lb_status.Text = T(L, "preset_saved", name)
+
+    def preset_del_click(self, sender, args):
+        L = self.lang
+        i = self.cb_preset.SelectedIndex
+        if not (1 <= i <= len(self.preset_names)):
+            self.lb_status.Text = T(L, "preset_pick_first")
+            return
+        name = self.preset_names[i - 1]
+        if forms.alert(T(L, "preset_del_ask", name), title=TITLE, yes=True, no=True):
+            PRESETS.delete(name)
+            self.fill_presets()
+            self.lb_status.Text = T(L, "preset_deleted", name)
+
+    def back_wizard_click(self, sender, args):
+        """'< Step by step': close this window and open the step-by-step window again."""
+        self.back_wizard = True
+        self.Close()
 
     # --- title block
     def selected_titleblock(self):
@@ -948,20 +1400,19 @@ class DanTrangWindow(forms.WPFWindow):
             self.lb_status.Text = T(L, "st_pick_first")
             return
         options = core.other_levels(doc, src)
-        have = [(lv, plans) for lv, plans in options if plans]
-        missing = [lv.Name for lv, plans in options if not plans]
-        if not have:
+        # v2.7: every level is offered; one without a floor plan (or with "new" chosen) gets
+        # "(new plan)": the host plan is made by the tool
+        if not options:
             self.lb_status.Text = T(L, "st_no_levels")
             return
+        new_host = self.host_choice("floor") == "new"
         labels, by_label = [], {}
-        for lv, plans in have:
-            host = core.default_host_plan(doc, src, plans)
-            lab = T(L, "pick_label", lv.Name, host.Name)
+        for lv, plans in options:
+            host = None if (new_host or not plans) else core.default_host_plan(doc, src, plans)
+            lab = T(L, "pick_label", lv.Name, host.Name) if host is not None else T(L, "pick_label_new", lv.Name)
             labels.append(lab)
             by_label[lab] = (lv, plans, host)
         title = T(L, "pick_title", src.Name)
-        if missing:
-            title += T(L, "pick_missing", len(missing))
         picked = forms.SelectFromList.show(labels, title=title, multiselect=True,
                                            button_name=T(L, "pick_button"), width=700, height=500)
         if not picked:
@@ -1014,6 +1465,10 @@ class DanTrangWindow(forms.WPFWindow):
     def refresh_status(self, sender=None, args=None):
         if not self.ready:
             return
+        self.apply_iso()                # rows added / removed / moved: renumber when ISO is on
+        for r in self.rows:             # v2.9: auto names follow views / pattern / code
+            r.refresh_name()
+        self.show_nm_example()
         L = self.lang
         nums = [text_of(r.tb_number) for r in self.rows]
         msgs = []
@@ -1022,6 +1477,10 @@ class DanTrangWindow(forms.WPFWindow):
                 msgs.append(T(L, "st_dup", n))
             if n in self.existing_numbers:
                 msgs.append(T(L, "st_exists", n))
+        for i, r in enumerate(self.rows, 1):
+            c = r.callout()
+            if c is not None and self.done_for(c):
+                msgs.append(T(L, "st_done_row", i, u", ".join(self.done_for(c))))
         self.lb_status.Text = u"  ".join(msgs)
         self.bt_create.Content = T(L, "btn_create", len(self.rows), plural(L, len(self.rows)))
         self.show_estimate()
@@ -1029,11 +1488,16 @@ class DanTrangWindow(forms.WPFWindow):
     def planned_size(self):
         """(sheets, views, new callouts on other levels) for the rows as they are now."""
         views = 0
+        n_new = 0
         for r in self.rows:
-            views += self.view_count(r) + extra_count(r.extra_views())
+            n_lv = 1
+            if not r.is_level_row() and (r.group or not r.group_own):       # v2.10
+                n_lv = len(r.level_names()) or 1
+                n_new += len(r.group or [])
+            views += self.view_count(r) * n_lv + extra_count(r.extra_views())
         if self.ck_loc.IsChecked:
             views += len(self.rows)          # one location plan per sheet
-        return len(self.rows), views, len([r for r in self.rows if r.is_level_row()])
+        return len(self.rows), views, len([r for r in self.rows if r.is_level_row()]) + n_new
 
     def show_estimate(self):
         """Live size / time / memory line under the table; orange = long run, red = risky."""
@@ -1057,6 +1521,108 @@ class DanTrangWindow(forms.WPFWindow):
     def add_click(self, sender, args):
         self.add_row(None)
 
+    def fixup_click(self, sender, args):
+        """v2.8 "Fix existing sheets…": pick sheets this tool made, see what each misses (the view names
+        of section 1), then add only those views into the free space (core.run, existing-sheet path)."""
+        L = self.lang
+        try:
+            recipe = [[r.suffix(), r.template() or u"", r.kind(), r.view_type()] for r in self.vrows]
+            recipe = [r for r in recipe if r[0]]
+            if not recipe:
+                self.lb_status.Text = T(L, "v_sfx")
+                return
+            cands = core.fixup_candidates(doc, [r[0] for r in recipe])
+            if not cands:
+                self.lb_status.Text = T(L, "fix_none_found")
+                return
+            labels, by_label = [], {}
+            for sh in cands:
+                lab = u"%s   %s" % (sh.SheetNumber, sh.Name)
+                labels.append(lab)
+                by_label[lab] = sh
+            picked = forms.SelectFromList.show(labels, title=T(L, "fix_pick_title"), multiselect=True,
+                                               button_name=T(L, "fix_pick_btn"), width=760, height=560)
+            if not picked:
+                return
+            try:
+                scale0 = int(text_of(self.tb_scale))
+            except ValueError:
+                scale0 = core.DEFAULTS["scale"]
+            names = set(v.Name for v in DB.FilteredElementCollector(doc).OfClass(DB.View))
+            jobs, lines, skipped = [], [], []
+            sheets_hit = set()
+            for lab in picked:
+                sh = by_label[lab]
+                for g in core.fixup_scan(doc, sh, recipe, names):
+                    for e in g["elsewhere"]:
+                        skipped.append(T(L, "fix_elsewhere", sh.SheetNumber, g["base"], e))
+                    if not g["missing"]:
+                        continue
+                    if g["source_id"] is None:
+                        skipped.append(T(L, "fix_no_src", sh.SheetNumber, g["base"]))
+                        continue
+                    jobs.append({"lang": L, "count": 0, "recipe": g["missing"], "scale": g["scale"] or scale0,
+                                 "sheet_id": int(sh.Id.Value), "sheet_number": sh.SheetNumber,
+                                 "callout_id": g["source_id"], "name_base": g["base"],
+                                 "crop_pattern": self.crop_choice() or u"", "viewport_type": self.vp_choice(),
+                                 "location": False, "legend": u"", "schedule": u"", "legends": [], "schedules": [],
+                                 "host_floor": self.host_choice("floor"), "host_ceiling": self.host_choice("ceiling")})
+                    sheets_hit.add(sh.SheetNumber)
+                    lines.append(u"• %s  %s: + %s" % (sh.SheetNumber, g["base"], u", ".join([r[0] for r in g["missing"]])))
+            # v2.9: with the name pattern on, offer to rename the picked sheets (old -> new shown first)
+            renames = []
+            if self.nm_on():
+                kinds_of = dict((r[0], r[2]) for r in recipe)
+                for lab in picked:
+                    sh = by_label[lab]
+                    kinds, levels, code = [], [], u""
+                    for g in core.fixup_scan(doc, sh, recipe, names):
+                        kinds += [kinds_of.get(s, "plan") for s in g["have"]] + [r[2] for r in g["missing"]]
+                        levels += [x for x in g["levels"] if x not in levels]
+                        code = code or core.callout_code(g["base"])
+                    lv_el = dict((l.Name, l.Elevation) for l in DB.FilteredElementCollector(doc).OfClass(DB.Level))
+                    levels.sort(key=lambda n: lv_el.get(n, 0.0))
+                    new = core.pattern_sheet_name(text_of(self.tb_nm_mid), code, kinds, levels,
+                                                  text_of(self.tb_nm_type))
+                    if new and new != sh.Name:
+                        renames.append((sh, new))
+            ren_jobs = []
+            if renames:
+                lst = u"\n".join([u"• %s  %s\n   → %s" % (s.SheetNumber, s.Name, n) for s, n in renames[:12]])
+                if len(renames) > 12:
+                    lst += u"\n…"
+                if forms.alert(T(L, "fix_rename_q", len(renames), lst), title=TITLE, yes=True, no=True):
+                    for s, n in renames:
+                        ren_jobs.append({"lang": L, "count": 0, "recipe": [], "rename_sheet": True,
+                                         "sheet_id": int(s.Id.Value), "sheet_number": s.SheetNumber,
+                                         "new_name": n})
+            if not jobs and ren_jobs:           # only renaming
+                self.jobs = ren_jobs
+                self.fixup = True
+                self.Close()
+                return
+            if not jobs:
+                self.lb_status.Text = T(L, "fix_nothing", len(picked)) + (
+                    (u"  " + skipped[0]) if skipped else u"")
+                return
+            body = u"\n".join(lines[:20]) + (u"\n…" if len(lines) > 20 else u"")
+            if skipped:
+                body += u"\n\n" + u"\n".join(skipped[:6]) + (u"\n…" if len(skipped) > 6 else u"")
+            if not forms.alert(T(L, "fix_confirm", len(sheets_hit), body), title=TITLE, yes=True, no=True):
+                return
+            self.jobs = jobs + ren_jobs         # v2.9: renaming after the views are added
+            self.fixup = True
+            for k, v in self.settings_now().items():
+                setattr(config, k, v)
+            config.lang = L
+            try:
+                script.save_config()
+            except Exception:
+                pass
+            self.Close()
+        except Exception as e:
+            self.lb_status.Text = u"%s" % e
+
     def add_active_click(self, sender, args):
         active = doc.ActiveView
         used = set(r.callout().Id.Value for r in self.rows if r.callout() is not None)
@@ -1065,6 +1631,9 @@ class DanTrangWindow(forms.WPFWindow):
         if not kids:
             self.lb_status.Text = T(self.lang, "st_no_active", active.Name if active else u"?")
             return
+        # callouts that already have their sheet are left out (pick them in a row to redo them)
+        done = [v for v in kids if self.done_for(v)]
+        kids = [v for v in kids if not self.done_for(v)]
         for v in kids:
             empty = [r for r in self.rows if not r.is_level_row() and r.callout() is None]
             if empty:
@@ -1072,6 +1641,107 @@ class DanTrangWindow(forms.WPFWindow):
                 empty[0].cb_callout.SelectedIndex = ids.index(v.Id)
             else:
                 self.add_row(v)
+        if done:
+            names = u", ".join(v.Name for v in done[:4]) + (u" …" if len(done) > 4 else u"")
+            self.lb_status.Text = T(self.lang, "st_done_skipped", len(done), names)
+
+    def lv_mode(self):
+        return "together" if self.cb_lv_mode.SelectedIndex == 1 else "each"
+
+    def same_levels_h_click(self, sender, args):
+        """v2.12: as "Same levels for all…" with the levels of the height rule (no pick list)."""
+        self.same_levels_click(sender, args, by_height=True)
+
+    def same_levels_click(self, sender, args, by_height=False):
+        """v2.10: pick levels once; every callout row gets them, one sheet per level (level rows, as ⧉)
+        or all levels of a callout on one sheet (split by "levels per sheet")."""
+        L = self.lang
+        try:
+            base_rows = [r for r in self.rows if not r.is_level_row() and r.callout() is not None
+                         and not r.group and r.group_own]
+            if not base_rows:
+                self.lb_status.Text = T(L, "st_lv_none")
+                return
+            levels = sorted(DB.FilteredElementCollector(doc).OfClass(DB.Level), key=lambda l: l.Elevation)
+            plans_of = {}
+            labels, by_label = [], {}
+            for lv in levels:
+                plans_of[lv.Id.Value] = core.floor_plans_on_level(doc, lv)
+                lab = T(L, "lv_pick_item" if plans_of[lv.Id.Value] else "lv_pick_noplan", lv.Name)
+                labels.append(lab)
+                by_label[lab] = lv
+            self.h_span, self.h_label = {}, {}
+            if by_height:
+                chosen = None               # per callout below (its own level stands for its run)
+            else:
+                picked = forms.SelectFromList.show(labels, title=T(L, "lv_pick_title"), multiselect=True,
+                                                   button_name=T(L, "lv_pick_btn"), width=640, height=560)
+                if not picked:
+                    return
+                chosen = sorted([by_label[p] for p in picked], key=lambda l: l.Elevation)
+            new_host = self.host_choice("floor") == "new"
+            mode = self.lv_mode()
+            per = self.cb_lv_per.SelectedIndex          # 0 = Auto
+            loc_side = bool(self.ck_loc.IsChecked) or bool(self.side_values("legend")[0]) or \
+                bool(self.side_values("sched")[0])
+            try:
+                scale = int(text_of(self.tb_scale))
+            except ValueError:
+                scale = core.DEFAULTS["scale"]
+            for row in base_rows:
+                src = row.callout()
+                own = src.GenLevel
+                if by_height:               # v2.12: one level per run of equal storey heights
+                    chosen = []
+                    for rep, span, lab in core.height_plan(levels, own):
+                        chosen.append(rep)
+                        if span:
+                            self.h_span[rep.Id.Value] = span
+                            self.h_label[rep.Id.Value] = lab
+                others = [lv for lv in chosen if own is None or lv.Id != own.Id]
+                entries = []
+                for lv in others:
+                    plans = plans_of.get(lv.Id.Value) or []
+                    host = None if (new_host or not plans) else core.default_host_plan(doc, src, plans)
+                    entries.append((lv, plans, host))
+                at = self.rows.index(row) + 1
+                if mode == "each":
+                    for lv, plans, host in entries:
+                        if [r for r in self.rows if r.is_level_row() and r.copy_from.Id == src.Id
+                                and r.level.Id == lv.Id]:
+                            continue
+                        new = SheetRow(self, copy_from=src, level=lv, plans=plans, host=host)
+                        self.rows.insert(at, new)
+                        self.sp_rows.Children.Insert(at, new.grid)
+                        at += 1
+                    continue
+                # together: own level + the others, low to high, cut into sheets of k levels
+                allv = [(own.Elevation if own is not None else 0.0, None)] + [(e[0].Elevation, e) for e in entries]
+                allv.sort(key=lambda x: x[0])
+                k = per if per > 0 else core.levels_fit(src, self.view_count(row), scale, self.area, loc_side)
+                chunks = [allv[i:i + k] for i in range(0, len(allv), k)]
+                for ci, ch in enumerate(chunks):
+                    ents = [e for _, e in ch if e is not None]
+                    has_own = len(ents) < len(ch)
+                    if ci == 0:
+                        tgt = row
+                    else:
+                        tgt = SheetRow(self, src)
+                        self.rows.insert(at, tgt)
+                        self.sp_rows.Children.Insert(at, tgt.grid)
+                        at += 1
+                        tgt.cb_views.SelectedIndex = row.cb_views.SelectedIndex
+                        tgt.tb_code.Text = row.tb_code.Text if not row.code_auto else tgt.tb_code.Text
+                        tgt.code_auto = row.code_auto
+                    tgt.set_group(ents, has_own)
+            self.apply_shared()
+            self.refresh_status()
+            n_co = len(base_rows)
+            self.lb_status.Text = T(L, "st_lv_done", len(self.rows), n_co)
+        except Exception as e:
+            import traceback
+            output.print_md(u"```\n%s\n```" % traceback.format_exc())
+            self.lb_status.Text = u"%s" % e
 
     def number_down_click(self, sender, args):
         first = self.rows[0]
@@ -1079,8 +1749,10 @@ class DanTrangWindow(forms.WPFWindow):
         if not n1 or bump(n1, 1) is None:
             self.lb_status.Text = T(self.lang, "st_number_first")
             return
-        for i, row in enumerate(self.rows[1:], 1):
-            row.tb_number.Text = bump(n1, i)
+        gap = self.nm_gap()             # v2.9: numbers left free after each sheet; used ones skipped
+        rest = core.gap_numbers(bump(n1, 1 + gap), len(self.rows) - 1, gap, self.existing_numbers)
+        for row, n in zip(self.rows[1:], rest):
+            row.tb_number.Text = n
         s1 = text_of(first.tb_stt)
         if not self.ck_stt.IsChecked and s1 and bump(s1, 1) is not None:
             for i, row in enumerate(self.rows[1:], 1):
@@ -1151,7 +1823,7 @@ class DanTrangWindow(forms.WPFWindow):
             n = self.view_count(row)
             max_n = max(max_n, n)
             if row.is_level_row():
-                if host is None:
+                if host is None and not row.new_plan():
                     problems.append(T(L, "v_host", i))
             elif src is None:
                 problems.append(T(L, "v_callout", i))
@@ -1174,7 +1846,8 @@ class DanTrangWindow(forms.WPFWindow):
                    "area_mm": self.area, "viewport_type": vp_type,
                    "location": loc_on, "location_template": loc_tpl, "location_text_type": loc_txt,
                    "location_view_type": loc_vt,
-                   "legends": legends, "schedules": scheds, "layout": self.layout}
+                   "legends": legends, "schedules": scheds, "layout": self.layout,
+                   "host_floor": self.host_choice("floor"), "host_ceiling": self.host_choice("ceiling")}
             if row.ck_extra.IsChecked:
                 if row.extra_views() is None:
                     problems.append(T(L, "v_extra_empty", i))
@@ -1183,6 +1856,12 @@ class DanTrangWindow(forms.WPFWindow):
             if row.is_level_row():
                 job["copy_from_id"] = int(row.copy_from.Id.Value)
                 job["host_plan_id"] = int(host.Id.Value) if host is not None else 0
+                if host is None and row.new_plan():
+                    job["level_id"] = int(row.level.Id.Value)      # v2.7: host plan made by core.run
+                job["level_labels"] = dict((u"%d" % int(k), v) for k, v in self.h_label.items())   # v2.12
+            elif src is not None and (row.group or not row.group_own):    # v2.10: several levels
+                job["levels"], _ = row.group_job()
+                job["level_labels"] = dict((u"%d" % int(k), v) for k, v in self.h_label.items())
             else:
                 job["callout_id"] = int(src.Id.Value) if src is not None else 0
             jobs.append(job)
@@ -1192,41 +1871,36 @@ class DanTrangWindow(forms.WPFWindow):
             problems.append(T(L, "v_sfx"))
         elif len(set(used)) != len(used):
             problems.append(T(L, "v_sfx_dup"))
+        if self.iso_on() and not self.iso_folder():
+            problems.insert(0, T(L, "wz2_pick_folder"))
         if problems:
             self.lb_status.Text = u"  ".join(problems[:6]) + (u"  …" if len(problems) > 6 else u"")
             return
 
+        # v2.3: callouts that already have their sheet -> ask once before making them again
+        done = []
+        for row in self.rows:
+            c = row.callout()
+            if c is not None and self.done_for(c):
+                done.append(u"• %s  (%s)" % (c.Name, u", ".join(self.done_for(c))))
+        if done:
+            lst = u"\n".join(done[:10]) + (u"\n…" if len(done) > 10 else u"")
+            if not forms.alert(T(L, "done_confirm", lst), title=TITLE, yes=True, no=True):
+                return
+
         recipe = [[sfx[i], tpl[i] or u"", kinds[i], self.vrows[i].view_type()] for i in range(len(self.vrows))]
         for job in jobs:
             job["recipe"] = recipe
+            job["batch_numbers"] = nums         # v2.13.1: a sections sheet made by the run avoids these
         self.jobs = jobs
 
         # remember for next time (template / pattern values are stored language-neutral)
+        for k, v in self.settings_now().items():
+            setattr(config, k, v)
         config.lang = L
-        config.scale = scale
-        config.count = int(self.cs_views.SelectedItem)
         config.last_callout = jobs[0].get("callout_id") or jobs[0].get("copy_from_id") or 0
-        config.titleblock = self.cb_tb.SelectedItem or u""
-        config.crop_pattern = crop or u""
-        config.viewport_type = vp_type
-        config.loc_on = loc_on
-        config.loc_tpl = loc_tpl
-        config.loc_vt = loc_vt
-        config.loc_txt = loc_txt
-        config.legends = legends
-        config.schedules = scheds
-        config.legend = legends[0] if legends else u""
-        config.schedule = scheds[0] if scheds else u""
-        config.layout = self.layout
-        config.same_views = bool(self.ck_views.IsChecked)
-        config.same_gd = bool(self.ck_gd.IsChecked)
-        config.same_tm = bool(self.ck_tm.IsChecked)
         config.same_stt = bool(self.ck_stt.IsChecked)
-        config.val_gd = combo_value(self.cs_gd)
-        config.val_tm = combo_value(self.cs_tm)
         config.val_stt = text_of(self.cs_stt)
-        config.view_rows = recipe
-        config.extra_settings = self.extra_settings
         try:
             script.save_config()
         except Exception:
@@ -1237,25 +1911,286 @@ class DanTrangWindow(forms.WPFWindow):
 # ---------------------------------------------------------------------------
 # Show the window, then make every sheet (one undo step; all or nothing)
 # ---------------------------------------------------------------------------
+class PresetStore(object):
+    """v2.3: named setups ("Căn hộ", "WC", "Sảnh thang" …) shared by both windows, kept in the
+    pyRevit config ('presets' = {name: {remembered key: value}}). A preset holds the window's
+    setup only (views, templates, scale, title block, side column, layout …), never the sheet
+    number, callout or STT. Applying one writes its keys to the config; the window then reopens."""
+
+    def all(self):
+        try:
+            return dict(remembered("presets", {}) or {})
+        except Exception:
+            return {}
+
+    def names(self):
+        return sorted(self.all().keys(), key=natural_key)
+
+    def save(self, name, settings):
+        p = self.all()
+        p[name] = dict((k, v) for k, v in settings.items() if k in core.PRESET_KEYS)
+        for k in core.CALLOUT_KEYS:             # v2.6: the Callout window's settings ride along
+            v = remembered("co_" + k, None)
+            if v is not None and ("co_" + k) not in p[name]:
+                p[name]["co_" + k] = v
+        config.presets = p
+        config.preset_current = name
+        self._store()
+
+    def delete(self, name):
+        p = self.all()
+        p.pop(name, None)
+        config.presets = p
+        if self.current() == name:
+            config.preset_current = u""
+        self._store()
+
+    def current(self):
+        """Name of the preset applied / saved last (shown selected when a window opens)."""
+        try:
+            return remembered("preset_current", u"") or u""
+        except Exception:
+            return u""
+
+    def apply(self, name):
+        d = self.all().get(name)
+        if not d:
+            return False
+        for k, v in d.items():
+            if k in core.PRESET_KEYS:
+                try:
+                    setattr(config, k, v)
+                except Exception:
+                    pass
+        config.preset_current = name
+        self._store()
+        return True
+
+    def _store(self):
+        try:
+            script.save_config()
+        except Exception:
+            pass
+
+
+PRESETS = PresetStore()
+
+
 class _WizardJobs(object):
-    """The step-by-step window's one sheet, shaped like the table window's result."""
+    """The step-by-step window's sheet(s), shaped like the table window's result. v2.4: several
+    levels split into sheets -> one job per sheet (wz.jobs)."""
 
     def __init__(self, wz):
-        self.jobs = [wz.job]
+        self.jobs = list(getattr(wz, "jobs", None) or [wz.job])
         self.lang = wz.lang
 
 
+PENDING_CALLOUTS = []      # v2.6: callouts made by "Make callouts…": the table window gets one row each
+
+
+def make_callouts(owner, kinds=None):
+    """v2.6, "Make callouts…" in step 2: opens the real Callout window (the Callout button's own
+    remembered choices, pyRevit section 'Callout_config', with this button's preset values 'co_*' on
+    top and the preset's kinds), makes the callouts as their OWN undo step (like the Callout button)
+    and returns the ids of the callout views made ([] if cancelled)."""
+    import os
+    import av_callout_core as cco
+    import av_callout_can_ho as capt
+    from av_callout_wizard import CalloutWindow
+    ccfg = script.get_config("Callout_config")
+
+    def co_remembered(key, default):
+        if key == "cw_kinds" and kinds:
+            return list(kinds)
+        if key in core.CALLOUT_KEYS:
+            v = remembered("co_" + key, None)
+            if v is not None:
+                return v
+        if key == "lang":
+            return remembered("lang", default)
+        try:
+            val = ccfg.get_option(key, default)
+            return default if val is None else val
+        except Exception:
+            return default
+    icon = None
+    try:
+        here = os.path.dirname(script.get_bundle_file("icon.png"))
+        p = os.path.normpath(os.path.join(here, "..", "..", "Views.panel", "Callout.pushbutton", "icon.png"))
+        icon = p if os.path.isfile(p) else None
+    except Exception:
+        icon = None
+    cw = CalloutWindow(doc, uidoc, co_remembered, icon)
+    try:
+        cw.Owner = owner
+    except Exception:
+        pass
+    cw.ShowDialog()
+    if cw.choice != "create" or not cw.job:
+        return []
+    for k, v in (cw.remember or {}).items():
+        try:
+            setattr(ccfg, k, v)                 # the Callout button remembers it too
+            if k in core.CALLOUT_KEYS:
+                setattr(config, "co_" + k, v)   # ... and this button, so a preset can keep it
+        except Exception:
+            pass
+    try:
+        script.save_config()
+    except Exception:
+        pass
+    job = cw.job
+    ids, notes = [], []
+    tg = DB.TransactionGroup(doc, u"AV Callout")       # one Ctrl+Z, apart from the sheets
+    tg.Start()
+    try:
+        if job.get("apartments"):
+            ra = capt.run(doc, uidoc, job["apartments"])
+            ids += [r["view_id"] for r in ra.get("made", [])]
+            notes += [u"%s: %s" % (r.get("area"), r.get("reason")) for r in ra.get("failed", [])]
+            notes += ra.get("notes", [])
+        if job.get("items"):
+            rc = cco.run(doc, uidoc, dict(job, apartments=None))
+            ids += [r["view_id"] for r in rc.get("made", [])]
+            notes += [u"%s" % f for f in rc.get("failed", [])]
+            notes += rc.get("notes", [])
+        if ids:
+            tg.Assimilate()
+        else:
+            tg.RollBack()
+    except Exception:
+        if tg.HasStarted() and not tg.HasEnded():
+            tg.RollBack()
+        raise
+    if notes:
+        output.print_md(u"## Callout")
+        for n in notes:
+            output.print_md(u"- %s" % n)
+    return ids
+
+
+def make_keyplan(owner):
+    """v2.1, "Make keyplan…" in step 3: opens the real Keyplan window (with the Keyplan button's own
+    remembered choices, pyRevit section 'Keyplan_config'), makes the keyplan as its OWN undo step, and
+    returns the names of the legends made ([] if cancelled). Errors go back to the wizard's status line."""
+    import os
+    import av_keyplan as kpc
+    from av_keyplan_wizard import KeyplanWindow
+    kcfg = script.get_config("Keyplan_config")
+
+    def kp_remembered(key, default):
+        try:
+            val = kcfg.get_option(key, default)
+            return default if val is None else val
+        except Exception:
+            return default
+    icon = None
+    try:
+        here = os.path.dirname(script.get_bundle_file("icon.png"))
+        p = os.path.normpath(os.path.join(here, "..", "..", "Views.panel", "Keyplan.pushbutton", "icon.png"))
+        icon = p if os.path.isfile(p) else None
+    except Exception:
+        icon = None
+    kw = KeyplanWindow(doc, uidoc, kp_remembered, icon)
+    try:
+        kw.Owner = owner
+    except Exception:
+        pass
+    kw.ShowDialog()
+    if kw.choice != "create" or not kw.inputs:
+        return []
+    for k, v in kw.remember.items():
+        try:
+            setattr(kcfg, k, v)
+        except Exception:
+            pass
+    try:
+        script.save_config()
+    except Exception:
+        pass
+    res = kpc.run(doc, uidoc, kw.inputs, cache=kw.cache)
+    notes = res.get("notes") or []
+    if notes:
+        output.print_md(u"## Keyplan")
+        for n in notes:
+            output.print_md(u"- " + n)
+    return [r.get("legend") for r in res.get("rows", []) if r.get("ok")]
+
+
 def show_wizard():
-    """v1.13: the step-by-step window first. Returns the table window, the wizard's job holder,
+    """The step-by-step window first; "Multi sheet" opens the table window, whose
+    '< Step by step' link comes back here. Returns the table window, the wizard's job holder,
     or None (cancelled)."""
+    start = "wizard"
+    step = 1
+    for _ in range(30):                 # back and forth between the two windows / preset reloads
+        res = _show_wizard_once(start, step)
+        if isinstance(res, tuple):      # ("again", "wizard" | "table"[, step to open on])
+            start = res[1]
+            step = res[2] if len(res) > 2 else 1
+            continue
+        return res
+    return None
+
+
+def _open_table():
+    try:
+        tw = DanTrangWindow()
+    except Exception as err:
+        forms.alert(u"%s\n\n%s" % (T(remembered("lang", "en"), "win_fail"), err), title=TITLE, exitscript=True)
+    tw.ShowDialog()
+    if getattr(tw, "reload", False):            # a preset was applied: reopen with it
+        return ("again", "table")
+    if getattr(tw, "back_wizard", False):       # '< Step by step': open on "Single sheet"
+        try:
+            config.wz_batch = False
+            script.save_config()
+        except Exception:
+            pass
+        return ("again", "wizard")
+    return tw
+
+
+def _show_wizard_once(start="wizard", step=1):
+    if start == "table":
+        return _open_table()
     from av_dan_trang_wizard import WizardWindow
     try:
-        wz = WizardWindow(doc, uidoc, remembered)
+        try:
+            icon = script.get_bundle_file("icon.png")
+        except Exception:
+            icon = None
+        wz = WizardWindow(doc, uidoc, remembered, icon, make_keyplan, PRESETS, step, make_callouts)
     except Exception as err:
         import traceback
         output.print_md(u"### %s\n```\n%s\n```" % (TITLE, traceback.format_exc()))
         forms.alert(u"%s\n\n%s" % (T(remembered("lang", "en"), "win_fail"), err), title=TITLE, exitscript=True)
     wz.ShowDialog()
+    if wz.choice == "reload":                   # a preset was applied: reopen with it
+        # v2.5: a Simple button also asks for a few keys to be kept (Simple mode, not the table)
+        # and for the window to open straight on step 2
+        for k, v in (wz.remember or {}).items():
+            try:
+                setattr(config, k, v)
+            except Exception:
+                pass
+        try:
+            script.save_config()
+        except Exception:
+            pass
+        return ("again", "wizard", int(getattr(wz, "reload_step", 1) or 1))
+    if wz.choice == "batch":                    # v2.6: several callouts made -> one sheet each
+        for k, v in (wz.remember or {}).items():
+            try:
+                setattr(config, k, v)
+            except Exception:
+                pass
+        try:
+            script.save_config()
+        except Exception:
+            pass
+        PENDING_CALLOUTS[:] = list(getattr(wz, "pending_callouts", None) or [])
+        return _open_table()
     if wz.choice == "create" and wz.job:
         for k, v in wz.remember.items():
             try:
@@ -1269,12 +2204,16 @@ def show_wizard():
         return _WizardJobs(wz)
     if wz.choice != "classic":
         return None
+    for k, v in (wz.remember or {}).items():    # remember "Multi sheet" for next time
+        try:
+            setattr(config, k, v)
+        except Exception:
+            pass
     try:
-        tw = DanTrangWindow()
-    except Exception as err:
-        forms.alert(u"%s\n\n%s" % (T(remembered("lang", "en"), "win_fail"), err), title=TITLE, exitscript=True)
-    tw.ShowDialog()
-    return tw
+        script.save_config()
+    except Exception:
+        pass
+    return _open_table()
 
 
 win = show_wizard()
@@ -1283,13 +2222,26 @@ if win is None or not win.jobs:
 LANG = win.lang
 
 # --- size / memory check before anything changes (limits measured, see core.batch_risk)
-n_sheets = len(win.jobs)
-n_views = sum((j["count"] or len(j.get("recipe") or [])) * max(1, len(j.get("levels") or []))
-              + (1 if j.get("location") else 0) + extra_count(j.get("extra_views")) for j in win.jobs)
-n_copies = len([j for j in win.jobs if j.get("copy_from_id")])
-n_copies += sum(len([x for x in (j.get("levels") or []) if x.get("copy_from_id")]) for j in win.jobs)
+def _job_extras(j):
+    """Section / elevation views one job makes (v2.4: once per level when made per level)."""
+    n = extra_count(j.get("extra_views"))
+    if j.get("extra_per_level"):
+        n *= max(1, len(j.get("levels") or []))
+    return n
+
+
+n_sheets = 0
+n_views = 0
+n_copies = 0
+n_extra = 0
+for j in win.jobs:                      # plain loop (no generators inside sum() - IronPython)
+    n_sheets += 2 if j.get("extra_sheet") else 1
+    n_views += (j["count"] or len(j.get("recipe") or [])) * max(1, len(j.get("levels") or [])) \
+        + (1 if j.get("location") else 0) + _job_extras(j)
+    n_copies += 1 if j.get("copy_from_id") else 0
+    n_copies += len([x for x in (j.get("levels") or []) if x.get("copy_from_id")])
+    n_extra += _job_extras(j)
 n_locs = len([j for j in win.jobs if j.get("location")])
-n_extra = sum(extra_count(j.get("extra_views")) for j in win.jobs)
 risk, minutes, reasons = core.batch_risk(n_sheets, n_views, n_copies, LANG, n_locs, n_extra)
 if risk != "ok":
     head = T(LANG, "risk_high") if risk == "high" else T(LANG, "risk_warn")
@@ -1300,21 +2252,40 @@ if risk != "ok":
 results = []
 error = None
 batch_cache = {}        # lookups shared by all sheets of this run (templates, types, legends, …)
+job_secs = []           # v2.7: seconds each sheet took (time report at the end)
+
+
+def fmt_dur(sec, lang):
+    """45 s / 3 min 12 s (Vietnamese: 45 giây / 3 phút 12 giây)."""
+    sec = int(round(sec))
+    m, s = sec // 60, sec % 60
+    if lang == "vi":
+        return (u"%d phút %d giây" % (m, s)) if m else (u"%d giây" % s)
+    return (u"%d min %d s" % (m, s)) if m else (u"%d s" % s)
+
+
+t_start = time.time()
 tg = DB.TransactionGroup(doc, u"Dan trang hoan thien (%d sheets)" % n_sheets)
 tg.Start()
 try:
+    n_jobs = len(win.jobs)              # v2.4: a job may also make a sections sheet (counted in n_sheets)
     with forms.ProgressBar(title=T(LANG, "progress"), cancellable=True) as pb:
         for i, job in enumerate(win.jobs, 1):
             if pb.cancelled:
-                raise Exception(T(LANG, "cancelled", i - 1, n_sheets))
+                raise Exception(T(LANG, "cancelled", i - 1, n_jobs))
             free = core.free_ram_gb()
             if free is not None and free < core.MIN_FREE_GB_STOP:
-                raise Exception(T(LANG, "mem_stop", i - 1, n_sheets, free))
+                raise Exception(T(LANG, "mem_stop", i - 1, n_jobs, free))
             try:
-                results.append(core.run(doc, uidoc, job, batch_cache))
+                t_job = time.time()
+                if job.get("rename_sheet"):     # v2.9 "Fix existing sheets…": rename to the pattern
+                    results.append(core.rename_sheet(doc, job["sheet_id"], job["new_name"], LANG))
+                else:
+                    results.append(core.run(doc, uidoc, job, batch_cache))
+                job_secs.append(time.time() - t_job)
             except Exception as err:
                 raise Exception(T(LANG, "row_err", i, job["sheet_number"], err))
-            pb.update_progress(i, n_sheets)
+            pb.update_progress(i, n_jobs)
     tg.Assimilate()
 except Exception as err:
     error = err
@@ -1322,8 +2293,10 @@ finally:
     # whatever happened (error, Cancel, even an unexpected stop), never leave a half-made batch
     if tg.HasStarted() and not tg.HasEnded():
         tg.RollBack()
+t_total = time.time() - t_start
 if error is not None or not results:
-    forms.alert(u"%s\n\n%s" % (T(LANG, "nothing"), error if error is not None else T(LANG, "no_sheet")),
+    forms.alert(u"%s\n\n%s\n\n%s" % (T(LANG, "nothing"), error if error is not None else T(LANG, "no_sheet"),
+                                      T(LANG, "time_stopped", fmt_dur(t_total, LANG))),
                 title=TITLE, exitscript=True)
 
 for res in results:
@@ -1336,6 +2309,16 @@ for res in results:
         for note in res["notes"]:
             output.print_md(u"- %s" % note)
 
+# v2.7: how long it actually took (the estimate was shown before the run when it was long)
+n_views_made = sum(len(r["views_created"]) for r in results)
+per_sheet = t_total / max(1, len(results))
+slow_i = job_secs.index(max(job_secs)) if job_secs else 0
+est_txt = fmt_dur(minutes * 60.0, LANG)
+output.print_md(T(LANG, "md_time", fmt_dur(t_total, LANG), fmt_dur(per_sheet, LANG),
+                  results[slow_i]["sheet"].split(u"  ")[0] if results else u"-",
+                  fmt_dur(job_secs[slow_i], LANG) if job_secs else u"-", est_txt, len(results), n_views_made))
+time_line = T(LANG, "time_line", fmt_dur(t_total, LANG), fmt_dur(per_sheet, LANG), est_txt)
+
 try:
     uidoc.ActiveView = doc.GetElement(DB.ElementId(Int64(results[0]["sheet_id"])))
 except Exception:
@@ -1347,8 +2330,20 @@ for res in results:
     for note in res["important"]:
         attention.append(u"• %s: %s" % (res["sheet"].split(u"  ")[0], note))
 
-n_made = len(results)
-msg = T(LANG, "done", n_made, plural(LANG, n_made), sum(len(r["views_created"]) for r in results))
+n_made = len(results) + len([r for r in results if r.get("extra_sheet")])     # v2.4: + sections sheets
+n_existing = len([r for r in results if r.get("existing_sheet")])
+if n_made == 1 and results[0].get("existing_sheet") and not results[0].get("renamed"):
+    msg = T(LANG, "done_existing", len(results[0]["views_created"]), results[0]["sheet"])
+elif n_existing == len(results):        # v2.8 "Fix existing sheets…": only views added
+    added = [r for r in results if not r.get("renamed")]
+    n_ren = len(results) - len(added)
+    msg = T(LANG, "done_fixup", sum(len(r["views_created"]) for r in added),
+            len(set([r["sheet_id"] for r in added]))) if added else u""
+    if n_ren:                           # v2.9
+        msg = (msg + u"\n" if msg else u"") + T(LANG, "done_renamed", n_ren)
+else:
+    msg = T(LANG, "done", n_made, plural(LANG, n_made), sum(len(r["views_created"]) for r in results))
+msg += u"\n" + time_line
 if attention:
     msg += u"\n\n" + T(LANG, "check") + u"\n" + u"\n".join(attention[:8])
     if len(attention) > 8:

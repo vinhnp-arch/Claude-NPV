@@ -12,6 +12,12 @@
 import clr, os, json, csv, datetime, traceback
 clr.AddReference('RevitAPI')
 from Autodesk.Revit.DB import *
+# 2026-11-06: when this file is exec'd by the agent's CPython engine the star import above does not bring
+# in every name (NameError: BuiltInCategory, P5 run); copy them in by hand.
+import Autodesk.Revit.DB as _RDB
+for _k in dir(_RDB):
+    if not _k.startswith("_") and _k not in globals():
+        globals()[_k] = getattr(_RDB, _k)
 
 # doc is injected by the pyRevit agent host
 

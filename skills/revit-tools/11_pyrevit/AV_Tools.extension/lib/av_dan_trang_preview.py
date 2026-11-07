@@ -19,7 +19,7 @@ from pyrevit.api import DB
 from System.Windows import (Window, Thickness, SizeToContent, WindowStartupLocation, ResizeMode, SystemParameters,
                             HorizontalAlignment, VerticalAlignment, TextWrapping, FontWeights)
 from System.Windows.Controls import Canvas, Border, TextBlock, StackPanel, Orientation, Button, ComboBox
-from System.Windows.Media import Brushes, SolidColorBrush, Color, DoubleCollection
+from System.Windows.Media import Brushes, SolidColorBrush, Color, DoubleCollection, FontFamily
 from System.Windows.Shapes import Rectangle
 from System.Windows.Input import Cursors
 
@@ -32,10 +32,11 @@ CANVAS_W = 1000.0       # px
 PAD = 12.0              # mm of paper shown around the drawing area
 
 COLOURS = {"view": (33, 150, 243), "loc": (46, 125, 50), "legend": (239, 108, 0), "sched": (123, 31, 162),
-           "extra": (211, 47, 47)}     # sections / elevations drawn for the previewed sheet (v1.12)
+           "extra": (211, 47, 47),     # sections / elevations drawn for the previewed sheet (v1.12)
+           "fixed": (136, 135, 128)}   # already on an existing sheet: grey dashed, can't be moved (v2.1)
 
 
-def extra_boxes(doc, src, level, ev, main_scale, tpls):
+def extra_boxes(doc, src, level, ev, main_scale, tpls, top_from=None):
     """Paper size (mm) of every view the drawing-window result `ev` will make, in the order the
     run makes them (items in order; an elevation's directions N, E, S, W as ticked):
     [(key 'extra:k', label, w, h)]. Section: drawn length x (top - bottom); elevation: the
@@ -59,7 +60,7 @@ def extra_boxes(doc, src, level, ev, main_scale, tpls):
     k = 0
     for it in ev.get("items") or []:
         try:
-            z0, z1 = core.extra_limits(doc, level, it)
+            z0, z1 = core.extra_limits(doc, level, it, top_from)     # v2.4: top_from = a run's top level
         except Exception:
             continue
         h = (z1 - z0) * FT
@@ -109,13 +110,16 @@ class PreviewWindow(Window):
     """Drag-and-drop layout of one sheet. After ShowDialog: .saved (bool) and .result
     (layout dict for core.run, or None = automatic)."""
 
-    def __init__(self, win, doc):
+    def __init__(self, win, doc, cache=None):
         self.win, self.doc = win, doc
+        self.FontFamily = FontFamily("Arial")      # every NPV_Tool window (user 2026-10-29)
         self.lang = win.lang
         self.saved = False
         self.result = None
         self.is_auto = not bool(win.layout)
-        self.cache = {}             # ("legend" | "sched", name) -> (w, h) mm
+        # ("legend" | "sched", name) -> (w, h) mm, "tpls", "grids": model lookups; the caller may share
+        # one dict between previews (v2.0 live sheet panel), they don't change while a window is open
+        self.cache = cache if cache is not None else {}
         self.items = []             # dicts: key, kind, label, w, h, border
         self.pos = {}               # key -> (x, y) mm from the area's lower-left corner
         self.drag = None
@@ -147,8 +151,15 @@ class PreviewWindow(Window):
         bar.Children.Add(lb)
         self.cb_row = ComboBox()
         self.cb_row.Width = 460
-        self.cb_row.ItemsSource = [self.row_label(i, r) for i, r in enumerate(win.rows, 1)]
-        self.cb_row.SelectedIndex = 0
+        # v2.4: several levels split into sheets -> pick which sheet of the split to look at
+        sheets = win.preview_sheets() if hasattr(win, "preview_sheets") else None
+        self.sheet_pick = bool(sheets)
+        if self.sheet_pick:
+            self.cb_row.ItemsSource = sheets
+            self.cb_row.SelectedIndex = max(0, min(int(getattr(win, "page", 0) or 0), len(sheets) - 1))
+        else:
+            self.cb_row.ItemsSource = [self.row_label(i, r) for i, r in enumerate(win.rows, 1)]
+            self.cb_row.SelectedIndex = 0
         self.cb_row.SelectionChanged += self.row_changed
         bar.Children.Add(self.cb_row)
         bt_auto = Button()
@@ -211,7 +222,7 @@ class PreviewWindow(Window):
         return u"%d.  %s" % (i, c.Name if c is not None else u"?")
 
     def row(self):
-        i = self.cb_row.SelectedIndex
+        i = 0 if self.sheet_pick else self.cb_row.SelectedIndex     # sheet picker: the wizard's one row
         rows = self.win.rows
         return rows[i] if 0 <= i < len(rows) else rows[0]
 
@@ -273,7 +284,14 @@ class PreviewWindow(Window):
         col_w = core.column_width(core.DEFAULTS["column_mm"], [s_[0] for _, _, s_ in lg + sc])
         H = self.AH - 2 * self.mg
         side = []
-        if win.ck_loc.IsChecked and src is not None:
+        kp_name = win.loc_keyplan() if hasattr(win, "loc_keyplan") else None
+        loc_on = win.loc_on() if hasattr(win, "loc_on") else bool(win.ck_loc.IsChecked)
+        if loc_on and kp_name:
+            # keyplan legend (v2.1): its own size, like a legend
+            s_ = self.side_size("legend", kp_name)
+            col_w = max(col_w, s_[0])
+            side.append({"key": "loc", "kind": "loc", "label": kp_name, "w": s_[0], "h": s_[1]})
+        elif loc_on and src is not None:
             plan = r.host() if r.is_level_row() else doc.GetElement(src.GetCalloutParentId())
             lw, lh = 120.0, 90.0
             if plan is not None:
@@ -293,21 +311,81 @@ class PreviewWindow(Window):
             side.append({"key": key, "kind": "sched", "label": name, "w": s_[0], "h": s_[1]})
         # sections / elevations of this sheet (only when its row has them switched on and drawn)
         extras = []
-        try:
-            ev = r.extra_views()
-        except Exception:
+        px = None
+        if hasattr(win, "preview_extras"):
+            # step-by-step window, several levels (v2.4): the sections of every level on the shown
+            # sheet, each with its level index "li" (None = the usual one-level way below)
+            px = win.preview_extras(main_scale, tpls)
+        if px is not None:
+            for key, label, w, h, li in px:
+                extras.append({"key": key, "kind": "extra", "label": label, "w": w, "h": h, "li": li})
             ev = None
+        else:
+            try:
+                ev = r.extra_views()
+            except Exception:
+                ev = None
         if ev:
             level = r.level if r.is_level_row() else (src.GenLevel if src is not None else None)
             for key, label, w, h in extra_boxes(doc, src, level, ev, main_scale, tpls):
                 extras.append({"key": key, "kind": "extra", "label": label, "w": w, "h": h})
-        self.items = items + side + extras
+        # already on an existing sheet (v2.1): boxes in mm from the area's lower-left corner
+        fixed = []
+        if hasattr(win, "occupied"):
+            for i, (lab, kind, b) in enumerate(win.occupied() or []):
+                fixed.append({"key": "fixed:%d" % i, "kind": "fixed", "label": lab, "w": b[2] - b[0],
+                              "h": b[3] - b[1], "box": b})
+        self.items = items + side + extras + fixed
 
         # automatic positions (same functions as the run; bubbles taken as the minimum room)
         Lm, Bm, Rm, Tm = self.mg, self.mg, self.AW - self.mg, self.AH - self.mg
-        Rv = Rm - col_w - self.gap if side else Rm
         self.auto = {}
+        for it in fixed:
+            b = it["box"]
+            self.auto[it["key"]] = ((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)
+        if fixed:
+            fr = core.free_rect_mm(Lm, Bm, Rm, Tm, [it["box"] for it in fixed], self.gap)
+            if fr is not None and fr[2] - fr[0] >= 40.0 and fr[3] - fr[1] >= 40.0:
+                Lm, Bm, Rm, Tm = fr
+        Rv = Rm - col_w - self.gap if side else Rm
+        self.side_w = col_w if side else 0.0          # v2.4: the wizard's automatic split reads it
         Bv = Bm
+        Rp = Rv                                     # right edge of the plan views
+        # v2.4, several levels on the shown sheet: the sections (one per run of levels next to
+        # each other) stacked tight at the right, like the run (core.stack_layout_mm)
+        stack = bool(extras) and px is not None and hasattr(win, "page_levels") and len(win.page_levels()) >= 2
+        if stack:
+            e_sizes = [(it["w"], it["h"]) for it in extras]
+            e_runs = [int(it.get("li") or 0) for it in extras]
+            e_slots, blk_w, blk_h = core.stack_layout_mm(e_sizes, e_runs, Lm, Bm, Rv, Tm, self.gap,
+                                                         self.title_h, self.annot)
+            for it, p in zip(extras, e_slots):
+                self.auto[it["key"]] = p
+            Rp = Rv - blk_w - self.gap
+            extras = []
+        rows = win.preview_rows() if (hasattr(win, "preview_rows") and not fixed) else None
+        if rows and items:
+            # one row per level like the run (core rows_mode): lowest level at the bottom
+            n_lv, n_rec = int(rows[0]), max(1, int(rows[1]))
+            n_cols = n_rec
+            w_max = max([it["w"] for it in items] + [10.0])
+            h_max = max([it["h"] for it in items] + [10.0])
+            cells = [(w_max, h_max)] * (n_lv * n_cols)
+            where = []
+            for k, it in enumerate(items):
+                li, ri = k // n_rec, k % n_rec
+                c_ = (n_lv - 1 - li) * n_cols + ri
+                if 0 <= c_ < len(cells):
+                    cells[c_] = (it["w"], it["h"])
+                where.append((it, c_))
+            all_slots = core.grid_layout_mm(cells, [self.annot, self.annot], Lm, Bm, Rp, Tm, self.gap,
+                                            self.title_h, self.annot, None, n_cols)
+            for it, c_ in where:
+                if 0 <= c_ < len(all_slots):
+                    self.auto[it["key"]] = all_slots[c_]
+                else:                               # not expected; keep every box placed
+                    self.auto[it["key"]] = (Lm + it["w"] / 2.0, Bm + it["h"] / 2.0)
+            items = []
         if extras:
             # the run's band under the plan views (core.extra_band_mm)
             e_sizes = [(it["w"], it["h"]) for it in extras]
@@ -317,8 +395,10 @@ class PreviewWindow(Window):
             for it, p in zip(extras, e_slots):
                 self.auto[it["key"]] = p
             Bv = Bm + band + self.gap
-        slots = core.grid_layout_mm([(it["w"], it["h"]) for it in items], [self.annot, self.annot],
-                                    Lm, Bv, Rv, Tm, self.gap, self.title_h, self.annot)
+        slots = []
+        if items:                                   # grid_layout_mm needs at least one box
+            slots = core.grid_layout_mm([(it["w"], it["h"]) for it in items], [self.annot, self.annot],
+                                        Lm, Bv, Rp, Tm, self.gap, self.title_h, self.annot)
         for it, p in zip(items, slots):
             self.auto[it["key"]] = p
         tops = [(it["key"], it["w"], it["h"]) for it in side if it["kind"] in ("loc", "legend")]
@@ -347,6 +427,8 @@ class PreviewWindow(Window):
         """[x0, y0, x1, y1] the item takes on paper (mm from the area corner), incl. title band."""
         x, y = self.pos[it["key"]]
         w, h = it["w"], it["h"]
+        if it["kind"] == "fixed":
+            return list(it["box"])
         if it["kind"] in ("view", "extra"):
             a = self.annot
             return [x - w / 2 - a, y - h / 2 - a - self.title_h, x + w / 2 + a, y + h / 2 + a]
@@ -388,7 +470,7 @@ class PreviewWindow(Window):
             b.Background = _brush(col, 50)
             b.BorderBrush = _brush(col)
             b.BorderThickness = Thickness(1.5)
-            b.Cursor = Cursors.SizeAll
+            b.Cursor = Cursors.Arrow if it["kind"] == "fixed" else Cursors.SizeAll
             tb = TextBlock()
             tb.Text = it["label"]
             tb.TextWrapping = TextWrapping.Wrap
@@ -400,7 +482,11 @@ class PreviewWindow(Window):
             tb.Margin = Thickness(3)
             b.Child = tb
             b.ToolTip = u"%s  (%d × %d mm)" % (it["label"], int(it["w"]), int(it["h"]))
-            b.MouseLeftButtonDown += self.make_down(it)
+            if it["kind"] != "fixed":
+                b.MouseLeftButtonDown += self.make_down(it)
+            else:
+                b.Background = _brush(col, 25)
+                tb.FontWeight = FontWeights.Normal
             it["border"] = b
             c.Children.Add(b)
             self.place(it)
@@ -421,16 +507,23 @@ class PreviewWindow(Window):
         for i in range(len(rects)):
             for j in range(i + 1, len(rects)):
                 p, q = rects[i][1], rects[j][1]
+                if rects[i][0]["kind"] == "fixed" and rects[j][0]["kind"] == "fixed":
+                    continue
                 if min(p[2], q[2]) - max(p[0], q[0]) > 1.0 and min(p[3], q[3]) - max(p[1], q[1]) > 1.0:
                     bad.add(rects[i][0]["key"])
                     bad.add(rects[j][0]["key"])
                     hits.append(u"%s ↔ %s" % (rects[i][0]["label"], rects[j][0]["label"]))
         for it, q in rects:
+            if it["kind"] == "fixed":
+                continue
             if q[0] < -1 or q[1] < -1 or q[2] > self.AW + 1 or q[3] > self.AH + 1:
                 bad.add(it["key"])
                 out.append(it["label"])
+        self.bad = bad              # keys of the boxes that overlap / stick out (live panel, v2.1)
         for it in self.items:
-            b = it["border"]
+            b = it.get("border")
+            if b is None:
+                continue
             b.BorderBrush = Brushes.Red if it["key"] in bad else _brush(COLOURS[it["kind"]])
             b.BorderThickness = Thickness(2.5 if it["key"] in bad else 1.5)
         msgs = []
@@ -478,6 +571,8 @@ class PreviewWindow(Window):
     # ------------------------------------------------------------------ buttons
     @safe
     def row_changed(self, sender, args):
+        if self.sheet_pick:
+            self.win.page = max(0, self.cb_row.SelectedIndex)   # the wizard measures this sheet
         self.measure()
         for it in self.items:
             if self.is_auto or it["key"] not in self.pos:
@@ -505,6 +600,8 @@ class PreviewWindow(Window):
                 views.append(None)
             side = {}
             for it in self.items:
+                if it["kind"] == "fixed":
+                    continue
                 x, y = self.pos[it["key"]]
                 p = [round(x, 1), round(y, 1)]
                 if it["kind"] == "view":

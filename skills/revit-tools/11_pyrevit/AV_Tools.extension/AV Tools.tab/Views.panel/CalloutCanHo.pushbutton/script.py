@@ -151,7 +151,7 @@ class CalloutWindow(forms.WPFWindow):
         self.taken = core.all_view_names(doc)
         # area plan: the open one, else the last one used, else the first Rentable plan
         self.plan.ItemsSource = [core.area_plan_label(v) for v in self.plans]
-        ids = [core.iv(v.Id) for v in self.plans]
+        ids = [core.plan_key(v) for v in self.plans]       # linked plans: 'link id:view id' (v1.3)
         if core.iv(view.Id) in ids:
             idx = ids.index(core.iv(view.Id))
         elif remembered("area_plan_id", 0) in ids:
@@ -323,7 +323,7 @@ class CalloutWindow(forms.WPFWindow):
         plan = self.current_plan()
         parent = self.parents[self.parent.SelectedIndex]
         inp = {"lang": LANG,
-               "area_plan_id": core.iv(plan.Id),
+               "area_plan_id": core.plan_key(plan),
                "parent_id": core.iv(parent.Id),
                "area_ids": ids,
                "view_type": core.type_name(self.vtypes[max(0, self.vtype.SelectedIndex)]),

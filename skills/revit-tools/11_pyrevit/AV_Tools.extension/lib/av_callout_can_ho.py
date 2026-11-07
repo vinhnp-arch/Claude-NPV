@@ -36,7 +36,7 @@ except ImportError:
         DB = None
 
 FT = 304.8  # mm per internal foot
-VERSION = "1.1"
+VERSION = "1.3"   # 1.3: area plans of linked models; linked walls count for "on the building"
 
 OFFSET_CHOICES = [0, 50, 100, 150, 200]      # mm, user request 2026-10-24
 
@@ -55,6 +55,7 @@ DEFAULTS = {
     "max_tol_mm": 2000.0,        # ... but never beyond this tolerance
     "offset_mm": 0,              # one of OFFSET_CHOICES
     "name_prefix": u"CĂN HỘ",
+    "names": {},                 # {area id: name} typed in the Callout window; "" / missing = office format
 }
 
 # ---------------------------------------------------------------------------
@@ -517,16 +518,105 @@ def type_name(t):
     return p.AsString() if p is not None else u""
 
 
+LINK_LEVEL_TOL_MM = 300.0     # a linked level counts as a level of the open model within this height
+
+
+class LinkedAreaPlan(object):
+    """An area plan of a linked model, shaped like a ViewPlan for this tool: Name, AreaScheme,
+    ViewType, GenLevel (the OPEN model's level at the same height, so callouts go on its
+    plans), plus li (link instance), Document (link document), tr (link -> host), key
+    'link id:view id' (P4: the apartments' area plans may live in the floor links)."""
+    IsTemplate = False
+
+    def __init__(self, li, view, host_level):
+        self.li = li
+        self.view = view
+        self.Id = view.Id
+        self.Document = view.Document
+        self.Name = view.Name
+        self.AreaScheme = view.AreaScheme
+        self.ViewType = view.ViewType
+        self.GenLevel = host_level
+        self.tr = li.GetTotalTransform()
+        self.key = u"%d:%d" % (iv(li.Id), iv(view.Id))
+        try:
+            self.link_name = view.Document.Title
+        except Exception:
+            self.link_name = u"link"
+
+
+def plan_key(v):
+    """Id of an area plan as the windows keep it: int (open model) or 'link id:view id'."""
+    return v.key if isinstance(v, LinkedAreaPlan) else iv(v.Id)
+
+
+def _host_level_at(levels, z_ft):
+    best, bd = None, None
+    for lv in levels:
+        d = abs(lv.ProjectElevation - z_ft)
+        if d * FT <= LINK_LEVEL_TOL_MM and (bd is None or d < bd):
+            best, bd = lv, d
+    return best
+
+
 def list_area_plans(doc):
-    """Area plans (not templates), sorted by scheme then name."""
+    """Area plans (not templates) of the open model and of every loaded link (as
+    LinkedAreaPlan, only when the open model has a level at the same height), sorted by
+    scheme then name, open model first."""
     out = [v for v in DB.FilteredElementCollector(doc).OfClass(DB.ViewPlan)
            if not v.IsTemplate and v.ViewType == DB.ViewType.AreaPlan]
     out.sort(key=lambda v: (v.AreaScheme.Name if v.AreaScheme else u"", v.Name))
-    return out
+    levels = list(DB.FilteredElementCollector(doc).OfClass(DB.Level))
+    linked = []
+    for li in DB.FilteredElementCollector(doc).OfClass(DB.RevitLinkInstance):
+        try:
+            ld = li.GetLinkDocument()
+            dz = li.GetTotalTransform().Origin.Z
+        except Exception:
+            continue
+        if ld is None:
+            continue
+        for v in DB.FilteredElementCollector(ld).OfClass(DB.ViewPlan):
+            try:
+                if v.IsTemplate or v.ViewType != DB.ViewType.AreaPlan or v.GenLevel is None:
+                    continue
+                hl = _host_level_at(levels, v.GenLevel.ProjectElevation + dz)
+            except Exception:
+                continue
+            if hl is not None:
+                linked.append(LinkedAreaPlan(li, v, hl))
+    linked.sort(key=lambda v: (v.link_name, v.AreaScheme.Name if v.AreaScheme else u"", v.Name))
+    return out + linked
+
+
+def find_area_plan(doc, key):
+    """Area plan (ViewPlan or LinkedAreaPlan) from plan_key(), or None."""
+    if isinstance(key, (str, type(u""))) and u":" in key:
+        for v in list_area_plans(doc):
+            if isinstance(v, LinkedAreaPlan) and v.key == key:
+                return v
+        return None
+    return doc.GetElement(eid(key))
+
+
+def area_by_id(doc, area_id):
+    """(Area, transform link -> host or None) from an area row id: int (open model) or
+    'link id:area id'."""
+    if isinstance(area_id, (str, type(u""))) and u":" in area_id:
+        a, b = area_id.split(u":", 1)
+        li = doc.GetElement(eid(a))
+        ld = li.GetLinkDocument() if li is not None else None
+        if ld is None:
+            return None, None
+        return ld.GetElement(eid(b)), li.GetTotalTransform()
+    return doc.GetElement(eid(area_id)), None
 
 
 def area_plan_label(v):
     sc = v.AreaScheme.Name if v.AreaScheme else u"?"
+    if isinstance(v, LinkedAreaPlan):
+        lv = v.GenLevel.Name if v.GenLevel is not None else u"?"
+        return u"%s  [%s]  \u2197 %s  \u2192 %s" % (v.Name, sc, v.link_name, lv)
     return u"%s  [%s]" % (v.Name, sc)
 
 
@@ -598,28 +688,73 @@ def _param_str(el, bip):
 MIN_WALLS = 3          # an apartment "is on the building" when at least this many walls cut it
 
 
+def _wall_boxes(doc, z):
+    """[(x0, y0, x1, y1)] host feet: plan boxes of every wall (open model + loaded links) that
+    meets the height z+0.5..z+1.5 m. Read once per height and kept in _wall_cache (P4: 14 links
+    x 54 apartments queried one by one took 22 s)."""
+    key = ("boxes", round(z, 2))
+    if key in _wall_cache:
+        return _wall_cache[key]
+    z0, z1 = z + 0.5 / 0.3048, z + 1.5 / 0.3048
+    out = []
+    srcs = [(doc, None)]
+    for li in DB.FilteredElementCollector(doc).OfClass(DB.RevitLinkInstance):
+        try:
+            ld = li.GetLinkDocument()
+            if ld is not None:
+                srcs.append((ld, li.GetTotalTransform()))
+        except Exception:
+            continue
+    for d, tr in srcs:
+        if tr is None:
+            lo, hi = DB.XYZ(-1e5, -1e5, z0), DB.XYZ(1e5, 1e5, z1)
+        else:
+            inv = tr.Inverse
+            a, b = inv.OfPoint(DB.XYZ(0, 0, z0)), inv.OfPoint(DB.XYZ(0, 0, z1))
+            lo = DB.XYZ(-1e5, -1e5, min(a.Z, b.Z))
+            hi = DB.XYZ(1e5, 1e5, max(a.Z, b.Z))
+        flt = DB.BoundingBoxIntersectsFilter(DB.Outline(lo, hi))
+        for w in DB.FilteredElementCollector(d).OfCategory(DB.BuiltInCategory.OST_Walls) \
+                .WhereElementIsNotElementType().WherePasses(flt):
+            bb = w.get_BoundingBox(None)
+            if bb is None:
+                continue
+            if tr is None:
+                out.append((bb.Min.X, bb.Min.Y, bb.Max.X, bb.Max.Y))
+            else:
+                pa, pb = tr.OfPoint(bb.Min), tr.OfPoint(bb.Max)
+                pc, pd = tr.OfPoint(DB.XYZ(bb.Min.X, bb.Max.Y, bb.Min.Z)), tr.OfPoint(DB.XYZ(bb.Max.X, bb.Min.Y, bb.Min.Z))
+                xs = [pa.X, pb.X, pc.X, pd.X]
+                ys = [pa.Y, pb.Y, pc.Y, pd.Y]
+                out.append((min(xs), min(ys), max(xs), max(ys)))
+    _wall_cache[key] = out
+    return out
+
+
 def _walls_in_box(doc, x0, y0, x1, y1, z):
-    """Number of host-model walls whose box meets the plan box (feet) at height z..z+1.5 m."""
-    ol = DB.Outline(DB.XYZ(x0, y0, z + 0.5 / 0.3048), DB.XYZ(x1, y1, z + 1.5 / 0.3048))
-    return (DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_Walls)
-            .WhereElementIsNotElementType().WherePasses(DB.BoundingBoxIntersectsFilter(ol))
-            .GetElementCount())
+    """Number of walls (open model + loaded links) whose box meets the plan box (host feet)
+    at height z..z+1.5 m (P4: every wall is in a link)."""
+    n = 0
+    for (a0, b0, a1, b1) in _wall_boxes(doc, z):
+        if a1 >= x0 and a0 <= x1 and b1 >= y0 and b0 <= y1:
+            n += 1
+    return n
 
 
-def on_building(doc, area):
+def on_building(doc, area, tr=None):
     """True when walls of the model stand inside the area's box at its level.
     Some area plans hold a second copy of the apartments drawn away from the building
     (P5 'TẦNG 7 Comb …' / 'DO DT …': 24 copies 96 m north); a callout there shows nothing.
-    None = can't tell (no walls at that height anywhere in the host model, e.g. walls only
-    in a linked model)."""
+    None = can't tell (no walls at that height anywhere, open model or links).
+    tr: link -> host transform for an area of a linked model."""
     if area.Level is None:
         return None
-    raw, _z = area_outline_mm(area)          # areas have no bounding box of their own
+    raw, _z = area_outline_mm(area, tr)      # areas have no bounding box of their own
     if not raw:
         return None
     x0, y0, x1, y1 = bbox(raw)
-    z = area.Level.ProjectElevation
-    key = ("any", iv(area.Level.Id))
+    z = area.Level.ProjectElevation + (tr.Origin.Z if tr is not None else 0.0)
+    key = ("any", round(z, 2))
     if key not in _wall_cache:
         _wall_cache[key] = _walls_in_box(doc, -1e5, -1e5, 1e5, 1e5, z) > 0
     if not _wall_cache[key]:
@@ -636,18 +771,24 @@ def area_rows(doc, plan, prefix=u"CĂN HỘ"):
     Sorted: placed + on the building first, then by callout name."""
     rows = []
     _wall_cache.clear()
-    col = (DB.FilteredElementCollector(doc, plan.Id)
+    linked = isinstance(plan, LinkedAreaPlan)
+    src = plan.Document if linked else doc
+    tr = plan.tr if linked else None
+    col = (DB.FilteredElementCollector(src, plan.Id)
            .OfCategory(DB.BuiltInCategory.OST_Areas).WhereElementIsNotElementType())
     for a in col:
         code = _param_str(a, DB.BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS).strip()
         name = _param_str(a, DB.BuiltInParameter.ROOM_NAME)
         lvl = a.Level.Name if a.Level is not None else u""
+        if linked and plan.GenLevel is not None:
+            lvl = plan.GenLevel.Name          # a link placed on several floors: the floor it is on here
         m2 = a.Area * FT * FT / 1e6
         placed = a.Area > 1e-6
         rows.append({
-            "id": iv(a.Id), "number": a.Number or u"", "name": name, "code": code,
+            "id": (u"%d:%d" % (iv(plan.li.Id), iv(a.Id))) if linked else iv(a.Id),
+            "number": a.Number or u"", "name": name, "code": code,
             "level": lvl, "area_m2": round(m2, 2), "placed": placed,
-            "on_building": on_building(doc, a) if placed else None,
+            "on_building": on_building(doc, a, tr) if placed else None,
             "callout": callout_name(code, a.Number, name, lvl, prefix),
         })
     rows.sort(key=lambda r: (not r["placed"], r["on_building"] is False, r["callout"]))
@@ -659,9 +800,10 @@ def default_ticked(r):
     return r["placed"] and bool(r["code"]) and r["on_building"] is not False
 
 
-def area_outline_mm(area):
+def area_outline_mm(area, tr=None):
     """Outer boundary loop of an area as [(x, y)] in mm (largest loop; curves tessellated),
-    plus its Z in feet. None if there is no boundary."""
+    plus its Z in feet. None if there is no boundary. tr: link -> host transform (an area
+    of a linked model comes back in the open model's coordinates)."""
     loops = area.GetBoundarySegments(DB.SpatialElementBoundaryOptions())
     best, best_a, z = None, 0.0, 0.0
     if loops is None:
@@ -675,6 +817,8 @@ def area_outline_mm(area):
             else:
                 xyz = list(c.Tessellate())[:-1]
             for p in xyz:
+                if tr is not None:
+                    p = tr.OfPoint(p)
                 pts.append((p.X * FT, p.Y * FT))
                 z = p.Z
         if len(pts) >= 3:
@@ -749,7 +893,7 @@ def _view_by_name(doc, name, pred):
 
 def resolve_area_plan(doc, uidoc, cfg, lang):
     if cfg.get("area_plan_id"):
-        v = doc.GetElement(eid(cfg["area_plan_id"]))
+        v = find_area_plan(doc, cfg["area_plan_id"])     # int, or 'link id:view id' (v1.3)
     elif cfg.get("area_plan"):
         v = _view_by_name(doc, cfg["area_plan"], lambda x: x.ViewType == DB.ViewType.AreaPlan)
         if v is None:
@@ -811,11 +955,18 @@ def resolve_template(doc, cfg, lang, notes):
 # ===========================================================================
 # 5. Main entry
 # ===========================================================================
+def _row_id(x):
+    """Area id as area_rows() gives it: int, or 'link id:area id' text."""
+    if isinstance(x, (str, type(u""))) and u":" in x:
+        return x
+    return int(x)
+
+
 def plan_rows(doc, plan, cfg):
     """Which areas to make: (rows to make, rows skipped with reason key)."""
     rows = area_rows(doc, plan, cfg.get("name_prefix") or DEFAULTS["name_prefix"])
     by_id = dict((r["id"], r) for r in rows)
-    want = [int(x) for x in (cfg.get("area_ids") or [])]
+    want = [_row_id(x) for x in (cfg.get("area_ids") or [])]
     todo, skipped = [], []
     if want:
         for i in want:
@@ -864,7 +1015,7 @@ def run(doc, uidoc, inputs=None):
     if not todo:
         fail(T(lang, "none_chosen"))
 
-    report = {"area_plan": plan.Name, "parent": parent.Name, "view_type": type_name(vtype),
+    report = {"area_plan": area_plan_label(plan), "parent": parent.Name, "view_type": type_name(vtype),
               "offset_mm": off, "made": [], "failed": [], "notes": notes,
               "skipped": [{"area": r.get("callout"), "id": r.get("id"), "reason": T(lang, k)} for r, k in skipped],
               "count": 0, "version": VERSION}
@@ -876,8 +1027,8 @@ def run(doc, uidoc, inputs=None):
     tg.Start()
     try:
         for r in todo:
-            area = doc.GetElement(eid(r["id"]))
-            raw, z = area_outline_mm(area)
+            area, atr = area_by_id(doc, r["id"])
+            raw, z = area_outline_mm(area, atr) if area is not None else (None, 0.0)
             if not raw:
                 report["skipped"].append({"area": r["callout"], "id": r["id"], "reason": T(lang, "sk_noloop")})
                 continue
@@ -892,9 +1043,10 @@ def run(doc, uidoc, inputs=None):
                 row_notes.append(T(lang, "tol_raised", int(round(info["tol_used"])), int(cfg["max_corners"])))
             if info["corners"] > int(cfg["max_corners"]):
                 row_notes.append(T(lang, "still_many", info["corners"]))
-            name = unique_name(r["callout"], taken)
-            if name != r["callout"]:
-                row_notes.append(T(lang, "renamed", r["callout"], name))
+            want = (cfg.get("names") or {}).get(r["id"]) or (cfg.get("names") or {}).get(str(r["id"])) or r["callout"]
+            name = unique_name(want, taken)      # names: {area id: name typed in the window} (v1.2)
+            if name != want:
+                row_notes.append(T(lang, "renamed", want, name))
 
             t = DB.Transaction(doc, u"Callout %s" % name)
             sw = _warning_swallower(warnings)

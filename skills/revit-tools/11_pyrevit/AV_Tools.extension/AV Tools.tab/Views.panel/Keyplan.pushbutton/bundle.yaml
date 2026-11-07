@@ -1,0 +1,6 @@
+title: Keyplan
+tooltip: "Keyplan. Makes keyplans (basement, ground, apartment ...) as light legends with plain 2D lines only: the building outline and the grid lines with their names. Each keyplan is read from a level of this model or a loaded link, or from a DWG file (the DWG is only read; nothing of it stays in the model). One legend can go on many sheets. Ctrl+Z undoes the whole run.\n\nTạo keyplan (tầng hầm, tầng 1, tầng căn hộ ...) dạng legend nhẹ, chỉ gồm nét 2D: đường bao công trình và trục kèm tên. Mỗi keyplan lấy từ một tầng của mô hình này hoặc link đã load, hoặc từ file DWG (chỉ đọc, không để lại gì trong mô hình). Một legend đặt được trên nhiều sheet. Ctrl+Z để hoàn tác. Chọn English / Tiếng Việt trong cửa sổ."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

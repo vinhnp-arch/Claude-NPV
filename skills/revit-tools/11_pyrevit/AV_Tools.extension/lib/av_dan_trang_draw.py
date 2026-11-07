@@ -23,7 +23,7 @@ from System.Windows import (Window, Thickness, SizeToContent, WindowStartupLocat
 from System.Windows.Controls import (Canvas, Border, TextBlock, StackPanel, Orientation, Button, ComboBox,
                                      TextBox, CheckBox, RadioButton, ScrollViewer, ScrollBarVisibility,
                                      DockPanel, Dock, GroupBox)
-from System.Windows.Media import Brushes, SolidColorBrush, Color, DoubleCollection, PointCollection
+from System.Windows.Media import Brushes, SolidColorBrush, Color, DoubleCollection, PointCollection, FontFamily
 from System.Windows.Shapes import Line, Polygon, Ellipse, Polyline
 from System.Windows.Input import Keyboard, ModifierKeys, Key, Cursors
 
@@ -35,6 +35,12 @@ CANVAS_MAX_W = 820.0
 CANVAS_MAX_H = 640.0
 M = 24.0                      # px margin around the crop
 CUT_MM = 1200.0               # plan cut height above the level
+STAIR_BELOW_MM = 200.0        # v2.14 stair runs / landings / railings read from level - 200 mm …
+STAIR_ABOVE_MM = 2400.0       # … to level + 2400 mm (Cần xác nhận lại on other models)
+SLAB_MM = 400.0               # v2.14 floors whose box is within level ± 400 mm
+DOOR_NEAR_MM = 4000.0         # v2.15 doors placed this close to the crop (or inside it) widen the preview (P5 ST02 T7: 3.5 m) ...
+DOOR_MIN_W_MM = 1200.0        # ... if at least this wide (stair / lobby doors; as the Callout tool's rule) ...
+DOOR_PAD_MM = 1500.0          # ... to show this much round each of them (swing + the space in front)
 PICK_PX = 8.0                 # click tolerance
 DIR_KEYS = ["N", "E", "S", "W"]
 DIR_ARROWS = {"N": u"↑", "E": u"→", "S": u"↓", "W": u"←"}
@@ -85,6 +91,10 @@ WALL_FILL = _brush(200, 200, 200)
 COL_FILL = _brush(120, 120, 120)
 FAINT = _brush(150, 150, 150)
 GRID = _brush(120, 160, 120)
+SLAB = _brush(185, 185, 185)        # v2.14 floor edges
+TREAD = _brush(130, 130, 130)       # v2.14 tread lines
+RAIL = _brush(90, 90, 90)           # v2.14 railings
+PATH = _brush(25, 118, 210)         # v2.14 stair walk line + arrow
 
 
 # ---------------------------------------------------------------------------
@@ -128,7 +138,36 @@ def read_plan(doc, callout):
     x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
     lvz = callout.GenLevel.ProjectElevation if callout.GenLevel is not None else 0.0
     cut = lvz + CUT_MM / FT
-    out = {"rect": [x0 * FT, y0 * FT, x1 * FT, y1 * FT], "walls": [], "arcs": [], "cols": [],
+    crop_mm = [x0 * FT, y0 * FT, x1 * FT, y1 * FT]
+    # v2.15: doors on / near the crop edge (the stair shaft's door) widen what is read and shown
+    nr, pd = DOOR_NEAR_MM / FT, DOOR_PAD_MM / FT
+    vx0, vy0, vx1, vy1 = x0, y0, x1, y1
+    for d, t in _sources(doc):
+        try:
+            bx = _local_box(t, x0 - nr, y0 - nr, x1 + nr, y1 + nr, cut - 0.05, cut + 0.05)
+            flt = DB.BoundingBoxIntersectsFilter(_outline(*bx))
+            for e in DB.FilteredElementCollector(d).OfCategory(DB.BuiltInCategory.OST_Doors) \
+                    .WhereElementIsNotElementType().WherePasses(flt):
+                # the insertion point, not the box (P5: a smart-lock door family's box is 13.4 m long);
+                # wide doors only (stair doors D2A_ST_OP_TB 1.42 m; apartment doors 0.8-1.0 m)
+                try:
+                    wp = e.Symbol.get_Parameter(DB.BuiltInParameter.DOOR_WIDTH) or \
+                        e.get_Parameter(DB.BuiltInParameter.DOOR_WIDTH)
+                    wd = wp.AsDouble() if wp is not None else 0.0
+                    p = _to_host(t, e.Location.Point)
+                except Exception:
+                    continue
+                if wd * FT < DOOR_MIN_W_MM:
+                    continue
+                if not (x0 - nr <= p.X <= x1 + nr and y0 - nr <= p.Y <= y1 + nr):
+                    continue
+                r_ = wd / 2.0 + pd
+                vx0, vy0 = min(vx0, p.X - r_), min(vy0, p.Y - r_)
+                vx1, vy1 = max(vx1, p.X + r_), max(vy1, p.Y + r_)
+        except Exception:
+            LAST_ERROR.append(u"read_plan doors: %s" % d.Title)
+    x0, y0, x1, y1 = vx0, vy0, vx1, vy1
+    out = {"rect": crop_mm, "view": [x0 * FT, y0 * FT, x1 * FT, y1 * FT], "walls": [], "arcs": [], "cols": [],
            "openings": [], "rooms": [], "grids": []}
 
     def mm(p):
@@ -163,13 +202,131 @@ def read_plan(doc, callout):
                     continue
                 a, b = _to_host(t, bb.Min), _to_host(t, bb.Max)
                 out["cols"].append([min(a.X, b.X) * FT, min(a.Y, b.Y) * FT, max(a.X, b.X) * FT, max(a.Y, b.Y) * FT])
-        # doors / windows: their boxes (only the host model's; links rarely carry them here)
-        if t is None:
-            for cat in (DB.BuiltInCategory.OST_Doors, DB.BuiltInCategory.OST_Windows):
-                for e in DB.FilteredElementCollector(d).OfCategory(cat).WhereElementIsNotElementType().WherePasses(flt):
-                    bb = e.get_BoundingBox(None)
-                    if bb is not None:
-                        out["openings"].append([bb.Min.X * FT, bb.Min.Y * FT, bb.Max.X * FT, bb.Max.Y * FT])
+        # doors / windows: their boxes (host and links; P4 has every door in a link)
+        for cat in (DB.BuiltInCategory.OST_Doors, DB.BuiltInCategory.OST_Windows):
+            for e in DB.FilteredElementCollector(d).OfCategory(cat).WhereElementIsNotElementType().WherePasses(flt):
+                bb = e.get_BoundingBox(None)
+                if bb is None:
+                    continue
+                cs = [_to_host(t, DB.XYZ(a, b, bb.Min.Z)) for a in (bb.Min.X, bb.Max.X) for b in (bb.Min.Y, bb.Max.Y)]
+                out["openings"].append([min([c.X for c in cs]) * FT, min([c.Y for c in cs]) * FT,
+                                        max([c.X for c in cs]) * FT, max([c.Y for c in cs]) * FT])
+        # rooms of a link on the link level at the callout level's height (+-300 mm)
+        if t is not None and callout.GenLevel is not None:
+            for r in DB.FilteredElementCollector(d).OfCategory(DB.BuiltInCategory.OST_Rooms).WhereElementIsNotElementType():
+                try:
+                    if r.Area <= 0 or r.Location is None or r.Level is None:
+                        continue
+                    if abs(r.Level.ProjectElevation + t.Origin.Z - lvz) * FT > 300.0:
+                        continue
+                    p = t.OfPoint(r.Location.Point)
+                except Exception:
+                    continue
+                if x0 <= p.X <= x1 and y0 <= p.Y <= y1:
+                    nm = r.get_Parameter(DB.BuiltInParameter.ROOM_NAME)
+                    out["rooms"].append((p.X * FT, p.Y * FT, nm.AsString() if nm is not None else u""))
+    # v2.14: stairs (runs, landings, treads, walk line), railings and floor edges, host + links,
+    # each source read on its own (one failing link never stops the drawing)
+    out.update({"stairs": [], "treads": [], "paths": [], "rails": [], "slab": []})
+
+    def seg_add(key, pts):
+        """Polyline (host feet) -> clipped segments in mm under `key`."""
+        for i in range(len(pts) - 1):
+            s_ = _clip(pts[i], pts[i + 1], x0, y0, x1, y1)
+            if s_ is not None:
+                out[key].append(((s_[0][0] * FT, s_[0][1] * FT), (s_[1][0] * FT, s_[1][1] * FT)))
+
+    def host_pts(t, curves):
+        pts = []
+        for c in curves:
+            for p in c.Tessellate():
+                h = _to_host(t, p)
+                if not pts or abs(pts[-1][0] - h.X) > 1e-6 or abs(pts[-1][1] - h.Y) > 1e-6:
+                    pts.append((h.X, h.Y))
+        return pts
+
+    zs0, zs1 = lvz - STAIR_BELOW_MM / FT, lvz + STAIR_ABOVE_MM / FT
+    for d, t in _sources(doc):
+        try:
+            bxs = _local_box(t, x0, y0, x1, y1, zs0, zs1)
+            flt_s = DB.BoundingBoxIntersectsFilter(_outline(*bxs))
+            for st in DB.FilteredElementCollector(d).OfClass(DB.Architecture.Stairs).WherePasses(flt_s):
+                try:
+                    depth = st.ActualTreadDepth
+                except Exception:
+                    depth = 0.0
+                landing_boxes = []          # (x0, y0, x1, y1) in the source's coordinates
+                for lid in st.GetStairsLandings():
+                    try:
+                        lp = []
+                        for c_ in d.GetElement(lid).GetFootprintBoundary():
+                            lp.extend([c_.GetEndPoint(0), c_.GetEndPoint(1)])
+                        landing_boxes.append((min([q.X for q in lp]), min([q.Y for q in lp]),
+                                              max([q.X for q in lp]), max([q.Y for q in lp])))
+                    except Exception:
+                        pass
+                for rid in st.GetStairsRuns():
+                    run = d.GetElement(rid)
+                    bb = run.get_BoundingBox(None) if run is not None else None
+                    if bb is None or bb.Max.Z < bxs[4] or bb.Min.Z > bxs[5]:
+                        continue
+                    fp = host_pts(t, list(run.GetFootprintBoundary()))
+                    seg_add("stairs", fp + fp[:1])
+                    path = list(run.GetStairsPath())
+                    pp = host_pts(t, path)
+                    if len(pp) >= 2:
+                        out["paths"].append([(p[0] * FT, p[1] * FT) for p in pp])
+                    # tread lines: across each straight piece of the walk line every tread depth, cut
+                    # to the run's own outline; none on a landing (a bent walk line crosses one)
+                    edges = []
+                    for c_ in run.GetFootprintBoundary():
+                        tes = list(c_.Tessellate())
+                        for k_ in range(len(tes) - 1):
+                            edges.append((tes[k_], tes[k_ + 1]))
+                    for pc_ in (path if len(path) == 1 else []):    # a bent walk line (U run sketched with
+                        if not isinstance(pc_, DB.Line) or depth <= 1e-6:   # its landing): outline only
+                            continue
+                        a, b = pc_.GetEndPoint(0), pc_.GetEndPoint(1)
+                        ln_ = a.DistanceTo(b)
+                        if ln_ < 1.5 * depth:
+                            continue
+                        dv = (b - a).Normalize()
+                        nu = DB.XYZ(-dv.Y, dv.X, 0)
+                        n_ = int(round(ln_ / depth))
+                        for i in range(1, n_):
+                            c = a + dv * (depth * i)
+                            if _in_boxes(c, landing_boxes):
+                                continue
+                            # across the run outline through c (ActualRunWidth is 0 on P4's linked stairs)
+                            span = _span_across(c, nu, edges)
+                            if span is None:
+                                continue
+                            p1, p2 = _to_host(t, c + nu * span[0]), _to_host(t, c + nu * span[1])
+                            seg_add("treads", [(p1.X, p1.Y), (p2.X, p2.Y)])
+                for lid in st.GetStairsLandings():
+                    ld_ = d.GetElement(lid)
+                    bb = ld_.get_BoundingBox(None) if ld_ is not None else None
+                    if bb is None or bb.Max.Z < bxs[4] or bb.Min.Z > bxs[5]:
+                        continue
+                    fp = host_pts(t, list(ld_.GetFootprintBoundary()))
+                    seg_add("stairs", fp + fp[:1])
+            for rl in DB.FilteredElementCollector(d).OfClass(DB.Architecture.Railing).WherePasses(flt_s):
+                try:
+                    seg_add("rails", host_pts(t, list(rl.GetPath())))
+                except Exception:
+                    pass
+            # floors around this level: their sketch (outline + openings)
+            bxf = _local_box(t, x0, y0, x1, y1, lvz - SLAB_MM / FT, lvz + SLAB_MM / FT)
+            flt_f = DB.BoundingBoxIntersectsFilter(_outline(*bxf))
+            for f in DB.FilteredElementCollector(d).OfClass(DB.Floor).WherePasses(flt_f):
+                try:
+                    sk = d.GetElement(f.SketchId)
+                    for arr in sk.Profile:
+                        seg_add("slab", host_pts(t, list(arr)))
+                except Exception:
+                    pass
+        except Exception:
+            LAST_ERROR.append(u"read_plan stairs: %s" % d.Title)
     # rooms of the callout's level (host model) with their names
     for r in DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_Rooms).WhereElementIsNotElementType():
         try:
@@ -181,18 +338,58 @@ def read_plan(doc, callout):
         if x0 <= p.X <= x1 and y0 <= p.Y <= y1:
             nm = r.get_Parameter(DB.BuiltInParameter.ROOM_NAME)
             out["rooms"].append((p.X * FT, p.Y * FT, nm.AsString() if nm is not None else u""))
-    # grids (host model), clipped to the crop
-    for g in DB.FilteredElementCollector(doc).OfClass(DB.Grid):
-        try:
-            c = g.Curve
-        except Exception:
-            continue
-        if not isinstance(c, DB.Line):
-            continue
-        seg = _clip((c.GetEndPoint(0).X, c.GetEndPoint(0).Y), (c.GetEndPoint(1).X, c.GetEndPoint(1).Y), x0, y0, x1, y1)
-        if seg is not None:
-            out["grids"].append(((seg[0][0] * FT, seg[0][1] * FT), (seg[1][0] * FT, seg[1][1] * FT), g.Name))
+    # grids, clipped to the crop: the host's, then linked grids with a name not seen yet
+    # (P5: two structure links both carry the grids; one line per name, host first)
+    seen = set()
+    for d, t in _sources(doc):
+        for g in DB.FilteredElementCollector(d).OfClass(DB.Grid):
+            try:
+                c = g.Curve
+                nm = g.Name
+            except Exception:
+                continue
+            if not isinstance(c, DB.Line) or nm in seen:
+                continue
+            a, b = _to_host(t, c.GetEndPoint(0)), _to_host(t, c.GetEndPoint(1))
+            seg = _clip((a.X, a.Y), (b.X, b.Y), x0, y0, x1, y1)
+            if seg is not None:
+                seen.add(nm)
+                out["grids"].append(((seg[0][0] * FT, seg[0][1] * FT), (seg[1][0] * FT, seg[1][1] * FT), nm))
     return out
+
+
+def _in_boxes(p, boxes, tol=1e-3):
+    """v2.14: point p (XYZ) strictly inside one of the boxes (x0, y0, x1, y1)."""
+    for b in boxes:
+        if b[0] + tol < p.X < b[2] - tol and b[1] + tol < p.Y < b[3] - tol:
+            return True
+    return False
+
+
+def _span_across(c, nu, edges):
+    """v2.14: the stretch [s0, s1] along c + s * nu that lies inside the outline `edges` [(XYZ, XYZ)]
+    and contains c (s = 0); None when c is outside."""
+    hits = []
+    for p, q in edges:
+        ex, ey = q.X - p.X, q.Y - p.Y
+        den = nu.X * ey - nu.Y * ex
+        if abs(den) < 1e-12:
+            continue
+        wx, wy = p.X - c.X, p.Y - c.Y
+        s = (wx * ey - wy * ex) / den
+        u = (wx * nu.Y - wy * nu.X) / den
+        if -1e-9 <= u <= 1.0 + 1e-9:
+            hits.append(s)
+    hits.sort()
+    lo, hi = None, None
+    for s in hits:
+        if s <= 1e-9:
+            lo = s
+        elif hi is None:
+            hi = s
+    if lo is None or hi is None or hi - lo < 1e-6:
+        return None
+    return lo, hi
 
 
 def _clip(p, q, x0, y0, x1, y1):
@@ -231,6 +428,7 @@ class DrawWindow(Window):
 
     def __init__(self, doc, callout, lang, data=None, remembered=None, plan=None):
         self.doc, self.callout, self.lang = doc, callout, lang
+        self.FontFamily = FontFamily("Arial")      # every NPV_Tool window (user 2026-10-29)
         self.result = None
         self.items = []             # dicts (see core.DEFAULTS["extra_views"]) + "_ui"
         self.sel = None
@@ -243,7 +441,8 @@ class DrawWindow(Window):
                 if data.get(k) is not None:
                     rem[k] = data[k]
         self.plan = plan if plan is not None else read_plan(doc, callout)
-        x0, y0, x1, y1 = self.plan["rect"]
+        self.crop = list(self.plan["rect"])           # v2.15: the callout's crop ...
+        x0, y0, x1, y1 = self.plan.get("view") or self.plan["rect"]   # ... and what is shown (to its doors)
         self.x0, self.y0, self.x1, self.y1 = x0, y0, x1, y1
         w, h = max(x1 - x0, 1.0), max(y1 - y0, 1.0)
         self.k = min((CANVAS_MAX_W - 2 * M) / w, (CANVAS_MAX_H - 2 * M) / h)
@@ -669,6 +868,19 @@ class DrawWindow(Window):
         self.redraw()
 
     # ------------------------------------------------------------ drawing
+    def arrow_head(self, a, b, brush):
+        """v2.14: small filled arrow head at b, pointing from a to b (walk line = up)."""
+        ax, ay, bx, by = self.px(a[0]), self.py(a[1]), self.px(b[0]), self.py(b[1])
+        dx, dy = bx - ax, by - ay
+        ln = math.hypot(dx, dy)
+        if ln < 1e-6:
+            return
+        ux, uy = dx / ln, dy / ln
+        s = 7.0
+        pts = [(bx, by), (bx - ux * s - uy * s * 0.45, by - uy * s + ux * s * 0.45),
+               (bx - ux * s + uy * s * 0.45, by - uy * s - ux * s * 0.45)]
+        self.poly(pts, brush, brush, 0.5, px=True)
+
     def line(self, a, b, brush, w=1.0, dash=None):
         ln = Line()
         ln.X1, ln.Y1, ln.X2, ln.Y2 = self.px(a[0]), self.py(a[1]), self.px(b[0]), self.py(b[1])
@@ -708,7 +920,8 @@ class DrawWindow(Window):
         v = _to_float(it["_ui"]["depth"].Text) if "_ui" in it else None
         if v:
             return v
-        corners = [(self.x0, self.y0), (self.x1, self.y0), (self.x1, self.y1), (self.x0, self.y1)]
+        c0, c1, c2, c3 = self.crop
+        corners = [(c0, c1), (c2, c1), (c2, c3), (c0, c3)]
         return core.depth_to_edge_ft(origin[0] / FT, origin[1] / FT, look[0], look[1],
                                      [(c[0] / FT, c[1] / FT) for c in corners]) * FT
 
@@ -719,9 +932,12 @@ class DrawWindow(Window):
         cv = self.canvas
         cv.Children.Clear()
         P = self.plan
-        # crop border
-        self.poly([(self.x0, self.y0), (self.x1, self.y0), (self.x1, self.y1), (self.x0, self.y1)],
-                  Brushes.Transparent, FAINT, 1.0)
+        # crop border (v2.15: the view may show more, up to the doors: the crop is dashed)
+        c0, c1, c2, c3 = self.crop
+        if [c0, c1, c2, c3] == [self.x0, self.y0, self.x1, self.y1]:
+            self.poly([(c0, c1), (c2, c1), (c2, c3), (c0, c3)], Brushes.Transparent, FAINT, 1.0)
+        for a, b in (((c0, c1), (c2, c1)), ((c2, c1), (c2, c3)), ((c2, c3), (c0, c3)), ((c0, c3), (c0, c1))):
+            self.line(a, b, PATH, 1.2, [6, 4])
         for a, b, name in P["grids"]:
             self.line(a, b, GRID, 0.8, [8, 3, 2, 3])
             self.text(a[0], a[1], name, GRID, 10)
@@ -742,6 +958,19 @@ class DrawWindow(Window):
             self.poly([(o[0], o[1]), (o[2], o[1]), (o[2], o[3]), (o[0], o[3])], Brushes.White, FAINT, 0.8)
         for x, y, name in P["rooms"]:
             self.text(x, y, name, FAINT, 10)
+        # v2.14: floors, stairs (runs, landings, treads, walk line), railings
+        for a, b in P.get("slab") or []:
+            self.line(a, b, SLAB, 0.7)
+        for a, b in P.get("treads") or []:
+            self.line(a, b, TREAD, 0.6)
+        for a, b in P.get("stairs") or []:
+            self.line(a, b, WALL, 1.1)
+        for a, b in P.get("rails") or []:
+            self.line(a, b, RAIL, 1.0)
+        for pts in P.get("paths") or []:
+            for i in range(len(pts) - 1):
+                self.line(pts[i], pts[i + 1], PATH, 0.9)
+            self.arrow_head(pts[-2], pts[-1], PATH)
         lt = self.letters()
         for it in self.items:
             brush = BLUE if it is self.sel else RED

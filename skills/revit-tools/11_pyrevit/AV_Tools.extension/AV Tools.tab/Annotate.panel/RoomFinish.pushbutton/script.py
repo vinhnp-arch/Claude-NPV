@@ -27,10 +27,10 @@ VIS = System.Windows.Visibility
 TXT = {
     "en": {
         "info": u"Hoàn thiện phòng: reference view '%s' (level %s)",
-        "t_std": u"1  Room standards", "t_assign": u"2  Rooms per view", "t_label": u"3  Labels and create",
+        "t_std": u"1  Room standards", "t_assign": u"2  Rooms per view", "t_label": u"3  Create",
         "hint_std": u"Make the room types of the project and their finishes. Kept for all your projects; Export / Import to share them.",
         "hint_assign": u"Tick the views to do on the left, click a view's name to see it. Give each room its room type (Auto fills it in; change any row by hand).",
-        "hint_label": u"Labels and the dotted skirting line, then Create. One Ctrl+Z undoes everything.",
+        "hint_label": u"Check what will be made (optional dotted skirting line), then Create. One Ctrl+Z undoes everything. Labels: use the separate label tool.",
         "b_back": u"◀ Back", "b_next": u"Next ▶", "b_create": u"Create", "b_cancel": u"Cancel",
         "l_footer": u"Nothing is changed until you press Create.",
         # stage 1
@@ -86,11 +86,16 @@ TXT = {
         # stage 3
         "lab_on": u"Label the finishes (floor plans: floors, ceiling plans: ceilings)",
         "l_tag_floor": u"Label type, floors", "l_tag_ceiling": u"Label type, ceilings",
-        "leader": u"With leader", "l_toff": u"Below the room point (paper mm)",
+        "l_tag_wall": u"Label type, walls", "wall_none": u"— no wall labels —",
+        "lab_wallfin": u"wall finish", "lab_skirt": u"skirting",
+        "l_leader": u"Leader",
+        "leader_items": [u"Only when the label doesn't fit in the room", u"Always", u"Never"],
+        "l_toff": u"Below the room point (paper mm)",
+        "l_place": u"Each label goes on a free spot in its room, as close as possible to that point: never on another label, room tag, text or dimension, and avoiding doors and furniture. Small rooms are done first.",
         "lab_exist": u"Also label existing finishes of rooms without a room type",
         "line_on": u"Dotted skirting line in floor plans",
         "l_summary": u"What will be done",
-        "sum_view": u"%s  (%s): %d room(s) with a type: %d %s to build, %d skirting, %d wall finish, %d label(s)",
+        "sum_view": u"%s  (%s): %d room(s) with a type: %d %s to build, %d skirting, %d wall finish",
         "sum_other": u"  (+ %s where missing, checked while it runs)",
         "sum_unloaded": u"%s  (%s): not opened; room types by Auto while it runs (same spot, then name)",
         "need_std": u"Make at least one room type first (step 1).",
@@ -100,7 +105,7 @@ TXT = {
         "bad_std": u"Check these room types (step 1): a ticked finish needs a type and a number:\n\n%s",
         "confirm": u"Create the finishes in %d view(s)?\n\nThe search of the reference view took %.1f s, so expect roughly %s. You can cancel on the progress bar: then nothing is changed.",
         "progress": u"Hoàn thiện phòng",
-        "done": u"%d view(s) done: %d floor(s), %d ceiling(s), %d skirting, %d wall finish, %d label(s).",
+        "done": u"%d view(s) done: %d floor(s), %d ceiling(s), %d skirting, %d wall finish.",
         "errors": u"%d view(s) with nothing done or a problem: see the output window.",
         "cancelled": u"Cancelled: nothing was changed.",
         "nothing": u"Nothing was changed.\n\n%s",
@@ -112,10 +117,10 @@ TXT = {
     },
     "vi": {
         "info": u"Hoàn thiện phòng: bản vẽ mẫu '%s' (tầng %s)",
-        "t_std": u"1  Tiêu chuẩn phòng", "t_assign": u"2  Phòng trong từng bản vẽ", "t_label": u"3  Ghi chú và tạo",
+        "t_std": u"1  Tiêu chuẩn phòng", "t_assign": u"2  Phòng trong từng bản vẽ", "t_label": u"3  Tạo",
         "hint_std": u"Tạo các loại phòng của dự án và hoàn thiện của chúng. Được nhớ cho mọi dự án; Xuất / Nhập để chia sẻ.",
         "hint_assign": u"Chọn các bản vẽ cần làm ở bên trái, bấm vào tên bản vẽ để xem. Gán loại phòng cho từng phòng (Tự động sẽ điền; có thể sửa tay từng dòng).",
-        "hint_label": u"Ghi chú và nét chấm len chân tường, rồi bấm Tạo. Một lần Ctrl+Z hoàn tác tất cả.",
+        "hint_label": u"Kiểm tra những gì sẽ tạo (nét chấm len chân tường nếu cần), rồi bấm Tạo. Một lần Ctrl+Z hoàn tác tất cả. Ghi chú: dùng công cụ ghi chú riêng.",
         "b_back": u"◀ Quay lại", "b_next": u"Tiếp ▶", "b_create": u"Tạo", "b_cancel": u"Hủy",
         "l_footer": u"Chưa có thay đổi nào cho đến khi bấm Tạo.",
         "l_prefix": u"Kiểu sàn hoàn thiện bắt đầu bằng", "b_prefix": u"Tìm lại",
@@ -168,11 +173,16 @@ TXT = {
         "v_err": u"không tìm được: %s",
         "lab_on": u"Ghi chú hoàn thiện (mặt bằng sàn: sàn, mặt bằng trần: trần)",
         "l_tag_floor": u"Kiểu ghi chú sàn", "l_tag_ceiling": u"Kiểu ghi chú trần",
-        "leader": u"Có đường dẫn", "l_toff": u"Dưới điểm phòng (mm giấy)",
+        "l_tag_wall": u"Kiểu ghi chú tường", "wall_none": u"— không ghi chú tường —",
+        "lab_wallfin": u"hoàn thiện tường", "lab_skirt": u"len chân tường",
+        "l_leader": u"Đường dẫn",
+        "leader_items": [u"Chỉ khi ghi chú không vừa trong phòng", u"Luôn có", u"Không bao giờ"],
+        "l_toff": u"Dưới điểm phòng (mm giấy)",
+        "l_place": u"Mỗi ghi chú được đặt vào chỗ trống trong phòng, gần điểm đó nhất: không đè lên ghi chú khác, tag phòng, chữ hay kích thước, và tránh cửa, đồ nội thất. Phòng nhỏ được xếp trước.",
         "lab_exist": u"Ghi chú cả hoàn thiện đã có của phòng chưa gán loại",
         "line_on": u"Nét chấm len chân tường trên mặt bằng sàn",
         "l_summary": u"Những gì sẽ làm",
-        "sum_view": u"%s  (%s): %d phòng có loại: tạo %d %s, %d len, %d hoàn thiện tường, %d ghi chú",
+        "sum_view": u"%s  (%s): %d phòng có loại: tạo %d %s, %d len, %d hoàn thiện tường",
         "sum_other": u"  (+ %s nếu thiếu, kiểm tra trong lúc chạy)",
         "sum_unloaded": u"%s  (%s): chưa mở; loại phòng gán Tự động trong lúc chạy (cùng vị trí, rồi theo tên)",
         "need_std": u"Hãy tạo ít nhất một loại phòng trước (bước 1).",
@@ -182,7 +192,7 @@ TXT = {
         "bad_std": u"Kiểm tra các loại phòng này (bước 1): hoàn thiện đã đánh dấu cần có kiểu và số:\n\n%s",
         "confirm": u"Tạo hoàn thiện cho %d bản vẽ?\n\nTìm trong bản vẽ mẫu mất %.1f giây, nên dự kiến khoảng %s. Có thể hủy trên thanh tiến trình: khi đó không có thay đổi nào.",
         "progress": u"Hoàn thiện phòng",
-        "done": u"Đã xong %d bản vẽ: %d sàn, %d trần, %d len chân tường, %d hoàn thiện tường, %d ghi chú.",
+        "done": u"Đã xong %d bản vẽ: %d sàn, %d trần, %d len chân tường, %d hoàn thiện tường.",
         "errors": u"%d bản vẽ không làm gì hoặc có vấn đề: xem cửa sổ output.",
         "cancelled": u"Đã hủy: không có thay đổi nào.",
         "nothing": u"Không có thay đổi nào.\n\n%s",
@@ -417,6 +427,8 @@ class Row(object):
             self.st.Foreground = Brushes.Firebrick
         else:
             self.st.Text = (T("st_lab") if r["status"] == "labelled" else T("st_has")) % (r["finish_type"] or u"?")
+            if r.get("finish_link"):                # the finish is in a linked model
+                self.st.Text += u"  ↗ " + r["finish_link"]
             self.st.Foreground = Brushes.DimGray
         self.st.ToolTip = self.st.Text
         tip = T("rule_tip")
@@ -1358,11 +1370,26 @@ class Wizard(forms.WPFWindow):
             self.tags[mode] = core.tag_types(doc, mode)
             names = [core.full_type_name(t) for t in self.tags[mode]]
             combo.ItemsSource = names
-            want = remembered("tag_" + mode, u"")
+            # per model (v1.7): P5 labels finishes with keynotes, G19 with floor / ceiling tags; first
+            # time in a model = the type it already uses most (core.tag_types order)
+            want = remembered("tag_%s_%s" % (mode, _model_key()), u"")
             combo.SelectedIndex = names.index(want) if want in names else (0 if names else -1)
+        # walls (v1.7): skirting / wall finish labels; first item = none
+        self.tags["wall"] = core.tag_types(doc, "wall")
+        wnames = [core.full_type_name(t) for t in self.tags["wall"]]
+        self.tag_wall.ItemsSource = [T("wall_none")] + wnames
+        want = remembered("tag_wall_%s" % _model_key(), None)
+        if want is None:
+            self.tag_wall.SelectedIndex = 1 if wnames else 0
+        else:
+            self.tag_wall.SelectedIndex = (wnames.index(want) + 1) if want in wnames else 0
+        self.lab_wallfin.IsChecked = bool(remembered("label_wallfin", True))
+        self.lab_skirt.IsChecked = bool(remembered("label_skirt", False))
         self.lab_on.IsChecked = bool(remembered("label_on", True))
         self.lab_exist.IsChecked = bool(remembered("label_existing", True))
-        self.leader.IsChecked = bool(remembered("leader", core.DEFAULTS["leader"]))
+        self.leader.ItemsSource = T("leader_items")
+        lm = core.leader_mode(remembered("leader_mode", core.DEFAULTS["leader"]))
+        self.leader.SelectedIndex = list(core.LEADER_MODES).index(lm)
         self.toff.Text = fmt_num(remembered("tag_offset_mm", core.DEFAULTS["tag_offset_mm"]))
         self.lstyles = [s[0] for s in core.line_styles(doc)]
         self.lstyle.ItemsSource = self.lstyles
@@ -1373,7 +1400,8 @@ class Wizard(forms.WPFWindow):
 
     def label_changed(self, sender, args):
         on = bool(self.lab_on.IsChecked)
-        for c in (self.tag_floor, self.tag_ceiling, self.leader, self.toff, self.lab_exist):
+        for c in (self.tag_floor, self.tag_ceiling, self.leader, self.toff, self.lab_exist,
+                  self.tag_wall, self.lab_wallfin, self.lab_skirt):
             c.IsEnabled = on
         self.lstyle.IsEnabled = bool(self.line_on.IsChecked)
         if self.ready:
@@ -1390,11 +1418,10 @@ class Wizard(forms.WPFWindow):
                 tb.Text = T("sum_unloaded") % (vs.info["name"], vs.info["level"])
                 tb.Foreground = Brushes.DimGray
             else:
-                p = core.plan_for(vs.scan, vs.assign, self.stds, bool(self.lab_on.IsChecked),
-                                  bool(self.lab_exist.IsChecked))
+                p = core.plan_for(vs.scan, vs.assign, self.stds, False, False)   # no labels (separate tool)
                 other = "ceiling" if mode == "floor" else "floor"
                 tb.Text = T("sum_view") % (vs.info["name"], vs.info["level"], p["typed"], p[mode],
-                                           T("kind_" + mode), p["skirt"], p["wall"], p["label"]) + \
+                                           T("kind_" + mode), p["skirt"], p["wall"]) + \
                     T("sum_other") % T("kind_" + other)
             self.sumlist.Children.Add(tb)
 
@@ -1452,13 +1479,22 @@ class Wizard(forms.WPFWindow):
             getattr(self, key).Header = T(key)
         for key in ("l_footer", "l_prefix", "l_sname", "l_swords", "l_fval", "l_cval", "l_kh", "l_koff",
                     "l_wh", "l_woff", "s_help", "l_views", "l_set", "l_filter", "h_room", "h_rule", "h_status",
-                    "h_type", "l_tag_floor", "l_tag_ceiling", "l_toff", "l_summary"):
+                    "h_type", "l_tag_floor", "l_tag_ceiling", "l_tag_wall", "l_leader", "l_toff", "l_place",
+                    "l_summary"):
             getattr(self, key).Text = T(key)
         for key in ("b_back", "b_next", "b_create", "b_cancel", "b_prefix", "b_add", "b_dup", "b_del",
                     "b_fromrooms", "b_import", "b_export", "f_on", "c_on", "k_on", "w_on", "w_ceil",
                     "b_vall", "b_vnone", "b_auto", "b_clear_types", "b_set", "b_all", "b_none", "b_sel",
-                    "draw", "b_undo", "b_clear", "lab_on", "leader", "lab_exist", "line_on"):
+                    "draw", "b_undo", "b_clear", "lab_on", "lab_exist", "line_on", "lab_wallfin", "lab_skirt"):
             getattr(self, key).Content = T(key)
+        if getattr(self, "tags", None) and "wall" in self.tags:
+            cur = max(0, self.tag_wall.SelectedIndex)
+            self.tag_wall.ItemsSource = [T("wall_none")] + [core.full_type_name(t) for t in self.tags["wall"]]
+            self.tag_wall.SelectedIndex = cur
+        if getattr(self, "leader", None) is not None and self.leader.ItemsSource is not None:
+            cur = max(0, self.leader.SelectedIndex)
+            self.leader.ItemsSource = T("leader_items")
+            self.leader.SelectedIndex = cur
         self.b_fromrooms.ToolTip = T("fromrooms_tip")
         self.s_words.ToolTip = T("swords_tip")
         self.l_swords.ToolTip = T("swords_tip")
@@ -1519,20 +1555,23 @@ class Wizard(forms.WPFWindow):
             forms.alert(T("bad_std") % u"\n".join(bad[:15]), title=TITLE)
             self.stages.SelectedIndex = 0
             return
-        toff = to_float(self.toff.Text)
+        toff = to_float(self.toff.Text)               # label setting, hidden since labels left the tool
         if toff is None or toff < 0:
-            forms.alert(T("bad_toff"), title=TITLE)
-            return
-        est = self.scan_sec * len(inc) * 2.0          # search + both finish kinds; Cần xác nhận lại
+            toff = core.DEFAULTS["tag_offset_mm"]
+        est =self.scan_sec * len(inc) * 2.0          # search + both finish kinds; Cần xác nhận lại
         if not forms.alert(T("confirm") % (len(inc), self.scan_sec, fmt_time(est)), title=TITLE, yes=True, no=True):
             return
         tagname = {}
         for mode, combo in (("floor", self.tag_floor), ("ceiling", self.tag_ceiling)):
             i = combo.SelectedIndex
             tagname[mode] = core.full_type_name(self.tags[mode][i]) if 0 <= i < len(self.tags[mode]) else u""
-        annot = {"label": bool(self.lab_on.IsChecked), "label_existing": bool(self.lab_exist.IsChecked),
+        # 2026-11-03: this tool makes no labels any more (user: a separate label / dim tool)
+        annot = {"label": False, "label_existing": False,
                  "tag_floor": tagname["floor"], "tag_ceiling": tagname["ceiling"],
-                 "leader": bool(self.leader.IsChecked), "tag_offset_mm": toff,
+                 "leader": core.LEADER_MODES[max(0, self.leader.SelectedIndex)], "tag_offset_mm": toff,
+                 "tag_wall": (core.full_type_name(self.tags["wall"][self.tag_wall.SelectedIndex - 1])
+                              if 0 < self.tag_wall.SelectedIndex <= len(self.tags["wall"]) else u""),
+                 "lab_wallfin": bool(self.lab_wallfin.IsChecked), "lab_skirt": bool(self.lab_skirt.IsChecked),
                  "line": bool(self.line_on.IsChecked),
                  "line_style": self.lstyles[self.lstyle.SelectedIndex] if self.lstyle.SelectedIndex >= 0 else u"",
                  "prefix": self.prefix_val or u"auto"}
@@ -1580,11 +1619,12 @@ class Wizard(forms.WPFWindow):
         set_json("views_%s_%s" % (self.views[0].mode, _model_key()),
                  [vs.info["id"] for vs in inc if vs is not self.views[0]])
         config.set_option("lang", LANG)
-        config.set_option("label_on", annot["label"])
-        config.set_option("label_existing", annot["label_existing"])
-        config.set_option("tag_floor", annot["tag_floor"])
-        config.set_option("tag_ceiling", annot["tag_ceiling"])
-        config.set_option("leader", annot["leader"])
+        config.set_option("tag_floor_%s" % _model_key(), annot["tag_floor"])
+        config.set_option("tag_ceiling_%s" % _model_key(), annot["tag_ceiling"])
+        config.set_option("tag_wall_%s" % _model_key(), annot["tag_wall"])
+        config.set_option("label_wallfin", annot["lab_wallfin"])
+        config.set_option("label_skirt", annot["lab_skirt"])
+        config.set_option("leader_mode", annot["leader"])
         config.set_option("tag_offset_mm", annot["tag_offset_mm"])
         config.set_option("band_line", annot["line"])
         config.set_option("band_line_style", annot["line_style"])
@@ -1661,7 +1701,7 @@ for e in res["views"]:
         n_views += 1
     if e["error"] or e.get("notes") or not [r for r in e["reports"] if r["count"]]:
         bad += 1
-lines = [T("done") % (n_views, tot["floor"], tot["ceiling"], tot["skirt"], tot["wall"], tot["label"])]
+lines = [T("done") % (n_views, tot["floor"], tot["ceiling"], tot["skirt"], tot["wall"])]
 if bad:
     lines += [u"", T("errors") % bad]
 if n_views:

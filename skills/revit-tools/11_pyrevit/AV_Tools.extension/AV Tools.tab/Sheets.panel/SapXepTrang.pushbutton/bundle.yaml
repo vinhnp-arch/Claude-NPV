@@ -1,0 +1,6 @@
+title: Sắp xếp trang
+tooltip: "Sắp xếp trang (v0.1). Tidies sheets that already have views on them: the views, keyplan, legends and schedules are moved into neat cells inside the title block frame, with dashed <Hidden> lines between the cells (rules from the stair sheet A-07.10). Plans stay in level order; spacing tightens by itself when space is short; a keyplan parked off the sheet comes back with its title under it. Nothing is created except the lines and scales never change. Sheets that don't fit are left as they are and the window says how many mm they are short. Three steps: Sheets, Layout (picture of the result), Apply. English / Tiếng Việt. Ctrl+Z undoes the whole run.\n\nSắp xếp lại sheet đã có view: view, keyplan, ghi chú và bảng thống kê được dời vào các ô gọn trong khung bản vẽ, có nét đứt <Hidden> giữa các ô. Mặt bằng giữ thứ tự tầng; khoảng cách tự thu hẹp khi chật; keyplan nằm ngoài sheet được đưa về cùng tên view. Không tạo gì ngoài nét chia ô, không đổi tỉ lệ. Sheet không đủ chỗ được giữ nguyên và báo thiếu bao nhiêu mm. Ctrl+Z để hoàn tác cả lần chạy."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

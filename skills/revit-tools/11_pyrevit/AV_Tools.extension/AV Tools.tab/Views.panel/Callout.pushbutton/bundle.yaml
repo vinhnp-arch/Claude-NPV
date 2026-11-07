@@ -1,0 +1,6 @@
+title: Callout
+tooltip: "Callout (v0.1). Callouts on the open floor plan for lift cores (lõi thang), stairs outside a core (with their Phòng đệm) and apartments, in one window: tick what to make, names editable or auto-named from a pattern, one margin past the walls, view type and scale to pick. Ctrl+Z undoes the whole run.\n\nTạo callout trên mặt bằng đang mở cho lõi thang, thang bộ ngoài lõi (kèm phòng đệm) và căn hộ trong một cửa sổ: chọn mục cần tạo, tên sửa được hoặc tự đặt theo mẫu, một khoảng lề ngoài tường, chọn kiểu view và tỷ lệ. Ctrl+Z để hoàn tác cả lần chạy."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

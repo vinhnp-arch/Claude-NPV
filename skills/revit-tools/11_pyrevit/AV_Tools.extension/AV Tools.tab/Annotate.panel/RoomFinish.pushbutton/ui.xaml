@@ -3,7 +3,7 @@
         Title="Hoàn thiện phòng"
         Width="1180" Height="760" MinWidth="900" MinHeight="520"
         ResizeMode="CanResize" WindowStartupLocation="CenterScreen"
-        FontFamily="Segoe UI" FontSize="12" KeyDown="window_key">
+        FontFamily="Arial" FontSize="12" KeyDown="window_key">
     <!-- v1.5 (2026-10-28, user: "stages instead of all info at once"): three steps.
          1 Room standards (room types and their finishes), 2 Rooms per view (which type each room
          is, auto mode), 3 Labels + create. All texts are set from script.py (EN / VI). -->
@@ -221,10 +221,13 @@
                 </Grid>
             </TabItem>
 
-            <!-- ============ 3. Labels + create (simple) ============ -->
+            <!-- ============ 3. Create ============ -->
+            <!-- 2026-11-03: labels moved out of this tool (user: a separate label / dim tool);
+                 the label controls are kept, hidden, so nothing else breaks -->
             <TabItem x:Name="t_label">
                 <DockPanel Margin="8">
                     <StackPanel DockPanel.Dock="Top">
+                        <StackPanel x:Name="lab_box" Visibility="Collapsed">
                         <CheckBox x:Name="lab_on" FontWeight="Bold" Click="label_changed"/>
                         <StackPanel Orientation="Horizontal" Margin="20,2,0,0">
                             <TextBlock x:Name="l_tag_floor" Width="200"/>
@@ -235,12 +238,23 @@
                             <ComboBox x:Name="tag_ceiling" Width="360"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
-                            <CheckBox x:Name="leader" Width="200"/>
-                            <TextBlock x:Name="l_toff" Margin="0,0,6,0"/>
+                            <TextBlock x:Name="l_tag_wall" Width="200"/>
+                            <ComboBox x:Name="tag_wall" Width="360"/>
+                            <CheckBox x:Name="lab_wallfin" Margin="12,2,12,0"/>
+                            <CheckBox x:Name="lab_skirt" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
+                            <TextBlock x:Name="l_leader" Width="200"/>
+                            <ComboBox x:Name="leader" Width="360"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
+                            <TextBlock x:Name="l_toff" Width="200"/>
                             <TextBox x:Name="toff" Width="50"/>
                         </StackPanel>
+                        <TextBlock x:Name="l_place" Margin="20,2,0,0" Foreground="#666" TextWrapping="Wrap"/>
                         <CheckBox x:Name="lab_exist" Margin="20,2,0,0"/>
                         <Border Height="1" Background="#DDD" Margin="0,8,0,8"/>
+                        </StackPanel>
                         <StackPanel Orientation="Horizontal">
                             <CheckBox x:Name="line_on" Width="220" Click="label_changed"/>
                             <ComboBox x:Name="lstyle" Width="300"/>

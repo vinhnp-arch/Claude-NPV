@@ -31,11 +31,13 @@ try:
 except ImportError:
     from pyrevit import DB
 
+import re
+
 from av_dan_trang_text import T
 
 FT = 304.8  # mm per internal foot
 
-VERSION = "1.13"
+VERSION = "2.15"
 
 # ---------------------------------------------------------------------------
 # Default recipe: one row per view -> [suffix, view template name, kind]
@@ -86,6 +88,11 @@ DEFAULTS = {
     "viewport_type": "AV-Title No Line",   # "" = keep Revit's default viewport type
     "duplicate_mode": "detailing",         # detailing | dependent | plain
     "rcp_parent": "",         # ceiling plan to host ceiling callouts; "" = first ceiling plan of the level
+    # v2.7 host plans (user 2026-10-31): "existing" = a plan the level already has (one is MADE when the
+    # level has none, instead of skipping the view); "new" = the tool's own plan per level, named
+    # "<plan name with the level swapped>" + HOST_SUFFIX, made once and reused on later runs
+    "host_floor": "existing",   # new callouts copied to another level (level rows)
+    "host_ceiling": "existing", # ceiling views (a new callout on a ceiling plan)
     # Side column at the right of the drawing area (v1.3), top to bottom:
     # location plan, legend, schedule. The views use the rest of the area.
     "location": False,        # True = add a location plan: a copy of the callout's parent plan with
@@ -117,6 +124,26 @@ DEFAULTS = {
     # "bottom_level" ("" = the callout's level), "bottom_mm", "top_level" ("" = the
     # level above), "top_mm". They go in a band under the plan views on the same sheet.
     "extra_views": None,
+    # v2.4, several levels: True = the drawn sections / elevations are made on EVERY level of the
+    # sheet (same cut; bottom / top follow each level), placed at the end of that level's row.
+    "extra_per_level": False,
+    # v2.4: put the sections / elevations on their own sheet instead: {"sheet_number", "sheet_name"}
+    # (same title block and sheet parameters, one row per level). None = on the plan sheet.
+    "extra_sheet": None,
+    # Existing sheet (v2.1): sheet element id; 0 = make a new sheet. The views already on it stay
+    # where they are; the new ones go in its biggest free space (overlaps are warned about, not
+    # refused). Its number, name, title block and parameters are never changed (sheet_number,
+    # sheet_name, sheet_params, titleblock are ignored). Side items it already has are skipped.
+    "sheet_id": 0,
+    # Location: "plan" = a copy of the callout's plan (above); "keyplan" = a legend made by the
+    # Keyplan tool, with a "you are here" mark drawn on the sheet over it (v2.1)
+    "location_kind": "plan",
+    "keyplan": "",            # keyplan legend name
+    "mark": "auto",           # auto (fill for apartments 'CĂN HỘ …', else line) | fill | line | none
+    "mark_shape": "outline",  # outline (the callout's real crop shape) | rect
+    "mark_label": True,       # apartment code / callout name next to the mark
+    "mark_fill": "",          # filled region type name; "" = first by list_fill_types
+    "mark_line": "",          # line style name; "" = first by list_line_styles
 }
 
 # Name parts of the views drawn in the drawing window (office convention from the hand-made P5 views:
@@ -130,6 +157,35 @@ SEC_PER_EXTRA = 0.9           # per section / elevation view; measured 2026-10-2
                               # (2 plans + 2 sections + 4 elevations) = 8.2-9.2 s per sheet, +36 MB in all
 # plan direction of an elevation (where it LOOKS) -> unit vector
 DIRS = {"N": (0.0, 1.0), "E": (1.0, 0.0), "S": (0.0, -1.0), "W": (-1.0, 0.0)}
+
+# v2.3: remembered keys a named preset keeps (the window's setup; never sheet number, callout, STT,
+# levels or an existing sheet). Both windows read these keys.
+PRESET_KEYS = ["view_rows", "wz_ticks", "count", "scale", "titleblock", "crop_pattern", "viewport_type",
+               "loc_on", "loc_tpl", "loc_vt", "loc_txt", "legend", "schedule", "legends", "schedules", "layout",
+               "extra_settings", "same_views", "same_gd", "same_tm", "val_gd", "val_tm", "wz_mode",
+               "wz_iso", "wz_stage", "wz_folder", "wz_loc_kind", "wz_keyplan", "wz_mark_shape", "wz_mark_label",
+               "wz_mark_fill", "wz_mark_line", "wz_split", "wz_extra_place"]     # v2.4: split / sections place
+# v2.6: the Callout window's settings kept with a preset ("Make callouts…" in step 2), stored in this
+# button's config as "co_" + the Callout window's own key (its "scale" / "view_type" would clash)
+CALLOUT_KEYS = ["cw_margin", "cw_auto", "cw_pat_core", "cw_pat_stair", "cw_vtype", "cw_scale", "cw_tpl",
+                "offset_mm", "view_type", "scale"]
+PRESET_KEYS += ["co_" + k for k in CALLOUT_KEYS]
+PRESET_KEYS += ["host_floor", "host_ceiling"]      # v2.7
+PRESET_KEYS += ["nm_on", "nm_mid", "nm_gap"]        # v2.9: sheet names by pattern, number gap
+PRESET_KEYS += ["lv_mode", "lv_per_sheet"]          # v2.10: "Same levels for all…" mode
+PRESET_KEYS += ["nm_type"]                          # v2.13: plan-type words of the name ("" = from the views)
+CELL_SCALES = [20, 25, 30, 40, 50, 75, 100]         # v2.13 best-fit scales (user OK 2026-11-02)
+CELL_LINE_STYLE = u"<Hidden>"                       # v2.13 cell lines (user 2026-11-02)
+SIDE_RESERVE_MM = 120.0   # v2.10 table auto split: width kept for the side column when it is on (Cần xác nhận lại)
+# v2.9 plan-type words of the sheet name, from the view kinds on the sheet (CT1 PDF "07.Chi tiet loi
+# thang": "MẶT BẰNG TƯỜNG, SÀN" / "MẶT BẰNG TRẦN"; both on one sheet: Cần xác nhận lại)
+NAME_PLAN = u"MẶT BẰNG TƯỜNG, SÀN"
+NAME_CEILING = u"MẶT BẰNG TRẦN"
+NAME_BOTH = u"MẶT BẰNG TƯỜNG, SÀN, TRẦN"
+NAME_MID_DEFAULT = u"CỤM THANG"
+HOST_SUFFIX = u" - CALLOUT"   # name end of a host plan made with "new" (Cần xác nhận lại)
+# v2.6: Simple preset -> the Callout window's kinds
+SIMPLE_CALLOUT_KINDS = {"apt": ["apt"], "lift": ["core"], "stair": ["stair"]}
 
 LOCATION_SCALES = [100, 150, 200, 250, 300, 400, 500, 600, 750, 1000, 1250, 1500, 2000, 2500, 5000]
 
@@ -498,6 +554,41 @@ def text_type_by_name(doc, name):
     return None
 
 
+def placed_view_sheets(doc):
+    """{view name: [sheet numbers it is placed on]} for every view on a sheet (read-only, once
+    per window). Used to spot callouts that already have their Dàn trang sheet."""
+    out = {}
+    for vp in DB.FilteredElementCollector(doc).OfClass(DB.Viewport):
+        v = doc.GetElement(vp.ViewId)
+        sh = doc.GetElement(vp.SheetId)
+        if v is None or sh is None:
+            continue
+        out.setdefault(v.Name, []).append(sh.SheetNumber)
+    return out
+
+
+def done_sheets(placed, callout_name, suffixes=None):
+    """Sheet numbers holding views this tool made from that callout earlier, sorted: views named
+    '<callout name> - <suffix>' (or '… (2)'), suffix = one of the window's view names or the location
+    plan's 'VỊ TRÍ'. Without `suffixes`, any '<callout name> - …' counts. `placed` = placed_view_sheets."""
+    pre = callout_name + u" - "
+    want = None
+    if suffixes:
+        want = set(s for s in suffixes if s)
+        want.add(DEFAULTS["location_suffix"])
+    found = set()
+    for name, numbers in placed.items():
+        if not name.startswith(pre):
+            continue
+        if want is not None:
+            rest = re.sub(r" \(\d+\)$", u"", name[len(pre):])
+            if rest not in want:
+                continue
+        for n in numbers:
+            found.add(n)
+    return sorted(found)
+
+
 def template_map(doc):
     """{name: view template}."""
     out = {}
@@ -559,8 +650,377 @@ def schedule_size_mm(sched):
         return None
 
 
+# ---------------------------------------------------------------------------
+# Existing sheet (v2.1): the new views go in the free space of a sheet already made
+# ---------------------------------------------------------------------------
+def list_sheets(doc):
+    """Sheets that can take views (no placeholders), sorted by number."""
+    out = [s for s in DB.FilteredElementCollector(doc).OfClass(DB.ViewSheet) if not s.IsPlaceholder]
+    out.sort(key=lambda s: s.SheetNumber)
+    return out
+
+
+def sheet_titleblock(doc, sheet):
+    """(title block TYPE, (x, y) mm of its origin on the sheet) of `sheet`; (None, (0, 0)) if it has none."""
+    for tb in DB.FilteredElementCollector(doc, sheet.Id).OfCategory(
+            DB.BuiltInCategory.OST_TitleBlocks).WhereElementIsNotElementType():
+        p = tb.Location.Point if tb.Location is not None else None
+        return doc.GetElement(tb.GetTypeId()), ((p.X * FT, p.Y * FT) if p is not None else (0.0, 0.0))
+    return None, (0.0, 0.0)
+
+
+def keyplan_info(doc, view):
+    """Keyplan tool data of a legend (None = not a keyplan). See av_keyplan.keyplan_info."""
+    try:
+        import av_keyplan
+        return av_keyplan.keyplan_info(doc, view)
+    except Exception:
+        return None
+
+
+def is_location_name(name):
+    return (name or u"").strip().upper().endswith(DEFAULTS["location_suffix"].upper())
+
+
+def sheet_contents(doc, sheet, title_h=None):
+    """READ-ONLY. What is on `sheet` already: {"boxes": [(name, kind, [x0, y0, x1, y1] mm on the sheet,
+    viewport title band included)], "legend" / "schedule" / "location": bool, "scales": [int]}.
+    kind: view | loc (location plan copy or keyplan legend) | legend | sched."""
+    th = float(DEFAULTS["title_mm"] if title_h is None else title_h)
+    out = {"boxes": [], "legend": False, "schedule": False, "location": False, "scales": []}
+    for vid in sheet.GetAllViewports():
+        vp = doc.GetElement(vid)
+        v = doc.GetElement(vp.ViewId) if vp is not None else None
+        if v is None:
+            continue
+        o = vp.GetBoxOutline()
+        box = [o.MinimumPoint.X * FT, o.MinimumPoint.Y * FT - th, o.MaximumPoint.X * FT, o.MaximumPoint.Y * FT]
+        if v.ViewType == DB.ViewType.Legend:
+            kind = "loc" if keyplan_info(doc, v) is not None else "legend"
+        elif is_location_name(v.Name):
+            kind = "loc"
+        else:
+            kind = "view"
+            try:
+                out["scales"].append(int(v.Scale))
+            except Exception:
+                pass
+        if kind == "loc":
+            out["location"] = True
+        elif kind == "legend":
+            out["legend"] = True
+        out["boxes"].append((v.Name, kind, box))
+    for si in DB.FilteredElementCollector(doc, sheet.Id).OfClass(DB.ScheduleSheetInstance):
+        try:
+            if si.IsTitleblockRevisionSchedule:
+                continue
+            b = si.get_BoundingBox(sheet)
+            out["boxes"].append((si.Name, "sched", [b.Min.X * FT, b.Min.Y * FT, b.Max.X * FT, b.Max.Y * FT]))
+            out["schedule"] = True
+        except Exception:
+            pass
+    return out
+
+
+def _sfx_base(name, sfx):
+    """'<base> - <sfx>' or '<base> - <sfx> (2)' -> base, else None."""
+    import re
+    m = re.match(u"^(.*) - " + re.escape(sfx) + u"( \\(\\d+\\))?$", name, re.UNICODE)
+    return m.group(1) if m else None
+
+
+def fixup_candidates(doc, suffixes):
+    """v2.8 READ-ONLY: sheets (sorted by number) holding at least one view named '<callout> - <view
+    name>' for a view name of section 1, i.e. sheets this tool made with that setup."""
+    sfx = [s for s in suffixes if s]
+    out = []
+    for sh in DB.FilteredElementCollector(doc).OfClass(DB.ViewSheet):
+        if sh.IsPlaceholder:
+            continue
+        hit = False
+        for vid in sh.GetAllPlacedViews():
+            v = doc.GetElement(vid)
+            if v is None:
+                continue
+            for s in sfx:
+                if _sfx_base(v.Name, s):
+                    hit = True
+                    break
+            if hit:
+                break
+        if hit:
+            out.append(sh)
+    out.sort(key=lambda s: s.SheetNumber)
+    return out
+
+
+def fixup_scan(doc, sheet, recipe, view_names=None):
+    """v2.8 READ-ONLY. The sheet's views grouped by callout ('<base> - <view name>' with the view names
+    of `recipe` rows [name, template, kind, view type]) and what each group misses:
+    [{"base", "have": [names], "missing": [recipe rows], "elsewhere": [names already made but not on this
+    sheet: left alone], "source_id": callout to copy or None, "scale": the group's own scale}]."""
+    sfx = sorted(set([r[0] for r in recipe if r[0]]), key=len, reverse=True)
+    groups, order = {}, []
+    for vid in sheet.GetAllPlacedViews():
+        v = doc.GetElement(vid)
+        if v is None or not isinstance(v, DB.ViewPlan):
+            continue
+        for s in sfx:
+            base = _sfx_base(v.Name, s)
+            if base:
+                if base not in groups:
+                    groups[base] = {"have": [], "views": []}
+                    order.append(base)
+                groups[base]["have"].append(s)
+                groups[base]["views"].append(v)
+                break
+    if not groups:
+        return []
+    if view_names is None:
+        view_names = set(x.Name for x in DB.FilteredElementCollector(doc).OfClass(DB.View))
+    callouts = {}
+    for v in DB.FilteredElementCollector(doc).OfClass(DB.ViewPlan):
+        if v.IsCallout and not v.IsTemplate and v.Name in groups:
+            callouts[v.Name] = v
+    out = []
+    for base in order:
+        g = groups[base]
+        missing, elsewhere = [], []
+        for r in recipe:
+            if not r[0] or r[0] in g["have"]:
+                continue
+            if (base + u" - " + r[0]) in view_names:
+                elsewhere.append(r[0])
+            else:
+                missing.append(r)
+        src = callouts.get(base)
+        if src is None:                     # no original callout: copy a plan view of the group
+            for v in g["views"]:
+                if v.IsCallout and v.ViewType == DB.ViewType.FloorPlan:
+                    src = v
+                    break
+        scales = {}
+        for v in g["views"]:
+            scales[int(v.Scale)] = scales.get(int(v.Scale), 0) + 1
+        scale = max(scales, key=lambda k: scales[k]) if scales else 0
+        lv = {}
+        for v in g["views"]:
+            if v.GenLevel is not None:
+                lv[v.GenLevel.Name] = v.GenLevel.Elevation
+        out.append({"base": base, "have": list(g["have"]), "missing": missing, "elsewhere": elsewhere,
+                    "source_id": int(src.Id.Value) if src is not None else None, "scale": scale,
+                    "levels": sorted(lv.keys(), key=lambda n: lv[n])})       # v2.9
+    return out
+
+
+def free_rect_mm(L, B, R, T_, occupied, gap):
+    """Biggest empty rectangle inside [L, B, R, T_] that keeps `gap` from every occupied box
+    ([x0, y0, x1, y1], same frame). None when nothing is free."""
+    occ = []
+    for b in occupied:
+        x0, y0, x1, y1 = b[0] - gap, b[1] - gap, b[2] + gap, b[3] + gap
+        if x1 <= L or x0 >= R or y1 <= B or y0 >= T_:
+            continue
+        occ.append((x0, y0, x1, y1))
+    if not occ:
+        return (L, B, R, T_)
+    xs = sorted(set([L, R] + [min(max(o[0], L), R) for o in occ] + [min(max(o[2], L), R) for o in occ]))
+    ys = sorted(set([B, T_] + [min(max(o[1], B), T_) for o in occ] + [min(max(o[3], B), T_) for o in occ]))
+    best, best_a = None, 0.0
+    e = 1e-6
+    for i, x0 in enumerate(xs):
+        for x1 in xs[i + 1:]:
+            col = [o for o in occ if o[0] < x1 - e and o[2] > x0 + e]
+            for j, y0 in enumerate(ys):
+                for y1 in ys[j + 1:]:
+                    hit = False
+                    for o in col:
+                        if o[1] < y1 - e and o[3] > y0 + e:
+                            hit = True
+                            break
+                    if hit:
+                        break               # a taller rectangle hits the same box
+                    a = (x1 - x0) * (y1 - y0)
+                    if a > best_a:
+                        best, best_a = (x0, y0, x1, y1), a
+    return best
+
+
+# ---------------------------------------------------------------------------
+# "You are here" mark over a keyplan legend (v2.1), drawn on the SHEET (the legend is shared)
+# ---------------------------------------------------------------------------
+MARK_RED = (255, 0, 0)
+
+
+def is_apartment(name):
+    u = (name or u"").strip().upper()
+    return u.startswith(u"CĂN HỘ") or u.startswith(u"CAN HO")
+
+
+def mark_label_for(name):
+    """Apartment code for apartments ('CĂN HỘ P5-04.01 ĐIỂN HÌNH …' -> 'P5-04.01'), else the name."""
+    if is_apartment(name):
+        parts = (name or u"").split()
+        if len(parts) >= 3:
+            return parts[2]
+    return name or u""
+
+
+def _is_red(c):
+    try:
+        return c.IsValid and c.Red >= 200 and c.Green <= 80 and c.Blue <= 80
+    except Exception:
+        return False
+
+
+def _red_rank(name, red_colour, solid=False):
+    """Really red (by colour) first, AV_ before others, then solid; names only break ties.
+    Names alone mislead: 'chỉ giới đường đỏ' is a planning boundary, not a red line (2026-10-29)."""
+    n = (name or u"").lower()
+    av = n.startswith(u"av_") or n.startswith(u"av-") or n.startswith(u"av.")
+    return (0 if red_colour else 1, 0 if solid else 1, 0 if av else 1, n)
+
+
+def list_fill_types(doc):
+    rows = {}
+    for t in DB.FilteredElementCollector(doc).OfClass(DB.FilledRegionType):
+        n = type_name(t)
+        if not n:
+            continue
+        solid = False
+        try:
+            pat = doc.GetElement(t.ForegroundPatternId)
+            solid = pat is not None and pat.GetFillPattern().IsSolidFill
+        except Exception:
+            pass
+        rows[n] = _red_rank(n, _is_red(t.ForegroundPatternColor), solid)
+    return sorted(rows.keys(), key=lambda n: rows[n])
+
+
+def fill_type_by_name(doc, name):
+    for t in DB.FilteredElementCollector(doc).OfClass(DB.FilledRegionType):
+        if type_name(t) == name:
+            return t
+    return None
+
+
+def list_line_styles(doc):
+    cat = doc.Settings.Categories.get_Item(DB.BuiltInCategory.OST_Lines)
+    rows = {}
+    for sc in cat.SubCategories:
+        n = sc.Name
+        if n and not n.startswith(u"<"):
+            rows[n] = _red_rank(n, _is_red(sc.LineColor))
+    return sorted(rows.keys(), key=lambda n: rows[n])
+
+
+def line_style_by_name(doc, name):
+    cat = doc.Settings.Categories.get_Item(DB.BuiltInCategory.OST_Lines)
+    for sc in cat.SubCategories:
+        if sc.Name == name:
+            return sc.GetGraphicsStyle(DB.GraphicsStyleType.Projection)
+    return None
+
+
+def list_keyplans(doc):
+    """[(legend name, info)] of the legends made by the Keyplan tool (see av_keyplan.keyplan_info)."""
+    out = []
+    for v in DB.FilteredElementCollector(doc).OfClass(DB.View):
+        if v.ViewType == DB.ViewType.Legend and not v.IsTemplate:
+            i = keyplan_info(doc, v)
+            if i is not None and not i.get("copy_of"):      # per-sheet copies (filled mark) left out
+                out.append((v.Name, i))
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def callout_outline_ft(callout, rect=False):
+    """Plan outline (model XYZ, feet) of a callout's crop: its real shape, or the rectangle."""
+    pts = []
+    if not rect:
+        try:
+            loops = callout.GetCropRegionShapeManager().GetCropShape()
+            if loops is not None and loops.Count > 0:
+                for c in loops[0]:
+                    pts.append(c.GetEndPoint(0))
+        except Exception:
+            pts = []
+    if len(pts) < 3:
+        bb = callout.CropBox
+        t = bb.Transform
+        pts = [t.OfPoint(DB.XYZ(x, y, bb.Min.Z)) for x, y in
+               ((bb.Min.X, bb.Min.Y), (bb.Max.X, bb.Min.Y), (bb.Max.X, bb.Max.Y), (bb.Min.X, bb.Max.Y))]
+    return pts
+
+
+def keyplan_to_sheet(legend, info, box_cx, box_cy):
+    """Function model XYZ -> sheet XYZ for a keyplan legend whose viewport box centre is at
+    (box_cx, box_cy) mm. A legend viewport has no transform in the API (checked 2026-10-29), but its
+    box is centred on the legend's outline, and the legend shows model mm / scale on paper."""
+    s = float(legend.Scale)
+    o = legend.Outline
+    ucx, ucy = (o.Min.U + o.Max.U) / 2.0 * FT, (o.Min.V + o.Max.V) / 2.0 * FT
+    gx, gy = info["origin"]
+
+    def f(p):
+        lx, ly = (p.X * FT - gx) / s, (p.Y * FT - gy) / s
+        return DB.XYZ((box_cx + lx - ucx) / FT, (box_cy + ly - ucy) / FT, 0)
+    return f
+
+
+def draw_mark(doc, sheet, pts, style, fill_type, line_style, label, text_type, paper_k=1.0):
+    """The mark in view `sheet` (a sheet, or a keyplan legend copy for a fill; pts in that view's
+    coordinates). style: fill | line. paper_k = the view's scale (label gap 2 mm on paper).
+    Returns a list of what was drawn."""
+    from System.Collections.Generic import List
+    done = []
+    ogs = DB.OverrideGraphicSettings()
+    ogs.SetProjectionLineColor(DB.Color(*MARK_RED))
+    loop = DB.CurveLoop()
+    n = len(pts)
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        if a.DistanceTo(b) > 1e-4:
+            loop.Append(DB.Line.CreateBound(a, b))
+    filled = False
+    if style == "fill" and fill_type is not None:
+        loops = List[DB.CurveLoop]()
+        loops.Add(loop)
+        try:
+            fr = DB.FilledRegion.Create(doc, fill_type.Id, sheet.Id, loops)
+            filled = True
+            if line_style is not None:
+                try:
+                    fr.SetLineStyleId(line_style.Id)
+                except Exception:
+                    pass
+            done.append("fill")
+        except Exception:
+            # Revit refuses filled regions on sheets ("can't be created in this document or view",
+            # checked 2026-10-29): the outline is drawn instead
+            done.append("outline (no fill on sheets)")
+    if not filled:
+        for c in loop:
+            dc = doc.Create.NewDetailCurve(sheet, c)
+            if line_style is not None:
+                dc.LineStyle = line_style
+            else:
+                sheet.SetElementOverrides(dc.Id, ogs)
+        done.append("line")
+    if label:
+        xs = [p.X for p in pts]
+        ys = [p.Y for p in pts]
+        opts = DB.TextNoteOptions(text_type.Id)
+        opts.HorizontalAlignment = DB.HorizontalTextAlignment.Left
+        tn = DB.TextNote.Create(doc, sheet.Id, DB.XYZ(max(xs) + 2.0 * paper_k / FT, max(ys), 0), label, opts)
+        sheet.SetElementOverrides(tn.Id, ogs)
+        done.append("label")
+    return done
+
+
 def grid_rect(doc):
-    """[x0, y0, x1, y1] (model feet) around all grid lines, or None."""
+    """[x0, y0, x1, y1] (model feet) around all grid lines of the open model; when it has none
+    (P4: the open model is only the site), around the grids of the loaded links. None if none."""
     xs, ys = [], []
     for g in DB.FilteredElementCollector(doc).OfClass(DB.Grid):
         try:
@@ -570,6 +1030,24 @@ def grid_rect(doc):
         for p in (c.GetEndPoint(0), c.GetEndPoint(1)):
             xs.append(p.X)
             ys.append(p.Y)
+    if not xs:
+        for li in DB.FilteredElementCollector(doc).OfClass(DB.RevitLinkInstance):
+            try:
+                ld = li.GetLinkDocument()
+                tr = li.GetTotalTransform()
+            except Exception:
+                continue
+            if ld is None:
+                continue
+            for g in DB.FilteredElementCollector(ld).OfClass(DB.Grid):
+                try:
+                    c = g.Curve
+                except Exception:
+                    continue
+                for p in (c.GetEndPoint(0), c.GetEndPoint(1)):
+                    q = tr.OfPoint(p)
+                    xs.append(q.X)
+                    ys.append(q.Y)
     return [min(xs), min(ys), max(xs), max(ys)] if xs else None
 
 
@@ -603,22 +1081,348 @@ def pick_location_scale(model_w_mm, model_h_mm, col_w, max_h, ex_w=0.0, ex_h=0.0
     return len(LOCATION_SCALES) - 1
 
 
-def grid_layout_mm(sizes, ext, L, B, R, T_, gap, title_h, annot, note=None):
+def level_range_text(names):
+    """['TẦNG 1', 'TẦNG 2', 'TẦNG 3'] -> 'TẦNG 1-3'; ['TẦNG 1', 'TẦNG 4', 'TẦNG 5'] -> 'TẦNG 1, 4-5';
+    names that don't share a word + number stay a plain list: 'HẦM 1, TẦNG 1'."""
+    parts = []
+    for n in names:
+        m = re.match(r"^(.*?)(\d+)\s*$", n or u"")
+        parts.append((m.group(1), int(m.group(2))) if m else (None, n))
+    pre = parts[0][0] if parts else None
+    if not parts or pre is None or any_differs([p[0] for p in parts], pre):
+        return u", ".join(names)
+    nums = [p[1] for p in parts]
+    runs, start, prev = [], nums[0], nums[0]
+    for x in nums[1:] + [None]:
+        if x is not None and x == prev + 1:
+            prev = x
+            continue
+        runs.append(u"%d" % start if start == prev else u"%d-%d" % (start, prev))
+        if x is not None:
+            start = prev = x
+    return pre + u", ".join(runs)
+
+
+def plan_type_text(kinds):
+    """v2.9: view kinds on the sheet -> 'MẶT BẰNG TƯỜNG, SÀN' / 'MẶT BẰNG TRẦN' / both."""
+    ks = set([k or "plan" for k in kinds])
+    if "plan" in ks and "ceiling" in ks:
+        return NAME_BOTH
+    if "ceiling" in ks:
+        return NAME_CEILING
+    return NAME_PLAN if ks else u""
+
+
+def level_span_text(names):
+    """v2.9 (names in elevation order): ['HẦM 3', 'HẦM 2', 'HẦM 1'] -> 'HẦM 3- HẦM 1'; one -> itself."""
+    out = []
+    for n in names:
+        n = (n or u"").strip()
+        if n and n not in out:
+            out.append(n)
+    if not out:
+        return u""
+    if len(out) == 1:
+        return out[0]
+    return u"%s- %s" % (out[0], out[-1])
+
+
+def callout_code(name):
+    """v2.9: the core / stair code in a callout name: 'ST07-T4-T19 …' -> 'ST07', '… TM1' -> 'TM1',
+    'LÕI THANG 1 TẦNG 7' -> '' (typed by hand then). 2-5 capital letters + 1-3 digits (Cần xác nhận lại)."""
+    m = re.search(u"(?<![0-9A-Za-z])([A-Z]{2,5}[0-9]{1,3}[A-Z]?)(?![0-9A-Za-z])", (name or u"").upper())
+    return m.group(1) if m else u""
+
+
+def pattern_sheet_name(mid, code, kinds, level_names, ptype=None):
+    """v2.9: '{plan type} {middle text} {code} {levels}', empty parts left out, e.g.
+    'MẶT BẰNG TƯỜNG, SÀN, TRẦN CỤM THANG LT1 HẦM 3- HẦM 1'. v2.13: `ptype` = the preset's own plan-type
+    words ('MẶT BẰNG' for stairs), '' / None = from the view kinds."""
+    pt = (ptype or u"").strip() or plan_type_text(kinds)
+    parts = [pt, (mid or u"").strip(), (code or u"").strip(), level_span_text(level_names)]
+    return u" ".join([p for p in parts if p])
+
+
+def levels_fit(callout, n_views, scale, area, side=False, most=50):
+    """v2.10: most levels of `callout` (n_views plan views each, one row per level) that fit the drawing
+    area at `scale` (plans only; sections and the exact side column are not counted). At least 1."""
+    a = area or DEFAULT_AREA
+    d = DEFAULTS
+    mg, gap = float(d["margin_mm"]), float(d["gap_mm"])
+    title_h, annot = float(d["title_mm"]), float(d["annot_mm"])
+    L, B, R, T_ = mg, mg, a[2] - a[0] - mg, a[3] - a[1] - mg
+    if side:
+        R -= SIDE_RESERVE_MM + gap
+    cb = callout.CropBox
+    w, h = (cb.Max.X - cb.Min.X) * FT / float(scale or 50), (cb.Max.Y - cb.Min.Y) * FT / float(scale or 50)
+    n_views = max(1, int(n_views or 1))
+    k = 1
+    for n in range(1, most + 1):
+        if grid_fits([(w, h)] * (n * n_views), L, B, R, T_, gap, title_h, annot, n_views):
+            k = n
+        else:
+            break
+    return k
+
+
+def gap_numbers(first, count, gap, taken=None):
+    """v2.9: `count` sheet numbers from `first`, leaving `gap` numbers free after each one; numbers in
+    `taken` are skipped (never reused). [] when `first` has no digits."""
+    try:
+        gap = max(0, int(gap or 0))
+    except (TypeError, ValueError):
+        gap = 0
+    if not first or bump_number(first, 0) is None:
+        return []
+    taken = set(taken or [])
+    out, k = [], 0
+    while len(out) < count and k < 10000:
+        n = bump_number(first, k)
+        if n in taken:
+            k += 1
+            continue
+        out.append(n)
+        k += 1 + gap
+    return out
+
+
+def rename_sheet(doc, sheet_id, new_name, lang="en"):
+    """v2.9 "Fix existing sheets…" with renaming: only the sheet name changes (own transaction inside
+    the caller's TransactionGroup). Returns a result like core.run's."""
+    sh = doc.GetElement(eid(sheet_id))
+    old = sh.Name
+    t = DB.Transaction(doc, u"AV rename sheet")
+    t.Start()
+    try:
+        sh.Name = new_name
+        t.Commit()
+    except Exception:
+        if t.HasStarted() and not t.HasEnded():
+            t.RollBack()
+        raise
+    return {"sheet": u"%s  %s" % (sh.SheetNumber, sh.Name), "sheet_id": int(sh.Id.Value),
+            "views_created": [], "notes": [T(lang, "n_renamed", old, new_name)], "important": [],
+            "existing_sheet": True, "renamed": True}
+
+
+def cell_pack(groups, W, H, gap, tr=None):
+    """v2.13 cell layout (guide 04 §1). `groups` = [[(key, w, h)], …] in reading order (a group = the
+    views of one level, kept in one row when it fits); `tr` = (key, w, h) for the top-right cell
+    (location plan). Rows are filled left to right, top down; each row is as tall as its tallest
+    item, spare height is shared by the rows, spare width by the row's cells (or becomes an empty
+    cell). Frame: (0, 0) top-left, y down, W x H. Returns {"fits", "cells": [(key or None, x0, y0,
+    x1, y1)], "rows": [(y0, y1)], "need": (w, h)}."""
+    rows, cur, curw = [], [], 0.0
+    tr_w = (tr[1] + gap) if tr else 0.0
+
+    def lim():
+        return W - tr_w if not rows else W
+
+    units = []
+    for g in groups:
+        gw = 0.0
+        for i, it in enumerate(g):
+            gw += it[1] + (gap if i else 0.0)
+        if gw > W - tr_w:
+            for it in g:
+                units.append([it])
+        else:
+            units.append(list(g))
+    for u in units:
+        uw = 0.0
+        for i, it in enumerate(u):
+            uw += it[1] + (gap if i else 0.0)
+        if cur and curw + gap + uw > lim():
+            rows.append(cur)
+            cur, curw = [], 0.0
+        curw = (curw + gap + uw) if cur else uw
+        cur.extend(u)
+    if cur or not rows:
+        rows.append(cur)
+    heights, widths = [], []
+    for i, r in enumerate(rows):
+        h = 0.0
+        w = 0.0
+        for j, it in enumerate(r):
+            h = max(h, it[2])
+            w += it[1] + (gap if j else 0.0)
+        if i == 0 and tr:
+            h = max(h, tr[2])
+            w += tr_w
+        heights.append(h)
+        widths.append(w)
+    total_h = sum(heights) + gap * (len(rows) - 1)
+    need_w = max(widths) if widths else 0.0
+    fits = total_h <= H * 1.015 + 0.5 and need_w <= W * 1.015 + 0.5      # 1.5 % slack (margin is inside)
+    # columns line up from row to row (no top-right cell): one width per column
+    k_ = max([len(r) for r in rows]) if rows else 0
+    colw = None
+    if not tr and k_ > 1:
+        colw = []
+        for j in range(k_):
+            colw.append(max([r[j][1] for r in rows if len(r) > j]))
+        if sum(colw) + gap * (k_ - 1) > W + 0.5:
+            colw = None
+        else:
+            sh_ = (W - sum(colw) - gap * (k_ - 1)) / float(k_)
+            colw = [c + sh_ for c in colw]
+    extra = max(0.0, H - total_h) / float(len(rows))
+    cells, row_y = [], []
+    y = 0.0
+    for i, r in enumerate(rows):
+        rh = heights[i] + extra
+        avail = W - (tr_w if (i == 0 and tr) else 0.0)
+        used = 0.0
+        for j, it in enumerate(r):
+            used += it[1] + (gap if j else 0.0)
+        left = avail - used
+        min_w = min([it[1] for it in r]) if r else 0.0
+        empty = r and (left - gap) >= 0.6 * min_w
+        share = 0.0 if (empty or not r) else max(0.0, left) / float(len(r))
+        x = 0.0
+        if colw is not None:                # aligned columns; a short row ends with an empty cell
+            for j, it in enumerate(r):
+                cells.append((it[0], x, y, x + colw[j], y + rh))
+                x += colw[j] + gap
+            if r and len(r) < k_:
+                cells.append((None, x, y, avail, y + rh))
+            empty = False
+        else:
+            for it in r:
+                cw = it[1] + share
+                cells.append((it[0], x, y, x + cw, y + rh))
+                x += cw + gap
+        if empty:
+            cells.append((None, x, y, avail, y + rh))
+        elif not r:
+            cells.append((None, 0.0, y, avail, y + rh))
+        if i == 0 and tr:
+            cells.append((tr[0], W - tr[1] - (0.0 if not r else 0.0), y, W, y + rh))
+        row_y.append((y, y + rh))
+        y += rh + gap
+    return {"fits": fits, "cells": cells, "rows": row_y, "need": (need_w, total_h)}
+
+
+def cell_lines(cells, rows, W, gap, x0=0.0):
+    """v2.13: dashed separator lines [(x1, y1, x2, y2)] (same frame as cell_pack): one between the
+    cells of a row, one between rows across the width, and a diagonal in each empty cell."""
+    out = []
+    for i, (ya, yb) in enumerate(rows):
+        if i < len(rows) - 1:
+            yl = yb + gap / 2.0
+            out.append((x0, yl, x0 + W, yl))
+        rc = sorted([c for c in cells if abs(c[2] - ya) < 0.01], key=lambda c: c[1])
+        for c in rc[:-1]:
+            xl = c[3] + gap / 2.0
+            out.append((xl, ya - (gap / 2.0 if i else 0.0), xl, yb + (gap / 2.0 if i < len(rows) - 1 else 0.0)))
+        for c in rc:
+            if c[0] is None and (c[3] - c[1]) > 10.0:
+                out.append((c[1], c[4], c[3], c[2]))
+    return out
+
+
+def extend_to_frame(segs, W, H, mg, col_x=None, gap=0.0):
+    """v2.13.2 (user: "your lines are not going all the way"): a line end on the outside of the cell
+    area (x = 0 / W, y = 0 / H) runs on by the margin `mg` to the drawing frame; with a legend column at
+    `col_x`, lines of the views area end on the column line, the column's own lines start on it."""
+    out = []
+    for s in segs:
+        x1, y1, x2, y2 = s
+        horiz = abs(y1 - y2) < 0.01
+        vert = abs(x1 - x2) < 0.01
+        if vert or horiz:
+            pts = []
+            for x, y in ((x1, y1), (x2, y2)):
+                if vert:
+                    if y <= 0.5:
+                        y = -mg
+                    elif y >= H - 0.5:
+                        y = H + mg
+                if horiz:
+                    if x <= 0.5:
+                        x = -mg
+                    elif x >= W - 0.5:
+                        x = W + mg
+                    elif col_x is not None and (abs(x - col_x) < 0.5 or abs(x - col_x - gap) < 0.5):
+                        x = col_x + gap / 2.0
+                pts.append((x, y))
+            out.append((pts[0][0], pts[0][1], pts[1][0], pts[1][1]))
+        else:
+            out.append(s)
+    return out
+
+
+def classify_legend(w, h, H):
+    """v2.13 (guide 04 §4): 'tall' -> column by the title block, 'wide' -> strip at the top,
+    'block' -> a cell. Thresholds are Claude's reading of the PDFs (Cần xác nhận lại)."""
+    if h > 1.3 * w and h > 0.45 * H:
+        return "tall"
+    if w > 1.8 * h:
+        return "wide"
+    return "block"
+
+
+def line_style_gs(doc, name):
+    """GraphicsStyle of the line style `name` (e.g. '<Hidden>'), None if not found."""
+    cat = doc.Settings.Categories.get_Item(DB.BuiltInCategory.OST_Lines)
+    for sc in cat.SubCategories:
+        if sc.Name == name:
+            return sc.GetGraphicsStyle(DB.GraphicsStyleType.Projection)
+    return None
+
+
+def any_differs(values, ref):
+    for v in values:
+        if v != ref:
+            return True
+    return False
+
+
+def bump_number(s, k):
+    """'A.CD.2301', 2 -> 'A.CD.2303' (last group of digits, same width); None if no digits."""
+    m = re.search(r"(\d+)(?!.*\d)", s or u"")
+    if not m:
+        return None
+    d = m.group(1)
+    return s[:m.start(1)] + str(int(d) + k).zfill(len(d)) + s[m.end(1):]
+
+
+def grid_fits(sizes, L, B, R, T_, gap, title_h, annot, cols):
+    """True when `sizes` fit the area in `cols` columns (minimum room `annot` around each crop)."""
+    n = len(sizes)
+    if not n or cols < 1:
+        return True
+    w0 = max([w for w, _ in sizes])
+    h0 = max([h for _, h in sizes])
+    cw = w0 + 2 * annot
+    ch = h0 + 2 * annot + title_h
+    rows = -(-n // cols)
+    return cols * cw + (cols - 1) * gap <= (R - L) and rows * ch + (rows - 1) * gap <= (T_ - B)
+
+
+def grid_layout_mm(sizes, ext, L, B, R, T_, gap, title_h, annot, note=None, cols_hint=None):
     """Even grid for the views. Columns / rows are chosen with the minimum room `annot` around each
     crop, then per axis the room grows towards `ext` (bubble reach) as far as the area allows.
     Returns the sheet point (mm) for each crop region's centre. `note(key, *args, important=..)`
-    receives remarks (optional; the preview passes none)."""
+    receives remarks (optional; the preview passes none). `cols_hint` (v2.4): use that many columns
+    when they fit (one row per level), else the usual search."""
     def say(key, *args, **kw):
         if note is not None:
             note(key, *args, **kw)
     n = len(sizes)
-    w0 = max(w for w, _ in sizes)
-    h0 = max(h for _, h in sizes)
+    w0 = max([w for w, _ in sizes])
+    h0 = max([h for _, h in sizes])
     cw = w0 + 2 * annot
     ch = h0 + 2 * annot + title_h
     W, H = R - L, T_ - B
     pick = None
+    if cols_hint and 1 <= cols_hint <= n:
+        rows = -(-n // cols_hint)
+        if cols_hint * cw + (cols_hint - 1) * gap <= W and rows * ch + (rows - 1) * gap <= H:
+            pick = (cols_hint, rows)
     for cols in range(n, 0, -1):
+        if pick is not None:
+            break
         rows = -(-n // cols)
         gw, gh = cols * cw + (cols - 1) * gap, rows * ch + (rows - 1) * gap
         if gw <= W and gh <= H:
@@ -668,6 +1472,67 @@ def extra_band_mm(sizes, W, gap, title_h, annot):
         if cols * cw + (cols - 1) * gap <= W:
             return rows * ch + (rows - 1) * gap
     return n * ch + (n - 1) * gap
+
+
+def stack_layout_mm(sizes, runs, L, B, R, T_, gap, title_h, annot):
+    """v2.4: sections / elevations made per run of levels, stacked like one section with view
+    breaks: column c = the c-th view of each run, rows = runs (lowest run at the bottom, tight).
+    The block sits at the right edge R (its own sheet: centred between L and R by the caller).
+    sizes[k] = (w, h) of view k, runs[k] = its run index. Returns (slots, block_w, block_h),
+    slots[k] = the sheet point (mm) for the crop centre of view k."""
+    n = len(sizes)
+    if not n:
+        return [], 0.0, 0.0
+    n_runs = max(runs) + 1
+    col_of = []
+    seen = [0] * n_runs
+    for k in range(n):
+        col_of.append(seen[runs[k]])
+        seen[runs[k]] += 1
+    n_cols = max(seen)
+    col_w = [0.0] * n_cols
+    row_h = [0.0] * n_runs
+    for k in range(n):
+        w, h = sizes[k]
+        col_w[col_of[k]] = max(col_w[col_of[k]], w + 2 * annot)
+        row_h[runs[k]] = max(row_h[runs[k]], h + 2 * annot + title_h)
+    block_w = 0.0
+    for w in col_w:
+        block_w += w
+    block_w += gap * (n_cols - 1)
+    block_h = 0.0
+    for h in row_h:
+        block_h += h
+    block_h += annot * (n_runs - 1)                 # tight: a small break between the runs
+    x_left = [R - block_w]
+    for c in range(1, n_cols):
+        x_left.append(x_left[c - 1] + col_w[c - 1] + gap)
+    y_bot = [B]
+    for r in range(1, n_runs):
+        y_bot.append(y_bot[r - 1] + row_h[r - 1] + annot)
+    slots = []
+    for k in range(n):
+        c, r = col_of[k], runs[k]
+        cx = x_left[c] + col_w[c] / 2.0
+        cy = y_bot[r] + title_h + (row_h[r] - title_h) / 2.0
+        slots.append((cx, cy))
+    return slots, block_w, block_h
+
+
+def level_runs(doc, levels):
+    """Indexes of `levels` (low to high) cut into runs of levels next to each other in the
+    model's level list: [[0, 1, 2], [3], [4, 5]]."""
+    order = [lv.Id.Value for lv in levels_by_height(doc)]
+    runs = []
+    last = None
+    for i, lv in enumerate(levels):
+        pos = order.index(lv.Id.Value) if lv.Id.Value in order else None
+        if runs and pos is not None and last is not None and pos == last + 1:
+            runs[-1].append(i)
+        else:
+            runs.append([i])
+        last = pos
+    return runs
 
 
 def column_width(min_w, widths):
@@ -738,6 +1603,54 @@ def other_levels(doc, callout):
     return out
 
 
+class NewHost(object):
+    """v2.7: a host plan that doesn't exist yet (made inside the transaction); only its level is known."""
+
+    def __init__(self, level):
+        self.GenLevel = level
+        self.Name = level.Name
+        self.Id = None
+
+
+def host_plan_name(like, level, kind, new):
+    """Name of a host plan the tool makes on `level`: `like`'s name with its level swapped
+    (TẦNG 7(1) -> TẦNG 9(1)); else TRẦN <level> (ceiling) / <level> (floor); + HOST_SUFFIX for "new"."""
+    base = None
+    if like is not None and like.GenLevel is not None:
+        n = like.Name
+        if n.endswith(HOST_SUFFIX):
+            n = n[:-len(HOST_SUFFIX)]
+        old = like.GenLevel.Name
+        i = n.find(old)
+        after = n[i + len(old):i + len(old) + 1] if i >= 0 else u""
+        # swap only a level name standing on its own: not "TẦNG 4,7,10,13,16" (a plan for several
+        # floors: the copy on TẦNG 3 came out "TẦNG 3,7,10,13,16") or "TẦNG 1" inside "TẦNG 12A"
+        if i >= 0 and (after == u"" or after in u" (-_)"):
+            base = n.replace(old, level.Name, 1)
+    if not base:
+        base = (u"TRẦN %s" % level.Name) if kind == "ceiling" else level.Name
+    return base + HOST_SUFFIX if new else base
+
+
+def nearest_plan(doc, level, kind):
+    """The plan of this kind (not a template / callout / tool host plan) on the level nearest in
+    height to `level` (any level), or None: the model for a host plan made on `level`."""
+    vt = DB.ViewType.CeilingPlan if kind == "ceiling" else DB.ViewType.FloorPlan
+    best, bd = None, None
+    for v in DB.FilteredElementCollector(doc).OfClass(DB.ViewPlan):
+        try:
+            if v.IsTemplate or v.IsCallout or v.ViewType != vt or v.GenLevel is None:
+                continue
+            if v.Name.endswith(HOST_SUFFIX):
+                continue
+            d = abs(v.GenLevel.ProjectElevation - level.ProjectElevation)
+        except Exception:
+            continue
+        if bd is None or d < bd or (d == bd and v.Name < best.Name):
+            best, bd = v, d
+    return best
+
+
 def default_host_plan(doc, callout, plans):
     """Best plan of another level to host the copy of `callout`:
     1. same name as the callout's parent plan with the level name swapped (HẦM 3(1) -> HẦM 2(1)),
@@ -757,13 +1670,65 @@ def default_host_plan(doc, callout, plans):
     return plans[0]
 
 
-def callout_name_for_level(callout, level):
+def callout_name_for_level(callout, level, label=None):
     """'HẦM 3(1) - Callout 1' + level HẦM 2 -> 'HẦM 2(1) - Callout 1' (level name swapped),
-    else '<callout name> - <level name>'."""
+    else '<callout name> - <level name>'. v2.12: `label` ('TẦNG 4-19', a typical group) in place of
+    the level name."""
+    new = label or level.Name
     old = callout.GenLevel.Name if callout.GenLevel is not None else u""
     if old and old in callout.Name:
-        return callout.Name.replace(old, level.Name)
-    return u"%s - %s" % (callout.Name, level.Name)
+        return callout.Name.replace(old, new)
+    return u"%s - %s" % (callout.Name, new)
+
+
+def height_groups(levels):
+    """v2.12: levels (low to high) cut into runs that share one plan: same storey height below AND
+    above (to the mm; the lowest / highest level has none on that side). [[level, ...], ...]."""
+    lv = sorted(levels, key=lambda l: l.ProjectElevation)
+    sig = []
+    for i, l in enumerate(lv):
+        below = int(round((l.ProjectElevation - lv[i - 1].ProjectElevation) * FT)) if i > 0 else None
+        above = int(round((lv[i + 1].ProjectElevation - l.ProjectElevation) * FT)) if i < len(lv) - 1 else None
+        sig.append((below, above))
+    out = []
+    for i, l in enumerate(lv):
+        if out and sig[i] == sig[i - 1]:
+            out[-1].append(l)
+        else:
+            out.append([l])
+    return out
+
+
+def group_label(group):
+    """v2.12: ['TẦNG 4', …, 'TẦNG 19'] -> 'TẦNG 4-19'; different words -> 'HẦM 1-TẦNG 1'; one -> its name."""
+    if not group:
+        return u""
+    a, b = group[0].Name, group[-1].Name
+    if len(group) == 1 or a == b:
+        return a
+    if len(group) == 2:                     # v2.13 (guide 04 §7): two identical floors "HẦM 3 + HẦM 2"
+        return u"%s + %s" % (b, a)
+    ma = re.match(u"^(.*?)(\\d+\\w*)\\s*$", a, re.UNICODE)
+    mb = re.match(u"^(.*?)(\\d+\\w*)\\s*$", b, re.UNICODE)
+    if ma and mb and ma.group(1) == mb.group(1):
+        return u"%s%s-%s" % (ma.group(1), ma.group(2), mb.group(2))
+    return u"%s-%s" % (a, b)
+
+
+def height_plan(levels, own=None):
+    """v2.12: the levels to tick by the height rule + for each the run it stands for:
+    [(level, [first, last] of its run or [], label)]. The run holding `own` (the callout's level)
+    is drawn on `own`; any other run on its lowest level."""
+    out = []
+    for g in height_groups(levels):
+        rep = g[0]
+        if own is not None:
+            for l in g:
+                if l.Id == own.Id:
+                    rep = l
+        span = [g[0], g[-1]] if len(g) > 1 else []
+        out.append((rep, span, group_label(g) if len(g) > 1 else u""))
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -803,11 +1768,16 @@ def level_by_name(doc, name):
     return None
 
 
-def extra_limits(doc, level, item):
+def extra_limits(doc, level, item, top_from=None):
     """(bottom z, top z) in feet (project coordinates) for a drawn item:
     bottom = bottom_level ("" = the callout's level) + bottom_mm,
     top = top_level ("" = the level above the callout's, else the callout's level + 3.5 m) + top_mm.
+    v2.4 `top_from`: a run of levels -> "the level above" is the one above the run's highest level.
     Raises with a plain message when a level is missing or top <= bottom."""
+    if top_from is not None:
+        level_top = top_from
+    else:
+        level_top = level
     b_name = item.get("bottom_level") or u""
     t_name = item.get("top_level") or u""
     b_lv = level_by_name(doc, b_name) if b_name else level
@@ -819,8 +1789,8 @@ def extra_limits(doc, level, item):
             fail(u"level '%s' not found" % t_name)
         t_z = t_lv.ProjectElevation
     else:
-        t_lv = level_above(doc, level)
-        t_z = t_lv.ProjectElevation if t_lv is not None else level.ProjectElevation + 3500.0 / FT
+        t_lv = level_above(doc, level_top)
+        t_z = t_lv.ProjectElevation if t_lv is not None else level_top.ProjectElevation + 3500.0 / FT
     z0 = b_lv.ProjectElevation + float(item.get("bottom_mm", DEFAULT_BOTTOM_MM)) / FT
     z1 = t_z + float(item.get("top_mm", DEFAULT_TOP_MM)) / FT
     if z1 <= z0 + 100.0 / FT:
@@ -987,7 +1957,11 @@ def run(doc, uidoc, inputs=None, cache=None):
     important = []  # the ones to show in the closing message
     created = []    # one row per new view
 
+    quiet = set()           # v2.13: notes of the old grid layout, not printed when cells are used
+
     def note(key, *args, **kw):
+        if key in quiet:
+            return
         text = T(lang, key, *args)
         log.append(text)
         if kw.get("important"):
@@ -1049,8 +2023,56 @@ def run(doc, uidoc, inputs=None, cache=None):
         m.sort(key=lambda v: v.Name)
         return m[0] if m else None
 
+    def host_plan(kind, level, like):
+        """v2.7: the tool's host plan of `kind` on `level` (inside the transaction): reused when a plan
+        of that name, kind and level exists, else made from `like` (its view type and template)."""
+        new = (cfg.get("host_ceiling") if kind == "ceiling" else cfg.get("host_floor")) == "new"
+        name = host_plan_name(like, level, kind, new)
+        vt = DB.ViewType.CeilingPlan if kind == "ceiling" else DB.ViewType.FloorPlan
+        for v in DB.FilteredElementCollector(doc).OfClass(DB.ViewPlan):
+            try:
+                if not v.IsTemplate and not v.IsCallout and v.ViewType == vt and v.Name == name and \
+                        v.GenLevel is not None and v.GenLevel.Id == level.Id:
+                    return v
+            except Exception:
+                continue
+        fam = DB.ViewFamily.CeilingPlan if kind == "ceiling" else DB.ViewFamily.FloorPlan
+        tid = like.GetTypeId() if like is not None else None
+        if tid is None:
+            for t in DB.FilteredElementCollector(doc).OfClass(DB.ViewFamilyType):
+                if t.ViewFamily == fam:
+                    tid = t.Id
+                    break
+        if tid is None:
+            return None
+        v = DB.ViewPlan.Create(doc, tid, level.Id)
+        try:
+            v.Name = name               # a ceiling plan may share a floor plan's name ("TẦNG 7" is both)
+        except Exception:
+            v.Name = unique_name(name, taken_names)
+        taken_names.add(v.Name)
+        if like is not None and like.ViewTemplateId != DB.ElementId.InvalidElementId:
+            try:
+                if v.IsValidViewTemplate(like.ViewTemplateId):
+                    v.ViewTemplateId = like.ViewTemplateId
+            except Exception:
+                pass
+        doc.Regenerate()
+        note("n_host_made", T(lang, "k_ceiling" if kind == "ceiling" else "k_floor"), v.Name, level.Name,
+             important=True)
+        hosts_made.append(v.Name)
+        return v
+
+    hosts_made = []
+
     def make_ceiling_callout(src):
-        parent = ceiling_parent(src)
+        lvl = src.GenLevel
+        if cfg.get("host_ceiling") == "new" and lvl is not None:
+            parent = host_plan("ceiling", lvl, nearest_plan(doc, lvl, "ceiling"))
+        else:
+            parent = ceiling_parent(src)
+            if parent is None and lvl is not None and not cfg["rcp_parent"]:
+                parent = host_plan("ceiling", lvl, nearest_plan(doc, lvl, "ceiling"))   # v2.7: none yet
         if parent is None:
             return None, T(lang, "n_no_rcp", src.GenLevel.Name if src.GenLevel else "?")
         p1, p2 = crop_rect_model(src)
@@ -1076,8 +2098,8 @@ def run(doc, uidoc, inputs=None, cache=None):
             outline_cache[key] = [o.Min.U * FT, o.Min.V * FT, o.Max.U * FT, o.Max.V * FT]
         return outline_cache[key]
 
-    def grid_layout(sizes, ext, L, B, R, T_, gap, title_h, annot):
-        return grid_layout_mm(sizes, ext, L, B, R, T_, gap, title_h, annot, note)
+    def grid_layout(sizes, ext, L, B, R, T_, gap, title_h, annot, cols_hint=None):
+        return grid_layout_mm(sizes, ext, L, B, R, T_, gap, title_h, annot, note, cols_hint)
 
     # --- side column helpers (location plan / schedule) ---------------------
     def fresh_outline_mm(view):
@@ -1205,12 +2227,81 @@ def run(doc, uidoc, inputs=None, cache=None):
         ld.End = attach
         v.SetElementOverrides(tn.Id, ogs)
 
+    def mark_plan():
+        """(style, fill type, line style, label) for the keyplan mark, or None (no mark: noted why)."""
+        style = cfg.get("mark") or "auto"
+        if style == "auto":
+            style = "fill" if is_apartment(src.Name) else "line"
+        if style == "none":
+            return None
+        if kp_info is None or not kp_info.get("ready"):
+            note("n_kp_old", kp_view.Name, important=True)
+            return None
+        if kp_info.get("source") == "dwg":
+            note("n_kp_dwg", kp_view.Name, important=True)
+            return None
+        fill_t = None
+        if style == "fill":
+            names = list_fill_types(doc)
+            want = cfg.get("mark_fill") or (names[0] if names else u"")
+            fill_t = fill_type_by_name(doc, want) if want else None
+            if fill_t is None:
+                note("n_mark_fill_nf", want or u"?", important=True)
+                style = "line"
+        line_s = None
+        lnames = list_line_styles(doc)
+        lwant = cfg.get("mark_line") or (lnames[0] if lnames else u"")
+        if lwant:
+            line_s = line_style_by_name(doc, lwant)
+            if line_s is None:
+                note("n_mark_line_nf", lwant, important=True)
+        lab = mark_label_for(src.Name) if cfg.get("mark_label", True) else u""
+        return style, fill_t, line_s, lab
+
+    def keyplan_copy_with_fill(plan):
+        """Filled mark (v2.1): Revit allows no filled region on a sheet, so this sheet gets its own copy
+        of the keyplan legend with the area filled inside it (user 2026-10-29). Returns the copy."""
+        style, fill_t, line_s, lab = plan
+        nv = doc.GetElement(kp_view.Duplicate(DB.ViewDuplicateOption.WithDetailing))
+        nv.Name = unique_name(u"%s - %s" % (kp_view.Name, mark_label_for(src.Name)), taken_names)
+        gx, gy = kp_info["origin"]
+        pts = [DB.XYZ((p.X * FT - gx) / FT, (p.Y * FT - gy) / FT, 0)
+               for p in callout_outline_ft(src, rect=(cfg.get("mark_shape") == "rect"))]
+        done = draw_mark(doc, nv, pts, "fill", fill_t, line_s, lab, text_type, paper_k=float(nv.Scale))
+        try:
+            import av_keyplan
+            av_keyplan.set_origin(nv, (gx, gy), {"source": kp_info.get("source"), "link": kp_info.get("link"),
+                                                 "level": kp_info.get("level")}, copy_of=kp_view.Name)
+        except Exception:
+            pass
+        note("n_mark_copy", nv.Name, u", ".join(done))
+        return nv
+
+    def put_keyplan_mark(place, plan):
+        """Outline mark on the SHEET over the shared keyplan legend placed with its box centre at `place`."""
+        style, fill_t, line_s, lab = plan
+        try:
+            f = keyplan_to_sheet(kp_view, kp_info, place[0], place[1])
+            pts = [f(p) for p in callout_outline_ft(src, rect=(cfg.get("mark_shape") == "rect"))]
+            st = DB.SubTransaction(doc)
+            st.Start()
+            try:
+                done = draw_mark(doc, sh, pts, "line", None, line_s, lab, text_type)
+                st.Commit()
+            except Exception:
+                st.RollBack()
+                raise
+            note("n_mark_done", kp_view.Name, u", ".join(done))
+        except Exception as e:
+            note("n_mark_fail", kp_view.Name, u"%s" % e, important=True)
+
     def sched_bbox_mm(inst, sheet):
         b = inst.get_BoundingBox(sheet)
         return [b.Min.X * FT, b.Min.Y * FT, b.Max.X * FT, b.Max.Y * FT]
 
-    def make_extras(ev, src, base, taken):
+    def make_extras(ev, src, base, taken, top_from=None):
         """Sections / elevations drawn in the drawing window, for this sheet's callout `src`.
+        v2.4 `top_from`: the highest level of a run (the cut goes up to the level above it).
         A drawn item that can't be made is reported and skipped; the others go on."""
         level = src.GenLevel
         corners = crop_corners_ft(src)
@@ -1256,7 +2347,7 @@ def run(doc, uidoc, inputs=None, cache=None):
                     fail(u"the callout has no level")
                 if kind not in ("section", "elevation"):
                     fail(u"unknown kind '%s'" % kind)
-                z0, z1 = extra_limits(doc, level, item)
+                z0, z1 = extra_limits(doc, level, item, top_from)
                 if kind == "section":
                     s_type = view_type(DB.ViewFamily.Section, item.get("view_type"), ev.get("section_type"))
                     if s_type is None:
@@ -1292,11 +2383,17 @@ def run(doc, uidoc, inputs=None, cache=None):
     views = all_views(doc)
     copy_from = host = None
 
-    def copy_parts(copy_id, host_id):
-        """(callout to copy, plan to hold the copy), checked; stops with a message otherwise."""
+    def copy_parts(copy_id, host_id, level_id=None):
+        """(callout to copy, plan to hold the copy), checked; stops with a message otherwise.
+        v2.7: no host_id but a level_id -> NewHost(level): the plan is made in the transaction."""
         cf = doc.GetElement(eid(copy_id))
         if cf is None or not isinstance(cf, DB.View) or not cf.IsCallout:
             err("e_copy_nf", copy_id)
+        if not host_id and level_id:
+            lv = doc.GetElement(eid(level_id))
+            if lv is None or not isinstance(lv, DB.Level):
+                err("e_host")
+            return cf, NewHost(lv)
         h = doc.GetElement(eid(host_id)) if host_id else None
         if h is None or not isinstance(h, DB.ViewPlan) or h.ViewType != DB.ViewType.FloorPlan:
             err("e_host")
@@ -1314,7 +2411,7 @@ def run(doc, uidoc, inputs=None, cache=None):
         seen_lv = set()
         for lv_in in multi:
             if lv_in.get("copy_from_id"):
-                cf, h = copy_parts(lv_in["copy_from_id"], lv_in.get("host_plan_id"))
+                cf, h = copy_parts(lv_in["copy_from_id"], lv_in.get("host_plan_id"), lv_in.get("level_id"))
                 s_ = None
                 lvl = h.GenLevel
             else:
@@ -1331,7 +2428,7 @@ def run(doc, uidoc, inputs=None, cache=None):
         src, copy_from, host = sources[0]
     elif cfg.get("copy_from_id"):
         # "same callout on another level": a new callout with the same crop is made on host_plan
-        copy_from, host = copy_parts(cfg["copy_from_id"], cfg.get("host_plan_id"))
+        copy_from, host = copy_parts(cfg["copy_from_id"], cfg.get("host_plan_id"), cfg.get("level_id"))
         src = None
     elif cfg.get("callout_id"):
         src = doc.GetElement(eid(cfg["callout_id"]))
@@ -1347,6 +2444,18 @@ def run(doc, uidoc, inputs=None, cache=None):
         if src is None:
             err("e_select")
     recipe = parse_recipe(cfg["recipe"])
+    ex_sheet = None         # existing sheet (v2.1)
+    ex_tb_origin = (0.0, 0.0)
+    if cfg.get("sheet_id"):
+        ex_sheet = doc.GetElement(eid(cfg["sheet_id"]))
+        if not isinstance(ex_sheet, DB.ViewSheet) or ex_sheet.IsPlaceholder:
+            err("e_sheet_gone", cfg["sheet_id"])
+        ex_tb, ex_tb_origin = sheet_titleblock(doc, ex_sheet)
+        if ex_tb is None:
+            err("e_sheet_no_tb", ex_sheet.SheetNumber)
+        cfg["titleblock_id"] = int(ex_tb.Id.Value)
+        cfg["sheet_number"] = ex_sheet.SheetNumber
+        cfg["sheet_name"] = ex_sheet.Name
     if not cfg["sheet_number"]:
         err("e_sheet_number")
 
@@ -1380,9 +2489,30 @@ def run(doc, uidoc, inputs=None, cache=None):
 
     # side column (location plan / legend / schedule), same on every sheet
     want_loc = bool(cfg.get("location"))
+    ex = None
+    if ex_sheet is not None:
+        ex = sheet_contents(doc, ex_sheet, cfg["title_mm"])
+        note("n_existing_sheet", ex_sheet.SheetNumber, ex_sheet.Name, len(ex["boxes"]))
+        if want_loc and ex["location"]:
+            note("n_skip_on_sheet", T(lang, "loc_on"), important=True)
+            want_loc = False
+        if ex["legend"] and (cfg.get("legend") or cfg.get("legends")):
+            note("n_skip_on_sheet", T(lang, "legend").rstrip(u":"), important=True)
+            cfg["legend"], cfg["legends"] = "", []
+        if ex["schedule"] and (cfg.get("schedule") or cfg.get("schedules")):
+            note("n_skip_on_sheet", T(lang, "schedule").rstrip(u":"), important=True)
+            cfg["schedule"], cfg["schedules"] = "", []
+    kp_view, kp_info = None, None       # keyplan legend as the location (v2.1)
+    if want_loc and cfg.get("location_kind") == "keyplan":
+        want_loc = False                # no plan copy
+        kp_view = legend_by_name(doc, cfg.get("keyplan") or u"")
+        if kp_view is None:
+            note("n_kp_nf", cfg.get("keyplan") or u"?", important=True)
+        else:
+            kp_info = keyplan_info(doc, kp_view)
     loc_tpl = None
     text_type = None
-    if want_loc:
+    if want_loc or kp_view is not None:
         if cfg.get("location_template"):
             loc_tpl = templates.get(cfg["location_template"])
             if loc_tpl is None:
@@ -1416,15 +2546,26 @@ def run(doc, uidoc, inputs=None, cache=None):
             schedules.append((i, sv))
     layout = cfg.get("layout") or None      # saved positions (mm from the area's lower-left corner)
 
-    if sheet_number_exists(doc, cfg["sheet_number"]):
+    if ex_sheet is None and sheet_number_exists(doc, cfg["sheet_number"]):
         err("e_sheet_exists", cfg["sheet_number"])
+    # v2.4: sections / elevations on their own sheet (new sheets only)
+    x_sheet = cfg.get("extra_sheet") or None
+    if x_sheet:
+        if ex_sheet is not None:
+            err("e_xsheet_existing")
+        if not x_sheet.get("sheet_number"):
+            err("e_sheet_number")
+        if x_sheet["sheet_number"] == cfg["sheet_number"] or sheet_number_exists(doc, x_sheet["sheet_number"]):
+            err("e_sheet_exists", x_sheet["sheet_number"])
 
     taken_names = set(v.Name for v in views)
     if not sources:
         sources = [(src, copy_from, host)]
     new_names = []      # name of each new callout (None for an existing one)
     for s_, cf, h in sources:
-        new_names.append(unique_name(callout_name_for_level(cf, h.GenLevel), taken_names)
+        lab_ = (cfg.get("level_labels") or {}).get(u"%d" % int(h.GenLevel.Id.Value)) \
+            if (cf is not None and h.GenLevel is not None) else None        # v2.12 'TẦNG 4-19'
+        new_names.append(unique_name(callout_name_for_level(cf, h.GenLevel, lab_), taken_names)
                          if cf is not None else None)
     if copy_from is not None:
         new_callout_name = new_names[0]
@@ -1440,6 +2581,17 @@ def run(doc, uidoc, inputs=None, cache=None):
     mg = float(cfg["margin_mm"])
     L, B, R, T_ = L + mg, B + mg, R - mg, T_ - mg
     gap = float(cfg["gap_mm"])
+    ex_boxes = []           # (name, [x0, y0, x1, y1] mm on the sheet) already on an existing sheet
+    if ex is not None:
+        ex_boxes = [(n, b) for n, k, b in ex["boxes"]]
+        ox0, oy0 = ex_tb_origin
+        occ = [[b[0] - ox0, b[1] - oy0, b[2] - ox0, b[3] - oy0] for n, b in ex_boxes]
+        fr = free_rect_mm(L, B, R, T_, occ, gap)
+        if fr is None or (fr[2] - fr[0]) < 40.0 or (fr[3] - fr[1]) < 40.0:
+            note("n_sheet_full", important=True)
+        else:
+            L, B, R, T_ = fr
+            note("n_free_area", int(R - L), int(T_ - B))
     title_h = float(cfg["title_mm"])
     annot = float(cfg["annot_mm"])
 
@@ -1513,6 +2665,11 @@ def run(doc, uidoc, inputs=None, cache=None):
     try:
         def copy_callout(cf, h, new_name):
             # new callout on the other level's plan: same crop rectangle, type, scale, template
+            if isinstance(h, NewHost):      # v2.7: the level's host plan is made now
+                h2 = host_plan("plan", h.GenLevel, doc.GetElement(cf.GetCalloutParentId()))
+                if h2 is None:
+                    err("e_host")
+                h = h2
             p1, p2 = crop_rect_model(cf)
             v_ = DB.ViewSection.CreateCallout(doc, h.Id, cf.GetTypeId(), p1, p2)
             v_.Name = new_name
@@ -1532,6 +2689,8 @@ def run(doc, uidoc, inputs=None, cache=None):
         level_srcs = []     # the callout of every level, in order
         for li, (s0, cf, h) in enumerate(sources):
             level_srcs.append(copy_callout(cf, h, new_names[li]) if cf is not None else s0)
+            if li == 0 and isinstance(host, NewHost):
+                host = doc.GetElement(level_srcs[0].GetCalloutParentId())    # the plan just made
         src = level_srcs[0]     # first (lowest) level: location plan and drawn sections use it
         for li, lsrc in enumerate(level_srcs):
             vbase = base if len(level_srcs) == 1 else lsrc.Name
@@ -1549,16 +2708,45 @@ def run(doc, uidoc, inputs=None, cache=None):
 
         # sections / elevations drawn for this sheet (optional)
         extras = []         # [(view, template name)]
+        extra_lv = []       # run index of each extra (v2.4; 0 = the one run / one level)
         ev = cfg.get("extra_views") or None
+        stacked = False     # v2.4: one cut per run of levels, stacked like view breaks
         if ev and ev.get("items"):
-            extras = make_extras(ev, src, base, taken_names)
+            if cfg.get("extra_per_level") and len(level_srcs) > 1:
+                # v2.4: levels next to each other -> ONE continuous cut from the run's lowest level
+                # to the level above its highest; a gap in the levels starts a new run (a script
+                # can't hide bands of a section: tested 2026-10-30, Revit joins the pieces back)
+                runs = cfg.get("extra_runs") or level_runs(doc, [ls.GenLevel for ls in level_srcs])
+                for ri, run in enumerate(runs):
+                    lo, hi = level_srcs[run[0]], level_srcs[run[-1]]
+                    # name: the callout's name with its level swapped for the run ("… - TẦNG 1-3"),
+                    # else the run added at the end (a callout named without its level)
+                    rng = level_range_text([level_srcs[i].GenLevel.Name for i in run])
+                    lo_name = lo.GenLevel.Name
+                    rbase = lo.Name.replace(lo_name, rng) if lo_name and lo_name in lo.Name \
+                        else u"%s - %s" % (lo.Name, rng)
+                    ex_r = make_extras(ev, lo, rbase, taken_names, hi.GenLevel)
+                    extras.extend(ex_r)
+                    extra_lv.extend([ri] * len(ex_r))
+                stacked = True
+            else:
+                extras = make_extras(ev, src, base, taken_names)
+                extra_lv = [0] * len(extras)
             mark("sections/elevations")
+        # v2.4: on their own sheet -> kept apart, placed after the plan sheet
+        sheet_extras, sheet_extra_lv = [], []
+        if x_sheet and extras:
+            sheet_extras, sheet_extra_lv = extras, extra_lv
+            extras, extra_lv = [], []
 
         # the sheet (made before the layout so a schedule can be measured on it)
-        sh = DB.ViewSheet.Create(doc, tb_type.Id)
-        sh.SheetNumber = cfg["sheet_number"]
-        sh.Name = cfg["sheet_name"] or base
-        for pname, pval in (cfg.get("sheet_params") or {}).items():
+        if ex_sheet is not None:
+            sh = ex_sheet                   # number, name, title block, parameters untouched
+        else:
+            sh = DB.ViewSheet.Create(doc, tb_type.Id)
+            sh.SheetNumber = cfg["sheet_number"]
+            sh.Name = cfg["sheet_name"] or base
+        for pname, pval in ((cfg.get("sheet_params") or {}) if ex_sheet is None else {}).items():
             if pval is None or pval == "":
                 continue
             p = sh.LookupParameter(pname)
@@ -1583,7 +2771,7 @@ def run(doc, uidoc, inputs=None, cache=None):
         # a template that controls scale wins over `scale`; only visible after the regenerate
         if scale:
             e_want = int((cfg.get("extra_views") or {}).get("scale") or 0) or scale
-            for group, want in ((new_views, scale), (extras, e_want)):
+            for group, want in ((new_views, scale), (extras + sheet_extras, e_want)):
                 for v, tname in group:
                     if v.Scale != want:
                         real = doc.GetElement(v.ViewTemplateId) if v.ViewTemplateId != DB.ElementId.InvalidElementId else None
@@ -1599,16 +2787,32 @@ def run(doc, uidoc, inputs=None, cache=None):
 
         # side column at the right: location plan, legends (top down), schedules (bottom up)
         Rv = R
-        side = loc is not None or bool(legends) or bool(sched_insts)
+        side = loc is not None or kp_view is not None or bool(legends) or bool(sched_insts)
         col_w = 0.0
         lg_ol, sb, loc_ol = {}, {}, None
+        kp_plan, kp_on_sheet = None, kp_view     # keyplan mark plan; legend placed (the copy for a fill)
         if side:
             for i, lv in legends:
                 lg_ol[i] = cached(("lg_ol", lv.Id.Value), lambda: outline_mm(lv))   # legends don't change
+            if kp_view is not None:
+                kp_plan = mark_plan()
+                if kp_plan is not None and kp_plan[0] == "fill":
+                    st = DB.SubTransaction(doc)
+                    st.Start()
+                    try:
+                        kp_on_sheet = keyplan_copy_with_fill(kp_plan)
+                        st.Commit()
+                        doc.Regenerate()
+                    except Exception as e:
+                        st.RollBack()
+                        note("n_mark_fail", kp_view.Name, u"%s" % e, important=True)
+                        kp_plan = (u"line",) + tuple(kp_plan[1:])     # outline on the sheet instead
+                loc_ol = outline_mm(kp_on_sheet)
+                col_w = max(col_w, loc_ol[2] - loc_ol[0])
             for i, s, inst in sched_insts:
                 sb[i] = sched_bbox_mm(inst, sh)
             col_w = column_width(cfg.get("column_mm"), [o[2] - o[0] for o in lg_ol.values()] +
-                                 [b[2] - b[0] for b in sb.values()])
+                                 [b[2] - b[0] for b in sb.values()] + ([col_w] if col_w else []))
             if not layout:
                 if col_w > 0.45 * (R - L):
                     note("n_col_wide", int(col_w), int(R - L), important=True)
@@ -1629,6 +2833,131 @@ def run(doc, uidoc, inputs=None, cache=None):
             mark("side column")
 
         # views: saved positions, else an even grid on the crop regions
+        # v2.13 cell layout (guide 04): new sheet, no saved layout -> cells, best-fit scale
+        cells_on = bool(cfg.get("cells", True)) and not layout and ex_sheet is None
+        if cells_on:
+            quiet.update(["n_side", "n_topbottom", "n_layout", "n_rows_levels", "n_stacked", "n_stack_tall",
+                          "n_stack_wide", "n_extra_band", "n_col_wide", "n_column_full", "n_fit"])
+        Wc, Hc = R - L, T_ - B
+        side_items = []          # (key, w, h, kind) of the location plan / legends / schedules
+        if cells_on and side:
+            if (loc is not None or kp_view is not None) and loc_ol:
+                side_items.append(("loc", loc_ol[2] - loc_ol[0], loc_ol[3] - loc_ol[1] + title_h, "loc"))
+            for i, lv in legends:
+                o = lg_ol[i]
+                side_items.append(("legend:%d" % i, o[2] - o[0], o[3] - o[1] + title_h,
+                                   classify_legend(o[2] - o[0], o[3] - o[1], Hc)))
+            for i, s, inst in sched_insts:
+                side_items.append(("sched:%d" % i, sb[i][2] - sb[i][0], sb[i][3] - sb[i][1], "block"))
+
+        def cell_plan(v_sizes, e_sizes_):
+            """Pack views (v_sizes per new view, e_sizes_ per section beside them) + side items."""
+            col = [it for it in side_items if it[3] == "tall"]
+            loc_it = [it for it in side_items if it[3] == "loc"]
+            if not (col and loc_it):
+                return cell_variant(v_sizes, e_sizes_, col, loc_it, [])
+            # v2.13 (user "tighten it"): try a column only as wide as the tall legends (location plan in
+            # the top-right cell of the views) first; keep it only if everything fits, else the location
+            # plan goes on top of the column (column as wide as the location plan); else the smaller overflow
+            narrow = cell_variant(v_sizes, e_sizes_, col, loc_it, [])
+            if narrow["fits"]:
+                return narrow
+            wide_ = cell_variant(v_sizes, e_sizes_, col, loc_it, loc_it)
+            if wide_["fits"]:
+                return wide_
+            return narrow if narrow["need"][1] <= wide_["need"][1] else wide_
+
+        def cell_variant(v_sizes, e_sizes_, col, loc_it, col_top):
+            col_w = 0.0
+            if col:
+                col_w = max([it[1] for it in col + col_top])
+            Wv = Wc - (col_w + gap if col else 0.0)
+            groups, by_lv = [], {}
+            for k, key in enumerate(view_idx):
+                li = key // max(1, n_rec)
+                if li not in by_lv:
+                    by_lv[li] = []
+                    groups.append(by_lv[li])
+                by_lv[li].append((("v", k), v_sizes[k][0], v_sizes[k][1]))
+            for k, sz in enumerate(e_sizes_):
+                groups.append([(("e", k), sz[0], sz[1])])
+            wide = [[(it[0], it[1], it[2])] for it in side_items if it[3] == "wide"]
+            block = [[(it[0], it[1], it[2])] for it in side_items if it[3] == "block"]
+            tr = None
+            if loc_it and not col_top:
+                tr = (loc_it[0][0], loc_it[0][1], loc_it[0][2])
+            res = cell_pack(wide + groups + block, Wv, Hc, gap, tr)
+            res["col"] = []
+            if col:
+                y = 0.0
+                for it in col_top + col:
+                    res["col"].append((it[0], Wv + gap, y, Wc, y + it[2]))
+                    y += it[2] + gap
+                res["col_x"] = Wv
+                if y - gap > Hc + 0.5:
+                    res["fits"] = False
+            res["Wv"] = Wv
+            return res
+
+        def view_cell_size(v):
+            ol = outline_mm(v)
+            return (ol[2] - ol[0], ol[3] - ol[1] + title_h)
+
+        if cells_on and extras and not x_sheet:
+            # v2.13.1 (guide 04 §5): sections that make the sheet overflow go to their own sheet
+            test_ = cell_plan([view_cell_size(v) for v, _ in new_views], [view_cell_size(v) for v, _ in extras])
+            if not test_["fits"]:
+                taken_ = set(cfg.get("batch_numbers") or []) | set([cfg["sheet_number"]])
+                num_, k_ = None, 1
+                while k_ < 500:
+                    c_ = bump_number(cfg["sheet_number"], k_)
+                    if c_ is None:
+                        break
+                    if c_ not in taken_ and not sheet_number_exists(doc, c_):
+                        num_ = c_
+                        break
+                    k_ += 1
+                if num_ is None:
+                    num_ = cfg["sheet_number"] + u"-MC"
+                nm_ = cfg["sheet_name"] or base
+                nm_ = nm_.replace(u"MẶT BẰNG", u"MẶT CẮT", 1) if u"MẶT BẰNG" in nm_ else \
+                    u"%s - %s" % (nm_, SECTION_WORD)
+                x_sheet = {"sheet_number": num_, "sheet_name": nm_}
+                sheet_extras, sheet_extra_lv = extras, extra_lv
+                extras, extra_lv = [], []
+                note("n_sec_moved", len(sheet_extras), num_, important=True)
+        if cells_on and scale and new_views:
+            # best fit (guide 04 §6): the most detailed standard scale at which everything fits,
+            # never smaller than the preset's scale; bubbles / tags keep their paper size
+            cur_s = {}
+            meas = []
+            for v, _ in new_views:
+                cr = crop_paper_mm(v)
+                ol = outline_mm(v)
+                s0 = float(v.Scale)
+                meas.append(((cr[2] - cr[0]) * s0, (cr[3] - cr[1]) * s0,
+                             (ol[2] - ol[0]) - (cr[2] - cr[0]), (ol[3] - ol[1]) - (cr[3] - cr[1])))
+                cur_s[v.Id.Value] = v.Scale
+            e_fixed = [view_cell_size(v) for v, _ in extras]
+            pick = None
+            for s_ in sorted([x for x in CELL_SCALES if x <= scale]):
+                vs = [(mw / s_ + ew, mh / s_ + eh + title_h) for mw, mh, ew, eh in meas]
+                if cell_plan(vs, e_fixed)["fits"]:
+                    pick = s_
+                    break
+            if pick is not None and pick != scale:
+                changed = 0
+                for v, _ in new_views:
+                    try:
+                        v.Scale = pick
+                        changed += 1
+                    except Exception:
+                        pass            # the template sets the scale
+                    outline_cache.pop(v.Id.Value, None)
+                doc.Regenerate()
+                note("n_scale_fit", pick, scale, changed)
+            elif pick is None:
+                note("n_cells_scale_none", scale)
         crops = [crop_paper_mm(v) for v, _ in new_views]
         sizes = [(c[2] - c[0], c[3] - c[1]) for c in crops]
         ext = [0.0, 0.0]                               # how far bubbles/heads reach outside the crops
@@ -1645,6 +2974,11 @@ def run(doc, uidoc, inputs=None, cache=None):
         # sections / elevations: their own band under the plan views (same width as the views' area)
         Bv = B
         e_slots, e_crops = [], []
+        # v2.4, several levels without a saved layout: one row per level, lowest level at the
+        # bottom, its views in recipe order; sections per run of levels stacked at the right
+        n_lv = len(level_srcs)
+        rows_mode = n_lv > 1 and not have_all and n_rec > 0
+        Rp = Rv                                         # right edge of the plan views
         if extras:
             e_crops = [crop_paper_mm(v) for v, _ in extras]
             e_sizes = [(c[2] - c[0], c[3] - c[1]) for c in e_crops]
@@ -1653,7 +2987,8 @@ def run(doc, uidoc, inputs=None, cache=None):
                 ol = outline_mm(v)
                 e_ext[0] = max(e_ext[0], cr[0] - ol[0], ol[2] - cr[2])
                 e_ext[1] = max(e_ext[1], cr[1] - ol[1], ol[3] - cr[3])
-            # positions saved in the layout preview ("extra:k", k = order made), else the band
+        if extras:
+            # positions saved in the layout preview ("extra:k", k = order made), else automatic
             e_saved = [saved("extra:%d" % k) for k in range(len(extras))]
             all_saved = True
             for p in e_saved:                  # plain loop: all(<generator>) fails in IronPython here
@@ -1662,6 +2997,15 @@ def run(doc, uidoc, inputs=None, cache=None):
             if all_saved:
                 e_slots = e_saved
                 note("n_extra_saved")
+            elif stacked:
+                # one column per drawn view, runs stacked tight (lowest at the bottom), at the right
+                e_slots, blk_w, blk_h = stack_layout_mm(e_sizes, extra_lv, L, B, Rv, T_, gap, title_h, annot)
+                if blk_h > T_ - B + 0.5:
+                    note("n_stack_tall", int(blk_h), int(T_ - B), important=True)
+                Rp = Rv - blk_w - gap
+                if Rp - L < 0.25 * (Rv - L):
+                    note("n_stack_wide", int(blk_w), important=True)
+                note("n_stacked", max(extra_lv) + 1)
             else:
                 band = extra_band_mm(e_sizes, Rv - L, gap, title_h, annot)
                 if band > 0.6 * (T_ - B):
@@ -1672,8 +3016,50 @@ def run(doc, uidoc, inputs=None, cache=None):
         if have_all:
             slots = [(AL + float(lay_views[ri][0]), AB + float(lay_views[ri][1])) for ri in view_idx]
             note("n_layout_saved")
+        elif rows_mode:
+            # cells: row r = level n_lv-1-r (highest level on top); missing views keep their cell
+            n_cols = n_rec
+            w_max = max([s_[0] for s_ in sizes] + [10.0])
+            h_max = max([s_[1] for s_ in sizes] + [10.0])
+            cell_sizes = [(w_max, h_max)] * (n_lv * n_cols)
+            cell_of_view = []
+            for k, key in enumerate(view_idx):
+                li, ri = key // n_rec, key % n_rec
+                c_ = (n_lv - 1 - li) * n_cols + ri
+                cell_of_view.append(c_)
+                cell_sizes[c_] = sizes[k]
+            all_slots = grid_layout(cell_sizes, ext, L, Bv, Rp, T_, gap, title_h, annot, n_cols)
+            slots = [all_slots[c_] for c_ in cell_of_view]
+            note("n_rows_levels", n_lv, n_cols)
         else:
-            slots = grid_layout(sizes, ext, L, Bv, Rv, T_, gap, title_h, annot)
+            slots = grid_layout(sizes, ext, L, Bv, Rp, T_, gap, title_h, annot)
+        cell_res, cell_pos = None, {}
+        if cells_on:
+            # v2.13: replaces the automatic grid / rows / sections band above
+            plan_ = cell_plan([view_cell_size(v) for v, _ in new_views], [view_cell_size(v) for v, _ in extras])
+            cell_res = plan_
+            for key, x0, y0, x1, y1 in plan_["cells"] + plan_["col"]:
+                if key is None:
+                    continue
+                if key[0] in ("v", "e"):
+                    v = (new_views if key[0] == "v" else extras)[key[1]][0]
+                    cr = crop_paper_mm(v)
+                    ol = outline_mm(v)
+                    w, h = ol[2] - ol[0], ol[3] - ol[1]
+                else:
+                    w, h = 0.0, [it[2] for it in side_items if it[0] == key][0] - title_h
+                top = y0 + max(0.0, (y1 - y0) - (h + title_h)) / 2.0
+                ocx, ocy = L + (x0 + x1) / 2.0, T_ - (top + h / 2.0)
+                if key[0] in ("v", "e"):
+                    cell_pos[key] = (ocx + (cr[0] + cr[2]) / 2.0 - (ol[0] + ol[2]) / 2.0,
+                                     ocy + (cr[1] + cr[3]) / 2.0 - (ol[1] + ol[3]) / 2.0)
+                else:
+                    cell_pos[key] = (ocx, ocy)
+            slots = [cell_pos.get(("v", k), slots[k] if k < len(slots) else (L, T_)) for k in range(len(new_views))]
+            e_slots = [cell_pos.get(("e", k), (L, B)) for k in range(len(extras))]
+            if not plan_["fits"]:
+                note("n_cells_full", int(plan_["need"][0]), int(plan_["need"][1]), int(Wc), int(Hc), important=True)
+            note("n_cells", len(plan_["rows"]), len([c for c in plan_["cells"] if c[0] is not None]))
         mark("layout+sheet")
         doc.Regenerate()
         mark("regenerate 2")
@@ -1707,13 +3093,17 @@ def run(doc, uidoc, inputs=None, cache=None):
         side_rows = []
         if side:
             tops = []
-            if loc is not None and loc_ol:
+            if (loc is not None or kp_view is not None) and loc_ol:
                 tops.append(("loc", loc_ol[2] - loc_ol[0], loc_ol[3] - loc_ol[1]))
             for i, lv in legends:
                 o = lg_ol[i]
                 tops.append(("legend:%d" % i, o[2] - o[0], o[3] - o[1]))
             bottoms = [("sched:%d" % i, sb[i][2] - sb[i][0], sb[i][3] - sb[i][1]) for i, s, inst in sched_insts]
             auto_pos, over = side_layout_mm(R, B, T_, col_w, gap, title_h, tops, bottoms)
+            for k_, p_ in cell_pos.items():      # v2.13: side items from the cell layout
+                if not isinstance(k_, tuple):
+                    auto_pos[k_] = p_
+                    over = 0.0
             if over > 0.5 and not layout:
                 note("n_column_full", int(over), important=True)
             size_of = dict((k, (w, h)) for k, w, h in tops + bottoms)
@@ -1722,7 +3112,8 @@ def run(doc, uidoc, inputs=None, cache=None):
                 p = saved(key) or auto_pos[key]
                 return ox + p[0], oy + p[1]
 
-            items = [("loc", loc)] + [("legend:%d" % i, lv) for i, lv in legends]
+            items = [("loc", loc if loc is not None else kp_on_sheet)] + [("legend:%d" % i, lv) for i, lv in legends]
+            kp_place = None
             for key, sv in items:
                 if sv is None or key not in auto_pos:
                     continue
@@ -1734,6 +3125,8 @@ def run(doc, uidoc, inputs=None, cache=None):
                 if vp_type is not None:
                     vp.ChangeTypeId(vp_type.Id)
                 placed.append((vp, cx, cy))
+                if key == "loc" and kp_view is not None:
+                    kp_place = (cx, cy)
                 w, h = size_of[key]
                 boxes.append((sv.Name, [cx - w / 2.0, cy - h / 2.0 - title_h, cx + w / 2.0, cy + h / 2.0]))
                 side_rows.append({"view": sv.Name, "template": (doc.GetElement(sv.ViewTemplateId).Name
@@ -1749,13 +3142,127 @@ def run(doc, uidoc, inputs=None, cache=None):
                 w, h = size_of[key]
                 boxes.append((s.Name, [cx - w / 2.0, cy - h / 2.0, cx + w / 2.0, cy + h / 2.0]))
                 side_rows.append({"view": s.Name, "template": u"-", "scale": u"-"})
+            if kp_place is not None and kp_plan is not None and kp_plan[0] == "line":
+                put_keyplan_mark(kp_place, kp_plan)
             mark("create side column")
 
-        if layout:
+        # v2.13: dashed <Hidden> lines between the cells, a diagonal in an empty cell
+        if cell_res is not None:
+            gs_ = line_style_gs(doc, CELL_LINE_STYLE)
+            if gs_ is None:
+                note("n_cell_style_nf", CELL_LINE_STYLE, important=True)
+            segs = cell_lines(cell_res["cells"], cell_res["rows"], cell_res["Wv"], gap)
+            if cell_res.get("col"):
+                xc = cell_res["col_x"] + gap / 2.0
+                segs.append((xc, 0.0, xc, Hc))
+                for key, x0, y0, x1, y1 in cell_res["col"][:-1]:
+                    segs.append((x0, y1 + gap / 2.0, x1, y1 + gap / 2.0))
+            segs = extend_to_frame(segs, Wc, Hc, mg, cell_res.get("col_x") if cell_res.get("col") else None, gap)
+            n_ln = 0
+            for x1_, y1_, x2_, y2_ in segs:
+                p1 = DB.XYZ((ox + L + x1_) / FT, (oy + T_ - y1_) / FT, 0)
+                p2 = DB.XYZ((ox + L + x2_) / FT, (oy + T_ - y2_) / FT, 0)
+                if p1.DistanceTo(p2) < 0.01:
+                    continue
+                try:
+                    dc = doc.Create.NewDetailCurve(sh, DB.Line.CreateBound(p1, p2))
+                    if gs_ is not None:
+                        dc.LineStyle = gs_
+                    n_ln += 1
+                except Exception:
+                    pass
+            mark("cell lines")
+
+        # v2.4: the sections / elevations on their own sheet (same title block and parameters),
+        # one row per level (lowest at the bottom), in the same transaction as the plan sheet
+        x_sheet_made = None
+        if x_sheet and sheet_extras:
+            sh2 = DB.ViewSheet.Create(doc, tb_type.Id)
+            sh2.SheetNumber = x_sheet["sheet_number"]
+            sh2.Name = x_sheet.get("sheet_name") or (u"%s - %s" % (base, SECTION_WORD))
+            for pname, pval in (cfg.get("sheet_params") or {}).items():
+                p = sh2.LookupParameter(pname) if pval not in (None, "") else None
+                if p is not None and not p.IsReadOnly and p.StorageType == DB.StorageType.String:
+                    p.Set(pval)
+            doc.Regenerate()
+            ox2, oy2 = 0.0, 0.0
+            for tb2 in DB.FilteredElementCollector(doc, sh2.Id).OfCategory(DB.BuiltInCategory.OST_TitleBlocks).WhereElementIsNotElementType():
+                p = tb2.Location.Point
+                ox2, oy2 = p.X * FT, p.Y * FT
+                break
+            x_crops = [crop_paper_mm(v) for v, _ in sheet_extras]
+            x_sizes = [(c[2] - c[0], c[3] - c[1]) for c in x_crops]
+            x_cells = None
+            if cells_on:
+                # v2.13.1: the sections sheet in cells too (one section per cell, lowest level first)
+                x_items = []
+                for k, (v, _) in enumerate(sheet_extras):
+                    ol = outline_mm(v)
+                    x_items.append([(("x", k), ol[2] - ol[0], ol[3] - ol[1] + title_h)])
+                x_cells = cell_pack(x_items, R - L, T_ - B, gap)
+                if not x_cells["fits"]:
+                    note("n_cells_full", int(x_cells["need"][0]), int(x_cells["need"][1]), int(R - L), int(T_ - B),
+                         important=True)
+                x_all = [(L, T_)] * len(sheet_extras)
+                for key, c0, c1, c2, c3 in x_cells["cells"]:
+                    if key is None:
+                        continue
+                    k = key[1]
+                    v = sheet_extras[k][0]
+                    cr, ol = x_crops[k], outline_mm(v)
+                    h = ol[3] - ol[1]
+                    top = c1 + max(0.0, (c3 - c1) - (h + title_h)) / 2.0
+                    ocx, ocy = L + (c0 + c2) / 2.0, T_ - (top + h / 2.0)
+                    x_all[k] = (ocx + (cr[0] + cr[2]) / 2.0 - (ol[0] + ol[2]) / 2.0,
+                                ocy + (cr[1] + cr[3]) / 2.0 - (ol[1] + ol[3]) / 2.0)
+            else:
+                # runs stacked tight like view breaks (lowest at the bottom), the block centred
+                dummy, xb_w, xb_h = stack_layout_mm(x_sizes, sheet_extra_lv, L, B, R, T_, gap, title_h, annot)
+                x_R = R - max(0.0, (R - L - xb_w) / 2.0)
+                x_B = B + max(0.0, (T_ - B - xb_h) / 2.0)
+                x_all, xb_w, xb_h = stack_layout_mm(x_sizes, sheet_extra_lv, L, x_B, x_R, T_, gap, title_h, annot)
+                if xb_h > T_ - B + 0.5 or xb_w > R - L + 0.5:
+                    note("n_stack_tall", int(xb_h), int(T_ - B), important=True)
+            if x_cells is not None:
+                gs2 = line_style_gs(doc, CELL_LINE_STYLE)
+                for xa_, ya_, xb_, yb_ in extend_to_frame(cell_lines(x_cells["cells"], x_cells["rows"], R - L, gap),
+                                                          R - L, T_ - B, mg):
+                    p1 = DB.XYZ((ox2 + L + xa_) / FT, (oy2 + T_ - ya_) / FT, 0)
+                    p2 = DB.XYZ((ox2 + L + xb_) / FT, (oy2 + T_ - yb_) / FT, 0)
+                    if p1.DistanceTo(p2) < 0.01:
+                        continue
+                    try:
+                        dc2 = doc.Create.NewDetailCurve(sh2, DB.Line.CreateBound(p1, p2))
+                        if gs2 is not None:
+                            dc2.LineStyle = gs2
+                    except Exception:
+                        pass
+            for k, ((v, tname), cr) in enumerate(zip(sheet_extras, x_crops)):
+                if not DB.Viewport.CanAddViewToSheet(doc, sh2.Id, v.Id):
+                    note("n_cant_place", v.Name, important=True)
+                    continue
+                sx, sy = x_all[k]
+                ol = outline_mm(v)
+                bx = ox2 + sx - ((cr[0] + cr[2]) / 2.0 - (ol[0] + ol[2]) / 2.0)
+                by = oy2 + sy - ((cr[1] + cr[3]) / 2.0 - (ol[1] + ol[3]) / 2.0)
+                vp = DB.Viewport.Create(doc, sh2.Id, v.Id, DB.XYZ(bx / FT, by / FT, 0))
+                if vp_type is not None:
+                    vp.ChangeTypeId(vp_type.Id)
+                created.append({"view": v.Name, "template": tname, "scale": "1:%d" % v.Scale,
+                                "crop_centre_mm": [int(round(sx)), int(round(sy))],
+                                "crop_size_mm": [int(round(cr[2] - cr[0])), int(round(cr[3] - cr[1]))]})
+            x_sheet_made = (int(sh2.Id.Value), u"%s  %s" % (sh2.SheetNumber, sh2.Name))
+            note("n_xsheet_made", sh2.SheetNumber, len(sheet_extras))
+            mark("sections sheet")
+
+        if layout or ex_sheet is not None:
             # a saved layout is the same for every sheet, but callouts differ in size: check
-            # with the real sizes that nothing overlaps or leaves the drawing area
+            # with the real sizes that nothing overlaps or leaves the drawing area. On an
+            # existing sheet the views already there count too (warned about, never moved).
             hits = []
-            for a_i in range(len(boxes)):
+            n_new = len(boxes)
+            boxes = boxes + ex_boxes
+            for a_i in range(n_new):
                 for b_i in range(a_i + 1, len(boxes)):
                     p, q = boxes[a_i][1], boxes[b_i][1]
                     if min(p[2], q[2]) - max(p[0], q[0]) > 1.0 and min(p[3], q[3]) - max(p[1], q[1]) > 1.0:
@@ -1763,7 +3270,7 @@ def run(doc, uidoc, inputs=None, cache=None):
             if hits:
                 note("n_overlap", u"; ".join(hits[:4]) + (u" …" if len(hits) > 4 else u""), important=True)
             fr = [ox + area[0], oy + area[1], ox + area[2], oy + area[3]]
-            out_of = [n for n, q in boxes if q[0] < fr[0] - 1 or q[1] < fr[1] - 1 or q[2] > fr[2] + 1 or q[3] > fr[3] + 1]
+            out_of = [n for n, q in boxes[:n_new] if q[0] < fr[0] - 1 or q[1] < fr[1] - 1 or q[2] > fr[2] + 1 or q[3] > fr[3] + 1]
             if out_of:
                 note("n_outside", u"; ".join(out_of[:4]), important=True)
         doc.Regenerate()
@@ -1806,6 +3313,8 @@ def run(doc, uidoc, inputs=None, cache=None):
         "source_callout": src.Name,
         "sheet": u"%s  %s" % (cfg["sheet_number"], cfg["sheet_name"] or base),
         "sheet_id": int(sh.Id.Value),
+        "existing_sheet": ex_sheet is not None,
+        "extra_sheet": x_sheet_made,        # v2.4: (id, "number  name") of the sections sheet, or None
         "titleblock": titleblock_label(tb_type),
         "area_mm": area,
         "views_created": created,

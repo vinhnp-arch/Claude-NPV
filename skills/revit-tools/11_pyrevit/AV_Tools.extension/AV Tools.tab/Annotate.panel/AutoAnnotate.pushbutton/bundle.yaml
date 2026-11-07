@@ -1,0 +1,6 @@
+title: Auto annotate
+tooltip: "Auto annotate (v0.1). Dimensions and tags on the plan views of a sheet in one run, first preset MẶT BẰNG TƯỜNG XÂY: outer chains (+ stepped rows on L-shaped borders), one chain per room, rows of small rooms, openings in concrete walls, doors no chain locates; door (H1/H2), window and wall tags on free spots. Four steps: Views, Items, Types, Check + create. Ctrl+Z undoes the whole run.\n\nGhi kích thước và tag cho các mặt bằng trên một sheet trong một lần chạy, mẫu đầu tiên MẶT BẰNG TƯỜNG XÂY: chuỗi ngoài (+ hàng bậc cho khung chữ L), mỗi phòng một chuỗi, dãy phòng nhỏ, lỗ mở tường BTCT, cửa chưa được định vị; tag cửa đi (H1/H2), cửa sổ, tường đặt vào chỗ trống. Bốn bước: Bản vẽ, Nội dung, Kiểu, Kiểm tra + tạo. Ctrl+Z để hoàn tác cả lần chạy."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

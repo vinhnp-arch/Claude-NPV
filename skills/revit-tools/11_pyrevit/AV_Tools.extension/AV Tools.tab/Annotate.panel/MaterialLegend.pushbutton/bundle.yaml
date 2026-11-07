@@ -1,0 +1,6 @@
+title: Material legend
+tooltip: "Material legend (v0.5). One click makes the material legend of the sheet: GHI CHÚ TƯỜNG XÂY (every wall hatch shown in the TƯỜNG XÂY plan), CHÂN TƯỜNG (skirting notes), HOÀN THIỆN TRẦN and HOÀN THIỆN SÀN (the tagged ceiling and floor finishes), each with its hatch and description, placed under the keyplan. Works on the open sheet, or on the sheets selected in the Project Browser. A sheet that already has its legend: replace it or skip it. With several sheets selected: one legend per sheet, or one overall legend for all of them (a legend view in Project Browser > Legends, not placed: drag it onto any sheet). Ctrl+Z undoes the whole run.\n\nTạo bảng ghi chú vật liệu của sheet bằng một cú nhấp: GHI CHÚ TƯỜNG XÂY (mọi loại hatch tường trên mặt bằng tường xây), CHÂN TƯỜNG (ghi chú len chân tường), HOÀN THIỆN TRẦN và HOÀN THIỆN SÀN (mã trần, sàn đã tag), kèm mẫu hatch và mô tả, đặt dưới keyplan. Dùng cho sheet đang mở, hoặc các sheet chọn trong Project Browser. Sheet đã có bảng: thay thế hoặc bỏ qua. Chọn nhiều sheet: bảng riêng từng sheet, hoặc một bảng tổng hợp (legend trong Project Browser > Legends, chưa đặt lên sheet). Ctrl+Z để hoàn tác cả lần chạy."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

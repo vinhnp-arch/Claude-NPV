@@ -33,7 +33,7 @@ except ImportError:
 
 FT = 304.8                       # mm per internal foot
 SQFT_TO_M2 = 0.09290304
-VERSION = "1.5"
+VERSION = "1.7"
 MARK = u"agent:roomfinish:"
 MIN_PIECE_MM = 50.0   # band pieces shorter than this (between two doors, wall stubs) are left out
 
@@ -75,14 +75,17 @@ DEFAULTS = {
     "offset_mm": None,          # floor: height offset from level; ceiling: height. None = per-type value most used in the model
     "offsets": {},              # {roomId: mm} per room, wins over "offset_mm"
     "tag_type": u"",            # "Family : Type" or "Type"; "" = "... Finishes Floor" / "... Finishes Ceiling"
-    "leader": True,             # label with a leader (P5: 592 of 732 floor finish labels have one)
-    "tag_offset_mm": 7.0,       # paper mm: label (or leader dot) below the room point, clear of the room tag
+    "leader": "auto",           # "auto": leader only when the label does not fit in its room; "always"; "never"
+                                # (True / False = "always" / "never"; P5: 592 of 732 floor finish labels have one)
+    "tag_offset_mm": 7.0,       # paper mm: where the label would ideally sit, below the room point (room tag)
     "leader_dx_mm": 8.0,        # paper mm: head right of the leader dot
     "leader_dy_mm": 6.0,        # paper mm: head below the leader dot
     "area_tol": 0.01,           # new finish area vs room area: above this -> "Cần xác nhận lại"
     "band_ids": [],             # row keys that get a wall band; given alone (room_ids []) = band only
     "band": {},                 # band settings, see BAND_DEFAULTS (missing keys = default)
     "seed_id": None,            # element keynote to copy when the view has none of its own (run_many)
+    "wall_tag": u"",            # v1.7: wall tag ("Family : Type") for the skirting / wall finish built in this
+                                # run (longest piece per room, leader to the wall; floor plans); "" = none
 }
 
 TXT = {
@@ -111,7 +114,13 @@ TXT = {
         "no_type": u"no type chosen: not built",
         "type_missing": u"type '%s' not found",
         "no_offset": u"no offset / height given for type '%s'",
+        "off_capped": u"type '%s': %d mm is above this storey (%d mm high); used %d mm, the most used height of this type that fits",
+        "no_offset_fit": u"type '%s': %d mm is above this storey (%d mm high) and no lower height of this type is in the model: give the height",
         "no_keynote": u"type '%s' has no keynote: the label is blank",
+        "wall_labelled": u"wall label placed (longest piece, leader to the wall)",
+        "wall_blank": u"wall type '%s' has no %s: its label is blank (fill it in the wall type)",
+        "no_wall_tag": u"No wall tag type is loaded in this model: skirting / wall finish not labelled.",
+        "no_seed_alt": u"Label type '%s' is a keynote, and this model has no hand-placed element keynote to copy (Revit's API can't make one by itself): labels made with '%s' instead.",
         "no_seed": u"No labels placed: Revit's API cannot make an element keynote by itself, the tool copies one already placed by hand (in this view, or one whose element shows here). Place one element keynote by hand in this view and run again, or pick a floor / ceiling tag type.",
         "no_loop": u"room boundary is open or missing",
         "area_diff": u"finish area %.2f m² vs room %.2f m² (%.1f%%) - Cần xác nhận lại",
@@ -120,6 +129,10 @@ TXT = {
         "made_ceiling": u"ceiling %s @ %s mm",
         "labelled": u"label %s",
         "label_failed": u"label failed: %s",
+        "lab_outside": u"label does not fit in the room: placed outside it with a leader",
+        "lab_hidden": u"room cut by the view edge (next apartment / area): no label here",
+        "lab_crowded": u"no free spot for the label: left at the room point, please move it (Cần xác nhận lại)",
+        "place_off": u"Label placement not available (%s): labels use the fixed offset.",
         "band_kind": u"Wall band: choose a band wall, a dotted line, or both.",
         "band_wtype": u"Band wall type '%s' not found.",
         "band_style": u"Line style '%s' not found.",
@@ -164,7 +177,13 @@ TXT = {
         "no_type": u"chưa chọn kiểu: không tạo",
         "type_missing": u"không thấy kiểu '%s'",
         "no_offset": u"chưa nhập offset / cao độ cho kiểu '%s'",
+        "off_capped": u"kiểu '%s': %d mm cao hơn tầng này (cao %d mm); dùng %d mm, cao độ hay dùng nhất của kiểu này mà vừa tầng",
+        "no_offset_fit": u"kiểu '%s': %d mm cao hơn tầng này (cao %d mm) và mô hình không có cao độ thấp hơn của kiểu này: hãy nhập cao độ",
         "no_keynote": u"kiểu '%s' chưa có keynote: ghi chú sẽ trống",
+        "wall_labelled": u"đã ghi chú tường (đoạn dài nhất, đường dẫn tới tường)",
+        "wall_blank": u"kiểu tường '%s' chưa có %s: ghi chú sẽ trống (điền vào kiểu tường)",
+        "no_wall_tag": u"Mô hình chưa load kiểu tag tường nào: len / hoàn thiện tường không được ghi chú.",
+        "no_seed_alt": u"Kiểu ghi chú '%s' là keynote, mà mô hình này chưa có keynote đối tượng đặt tay để sao chép (API của Revit không tự tạo được): đã dùng '%s' thay thế.",
         "no_seed": u"Không đặt ghi chú: API của Revit không tự tạo được keynote theo đối tượng, công cụ sao chép một keynote đã đặt tay (trong bản vẽ này, hoặc keynote có đối tượng hiện trong bản vẽ này). Hãy đặt tay một keynote đối tượng trong bản vẽ này rồi chạy lại, hoặc chọn kiểu tag sàn / trần.",
         "no_loop": u"đường bao phòng hở hoặc không có",
         "area_diff": u"diện tích hoàn thiện %.2f m² so với phòng %.2f m² (%.1f%%) - Cần xác nhận lại",
@@ -173,6 +192,10 @@ TXT = {
         "made_ceiling": u"trần %s @ %s mm",
         "labelled": u"ghi chú %s",
         "label_failed": u"ghi chú lỗi: %s",
+        "lab_outside": u"ghi chú không vừa trong phòng: đặt ra ngoài, có đường dẫn",
+        "lab_hidden": u"phòng bị khung bản vẽ cắt (căn hộ / khu bên cạnh): không ghi chú ở đây",
+        "lab_crowded": u"không còn chỗ trống cho ghi chú: để tại điểm phòng, hãy dời tay (Cần xác nhận lại)",
+        "place_off": u"Không xếp chỗ ghi chú được (%s): ghi chú dùng vị trí cố định.",
         "band_kind": u"Dải chân tường: hãy chọn tường dải, nét chấm, hoặc cả hai.",
         "band_wtype": u"Không thấy kiểu tường dải '%s'.",
         "band_style": u"Không thấy kiểu nét '%s'.",
@@ -353,8 +376,8 @@ def is_autodesk_default(name):
     return n.startswith(u"generic") or n.startswith(u"compound ceiling") or n.startswith(u"600 x")
 
 
-def model_defaults(doc, mode):
-    """{type name: offset/height mm most used in this model}: read, never invented."""
+def model_values(doc, mode):
+    """{type name: {offset/height mm: how many}} of the floors / ceilings in this model (read only)."""
     bip = DB.BuiltInParameter.FLOOR_HEIGHTABOVELEVEL_PARAM if mode == "floor" \
         else DB.BuiltInParameter.CEILING_HEIGHTABOVELEVEL_PARAM
     counts = {}
@@ -365,6 +388,52 @@ def model_defaults(doc, mode):
             continue
         c = counts.setdefault(nfc(type_name(t)), {})
         c[v] = c.get(v, 0) + 1
+    return counts
+
+
+# 2026-11-06 (user: "new ceilings never go above the storey height"; P5 run: Tran betong took +4900 mm
+# from TẦNG 1 and the basement ceilings ended above the next level, out of the TRẦN views)
+CEIL_TOP_MARGIN_MM = 100.0    # a ceiling stays at least this far under the next level (slab; Cần xác nhận lại)
+
+
+def _is_story(level):
+    try:
+        p = level.get_Parameter(DB.BuiltInParameter.LEVEL_IS_BUILDING_STORY)
+        return p is None or p.AsInteger() == 1
+    except Exception:
+        return True
+
+
+def storey_height_mm(doc, level):
+    """mm from `level` up to the next building-story level (all levels when none is marked as one;
+    P5 VỈA HÈ sits between HẦM 1 and TẦNG 1). None for the top level or no level."""
+    if level is None:
+        return None
+    lv = list(DB.FilteredElementCollector(doc).OfClass(DB.Level))
+    story = [l for l in lv if _is_story(l)] or lv
+    z = level.ProjectElevation
+    above = [l.ProjectElevation for l in story if l.ProjectElevation > z + 1e-6]
+    return (min(above) - z) * FT if above else None
+
+
+def fit_height(tname, off, mvals, storey):
+    """(height mm to use, None | "capped") for a ceiling of type `tname`: `off` when it fits under the
+    storey; else the most used height of that type in the model that fits; (None, None) when none does."""
+    if storey is None or off is None:
+        return off, None
+    top = storey - CEIL_TOP_MARGIN_MM
+    if float(off) <= top:
+        return off, None
+    vals = sorted((mvals.get(tname) or {}).items(), key=lambda kv: (-kv[1], -kv[0]))
+    for v, n in vals:
+        if 0 < v <= top:
+            return v, "capped"
+    return None, None
+
+
+def model_defaults(doc, mode):
+    """{type name: offset/height mm most used in this model}: read, never invented."""
+    counts = model_values(doc, mode)
     out = {}
     for name, c in counts.items():
         best, n = None, -1
@@ -377,19 +446,52 @@ def model_defaults(doc, mode):
 
 def tag_types(doc, mode):
     """Label types usable on this finish: keynote tags + floor / ceiling tags.
-    Sorted: the matching 'Finishes Floor/Ceiling' type first, then AV_ families, then the rest."""
-    cats = [DB.BuiltInCategory.OST_KeynoteTags,
-            DB.BuiltInCategory.OST_FloorTags if mode == "floor" else DB.BuiltInCategory.OST_CeilingTags]
+    Sorted (v1.7): the type the model ALREADY USES MOST for these finishes first (floor / ceiling
+    tags, and the 'Finishes Floor/Ceiling' keynote), e.g. G19: 'AV_Floor Tag : Plan' and
+    'M_Ceiling Tag w Height H'; P5: the finishes keynote. Then unused AV_ floor / ceiling tags,
+    the finishes keynote, other AV_ types, the rest. (G19 has an unused 'AV_Celling Tag : Plan'
+    whose box is 17 mm tall: picking AV_ first chose it.)"""
+    own = {"floor": DB.BuiltInCategory.OST_FloorTags, "ceiling": DB.BuiltInCategory.OST_CeilingTags,
+           "wall": DB.BuiltInCategory.OST_WallTags}[mode]          # "wall" (v1.7): skirting / wall finish
+    cats = [DB.BuiltInCategory.OST_KeynoteTags, own]
     found = []
     for bic in cats:
         for t in DB.FilteredElementCollector(doc).OfCategory(bic).WhereElementIsElementType():
             found.append(t)
-    want = u"finishes floor" if mode == "floor" else u"finishes ceiling"
+    want = {"floor": u"finishes floor", "ceiling": u"finishes ceiling", "wall": u"finishes wall"}[mode]
+    counts = {}
+    try:
+        ok = set(iv(t.Id) for t in found
+                 if not is_keynote_type(t) or want in full_type_name(t).lower())
+        for tag in DB.FilteredElementCollector(doc).OfClass(DB.IndependentTag):
+            k = iv(tag.GetTypeId())
+            if k in ok:
+                counts[k] = counts.get(k, 0) + 1
+    except Exception:
+        counts = {}
 
     def key(t):
         n = full_type_name(t)
-        rank = 0 if want in n.lower() else (1 if n.startswith(u"AV_") else 2)
-        return (rank, n.lower())
+        av = n.startswith(u"AV_") or n.startswith(u"AV-")
+        used = counts.get(iv(t.Id), 0)
+        if mode == "wall":
+            # walls: G19's most used wall tag 'AV-Tag-VK-H1' shows NO text on a finish wall; a
+            # type named 'Wall Tag' (e.g. 'AV_Wall Tag : 8mm'), then the finishes-wall keynote
+            p = _plain(n)
+            if u"walltag" in p:
+                return (0, 0 if av else 1, -used, n.lower())
+            if want in n.lower():
+                return (1, 0, -used, n.lower())
+            return (2, 0 if av else 1, -used, n.lower())
+        if used:
+            rank = 0
+        elif av and not is_keynote_type(t):
+            rank = 1
+        elif want in n.lower():
+            rank = 2
+        else:
+            rank = 3 if av else 4
+        return (rank, -used, n.lower())
     found.sort(key=key)
     return found
 
@@ -405,6 +507,46 @@ def resolve_tag_type(doc, mode, wanted, lang, notes):
                 return t
         notes.append(T(lang, "tag_missing", wanted, full_type_name(types[0])))
     return types[0]
+
+
+def resolve_wall_tag(doc, view, wanted, seed_id, lang, notes):
+    """(tag type, keynote seed or None) for skirting / wall finish labels; (None, None) when the
+    model has no wall tag at all (a note says so). A keynote with nothing to copy falls back to
+    the wall tag the model uses most (same as floors / ceilings)."""
+    types = tag_types(doc, "wall")
+    if not types:
+        notes.append(T(lang, "no_wall_tag"))
+        return None, None
+    t = None
+    w = nfc(wanted or u"")
+    for x in types:
+        if w and (nfc(full_type_name(x)) == w or nfc(type_name(x)) == w):
+            t = x
+            break
+    if t is None:
+        if w:
+            notes.append(T(lang, "tag_missing", wanted, full_type_name(types[0])))
+        t = types[0]
+    seed = None
+    if is_keynote_type(t):
+        seed = find_keynote_seed(doc, view)
+        if seed is None and seed_id:
+            try:
+                seed = doc.GetElement(eid(seed_id))
+            except Exception:
+                seed = None
+        if seed is None:
+            alt = None
+            for x in types:
+                if not is_keynote_type(x):
+                    alt = x
+                    break
+            if alt is None:
+                notes.append(T(lang, "no_seed"))
+                return None, None
+            notes.append(T(lang, "no_seed_alt", full_type_name(t), full_type_name(alt)))
+            t = alt
+    return t, seed
 
 
 # ===========================================================================
@@ -530,10 +672,16 @@ def crop_test(view):
     tr = bb.Transform
     inv = tr.Inverse
     lo, hi = bb.Min, bb.Max
+    # plain numbers (v1.7): a .NET OfPoint per test cost ~1 ms (2.5 s for 15 rooms in G19)
+    bx, by, o = inv.BasisX, inv.BasisY, inv.Origin
+    ax, ay, ox = bx.X, by.X, o.X
+    cx, cy, oy = bx.Y, by.Y, o.Y
+    lx, ly, hx, hy = lo.X, lo.Y, hi.X, hi.Y
 
     def test(x, y):
-        p = inv.OfPoint(DB.XYZ(x, y, 0.0))
-        return lo.X <= p.X <= hi.X and lo.Y <= p.Y <= hi.Y
+        px = ax * x + ay * y + ox
+        py = cx * x + cy * y + oy
+        return lx <= px <= hx and ly <= py <= hy
     corners = [tr.OfPoint(DB.XYZ(a, b, 0.0)) for a in (lo.X, hi.X) for b in (lo.Y, hi.Y)]
     xs = [c.X for c in corners]
     ys = [c.Y for c in corners]
@@ -761,24 +909,120 @@ def _finish_candidates(doc, level, mode, prefix):
         if bb is None:
             continue
         out.append({"el": e, "type": t, "bb": bb, "faces": None, "loops": None})
+    out.extend(_linked_finish_candidates(doc, level, mode, prefix))
     return out
 
 
+LINK_LEVEL_TOL_MM = 300.0    # a linked level counts as this level when within this height
+
+
+def _linked_finish_candidates(doc, level, mode, prefix):
+    """Finishes of the same kind in every loaded link, on the link level at this level's height
+    (P4: the floors and their FA_FF finishes are all in links, the open model is only the site;
+    without these the tool would build a second finish over the linked one). Each candidate
+    keeps its link: "li" (RevitLinkInstance), "ldoc", "inv" (host -> link transform); "bb" is
+    the box in HOST coordinates. Links whose instance is hidden are read too (Cần xác nhận lại)."""
+    out = []
+    try:
+        lz = level.ProjectElevation
+    except Exception:
+        lz = level.Elevation
+    tol = LINK_LEVEL_TOL_MM / FT
+    for li in DB.FilteredElementCollector(doc).OfClass(DB.RevitLinkInstance):
+        try:
+            ld = li.GetLinkDocument()
+            tr = li.GetTotalTransform()
+        except Exception:
+            continue
+        if ld is None:
+            continue
+        ok_levels = set()
+        for lv in DB.FilteredElementCollector(ld).OfClass(DB.Level):
+            try:
+                if abs(lv.ProjectElevation + tr.Origin.Z - lz) <= tol:
+                    ok_levels.add(iv(lv.Id))
+            except Exception:
+                continue
+        if not ok_levels:
+            continue
+        inv = tr.Inverse
+        for e in DB.FilteredElementCollector(ld).OfCategory(_bic(mode)).WhereElementIsNotElementType():
+            try:
+                if iv(e.LevelId) not in ok_levels:
+                    continue
+            except Exception:
+                continue
+            t = ld.GetElement(e.GetTypeId())
+            if t is None:
+                continue
+            if mode == "floor" and prefix and not has_prefix(type_name(t), prefix):
+                continue
+            lb = e.get_BoundingBox(None)
+            if lb is None:
+                continue
+            pts = [tr.OfPoint(DB.XYZ(a, b, c)) for a in (lb.Min.X, lb.Max.X)
+                   for b in (lb.Min.Y, lb.Max.Y) for c in (lb.Min.Z, lb.Max.Z)]
+            bb = DB.BoundingBoxXYZ()
+            bb.Min = DB.XYZ(min([p.X for p in pts]), min([p.Y for p in pts]), min([p.Z for p in pts]))
+            bb.Max = DB.XYZ(max([p.X for p in pts]), max([p.Y for p in pts]), max([p.Z for p in pts]))
+            out.append({"el": e, "type": t, "bb": bb, "faces": None, "loops": None,
+                        "li": li, "ldoc": ld, "inv": inv})
+    return out
+
+
+def cand_id(c):
+    """Finish id of a candidate: the element id (int) for the open model, 'link id:element id'
+    (text) for a finish in a link."""
+    if c.get("li") is not None:
+        return u"%d:%d" % (iv(c["li"].Id), iv(c["el"].Id))
+    return iv(c["el"].Id)
+
+
+def _link_name(c):
+    """Name of the link a candidate comes from ('' for the open model), for the window."""
+    if c.get("li") is None:
+        return u""
+    try:
+        return c["ldoc"].Title
+    except Exception:
+        return u"link"
+
+
+def finish_ref(doc, finish_id):
+    """(element, Reference to tag) for a finish id from cand_id(); a linked finish is tagged
+    through its link (Reference.CreateLinkReference)."""
+    if isinstance(finish_id, (str, type(u""))) and u":" in finish_id:
+        a, b = finish_id.split(u":", 1)
+        li = doc.GetElement(eid(a))
+        ld = li.GetLinkDocument() if li is not None else None
+        el = ld.GetElement(eid(b)) if ld is not None else None
+        if el is None:
+            raise Exception("linked finish %s not found" % finish_id)
+        return el, DB.Reference(el).CreateLinkReference(li)
+    el = doc.GetElement(eid(finish_id))
+    return el, DB.Reference(el)
+
+
 def _hit(doc, cands, mode, x, y, z):
-    """The first finish candidate covering (x, y), or None."""
+    """The first finish candidate covering (x, y), or None (linked ones tested in their own
+    coordinates)."""
     for c in cands:
         bb = c["bb"]
         if not (bb.Min.X - 0.01 <= x <= bb.Max.X + 0.01 and bb.Min.Y - 0.01 <= y <= bb.Max.Y + 0.01):
             continue
+        d, px, py, pz = doc, x, y, z
+        if c.get("inv") is not None:
+            q = c["inv"].OfPoint(DB.XYZ(x, y, z))
+            d, px, py, pz = c["ldoc"], q.X, q.Y, q.Z
         if c["loops"] is None:
-            c["loops"] = sketch_loops(doc, c["el"]) or False
+            c["loops"] = sketch_loops(d, c["el"]) or False
         if c["loops"]:
-            if covers_loops(c["loops"], x, y):
+            if covers_loops(c["loops"], px, py):
                 return c
             continue
         if c["faces"] is None:
-            c["faces"] = finish_faces(doc, c["el"], mode)
-        if covers(c["faces"], x, y, z):
+            c["faces"] = finish_faces(d, c["el"], mode)
+        if covers(c["faces"], px, py, pz):
             return c
     return None
 
@@ -815,7 +1059,12 @@ def room_samples(room, n=6):
 def _labels_in_view(doc, view):
     """{element id int: [(x, y), ...]} heads and free leader ends of tags in the view."""
     out = {}
-    for tag in DB.FilteredElementCollector(doc, view.Id).OfClass(DB.IndependentTag):
+    try:
+        import av_autodim as _AD
+        tags = _AD.owned_by_view(doc, view, DB.IndependentTag)     # no visibility pass in a run
+    except Exception:
+        tags = DB.FilteredElementCollector(doc, view.Id).OfClass(DB.IndependentTag)
+    for tag in tags:
         try:
             ids = list(tag.GetTaggedLocalElementIds())
         except Exception:
@@ -835,6 +1084,14 @@ def _labels_in_view(doc, view):
             pass
         for i in ids:
             out.setdefault(iv(i), []).extend(pts)
+        # tags of elements in a link: key 'link id:element id' (same as cand_id)
+        try:
+            for le in tag.GetTaggedElementIds():
+                if le.LinkInstanceId is not None and iv(le.LinkInstanceId) > 0:
+                    out.setdefault(u"%d:%d" % (iv(le.LinkInstanceId), iv(le.LinkedElementId)),
+                                   []).extend(pts)
+        except Exception:
+            pass
     return out
 
 
@@ -1106,7 +1363,76 @@ def find_shafts(doc, rows):
                         break
         if pts and float(covered) / pts < SHAFT_MAX_COVER:
             out[r["key"]] = "open"
+    # v1.7: no slab is not enough when the model has no slabs there at all (G19 TẦNG 3 core: no
+    # floor under the stair hall and the electrical room in any model; both were dropped as shafts,
+    # user report 2026-11-03). A no-slab space with a door (not a lift door) in its boundary, or a
+    # stair standing in it, is a room you walk into: kept.
+    opens = [r for r in cand if out.get(r["key"]) == "open"]
+    if opens:
+        try:
+            doors = _plain_doors(doc, z)
+        except Exception:
+            doors = []
+        try:
+            stairs = stair_footprints(doc, z)
+        except Exception:
+            stairs = []
+        for r in opens:
+            if _door_on(r["polys"], doors) or _stair_in(r["polys"], stairs):
+                out.pop(r["key"], None)
     return out
+
+
+SHAFT_DOOR_MM = 450.0    # a door point (wall centre) this close to a space's outline is a door into it
+
+
+def _plain_doors(doc, z, z_tol_mm=1500.0):
+    """[(x, y)] host-plan points of the doors (host + links) near height z that are not lift doors."""
+    out = []
+    for d, tr in _sources(doc):
+        for e in DB.FilteredElementCollector(d).OfCategory(DB.BuiltInCategory.OST_Doors) \
+                .WhereElementIsNotElementType():
+            loc = e.Location
+            if not isinstance(loc, DB.LocationPoint) or _is_lift(e):
+                continue
+            p = loc.Point if tr is None else tr.OfPoint(loc.Point)
+            if abs(p.Z - z) <= z_tol_mm / FT:
+                out.append((p.X, p.Y))
+    return out
+
+
+def _seg_dist(px, py, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L2 = dx * dx + dy * dy
+    t = 0.0 if L2 <= 0 else max(0.0, min(1.0, ((px - a[0]) * dx + (py - a[1]) * dy) / L2))
+    qx, qy = a[0] + t * dx, a[1] + t * dy
+    return ((px - qx) ** 2 + (py - qy) ** 2) ** 0.5
+
+
+def _door_on(polys, doors, tol_mm=SHAFT_DOOR_MM):
+    tol = tol_mm / FT
+    xs = [p[0] for poly in polys for p in poly]
+    ys = [p[1] for poly in polys for p in poly]
+    if not xs:
+        return False
+    x0, y0, x1, y1 = min(xs) - tol, min(ys) - tol, max(xs) + tol, max(ys) + tol
+    for (px, py) in doors:
+        if not (x0 <= px <= x1 and y0 <= py <= y1):
+            continue
+        for poly in polys:
+            n = len(poly)
+            for i in range(n):
+                if _seg_dist(px, py, poly[i], poly[(i + 1) % n]) <= tol:
+                    return True
+    return False
+
+
+def _stair_in(polys, stairs):
+    for loop, box in stairs:
+        cx, cy = (box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0
+        if covers_loops(polys, cx, cy):
+            return True
+    return False
 
 
 def _add_split_lines(doc, view, level, lines, notes, lang):
@@ -1256,8 +1582,9 @@ def _scan_rooms(doc, view, level, mode, lang, prefix, existing, min_space_m2, no
         if hit is None:
             row["status"] = "none"
         else:
-            fid = iv(hit["el"].Id)
+            fid = cand_id(hit)
             row["finish_id"] = fid
+            row["finish_link"] = _link_name(hit)
             row["finish_type"] = type_name(hit["type"])
             row["keynote"] = keynote_of(hit["type"])
             for (hx, hy) in labels.get(fid, []):
@@ -1793,6 +2120,7 @@ def build_band(doc, view, row, level_id, bcfg, wtype, gstyle, doors, lang):
                         covers_loops(polys, m.X - o.X * t, m.Y - o.Y * t):
                     w.Flip()
         res["walls"] = len(made)
+        res["pieces"] = made              # (wall, curve): the caller may label the longest one
     if gstyle is not None and bcfg.get("line"):
         paths, nc = band_paths(row, off, bcfg, doors, tol, lang)
         res["doors"] = max(res["doors"], nc)
@@ -2038,8 +2366,17 @@ def find_keynote_seed(doc, view):
         others.append(t)
     if not others:
         return None
-    visible = set(iv(i) for i in DB.FilteredElementCollector(doc, view.Id)
-                  .WhereElementIsNotElementType().ToElementIds())
+    snap = None
+    try:
+        import av_autodim as _AD
+        snap = _AD._snap(doc, view)                          # the run's snapshot (speed 2026-11-07)
+    except Exception:
+        snap = None
+    if snap is not None:
+        visible = snap[1]
+    else:
+        visible = set(iv(i) for i in DB.FilteredElementCollector(doc, view.Id)
+                      .WhereElementIsNotElementType().ToElementIds())
     for t in others:
         try:
             ids = list(t.GetTaggedLocalElementIds())
@@ -2048,6 +2385,15 @@ def find_keynote_seed(doc, view):
         if ids and iv(ids[0]) in visible:
             return t
     return None
+
+
+def _linked_id(ref):
+    """Id (int) of the linked element a link reference points at; -1 for the open model."""
+    try:
+        v = ref.LinkedElementId
+        return iv(v) if v is not None else -1
+    except Exception:
+        return -1
 
 
 def _new_keynote(doc, view, seed, ref):
@@ -2063,8 +2409,9 @@ def _new_keynote(doc, view, seed, ref):
     target = ref.ElementId
     old = List[DB.Reference]()
     same = False
+    tlink = _linked_id(ref)
     for r in tag.GetTaggedReferences():
-        if r.ElementId == target:
+        if r.ElementId == target and _linked_id(r) == tlink:
             same = True            # the seed already tags this element: keep that reference
         else:
             old.Add(r)
@@ -2077,14 +2424,16 @@ def _new_keynote(doc, view, seed, ref):
     return tag
 
 
-def _place_label(doc, view, el, tag_type, x, y, z, cfg, seed=None):
-    """Tag the finish at the room point (paper offsets times the view scale)."""
+def _place_label(doc, view, el, tag_type, x, y, z, cfg, seed=None, ref=None):
+    """Tag the finish at the room point (paper offsets times the view scale). ref: the
+    Reference to tag (a link reference for a finish in a link); None = the element itself."""
     s = float(view.Scale or 100) / FT
     end = DB.XYZ(x, y - float(cfg["tag_offset_mm"]) * s, z)
-    ref = DB.Reference(el)
-    leader = bool(cfg.get("leader"))
+    if ref is None:
+        ref = DB.Reference(el)
+    leader = leader_mode(cfg.get("leader")) == "always"
     if leader:
-        head = DB.XYZ(end.X + float(cfg["leader_dx_mm"]) * s, end.Y - float(cfg["leader_dy_mm"]) * s, z)
+        head =DB.XYZ(end.X + float(cfg["leader_dx_mm"]) * s, end.Y - float(cfg["leader_dy_mm"]) * s, z)
     else:
         head = end
     if seed is not None:
@@ -2107,6 +2456,459 @@ def _place_label(doc, view, el, tag_type, x, y, z, cfg, seed=None):
             tag.SetLeaderEnd(ref, end)
         except Exception:
             pass
+    return tag
+
+
+# ===========================================================================
+# 4b. Label placement (v1.7): find a free spot for each label
+# ===========================================================================
+# Everything below works in PAPER mm on the view plane (u = view right, v = view up), so the
+# limits read the same at 1:25 and 1:100.
+LABEL_GAP_MM = 1.0       # clear space kept around a label (paper mm)
+TIGHT_MM = 1.0           # narrow rooms, 2nd try: no clear space, label box may reach this far over the room line
+LEADER_REACH_MM = 25.0   # a label with a leader may sit up to this far outside its room (paper mm)
+SOFT_WEIGHT = 20.0      # cost of covering a door / furniture / fixture fully (paper mm of distance)
+EDGE_WEIGHT = 6.0        # cost per wall line a label with a leader crosses (paper mm of distance)
+UP_WEIGHT = 0.3          # a little extra cost for going ABOVE the target: labels sit under the room name
+MIN_VISIBLE = 0.95       # only rooms (almost) fully inside the view get a label: a room cut by the crop
+                         # belongs to the next apartment / area (user, 2026-11-03: "no" labels for the next
+                         # apartment). G19: own rooms 100 % in view, neighbours 8-75 %. Corridors, lobbies
+                         # and common areas are the exception (is_common, MIN_VISIBLE_COMMON).
+CROP_MARGIN_MM = 2.0     # labels stay this far inside the view crop
+LOCAL_REACH_MM = 20.0    # fine search round the target first: this far (paper mm) ...
+LOCAL_STEP_MM = 1.5      # ... in steps of this (P5 ACD.04.11), `Cần xác nhận lại`
+WALL_LABEL_INTO_MM = 9.0 # wall label (skirting / wall finish): about this far into the room from the
+                         # wall, leader to the wall face (CT5 sheets: WF-01 boxes with leaders). Cần xác nhận lại
+LEADER_MODES = ("auto", "always", "never")
+
+
+def leader_mode(v):
+    """cfg 'leader': 'auto' (only when the label does not fit inside its room), 'always', 'never';
+    True / False from older settings and agent inputs = 'always' / 'never'."""
+    if v is True:
+        return "always"
+    if v is False or v is None:
+        return "never"
+    v = u"%s" % v
+    return v if v in LEADER_MODES else "auto"
+
+
+def _overlap(a, b):
+    """Overlap area of two boxes (x0, y0, x1, y1)."""
+    w = min(a[2], b[2]) - max(a[0], b[0])
+    h = min(a[3], b[3]) - max(a[1], b[1])
+    return w * h if w > 0 and h > 0 else 0.0
+
+
+def _seg_hits_box(p, q, b):
+    """True when the segment p-q passes through the inside of box b (Liang-Barsky)."""
+    x0, y0 = p
+    dx, dy = q[0] - x0, q[1] - y0
+    t0, t1 = 0.0, 1.0
+    for pp, qq in ((-dx, x0 - b[0]), (dx, b[2] - x0), (-dy, y0 - b[1]), (dy, b[3] - y0)):
+        if abs(pp) < 1e-12:
+            if qq <= 0:
+                return False
+            continue
+        r = qq / pp
+        if pp < 0:
+            if r > t1:
+                return False
+            if r > t0:
+                t0 = r
+        else:
+            if r < t0:
+                return False
+            if r < t1:
+                t1 = r
+    return t1 - t0 > 1e-9
+
+
+def _edges(polys):
+    out = []
+    for poly in polys:
+        n = len(poly)
+        for i in range(n):
+            out.append((poly[i], poly[(i + 1) % n]))
+    return out
+
+
+def _box_inside(b, polys, edges):
+    """Box fully inside the room: its corners are in (holes counted) and no boundary line or
+    corner of the room (column, hole) lies inside it."""
+    for (x, y) in ((b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3]), ((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)):
+        if not covers_loops(polys, x, y):
+            return False
+    for p, q in edges:
+        if _seg_hits_box(p, q, b):
+            return False
+    return True
+
+
+def best_spot(w, h, polys, target, hard, soft, walls, in_crop, mode="auto", leader_end=None,
+              gap=LABEL_GAP_MM, reach=LEADER_REACH_MM):
+    """Where to put a label of w x h (paper mm, all coordinates paper mm on the view plane).
+    polys: the room loops; target: where the label's centre would ideally be; hard: boxes it must
+    not touch (other labels, text, room tags, dimension text); soft: boxes it should avoid (doors,
+    furniture, fixtures); walls: boundary lines of ALL rooms (crossed by a label outside its room);
+    in_crop(x, y): inside the view. mode: 'auto' | 'always' | 'never' (leader).
+    Returns {"c": (x, y) centre, "inside": bool, "leader": bool} or None (nowhere free)."""
+    own = _edges(polys)
+    xs = [p[0] for poly in polys for p in poly]
+    ys = [p[1] for poly in polys for p in poly]
+    if not xs:
+        return None
+    rx0, ry0, rx1, ry1 = min(xs), min(ys), max(xs), max(ys)
+    hw, hh = w / 2.0 + gap, h / 2.0 + gap
+    end = leader_end or target
+    # only what lies near this room is checked (IronPython: 110 boxes x 900 spots took ~1 s a room)
+    m = reach + max(w, h) + gap
+    near = (rx0 - m, ry0 - m, rx1 + m, ry1 + m)
+    hard = [o for o in hard if _overlap(o, near)]
+    soft = [o for o in soft if _overlap(o, near)]
+    walls = [(p, q) for (p, q) in walls
+             if not (max(p[0], q[0]) < near[0] or min(p[0], q[0]) > near[2] or
+                     max(p[1], q[1]) < near[1] or min(p[1], q[1]) > near[3])]
+    crop_memo = {}
+
+    def crop_ok(x, y):
+        k = (round(x, 2), round(y, 2))
+        v = crop_memo.get(k)
+        if v is None:
+            v = crop_memo[k] = bool(in_crop(x, y))
+        return v
+
+    def grid(x0, y0, x1, y1, n_max):
+        if x1 < x0 or y1 < y0:
+            return []
+        step = max(1.0, max(x1 - x0, y1 - y0) / float(n_max))
+        tx, ty = target
+        pts = []
+        y = y0
+        while y <= y1 + 1e-9:
+            x = x0
+            while x <= x1 + 1e-9:
+                pts.append((((x - tx) ** 2 + (y - ty) ** 2) ** 0.5, x, y))
+                x += step
+            y += step
+        pts.sort()
+        return pts
+
+    def cost(c, b, outside):
+        d = ((c[0] - target[0]) ** 2 + (c[1] - target[1]) ** 2) ** 0.5
+        d += UP_WEIGHT * max(0.0, c[1] - target[1])
+        area = (b[2] - b[0]) * (b[3] - b[1])
+        for s in soft:
+            o = _overlap(b, s)
+            if o:
+                d += SOFT_WEIGHT * o / area
+        if outside:
+            for p, q in walls:
+                if _seg_hits_box(p, q, b):
+                    d += EDGE_WEIGHT
+        return d
+
+    def free(b):
+        for o in hard:
+            if b[0] < o[2] and o[0] < b[2] and b[1] < o[3] and o[1] < b[3]:
+                return False
+        e = CROP_MARGIN_MM
+        for (x, y) in ((b[0] - e, b[1] - e), (b[2] + e, b[1] - e), (b[2] + e, b[3] + e), (b[0] - e, b[3] + e)):
+            if not crop_ok(x, y):
+                return False
+        return True
+
+    def search(pts, inside_only, keep_end_clear, outside, tight=False):
+        """tight: no clear space, and the label box may reach TIGHT_MM over the room line (a tag
+        box has an empty margin round its text; G19 narrow WC ceiling tags sit like that)."""
+        best, bc = None, None
+        bw, bh = (w / 2.0, h / 2.0) if tight else (hw, hh)
+        iw, ih = (w / 2.0 - TIGHT_MM, h / 2.0 - TIGHT_MM) if tight else (hw, hh)
+        for d, cx, cy in pts:
+            if bc is not None and d >= bc:
+                break                         # sorted by distance: nothing further can be cheaper
+            c = (cx, cy)
+            b = (cx - bw, cy - bh, cx + bw, cy + bh)
+            if not free(b):
+                continue
+            if keep_end_clear and b[0] <= end[0] <= b[2] and b[1] <= end[1] <= b[3]:
+                continue
+            if inside_only and not _box_inside((cx - iw, cy - ih, cx + iw, cy + ih), polys, own):
+                continue
+            k = cost(c, b, outside)
+            if bc is None or k < bc:
+                best, bc = c, k
+        return best
+
+    lead = mode == "always"
+    # a fine grid round the target first: on a big room / ceiling the 24-step grid below is ~20 mm
+    # coarse and jumps over the small free pockets between lights (P5 ACD.04.11: the corridor ceiling,
+    # 174 x 482 paper mm; the user put the tag between four downlights, 4 mm from the target)
+    tx, ty = target
+    R = LOCAL_REACH_MM
+    c = None
+    if max(rx1 - rx0, ry1 - ry0) > 2.0 * R:
+        c = search(grid(max(rx0 + hw, tx - R), max(ry0 + hh, ty - R), min(rx1 - hw, tx + R),
+                        min(ry1 - hh, ty + R), int(2.0 * R / LOCAL_STEP_MM)), True, lead, False)
+    if c is not None:
+        return {"c": c, "inside": True, "leader": lead}
+    inside_pts = grid(rx0 + hw, ry0 + hh, rx1 - hw, ry1 - hh, 24)
+    c = search(inside_pts, True, lead, False)
+    if c is None:                             # narrow room: try again tight
+        tw, th = w / 2.0 - TIGHT_MM, h / 2.0 - TIGHT_MM
+        c = search(grid(rx0 + tw, ry0 + th, rx1 - tw, ry1 - th, 24), True, lead, False, True)
+    if c is not None:
+        return {"c": c, "inside": True, "leader": lead}
+    # does not fit in the room: look around it (with a leader unless 'never')
+    out_pts = grid(rx0 - reach, ry0 - reach, rx1 + reach, ry1 + reach, 30)
+    c = search(out_pts, False, mode != "never", True)
+    if c is not None:
+        return {"c": c, "inside": False, "leader": mode != "never"}
+    return None
+
+
+class LabelPlacer(object):
+    """Collects what is already drawn in a view once, then places each new label on a free spot
+    of its room (or just outside it with a leader). Placed labels become obstacles for the next."""
+
+    SOFT_CATS = ("OST_Doors", "OST_Windows", "OST_Furniture", "OST_FurnitureSystems", "OST_Casework",
+                 "OST_PlumbingFixtures", "OST_SpecialityEquipment", "OST_MechanicalEquipment",
+                 "OST_Columns", "OST_StructuralColumns", "OST_Stairs", "OST_GenericModel",
+                 "OST_ElectricalEquipment")
+
+    def __init__(self, doc, view, rows, cfg):
+        self.doc, self.view = doc, view
+        self.s = float(view.Scale or 100) / FT          # feet per paper mm
+        r, u = view.RightDirection, view.UpDirection
+        self.r, self.u = (r.X, r.Y), (u.X, u.Y)
+        self.mode = leader_mode(cfg.get("leader"))
+        self.offset = float(cfg.get("tag_offset_mm") or 0.0)
+        self.sizes = {}
+        test, _box = crop_test(view)
+        self.crop_xy = test                              # model feet
+        self.in_crop = lambda x, y: test(*self.xy(x, y))  # paper mm
+        self.hard, self.soft = [], []
+        self._annotations()
+        self._model()
+        self.walls = []
+        for row in rows:
+            self.walls.extend(_edges(self.polys(row)))
+
+    # ---- coordinates -------------------------------------------------------------
+    def uv(self, x, y):
+        return ((x * self.r[0] + y * self.r[1]) / self.s, (x * self.u[0] + y * self.u[1]) / self.s)
+
+    def xy(self, a, b):
+        a, b = a * self.s, b * self.s
+        return (a * self.r[0] + b * self.u[0], a * self.r[1] + b * self.u[1])
+
+    def box(self, bb):
+        pts = [self.uv(x, y) for x in (bb.Min.X, bb.Max.X) for y in (bb.Min.Y, bb.Max.Y)]
+        return (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts))
+
+    def polys(self, row):
+        return [[self.uv(x, y) for (x, y) in poly] for poly in (row.get("polys") or [])]
+
+    # ---- what is already in the view -----------------------------------------------
+    def _annotations(self):
+        doc, view = self.doc, self.view
+        vid = iv(view.Id)
+        # inside an Auto annotate run the view's own elements come without Revit's visibility pass
+        # (2.8 s on a view never drawn yet, speed 2026-11-06); elsewhere it is the view collector
+        try:
+            import av_autodim as _AD
+            els = _AD.owned_by_view(doc, view)
+        except Exception:
+            els = DB.FilteredElementCollector(doc, view.Id).WhereElementIsNotElementType()
+        for e in els:
+            try:
+                if e.Category is None or iv(e.OwnerViewId) != vid:
+                    continue
+                if isinstance(e, DB.SpotDimension) or isinstance(e, DB.IndependentTag) or \
+                        isinstance(e, DB.SpatialElementTag) or isinstance(e, DB.TextNote) or \
+                        isinstance(e, DB.AnnotationSymbol):
+                    bb = e.get_BoundingBox(view)
+                    if bb is not None:
+                        self.hard.append(self.box(bb))
+                elif isinstance(e, DB.Dimension):
+                    self._dim(e)
+            except Exception:
+                continue
+
+    def _dim(self, d):
+        """A dimension blocks its text and its line, not the whole box of its witness lines."""
+        th = 3.0                              # paper mm: dimension text height + a little
+        segs = list(d.Segments) if d.NumberOfSegments else [d]
+        try:
+            dr = d.Curve.Direction
+            dd = self.uv(dr.X, dr.Y)
+            n = (dd[0] ** 2 + dd[1] ** 2) ** 0.5 or 1.0
+            dd = (dd[0] / n, dd[1] / n)
+        except Exception:
+            dd = None
+        for sg in segs:
+            try:
+                txt = sg.ValueString or u""
+                tp = sg.TextPosition
+                o = sg.Origin
+                val = sg.Value or 0.0
+            except Exception:
+                continue
+            if tp is not None:
+                c = self.uv(tp.X, tp.Y)
+                half = max(2.0, 1.0 * len(txt))   # ~2 paper mm per character
+                if dd is not None and abs(dd[1]) > abs(dd[0]):     # vertical dimension: text turned
+                    self.hard.append((c[0] - th / 2.0, c[1] - half, c[0] + th / 2.0, c[1] + half))
+                else:
+                    self.hard.append((c[0] - half, c[1] - th / 2.0, c[0] + half, c[1] + th / 2.0))
+            if o is not None and dd is not None and val:
+                c = self.uv(o.X, o.Y)
+                L = val / self.s / 2.0
+                p, q = (c[0] - dd[0] * L, c[1] - dd[1] * L), (c[0] + dd[0] * L, c[1] + dd[1] * L)
+                self.hard.append((min(p[0], q[0]) - 0.5, min(p[1], q[1]) - 0.5,
+                                  max(p[0], q[0]) + 0.5, max(p[1], q[1]) + 0.5))
+
+    def _model(self):
+        from System.Collections.Generic import List
+        cats = List[DB.BuiltInCategory]()
+        for n in self.SOFT_CATS:
+            try:
+                cats.Add(getattr(DB.BuiltInCategory, n))
+            except Exception:
+                pass
+        try:
+            # inside an Auto annotate run: the run's visible-element snapshot, no new visibility
+            # pass on a view just changed by the dimensions (speed 2026-11-07)
+            try:
+                import av_autodim as _AD
+                col = _AD.host_in_view(self.doc, self.view)
+            except Exception:
+                col = DB.FilteredElementCollector(self.doc, self.view.Id)
+            els = col.WherePasses(DB.ElementMulticategoryFilter(cats)).WhereElementIsNotElementType()
+        except Exception:
+            return
+        for e in els:
+            try:
+                bb = e.get_BoundingBox(self.view)
+                if bb is not None:
+                    self.soft.append(self.box(bb))
+            except Exception:
+                continue
+
+    # ---- one label -------------------------------------------------------------------
+    def place_on_wall(self, tag, row, wall, curve, key, into_mm=None):
+        """A wall label (skirting / wall finish): leader end at the middle of the band piece, label
+        about `into_mm` (paper) into the room from there, on a free spot."""
+        if into_mm is None:
+            into_mm = WALL_LABEL_INTO_MM
+        m = curve.Evaluate(0.5, True)
+        try:
+            d = curve.ComputeDerivatives(0.5, True).BasisX.Normalize()
+        except Exception:
+            a, b = curve.GetEndPoint(0), curve.GetEndPoint(1)
+            d = (b - a).Normalize()
+        polys = row.get("polys") or []
+        step = 300.0 / FT
+        nx, ny = -d.Y, d.X
+        if not covers_loops(polys, m.X + nx * step, m.Y + ny * step):
+            nx, ny = -nx, -ny
+        end = self.uv(m.X, m.Y)
+        n = self.uv(m.X + nx, m.Y + ny)
+        L = ((n[0] - end[0]) ** 2 + (n[1] - end[1]) ** 2) ** 0.5 or 1.0
+        target = (end[0] + (n[0] - end[0]) / L * into_mm, end[1] + (n[1] - end[1]) / L * into_mm)
+        return self.place(tag, row, DB.Reference(wall), key, target, end, "always")
+
+    def visible(self, row, n=8):
+        """Share of the room (grid samples) that lies inside the view crop."""
+        polys = row.get("polys") or []
+        xs = [p[0] for poly in polys for p in poly]
+        ys = [p[1] for poly in polys for p in poly]
+        if not xs:
+            return 1.0
+        x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
+        inside = seen = 0
+        for i in range(n):
+            for j in range(n):
+                x = x0 + (x1 - x0) * (i + 0.5) / n
+                y = y0 + (y1 - y0) * (j + 0.5) / n
+                if covers_loops(polys, x, y):
+                    inside += 1
+                    if self.crop_xy(x, y):
+                        seen += 1
+        return float(seen) / inside if inside else 1.0
+
+    def size(self, tag, key):
+        """(w, h, dx, dy): the label's box in paper mm and its centre relative to the head."""
+        if key in self.sizes:
+            return self.sizes[key]
+        bb = tag.get_BoundingBox(self.view)
+        if bb is None:
+            self.doc.Regenerate()
+            bb = tag.get_BoundingBox(self.view)
+        h = tag.TagHeadPosition
+        b = self.box(bb)
+        c = self.uv(h.X, h.Y)
+        out = (b[2] - b[0], b[3] - b[1], (b[0] + b[2]) / 2.0 - c[0], (b[1] + b[3]) / 2.0 - c[1])
+        self.sizes[key] = out
+        return out
+
+    def place(self, tag, row, ref, key, target=None, end=None, mode=None):
+        """Move the (leader-less) tag to the best free spot. Returns 'inside' | 'outside' |
+        'crowded' (nowhere free: left at the room point). target / end (paper mm, view plane) and
+        mode: given by wall labels (leader to the wall face); default = the room point."""
+        w, h, dx, dy = self.size(tag, key)
+        polys = self.polys(row)
+        pt = self.uv(row["x"], row["y"])
+        mode = mode or self.mode
+        if target is None:
+            target = (pt[0], pt[1] - self.offset)
+            end = pt
+            if mode == "always":
+                target = (pt[0] + float(DEFAULTS["leader_dx_mm"]), pt[1] - self.offset - float(DEFAULTS["leader_dy_mm"]))
+                end = (pt[0], pt[1] - self.offset)
+        elif end is None:
+            end = target
+        spot = best_spot(w, h, polys, target, self.hard, self.soft, self.walls, self.in_crop,
+                         mode, end)
+        z = tag.TagHeadPosition.Z
+        if spot is None:
+            c = (pt[0] + dx, pt[1] + dy)
+            leader, how = False, "crowded"
+        else:
+            c = spot["c"]
+            leader, how = spot["leader"], ("inside" if spot["inside"] else "outside")
+        hx, hy = self.xy(c[0] - dx, c[1] - dy)
+        tag.TagHeadPosition = DB.XYZ(hx, hy, z)
+        if leader:
+            ex, ey = self.xy(end[0], end[1])
+            tag.HasLeader = True
+            try:
+                tag.LeaderEndCondition = DB.LeaderEndCondition.Free
+            except Exception:
+                pass
+            try:
+                tag.SetLeaderEnd(ref, DB.XYZ(ex, ey, z))
+            except Exception:
+                pass
+        self.hard.append((c[0] - w / 2.0, c[1] - h / 2.0, c[0] + w / 2.0, c[1] + h / 2.0))
+        return how
+
+
+def _new_label(doc, view, el, tag_type, x, y, z, seed=None, ref=None):
+    """A label without leader at the room point (moved by LabelPlacer afterwards)."""
+    if ref is None:
+        ref = DB.Reference(el)
+    p = DB.XYZ(x, y, z)
+    if seed is not None:
+        tag = _new_keynote(doc, view, seed, ref)
+        if tag.GetTypeId() != tag_type.Id:
+            tag.ChangeTypeId(tag_type.Id)
+        tag.TagOrientation = DB.TagOrientation.Horizontal
+        tag.HasLeader = False
+    else:
+        tag = DB.IndependentTag.Create(doc, tag_type.Id, view.Id, ref, False,
+                                       DB.TagOrientation.Horizontal, p)
+    tag.TagHeadPosition = p
     return tag
 
 
@@ -2142,14 +2944,33 @@ def run(doc, uidoc, inputs=None, scan_result=None):
             except Exception:
                 seed = None
         if seed is None:
-            notes.append(T(lang, "no_seed"))
-            tag_type = None
+            # v1.7: no hand-placed keynote to copy -> use the floor / ceiling tag the model uses
+            # most instead of making no label at all (G19 user run 2026-11-03: the remembered
+            # keynote type gave 0 labels; G19 labels finishes with floor / ceiling tags)
+            alt = None
+            for t in tag_types(doc, mode):
+                if not is_keynote_type(t):
+                    alt = t
+                    break
+            if alt is not None:
+                notes.append(T(lang, "no_seed_alt", full_type_name(tag_type), full_type_name(alt)))
+                tag_type = alt
+            else:
+                notes.append(T(lang, "no_seed"))
+                tag_type = None
 
-    ftypes = dict((nfc(type_name(t)), t) for t in finish_types(doc, mode, sc.get("prefix") or u""))
+    ftypes =dict((nfc(type_name(t)), t) for t in finish_types(doc, mode, sc.get("prefix") or u""))
     if mode == "floor":   # a type outside the prefix may still be asked for by name
         for t in DB.FilteredElementCollector(doc).OfClass(DB.FloorType):
             ftypes.setdefault(nfc(type_name(t)), t)
     mdef = model_defaults(doc, mode)
+    mvals = model_values(doc, mode) if mode == "ceiling" else {}
+    storey = None
+    if mode == "ceiling":
+        try:
+            storey = storey_height_mm(doc, doc.GetElement(eid(sc["level_id"])))
+        except Exception:
+            storey = None
     want_ids = set(str(i) for i in (cfg.get("room_ids") or []))
     types = dict((str(k), nfc(v)) for k, v in (cfg.get("types") or {}).items())
     offs = dict((str(k), v) for k, v in (cfg.get("offsets") or {}).items())
@@ -2225,9 +3046,48 @@ def run(doc, uidoc, inputs=None, scan_result=None):
         if off is None:
             report["skipped"].append({"room": label, "id": r["key"], "reason": T(lang, "no_offset", tname)})
             continue
+        if mode == "ceiling" and storey is not None:
+            # never above the storey, whoever gave the height (typed, remembered, model default)
+            off2, how = fit_height(tname, float(off), mvals, storey)
+            if off2 is None:
+                report["skipped"].append({"room": label, "id": r["key"],
+                                          "reason": T(lang, "no_offset_fit", tname, int(round(float(off))),
+                                                      int(round(storey)))})
+                continue
+            if how == "capped":
+                msg = T(lang, "off_capped", tname, int(round(float(off))), int(round(storey)), int(round(off2)))
+                if msg not in notes:
+                    notes.append(msg)
+            off = off2
         todo.append((r, ftypes[tname], off))
     if not todo and not band_rows:
-        fail(T(lang, "nothing"))
+        # 2026-11-06: say why when the chosen rooms were all refused (e.g. no height fits the storey)
+        why = []
+        for s in report["skipped"]:
+            if want_ids and str(s.get("id")) not in want_ids:
+                continue
+            if s.get("reason") and s["reason"] not in why:
+                why.append(s["reason"])
+        fail(u"; ".join(why) if why else T(lang, "nothing"))
+    placer = None
+    if tag_type is not None and todo:
+        # small rooms first: they have the fewest free spots
+        todo.sort(key=lambda t: t[0].get("area_m2") or 0.0)
+        try:
+            placer = LabelPlacer(doc, view, sc["rows"], cfg)
+        except Exception as e:      # placement is a nicety: fall back to the fixed offset
+            notes.append(T(lang, "place_off", u"%s" % e))
+            placer = None
+    # ---- wall labels (v1.7): the skirting / wall finish built in this run, floor plans only ----
+    wall_tag, wall_seed, wplacer = None, None, None
+    if band_rows and cfg.get("wall_tag") and mode == "floor" and bcfg.get("wall"):
+        wall_tag, wall_seed = resolve_wall_tag(doc, view, cfg.get("wall_tag"), cfg.get("seed_id"), lang, notes)
+        if wall_tag is not None:
+            try:
+                wplacer = placer or LabelPlacer(doc, view, sc["rows"], cfg)
+            except Exception as e:
+                notes.append(T(lang, "place_off", u"%s" % e))
+                wall_tag = None
 
     warnings = []
     stairs = None
@@ -2275,6 +3135,7 @@ def run(doc, uidoc, inputs=None, scan_result=None):
                         pc.get_Parameter(bip_off).Set(float(off) / FT)
                         pc.get_Parameter(DB.BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS).Set(mark)
                     el = pieces[0]
+                    fref = DB.Reference(el)
                     doc.Regenerate()
                     if removed:
                         row_notes.append(T(lang, "stair_cut", removed, len(pieces)))
@@ -2303,15 +3164,34 @@ def run(doc, uidoc, inputs=None, scan_result=None):
                             row_notes.append(T(lang, "area_diff", fa, want, diff * 100))
                     kn = keynote_of(ftype)
                 else:
-                    el = doc.GetElement(eid(r["finish_id"]))
+                    # an existing finish: in the open model, or in a link (tagged through it)
+                    el, fref = finish_ref(doc, r["finish_id"])
                     kn = r["keynote"]
-                if tag_type is not None:
+                hidden = False
+                if tag_type is not None and placer is not None:
+                    try:
+                        hidden = placer.visible(r) < (MIN_VISIBLE_COMMON if is_common(r, lang) else MIN_VISIBLE)
+                    except Exception:
+                        hidden = False
+                    if hidden:
+                        row_notes.append(T(lang, "lab_hidden"))
+                        made["hidden"] = True
+                if tag_type is not None and not hidden:
                     if not kn and is_keynote_type(tag_type):
                         row_notes.append(T(lang, "no_keynote", made["type"]))
                     st = DB.SubTransaction(doc)     # a failed label leaves no half-made tag behind
                     st.Start()
                     try:
-                        tag = _place_label(doc, view, el, tag_type, r["x"], r["y"], r["z"], cfg, seed)
+                        if placer is not None:
+                            tag = _new_label(doc, view, el, tag_type, r["x"], r["y"], r["z"], seed, fref)
+                            how = placer.place(tag, r, fref, (iv(tag_type.Id), made["type"], kn))
+                            made["placed"] = how
+                            if how == "outside":
+                                row_notes.append(T(lang, "lab_outside"))
+                            elif how == "crowded":
+                                row_notes.append(T(lang, "lab_crowded"))
+                        else:
+                            tag = _place_label(doc, view, el, tag_type, r["x"], r["y"], r["z"], cfg, seed, fref)
                         st.Commit()
                         made["tag_id"] = iv(tag.Id)
                         made["keynote"] = kn
@@ -2325,6 +3205,8 @@ def run(doc, uidoc, inputs=None, scan_result=None):
                     report["made"].append(made)
                     report["built"] += 1 if made["built"] else 0
                     report["labelled"] += 1 if made["tag_id"] else 0
+                elif made.get("hidden"):   # neighbour's room at the crop edge: listed, not an error
+                    report["skipped"].append({"room": label, "id": r["key"], "reason": T(lang, "lab_hidden")})
                 else:                  # nothing made (e.g. the label failed): never drop a row silently
                     report["failed"].append({"room": label, "id": r["key"],
                                              "reason": u"; ".join(row_notes) or T(lang, "failed", u"?")})
@@ -2364,10 +3246,40 @@ def run(doc, uidoc, inputs=None, scan_result=None):
                     row_notes.append(T(lang, "band_doors", res["doors"]))
                 if res.get("unjoined"):
                     row_notes.append(T(lang, "band_unjoined", res["unjoined"]))
+                wtag_id = None
+                if wall_tag is not None and res.get("pieces"):
+                    hidden = False
+                    try:
+                        hidden = wplacer.visible(r) < (MIN_VISIBLE_COMMON if is_common(r, lang) else MIN_VISIBLE)
+                    except Exception:
+                        hidden = False
+                    if not hidden:
+                        w, c = max(res["pieces"], key=lambda wc: wc[1].Length)
+                        st = DB.SubTransaction(doc)   # a failed label leaves no half-made tag
+                        st.Start()
+                        try:
+                            m = c.Evaluate(0.5, True)
+                            tag = _new_label(doc, view, w, wall_tag, m.X, m.Y, m.Z, wall_seed, None)
+                            wplacer.place_on_wall(tag, r, w, c, (iv(wall_tag.Id), u"wall", type_name(wtype)))
+                            st.Commit()
+                            wtag_id = iv(tag.Id)
+                            row_notes.append(T(lang, "wall_labelled"))
+                            # a wall tag shows the type's Type Mark (keynote tag: its Keynote); G19's
+                            # WF_03_10 finish types have neither -> blank label, say so
+                            bip = DB.BuiltInParameter.KEYNOTE_PARAM if is_keynote_type(wall_tag) \
+                                else DB.BuiltInParameter.ALL_MODEL_TYPE_MARK
+                            if not p_str(wtype, bip):
+                                row_notes.append(T(lang, "wall_blank", type_name(wtype),
+                                                   u"Keynote" if is_keynote_type(wall_tag) else u"Type Mark"))
+                        except Exception as e:
+                            if st.HasStarted() and not st.HasEnded():
+                                st.RollBack()
+                            row_notes.append(T(lang, "label_failed", u"%s" % e))
                 t.Commit()
+                report["labelled"] += 1 if wtag_id else 0
                 report["made"].append({"room": label, "id": r["key"], "space": r["space"], "band": True,
                                        "finish_id": None, "type": type_name(wtype) if wtype is not None else u"",
-                                       "built": False, "tag_id": None, "walls": res["walls"],
+                                       "built": False, "tag_id": wtag_id, "walls": res["walls"],
                                        "lines": res["lines"], "band_m": round(res["m"] or res["m_line"], 2),
                                        "doors": res["doors"], "notes": row_notes})
                 report["banded"] += 1
@@ -2468,6 +3380,31 @@ def auto_name(r, lang="en"):
         n = rule_name(g[1])
         return n, rule_key(n)
     return T(lang, "g_" + g[0][1:]), g[0]
+
+
+# Common areas (v1.7, user 2026-11-03: "label corridor"): cut by the view edge they still get a
+# label (a core plan shows only part of the corridor), unlike the next apartment's rooms.
+COMMON_WORDS = (u"hanhlang", u"sanh", u"lobby", u"corridor", u"hallway", u"khuvucchung",
+                u"buongthang", u"thangbo", u"loithang", u"cauthang", u"stair")
+COMMON_NUMBERS = (u"chung",)       # G19 room numbers 'CHUNG-07', 'CHUNG-15'
+MIN_VISIBLE_COMMON = 0.05          # a common area needs only a bit of it in the view
+
+
+def is_common(r, lang="en"):
+    """True for corridors, lobbies, common areas and stair halls (by room name, room number, or the
+    guess for a space without a room: lift lobby / stair)."""
+    num = _plain(r.get("number") or u"")
+    for w in COMMON_NUMBERS:
+        if num.startswith(w):
+            return True
+    text, key = auto_name(r, lang)
+    if key in GUESS_TOKENS:
+        return True
+    for s in (_plain(r.get("name") or u""), _plain(text or u"")):
+        for w in COMMON_WORDS:
+            if w in s:
+                return True
+    return False
 
 
 def typed_name(names, r, level_id):
@@ -2801,7 +3738,7 @@ def restatus(doc, scan_result, mode, prefix):
     rows = []
     for r in scan_result["rows"]:
         n = dict(r)
-        n.update({"finish_id": None, "finish_type": u"", "keynote": u"", "labelled": False,
+        n.update({"finish_id": None, "finish_link": u"", "finish_type": u"", "keynote": u"", "labelled": False,
                   "cover_pct": None, "status": "none"})
         hit = _hit(doc, cands, mode, r["x"], r["y"], r["z"])
         if hit is None and r.get("polys"):
@@ -2821,7 +3758,8 @@ def restatus(doc, scan_result, mode, prefix):
                 hit = best
                 n["cover_pct"] = int(round(100.0 * bn / len(pts)))
         if hit is not None:
-            n["finish_id"] = iv(hit["el"].Id)
+            n["finish_id"] = cand_id(hit)
+            n["finish_link"] = _link_name(hit)
             n["finish_type"] = type_name(hit["type"])
             n["keynote"] = keynote_of(hit["type"])
             n["status"] = "finish"
@@ -2884,7 +3822,7 @@ def run_standards(doc, uidoc, jobs, standards, annot, ctx=None, lang="en", progr
     jobs: [{"view_id", "scan" or None, "split": [...], "assign": {row key: standard name} for
             that scan, "placed": [{"x", "y", "polys", "std"}] (the same as positions), "auto": bool}]
     annot: {"label", "label_existing", "tag_floor", "tag_ceiling", "leader", "tag_offset_mm",
-            "line", "line_style", "prefix"}
+            "line", "line_style", "prefix", "tag_wall" ("" = no wall labels), "lab_skirt", "lab_wallfin"}
     ctx: {"placed": all positions with a type (auto mode), "memory": {rule key: std}, "names": {...}}
     Per view: floors AND ceilings of the standard are built when missing (whatever the view kind;
     a room already having one is left alone), skirting and wall finish when the room has none
@@ -2961,7 +3899,7 @@ def run_standards(doc, uidoc, jobs, standards, annot, ctx=None, lang="en", progr
                         continue
                     inp = {"lang": lang, "view_id": job["view_id"], "room_ids": room_ids, "types": types,
                            "offsets": offs, "create": True, "label": lab,
-                           "tag_type": annot.get("tag_" + kind) or u"", "leader": bool(annot.get("leader", True)),
+                           "tag_type": annot.get("tag_" + kind) or u"", "leader": leader_mode(annot.get("leader", "auto")),
                            "tag_offset_mm": float(annot.get("tag_offset_mm") or DEFAULTS["tag_offset_mm"]),
                            "type_prefix": prefix, "seed_id": seed_id}
                     try:
@@ -3001,8 +3939,14 @@ def run_standards(doc, uidoc, jobs, standards, annot, ctx=None, lang="en", progr
                                 "wall_type": item["type"], "height_mm": float(h or BAND_DEFAULTS["height_mm"]),
                                 "base_mm": base, "offset_mm": float(item.get("offset_mm") or 0.0),
                                 "line_style": annot.get("line_style") or u"", "doors": True, "columns": True}
+                        wall_lab = vmode == "floor" and annot.get("label") and annot.get("tag_wall") and \
+                            annot.get("lab_skirt" if key == "skirt" else "lab_wallfin")
                         inp = {"lang": lang, "view_id": job["view_id"], "room_ids": [], "band_ids": groups[sn],
-                               "band": bcfg, "create": False, "label": False, "type_prefix": prefix}
+                               "band": bcfg, "create": False, "label": False, "type_prefix": prefix,
+                               "wall_tag": annot.get("tag_wall") if wall_lab else u"",
+                               "leader": leader_mode(annot.get("leader", "auto")),
+                               "tag_offset_mm": float(annot.get("tag_offset_mm") or DEFAULTS["tag_offset_mm"]),
+                               "seed_id": seed_id}
                         try:
                             rep = run(doc, uidoc, inp, sc)
                         except Exception as e:
@@ -3010,6 +3954,7 @@ def run_standards(doc, uidoc, jobs, standards, annot, ctx=None, lang="en", progr
                             continue
                         entry["reports"].append(rep)
                         counts[key] += rep.get("banded", 0)
+                        counts["label"] += rep.get("labelled", 0)
                         if rep["count"]:
                             touched.add(lvl)
             except Exception as e:

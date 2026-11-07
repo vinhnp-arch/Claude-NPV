@@ -1,0 +1,6 @@
+title: Dàn trang tự động
+tooltip: "Dàn trang tự động (v0.1). The whole finish-sheet set in one go, without Claude: pick the kind (Thang máy / Thang bộ / Căn hộ), the callout and the levels, the Dàn trang preset (checked against this model; can use the templates of your own sheets of the same kind), title block ticks and author, the room finishes to build; then Create runs callout, keyplan, Dàn trang sheets, Hoàn thiện phòng (no labels), Auto annotate (dims, tags, material legend) and Sắp xếp trang last. One Ctrl+Z per step; a failing step is undone and the run stops there. English / Tiếng Việt.\n\nToàn bộ bộ sheet hoàn thiện trong một lần, không cần Claude: chọn loại, callout, tầng, preset (kiểm tra với model), ô tick khung tên, người vẽ, hoàn thiện phòng; bấm Tạo để chạy callout, keyplan, dàn trang, hoàn thiện phòng, ghi chú tự động và sắp xếp trang. Mỗi bước một lần Ctrl+Z."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true
