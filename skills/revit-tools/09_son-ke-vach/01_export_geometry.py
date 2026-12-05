@@ -39,10 +39,31 @@ inputs (all optional except level_no):
   col_layers  cad source only: also read columns from the DWG - closed outlines on these layers
               (COLEXPORT default '*S-WALL*,*COLUMN*,*COT*'); use when the Revit model has no columns yet
   revit_columns  true (default) = Revit columns + structural wall-columns, host and links; false = skip them
+  use_links      true (default) = also columns / walls from loaded Revit links; false = host model only
+                 (e.g. a link loaded from a drive Claude may not read)
+  col_strip_mm   20 (default, any value > 0 = on) = a column (or wall-column) whose real footprint is not an upright
+                 rectangle (rotated / round, 254HQV Ham 5 diagonal grid) is written as thin strips that follow its
+                 outline, so paint stops at the real column face, not at its box (a 45 deg 800 column's box is
+                 1131 mm: stripes stopped up to ~400 mm short). 0 = one box per column as before.
+  bridge_edges   cad source: true (default) = a short open curve (< 6 m) on any other layer that joins the free ends
+                 of two different boundary curves (each within 5 mm) is read as boundary (254HQV Ham 5: an arc on
+                 layer 0 between two A-line2 lines); each one is listed as a CHECK note. false = off.
+  strip_err_mm   12 (default) = how far a strip's box may stick out past the real outline (columns and slanted walls;
+                 below the engine's 15 mm overlap tolerance). Strip width follows from it (5..250 mm).
+  family_name    cad source: also reads a DWG imported INSIDE a Parking / Generic Model family placed in the
+                 view (254HQV 'AV_3D_PK_DoXeHam<N>'); wildcard to pick the family, default = any that has cl_layer
   revit_walls    true (default) = ALSO every other wall (architectural / long, host and links) at the level, as
-                 footprint boxes on layer 'WALL' / 'LINK:WALL' (slanted / curved walls cut in 250 mm slices).
+                 footprint boxes on layer 'WALL' / 'LINK:WALL' (slanted / curved walls as thin strips, strip_err_mm;
+                 until 2026-11-20 250 mm slices, which stuck out ~125 mm past a 45 deg face).
                  The engine treats them like columns, so a stripe that would overlap a wall steps in to 5300
                  (user 2026-10-23: "the borderline is still overlap with the wall"). false = columns only.
+  join_cl        cad / lines source: true (default) = join the drawn centreline first (skv_common.join_centreline):
+                 ends < 60 mm apart welded exactly, loose ends < cl_snap_mm (1000) snapped, stems extended up to
+                 cl_reach_mm (6500) to a crossing aisle, never through a boundary line. false = curves as drawn.
+  lane_pairs     with join_cl: true (default) = an aisle drawn with one centreline PER LANE (two parallel lines
+                 1.5-4 m apart, no boundary between them; 254HQV Ham 5 west, user: "two lanes, one aisle") gets ONE
+                 centreline in the middle (skv_common.merge_lane_pairs); the lane corner arcs / merge bends are
+                 dropped and the middle lines joined, with R1500 fillets for the paint. false = keep both lanes.
   base        'x,y' mm override; default = intersection of grids named X1 and Y1, else 0,0
   run_dir     write into this folder instead of a new numbered one
 """
@@ -122,6 +143,33 @@ def cad_curves():
         if any(C.match_any(l, CL) for l, _ in got):
             used.append({"import": name, "id": ci.Id.Value, "linked": ci.IsLinked, "curves": len(got)})
             out.extend(got)
+    # DWG imported INSIDE a family (254HQV: the parking-layout family 'AV_3D_PK_DoXeHam<N>' holds the DWG; the
+    # user put the centreline / boundary on A-Line / A-line2 there, 2026-11-19). The import keeps its layer
+    # names as 'Imports in Families' subcategories, so it reads like a placed DWG. Input family_name narrows it.
+    for cat in (DB.BuiltInCategory.OST_Parking, DB.BuiltInCategory.OST_GenericModel):
+        for fi in DB.FilteredElementCollector(doc, view.Id).OfCategory(cat).OfClass(DB.FamilyInstance):
+            fname = fi.Symbol.Family.Name
+            if I.get("family_name") and not C.match_any(fname, I["family_name"]):
+                continue
+            got = []
+            def walk2(geo):
+                for o in geo:
+                    if isinstance(o, DB.GeometryInstance):
+                        walk2(o.GetInstanceGeometry())
+                    elif isinstance(o, DB.Curve) or isinstance(o, DB.PolyLine):
+                        gs = doc.GetElement(o.GraphicsStyleId) if o.GraphicsStyleId and o.GraphicsStyleId.Value > 0 else None
+                        if gs is None or gs.GraphicsStyleCategory is None:
+                            continue
+                        par = gs.GraphicsStyleCategory.Parent
+                        if par is None or par.Id.Value != int(DB.BuiltInCategory.OST_ImportObjectStyles):
+                            continue                     # only the DWG inside the family, not its own lines
+                        got.append((gs.GraphicsStyleCategory.Name, o))
+            ge = fi.get_Geometry(opt)
+            if ge is not None:
+                walk2(ge)
+            if any(C.match_any(l, CL) for l, _ in got):
+                used.append({"family": fname, "id": fi.Id.Value, "curves": len(got)})
+                out.extend(got)
     return out, used
 
 def line_curves():
@@ -269,6 +317,47 @@ else:
 is_cl = lambda l: (l == CL) if src in ("lines", "group") else C.match_any(l, CL)
 is_ed = lambda l: (l == ED) if src in ("lines", "group") else C.match_any(l, ED)
 
+def chord_pts(o):
+    if isinstance(o, DB.PolyLine):
+        return [C.xy(p) for p in o.GetCoordinates()]
+    return C.chords(o)
+
+# boundary bridges (cad source, input bridge_edges, default true). 254HQV Ham 5, 2026-11-20, user: "why dont you
+# continue the line?": the short arc joining two inner-border lines was drawn on layer 0, so the border stopped
+# ~1 m short at a bend. A short open curve on ANY other layer (not centreline / ramp) whose two ends each sit within
+# BRIDGE_TOL mm of a FREE end of two different boundary curves is read as boundary too (listed in notes).
+BRIDGE_TOL, BRIDGE_MAX = 5.0, 6000.0
+bridged = []
+if src == "cad" and str(I.get("bridge_edges", True)).lower() not in ("false", "0", "no"):
+    _ends = []                                    # (point, edge curve index)
+    for _k, (_l, _o) in enumerate(curves):
+        if is_ed(_l) and not ramp_match(_l):
+            _p = chord_pts(_o)
+            if len(_p) >= 2 and math.hypot(_p[0][0] - _p[-1][0], _p[0][1] - _p[-1][1]) >= 1.0:
+                _ends.append((_p[0], _k)); _ends.append((_p[-1], _k))
+    _free = []
+    for _i, (_p, _k) in enumerate(_ends):
+        if not any(_j != _i and math.hypot(_p[0] - _q[0], _p[1] - _q[1]) <= BRIDGE_TOL for _j, (_q, _m) in enumerate(_ends)):
+            _free.append((_p, _k))
+    def _at_free(pt):
+        for _p, _k in _free:
+            if math.hypot(pt[0] - _p[0], pt[1] - _p[1]) <= BRIDGE_TOL:
+                return _k
+        return None
+    for _n, (_l, _o) in enumerate(curves):
+        if is_ed(_l) or is_cl(_l) or ramp_match(_l):
+            continue
+        _p = chord_pts(_o)
+        if len(_p) < 2:
+            continue
+        _len = sum(math.hypot(_p[i + 1][0] - _p[i][0], _p[i + 1][1] - _p[i][1]) for i in range(len(_p) - 1))
+        if _len > BRIDGE_MAX or math.hypot(_p[0][0] - _p[-1][0], _p[0][1] - _p[-1][1]) < 1.0:
+            continue
+        _ka, _kb = _at_free(_p[0]), _at_free(_p[-1])
+        if _ka is not None and _kb is not None and _ka != _kb:
+            curves[_n] = (ED, _o)
+            bridged.append([_l, round(_len), [round(_p[0][0]), round(_p[0][1])], [round(_p[-1][0]), round(_p[-1][1])]])
+
 def pieces(o):
     """curve/polyline -> [(a, b, bulge)] mm"""
     if isinstance(o, DB.PolyLine):
@@ -281,11 +370,6 @@ def pieces(o):
         return [(a, b, bu)]
     pts = C.chords(o)
     return [(pts[i], pts[i + 1], 0.0) for i in range(len(pts) - 1)]
-
-def chord_pts(o):
-    if isinstance(o, DB.PolyLine):
-        return [C.xy(p) for p in o.GetCoordinates()]
-    return C.chords(o)
 
 def mid_inside(pts):
     x = sum(p[0] for p in pts) / len(pts); y = sum(p[1] for p in pts) / len(pts)
@@ -310,13 +394,20 @@ for lay, o in curves:
             lo, hi = sorted((bb[2] - bb[0], bb[3] - bb[1]))
             # < 3 m (build-network MIN_OBJ_MM), or narrow and short (CT5: a 3.1 x 1.25 m box on A-line2 outside the
             # traffic block) - nothing narrower than 2 m and shorter than 6 m can be an aisle or an island
-            if hi < 3000 or (lo < 2000 and hi < 6000):
+            # or a closed outline on the CENTRELINE layer under 6 m (254HQV Ham 5: a 3.1 x 3.1 m square on A-Line) -
+            # an aisle centreline loop around an island is far bigger
+            if hi < 3000 or (lo < 2000 and hi < 6000) or (is_cl(lay) and hi < 6000):
                 sym_boxes.append(bb)
 def in_symbol(pts):
     bb = bbox(pts)
     return any(bb[0] >= s[0] - 50 and bb[1] >= s[1] - 50 and bb[2] <= s[2] + 50 and bb[3] <= s[3] + 50 for s in sym_boxes)
 oid = 0
 n_symbols = 0
+# join the drawn centreline (cad / lines source, input join_cl, default true): skv_common.join_centreline welds ends
+# that nearly touch, snaps ends < 1 m apart and extends stems that stop short of a crossing aisle. Without it the
+# engine's recentre step pulls apart pieces that were 8-60 mm apart (254HQV Ham 5, 2026-11-19: 10 nodes found).
+JOIN = src in ("cad", "lines") and str(I.get("join_cl", True)).lower() not in ("false", "0", "no")
+cl_chains = []          # [(oid, [(a, b, bulge)])] collected when JOIN, written after the loop
 for lay, o in curves:
     pts = chord_pts(o)
     if len(pts) < 2 or not mid_inside(pts):
@@ -329,6 +420,11 @@ for lay, o in curves:
         n_symbols += 1
         continue
     out_lay = CL if cl else (ED if ed else lay)
+    if JOIN and cl and not rp:
+        pcs = [(a, b, bu) for a, b, bu in pieces(o) if math.hypot(b[0] - a[0], b[1] - a[1]) >= 1.0]
+        if pcs:
+            cl_chains.append((oid, pcs))
+        continue
     for i in range(len(pts) - 1):
         a, b = pts[i], pts[i + 1]
         if math.hypot(b[0] - a[0], b[1] - a[1]) < 1.0:
@@ -348,11 +444,71 @@ for lay, o in curves:
 for a, b, bu in paint_cl:                     # group source: filleted centreline paint (junction_fillets)
     oid += 1
     path_rows.append([R2(a[0]), R2(a[1]), R2(b[0]), R2(b[1]), round(bu, 8), CL, "BYLAYER", oid])
+join_info = None
+if cl_chains:
+    bars = []
+    for r in edge_rows:
+        if r[4] == ED:
+            bars.append(((r[0], r[1]), (r[2], r[3])))
+    joined, rep = C.join_centreline([pc for _, pc in cl_chains], bars,
+                                    snap=float(I.get("cl_snap_mm") or 1000), reach=float(I.get("cl_reach_mm") or 6500))
+    ids = [k for k, _ in cl_chains]
+    lane_rep, mid_paint = None, []
+    if str(I.get("lane_pairs", True)).lower() not in ("false", "0", "no"):
+        # two-lane aisles drawn with one centreline per lane -> one centreline in the middle (user 2026-11-19)
+        merged, mids, lane_rep = C.merge_lane_pairs(joined, bars)
+        if mids:
+            mid_set = set(mids)
+            joined = [pcs for pcs in merged if not (len(pcs) == 1 and (pcs[0][0], pcs[0][1]) in mid_set)]
+            ids = list(range(oid + 1, oid + 1 + len(joined)))
+            oid += len(joined)
+            # the midlines: straight for the network, R1500 fillets for the paint (as the drawn corners had arcs)
+            for a, b in mids:
+                oid += 1
+                joined.append([(a, b, 0.0)]); ids.append(-oid)          # negative id = paint comes from mid_paint
+            mid_paint = C.junction_fillets(mids, R=float(I.get("cl_fillet_mm") or 1500))
+    for k, pcs in zip(ids, joined):
+        mid = k < 0
+        k = abs(k)
+        for a, b, bu in pcs:
+            if math.hypot(b[0] - a[0], b[1] - a[1]) < 1.0:
+                continue
+            if abs(bu) < 1e-9:
+                pts = [a, b]
+            else:                                  # arcs as <= 10 degree chords (CLEXPORT)
+                n = max(1, int(math.ceil(math.degrees(4.0 * math.atan(abs(bu))) / 10.0 - 1e-9)))
+                pts = [C.seg_point(a, b, bu, s / float(n)) for s in range(n + 1)]
+                pts[0], pts[-1] = a, b
+            for s in range(len(pts) - 1):
+                p, q = pts[s], pts[s + 1]
+                cl_rows.append([R1(p[0]), R1(p[1]), R1(q[0]), R1(q[1]), k, "revit-" + src])
+                edge_rows.append([R1(p[0]), R1(p[1]), R1(q[0]), R1(q[1]), CL, "revit-" + src])
+            if not mid:
+                path_rows.append([R2(a[0]), R2(a[1]), R2(b[0]), R2(b[1]), round(bu, 8), CL, "BYLAYER", k])
+    for a, b, bu in mid_paint:
+        oid += 1
+        path_rows.append([R2(a[0]), R2(a[1]), R2(b[0]), R2(b[1]), round(bu, 8), CL, "BYLAYER", oid])
+    join_info = {"objects": len(cl_chains), "welded": rep["welded"], "snapped": rep["snapped"],
+                 "extended": rep["extended"], "loose_ends": rep["loose"], "lane_pairs": lane_rep}
+    if lane_rep and lane_rep["pairs"]:
+        for tt in lane_rep.get("turns", []):
+            notes.append("CHECK two-lane turn: the lanes' throat paired too (middle line at %d,%d, lanes %d mm apart) - "
+                         "the middle line follows the turn and meets the crossing aisle square on" % tuple(tt))
+        notes.append("two-lane aisles: %d pairs of lane centrelines (%s mm apart) replaced by one centreline in the "
+                     "middle; %d lane corner / merge pieces dropped; %d middle-line ends joined"
+                     % (len(lane_rep["pairs"]), "/".join(sorted(set(str(p[2]) for p in lane_rep["pairs"]))),
+                        lane_rep["dropped"], len(lane_rep["joined"])))
+    notes.append("centreline joined: %d ends welded (< 60 mm), %d snapped (< 1 m), %d extended to a crossing aisle; "
+                 "%d loose ends left (aisle ends / ramps - check them)"
+                 % (rep["welded"], len(rep["snapped"]), len(rep["extended"]), len(rep["loose"])))
 
 if n_symbols:
     notes.append("%d aisle-layer pieces skipped as symbols (small closed outlines < 3 m and what lies inside them)" % n_symbols)
 if not cl_rows:
     notes.append("CHECK no centreline found (source=%s, layer/style %s)" % (src, CL if src == "cad" else C.STYLE_CL))
+for _b in bridged:
+    notes.append("CHECK boundary bridge: %d mm piece on layer '%s' joins two %s ends at %s / %s - painted as boundary"
+                 % (_b[1], _b[0], ED, _b[2], _b[3]))
 
 # ---------------------------------------------------------------- crosswalks
 cw_rows = []
@@ -432,10 +588,79 @@ def add_box(e, tf, lay):
     if min(w, h) < 100 or min(w, h) >= 3000 or max(w, h) >= 10000:     # COLEXPORT: short < 3 m, long < 10 m
         return
     cx, cy = (max(xs) + min(xs)) / 2.0, (max(ys) + min(ys)) / 2.0
-    if inside(cx, cy):
-        col_rows.append([int(round(min(xs))), int(round(min(ys))), int(round(max(xs))), int(round(max(ys))), lay])
+    if not inside(cx, cy):
+        return False
+    if COL_STRIP > 0 and _col_strips(e, tf, w * h, lay):
         return True
-    return False
+    col_rows.append([int(round(min(xs))), int(round(min(ys))), int(round(max(xs))), int(round(max(ys))), lay])
+    return True
+
+
+COL_STRIP = float(I.get("col_strip_mm", 20.0) or 0.0)
+col_stats = {"slanted_columns": 0, "strips": 0}
+
+
+def _col_strips(e, tf, box_area, lay):
+    """rotated / round footprint -> x-strips COL_STRIP wide that follow the outline (True if written)"""
+    # a column cut by slabs has one bottom face per piece (same outline repeated): keep each outline once
+    polys, seen_ = [], set()
+    for pts in _footprints(e, tf):
+        xs_ = [p[0] for p in pts]; ys_ = [p[1] for p in pts]
+        key = (int(round(min(xs_) / 5)), int(round(min(ys_) / 5)), int(round(max(xs_) / 5)), int(round(max(ys_) / 5)))
+        if key in seen_:
+            continue
+        seen_.add(key)
+        a = 0.0
+        for i in range(len(pts)):
+            a += pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+        bba = (max(xs_) - min(xs_)) * (max(ys_) - min(ys_))
+        polys.append((pts, bba > 0 and abs(a) / 2.0 < 0.95 * bba))
+    if not any(s for _, s in polys):
+        return False                                    # upright rectangles: the box is exact
+    col_stats["slanted_columns"] += 1
+    for pts, slanted in polys:
+        if not slanted:
+            xs_ = [p[0] for p in pts]; ys_ = [p[1] for p in pts]
+            col_rows.append([int(round(min(xs_))), int(round(min(ys_))), int(round(max(xs_))), int(round(max(ys_))), lay])
+            continue
+        for bx in _strip_boxes(pts):
+            col_rows.append(bx + [lay])
+            col_stats["strips"] += 1
+    return True
+
+
+STRIP_ERR = float(I.get("strip_err_mm", 12.0) or 12.0)
+
+
+def _strip_boxes(pts, err=None):
+    """boxes of thin strips that follow a slanted / round outline. Strips run across x (or y, whichever is longer per
+    strip), each as wide as lets its box stick out past the real outline by at most err mm (default 12, below the
+    engine's 15 mm overlap tolerance): width = err / max |sin| (x-strips) or |cos| (y-strips) of the outline's edges
+    (edges >= 100 mm), capped 5..250 mm. 254HQV Ham 5, 2026-11-20: the CAD border lies ON the face of the slanted
+    retaining walls; 250 mm slices along the wall stuck out ~125 mm and cut 10 m stretches of border away."""
+    err = STRIP_ERR if err is None else err
+    smax = cmax = 0.0
+    n = len(pts)
+    for i in range(n):
+        dx = pts[(i + 1) % n][0] - pts[i][0]; dy = pts[(i + 1) % n][1] - pts[i][1]
+        L = math.hypot(dx, dy)
+        if L < 100.0:
+            continue
+        smax = max(smax, abs(dy) / L); cmax = max(cmax, abs(dx) / L)
+    wx = 250.0 if smax < 1e-6 else min(250.0, max(5.0, err / smax))     # x-strips: error = width * |sin|
+    wy = 250.0 if cmax < 1e-6 else min(250.0, max(5.0, err / cmax))     # y-strips: error = width * |cos|
+    ux, uy, s = (1.0, 0.0, wx) if wx >= wy else (0.0, 1.0, wy)
+    out = []
+    ss = [p[0] * ux + p[1] * uy for p in pts]
+    k = min(ss)
+    while k < max(ss) - 0.5:
+        part = _clip_half(_clip_half(pts, ux, uy, k, 1.0), ux, uy, k + s, -1.0)
+        if len(part) >= 3:
+            px = [p[0] for p in part]; py = [p[1] for p in part]
+            if max(px) - min(px) >= 1.0 and max(py) - min(py) >= 1.0:
+                out.append([int(round(min(px))), int(round(min(py))), int(round(max(px))), int(round(max(py)))])
+        k += s
+    return out
 
 # walls -> footprint boxes. Footprint = the wall solid's bottom face(s) (joins and real thickness included, whatever
 # the location line). An axis-aligned footprint is written as its own box; a slanted / curved one is cut into
@@ -499,7 +724,12 @@ def add_wall(e, tf, lay):
         wall_stats["no_footprint"] += 1
         return
     wall_stats["walls"] += 1
+    seen_ = set()
     for pts in polys:
+        key = tuple(int(round(v / 5)) for p in pts[:4] for v in p)     # same outline repeated (wall cut by slabs)
+        if key in seen_:
+            continue
+        seen_.add(key)
         xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
         area = 0.0
         for i in range(len(pts)):
@@ -508,30 +738,13 @@ def add_wall(e, tf, lay):
         bbox_area = (max(xs) - min(xs)) * (max(ys) - min(ys))
         if bbox_area <= 0:
             continue
-        pieces = []
         if area >= 0.95 * bbox_area:
-            pieces.append(pts)                                # axis-aligned: the box is the footprint
+            boxes = [[int(round(min(xs))), int(round(min(ys))), int(round(max(xs))), int(round(max(ys)))]]  # upright: exact
         else:
-            best = (0.0, 1.0, 0.0)                            # longest edge direction
-            for i in range(len(pts)):
-                dx = pts[(i + 1) % len(pts)][0] - pts[i][0]; dy = pts[(i + 1) % len(pts)][1] - pts[i][1]
-                L = math.hypot(dx, dy)
-                if L > best[0]:
-                    best = (L, dx / L, dy / L)
-            ux, uy = best[1], best[2]
-            ss = [p[0] * ux + p[1] * uy for p in pts]
-            k = min(ss)
-            while k < max(ss) - 1.0:
-                part = _clip_half(_clip_half(pts, ux, uy, k, 1.0), ux, uy, k + WALL_SLICE, -1.0)
-                if len(part) >= 3:
-                    pieces.append(part)
-                k += WALL_SLICE
-        for part in pieces:
-            px = [p[0] for p in part]; py = [p[1] for p in part]
-            if max(px) - min(px) < 20 and max(py) - min(py) < 20:
-                continue
-            if inside((max(px) + min(px)) / 2.0, (max(py) + min(py)) / 2.0):
-                col_rows.append([int(round(min(px))), int(round(min(py))), int(round(max(px))), int(round(max(py))), lay])
+            boxes = _strip_boxes(pts)                     # slanted / curved: thin strips that follow the faces
+        for b in boxes:
+            if inside((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0):
+                col_rows.append(b + [lay])
                 wall_stats["boxes"] += 1
 
 def scan(d, tf, tag):
@@ -550,7 +763,7 @@ def scan(d, tf, tag):
 links = []
 if I.get("revit_columns", True):
     scan(doc, DB.Transform.Identity, "")
-    for li in DB.FilteredElementCollector(doc).OfClass(DB.RevitLinkInstance):
+    for li in (DB.FilteredElementCollector(doc).OfClass(DB.RevitLinkInstance) if I.get("use_links", True) else []):
         ld = li.GetLinkDocument()
         if ld is None:
             continue
@@ -576,7 +789,7 @@ if src == "cad" and I.get("col_layers"):
 # duplicates (same box from a column and its wall stub, or host + link)
 seen, cols = set(), []
 for r in col_rows:
-    k = (r[0] // 20, r[1] // 20, r[2] // 20, r[3] // 20)
+    k = (r[0], r[1], r[2], r[3])          # exact: thin strips (< 20 mm) must not merge
     if k not in seen:
         seen.add(k); cols.append(r)
 
@@ -628,7 +841,8 @@ summary = {
     "counts": {"centreline": len(cl_rows), "ramps": len(ramp_rows), "edges": len(edge_rows), "paths": len(path_rows),
                "columns": len(cols), "crosswalks": len(cw_rows)},
     "walls": wall_stats,
-    "links": links, "group": group_info, "notes": notes, "run_dir": run,
+    "column_strips": col_stats,
+    "links": links, "group": group_info, "join": join_info, "notes": notes, "run_dir": run,
 }
 with open(os.path.join(run, "export.json"), "w", encoding="utf-8") as f:
     json.dump(summary, f, ensure_ascii=False, indent=1)

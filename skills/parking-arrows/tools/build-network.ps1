@@ -22,14 +22,19 @@
 #                the near node keeps the move toward the ramp, the far part of the aisle (another level) is dropped.
 param([string]$centreline, [string]$ramps = '', [string]$rampMouths = '', [double]$baseX, [double]$baseY,
       [double]$x0, [double]$y1, [double]$mmPerPx = 50, [int]$width = 2400,
-      [string]$outJson, [string]$outNodes = '', [string]$source = '')
+      [string]$outJson, [string]$outNodes = '', [string]$source = '',
+      [double]$chainGap = 1000, [switch]$chainedNotChamfer)
+# -chainGap           CHAIN_GAP_MM override. 254HQV Ham 5 (Revit, 2026-11-19): gentle 15-20 deg bends drawn with big-radius
+#                     arcs leave 1.06-1.8 m between the straight pieces; 2000 joins them. Default 1000 = CT1/CT5 behaviour.
+# -chainedNotChamfer  a short diagonal that CONTINUES another line with a small bend (a chain link) is part of a curved
+#                     aisle, not a corner chamfer, so it can make a node (254HQV Ham 5 south-west corner). Default off.
 $MIN_OBJ_MM    = 3000   # objects smaller than this (bbox diagonal) are symbols, not centreline
 $MERGE_ANG_DEG = 1.5    # collinear pieces: angle tolerance
 $MERGE_OFF_MM  = 100    # collinear pieces: sideways tolerance
 $MERGE_GAP_MM  = 1500   # collinear pieces: largest gap bridged (CT5 had a 0.6 m break; the ramp gap is 5.8 m)
 $MIN_LINE_MM   = 1500   # shorter straight runs are arc chords / chamfers, not aisles
 $CHAIN_ANG_DEG = 25     # a line continuing another with a bend below this is the same aisle (no node)
-$CHAIN_GAP_MM  = 1000
+$CHAIN_GAP_MM  = $chainGap
 $NODE_ANG_DEG  = 30     # lines meeting at a larger angle form a node
 $NODE_REACH_MM = 6500   # a line may stop this far before the node (fillet radius ~3-6 m)
 $SIDE_MM       = 1000   # a line continues on a side if it runs this far past the node
@@ -154,7 +159,8 @@ $NODE_LINE_MM = 5000   # shorter lines (45-degree chamfers at corners) don't mak
 $CHAMFER_MM   = 12000  # a diagonal line (>20 deg off the axes) shorter than this is a corner chamfer (CT1 Ham 2: 7.6 m)
 $isCham = @{}
 foreach ($L in $lines) { $ang = [math]::Atan2([math]::Abs($L.uy), [math]::Abs($L.ux)) * 180 / [math]::PI
-  $isCham[$L.id] = ([math]::Min($ang, 90 - $ang) -gt 20 -and ($L.s1 - $L.s0) -lt $CHAMFER_MM) }
+  $isCham[$L.id] = ([math]::Min($ang, 90 - $ang) -gt 20 -and ($L.s1 - $L.s0) -lt $CHAMFER_MM)
+  if ($chainedNotChamfer -and ($link["$($L.id):1"] -or $link["$($L.id):-1"])) { $isCham[$L.id] = $false } }
 function EndDist($L, $p) { $e0 = LPt $L $L.s0; $e1 = LPt $L $L.s1
   [math]::Min([math]::Sqrt([math]::Pow($e0[0] - $p[0], 2) + [math]::Pow($e0[1] - $p[1], 2)), [math]::Sqrt([math]::Pow($e1[0] - $p[0], 2) + [math]::Pow($e1[1] - $p[1], 2))) }
 foreach ($A in $lines) { foreach ($B in $lines) { if ($B.id -le $A.id) { continue }

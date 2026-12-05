@@ -14,6 +14,13 @@ pyRevit agent, engine CPython (results carry Vietnamese names):
     script='exec(open(r"<this file>", encoding="utf-8").read(), globals())',
     inputs={"sheet_numbers": ["..."]})
   run_modify(engine="cpython", dry_run=true, ..., inputs={"sheet_numbers": [...], "preview_only": false})
+
+Sheets that don't fit (2026-11-10), all OFF by default (= report and leave them, as before):
+  "suggest": true                 -> each short sheet's report gets "suggestion" (views to take off, where to)
+  "overflow": "move" | "anyway"   -> for every short sheet: move the suggested views off and arrange both
+                                     sheets | arrange what fits and park the rest right of the paper
+  "overflow_by_sheet": {id: ...}  -> the same per sheet (wins over "overflow")
+Views and sheets are never deleted; a moved view's old viewport is replaced by one on the target sheet.
 """
 import sys
 
@@ -38,5 +45,8 @@ try:
     _inputs = inputs                   # injected by the agent run
 except NameError:
     _inputs = {}
+_inputs = dict(_inputs or {})
+for _k, _d in (("suggest", False), ("overflow", "report")):   # new inputs off by default
+    _inputs.setdefault(_k, _d)
 
 result = av_sap_xep_trang.run(doc, uidoc, _inputs)

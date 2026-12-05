@@ -32,8 +32,9 @@ All script paths below are under `E:\AI\.claude\skills\revit-tools\`. Run every 
 1. `get_context`: Revit 2027, the document, the Agent Host policy. Policy `auto` → warn and run nothing that changes the model. A path that looks like an original (central file, no "detached" / copy) → ask before going on.
 2. Ask the user to **save** now (a crash on a plain read once lost unsaved work).
 3. `get_skill("revit-scripting")` once.
-4. `19_dan-trang-tu-dong\01_read_setup.py` (`run_query`, inputs `{"kind": <if already known>}`).
-5. **Check the preset against this model** (lesson of the first run, P5 2026-11-06: the Thang máy preset was saved on P4). Its title block, view types, view templates, keyplan and legends must exist here, and a template must not force an odd scale (a 1:150 ceiling template shrank the TRẦN view). When something is missing, read the templates / view types / title block of the user's existing sheets of the same kind (`04_find_views.py` on one of them, then the views' template and type) and offer those in the question.
+4. On a model not run before: `20_setup-check\01_setup_check.py` (`run_query`, `only_problems: true`) → show the ❌ / ⚠️ rows for the preset you'll use, ask before carrying on with any ❌.
+5. `19_dan-trang-tu-dong\01_read_setup.py` (`run_query`, inputs `{"kind": <if already known>}`).
+6. **Check the preset against this model** (lesson of the first run, P5 2026-11-06: the Thang máy preset was saved on P4). Its title block, view types, view templates, keyplan and legends must exist here, and a template must not force an odd scale (a 1:150 ceiling template shrank the TRẦN view). When something is missing, read the templates / view types / title block of the user's existing sheets of the same kind (`04_find_views.py` on one of them, then the views' template and type) and offer those in the question.
 
 ## 1. Ask once (one AskUserQuestion, choices filled from step 0)
 - **Kind:** Thang máy (lift core) / Thang bộ (stairs) / Căn hộ (apartment). The user may already have said it.
@@ -51,12 +52,14 @@ Every model-changing step: **dry run → short report → (check mode) `capture_
    - Thang máy / Thang bộ: `19_dan-trang-tu-dong\02_callout_core.py` with `find_only: true`, `parent_id` (floor plan of the level), `kinds` `["core"]` or `["stair"]` → show the items, the user picks → same script with `items` = the picked ones (dry run, then real) → `made[].view_id`.
    - Căn hộ: `13_callout-can-ho\01_callout_can_ho.py` (`area_plan`, `parent`, `area_ids`) → `made[].view_id`.
    - Compare the new crops with the user's own callouts of the same core when they exist; a much bigger crop can stop the sheet from fitting (P5 HẦM 3: +2.8 m / +2.0 m → 63 mm too tall).
-2. **Jobs:** `19_dan-trang-tu-dong\03_build_jobs.py` with `callout_id`, `preset`, `levels` [from, to], `per_sheet` "auto", and when needed `views` (view names to use), `iso: false` + `first_number`, `sheet_params` (Lọc Giai Đoạn / Lọc Thư Mục), `code`, `overrides` (`titleblock`, `keyplan`, `recipe` with the right templates / view types). If `ask` is not empty → ask the user exactly that, then rerun. Show the `sheets` list (number, name, levels with what each will do, views).
+2. **Jobs:** `19_dan-trang-tu-dong\03_build_jobs.py` with `callout_id`, `preset`, `levels` [from, to], `per_sheet` "auto", and when needed `views` (view names to use), `iso: false` + `first_number`, `sheet_params` (Lọc Giai Đoạn / Lọc Thư Mục), `code`, `overrides` (`titleblock`, `keyplan`, `recipe` with the right templates / view types). If `ask` is not empty → ask the user exactly that, then rerun. Show the `sheets` list (number, name, levels with what each will do, views) with each sheet's `fit` ("fits · margin N mm" / "N mm short").
+   - **Annotation margin** (since 2026-11-11): room kept around each plan for the dims / tags step 3 adds, so step 5 doesn't find the sheet short. It comes from the preset (`annot_margin_mm`); input `annot_margin_mm` overrides it. Preset without it → the notes say so: offer the measured P5 value 42 mm at 1:50 (`Cần xác nhận lại`) as `annot_margin_mm`, then rerun. A sheet still short with the margin → stop and show it before step 4.
+   - **Same scale on a sheet** (user 2026-11-11, P5 ACD.11.01: TRẦN 1:100 beside TƯỜNG XÂY 1:50): every plan on a sheet must have the sheet's scale. A template that locks another scale gives the note `n_scale_tpl` in the dry run → tell the user and offer `tpl_scale_copy: true` (03_build_jobs input, or the preset tick): the view then gets a copy of the template named `<template> 1/50` (reused next time; the original is never changed).
 3. **Keyplan:** if a job has `location_kind: keyplan` and the keyplan is missing or not `ready` in step 0 → `15_keyplan\01_keyplan.py` (`preview_only: true` first) → put the legend name in the jobs.
 4. **Sheets:** `10_dan-trang-hoan-thien\01_dan_trang_hoan_thien.py` once per job (inputs = the job). Dry run every job first; a job that doesn't fit or has `important` notes → stop and show. Then the real runs, one per sheet. Keep `sheet_id` + `sheet` from each result.
 
 ### Step 2: Room finishes
-- `19_dan-trang-tu-dong\04_find_views.py` with the new `sheet_numbers` → the `lat_san` and `tran` views (Thang bộ: `lat_san` only).
+- `19_dan-trang-tu-dong\04_find_views.py` with the new `sheet_numbers` → the `lat_san` / `tuong_san` (floor finishes) and `tran` (ceilings) views (Thang bộ: floors only).
 - Per view: `14_hoan-thien-phong\01_room_finish.py` with `view_id`, `scan_only: true` → show rooms that need a finish → then `view_id`, `create: true`, `label: false` (labels are Auto annotate's job). Type choice from the user's room standards when they apply; otherwise the tool's own rule and list it as `Cần xác nhận lại`.
 - Spaces without a Room have no name; show a numbered map (scan polygons) and let the user pick. Linked room names can be wrong (P5 HẦM 2: stair named "Đỗ ô tô") and spelled differently ("KT. Nước" / "KT.Nước"); match by position with a level already done when the shapes agree.
 - **Ask the height** before building. The tool's default is "the height most used for that type in the model"; since 2026-11-06 it is capped at the storey (too high → a fitting height with a note; none fits → skipped, asks for the height), but the most used value may still be wrong for this room. After a dry run, check each new ceiling / floor sits inside its view's range.
@@ -66,7 +69,9 @@ Every model-changing step: **dry run → short report → (check mode) `capture_
 `17_auto-annotate\01_auto_annotate.py` per sheet, once per plan type, with `sheet_id` + `preset` + the items from the table in the 19 README:
 - `tuong_xay`: dims exterior / interior / wall_openings / free_doors, tags doors / windows / walls, grids, steps;
 - `tran` (not for Thang bộ): dims exterior / ceiling_edges / lights, tags ceilings, grids, steps;
-- `lat_san`: dims exterior, tags floors / spots / skirting / legend, grids, no steps (the material legend comes with `legend`).
+- `lat_san`: dims exterior, tags floors / spots / skirting / legend, grids, no steps (the material legend comes with `legend`);
+- `tuong_san` (MB **TƯỜNG, SÀN**, walls + floors on one plan; user 2026-11-11: the Thang máy plan, replaces TƯỜNG XÂY + LÁT SÀN): both sets, i.e. `tuong_xay`'s dims + tags plus floors / spots / skirting / legend, steps on (`Cần xác nhận lại`).
+- **Thang máy views = TƯỜNG, SÀN + TRẦN** (user 2026-11-11). If the Thang máy preset still has TƯỜNG XÂY / LÁT SÀN rows, say so and pass a `recipe` override with one `TƯỜNG, SÀN` row (the TƯỜNG XÂY row's template) + the TRẦN row; suggest the user saves it in the Dàn trang preset.
 Report dims / tags counts and `skipped` / `notes` per view.
 
 Diện tích căn hộ (16) is **not** part of this chain (user 2026-11-05: nothing on the sheets uses its area plan). Run it only when the user asks for it separately.
@@ -75,7 +80,8 @@ Diện tích căn hộ (16) is **not** part of this chain (user 2026-11-05: noth
 `06_qa-check\check_standard_agent.py` → summarise `summary.txt` (only the issues on the new sheets / views and the counts). It checks the whole model's types, so most issues are not from this run: say so.
 
 ### Step 5: Sắp xếp trang (always last)
-`18_sap-xep-trang\01_sap_xep_trang.py` with the new `sheet_ids`, `preview_only: true` → "fits / N mm short" per sheet (warn: 11–38 s for each sheet Revit hasn't drawn yet). Then `preview_only: false` only for the sheets that fit (one undo step). Never `apply_anyway`; sheets that don't fit are reported and left alone (the frame is strict).
+`18_sap-xep-trang\01_sap_xep_trang.py` with the new `sheet_ids`, `preview_only: true` → "fits / N mm short" per sheet (warn: 11–38 s for each sheet Revit hasn't drawn yet). Then `preview_only: false` only for the sheets that fit (one undo step). Never `apply_anyway`.
+- Sheets that don't fit (since 2026-11-10): preview them with `suggest: true` → each gets a `suggestion` (views to take off, target sheet: next of the set or a new one like A-04.02A). Ask per sheet: **Move and arrange both** (`overflow: "move"`) / **Arrange anyway** (`overflow: "anyway"`: what fits is tidied, the rest parked right of the paper and listed) / **Skip** (default). Run each short sheet on its own (`sheet_ids` = that one) with its choice; dry run first. Nothing moves without the user's pick, in Run all mode too.
 - The sheets still carry the dashed cell lines Dàn trang drew in step 1; ask whether to replace them (`remove_old_lines: true`, they were made in this run) so the lines match the new layout.
 - After applying, `capture_view` a sheet and check the keyplan mark sits on the keyplan (since 2026-11-06 it moves with it).
 

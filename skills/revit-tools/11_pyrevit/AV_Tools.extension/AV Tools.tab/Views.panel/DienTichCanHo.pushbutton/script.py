@@ -19,6 +19,8 @@ MSG = {
            "hand": u"Hand plan %s: %.2f m² (difference %+.2f m²).",
            "notes": u"%d note(s): see the output window.",
            "undo": u"Ctrl+Z removes it all. Your hand-drawn plans were not changed.",
+           "fin": u"%d tag(s) placed. Schedule: %s.",
+           "tools": u"Later changes: Views → Area tools (Update, Pick-to-fix, Delete, Export).",
            "h_code": u"Code", "h_m2": u"m²", "h_hand": u"Hand m²", "h_diff": u"Δ m²", "h_rooms": u"Rooms"},
     "vi": {"win_fail": u"Không mở được cửa sổ; không có thay đổi nào.",
            "fail": u"Không có thay đổi nào.",
@@ -26,6 +28,8 @@ MSG = {
            "hand": u"MB vẽ tay %s: %.2f m² (chênh %+.2f m²).",
            "notes": u"%d ghi chú: xem cửa sổ output.",
            "undo": u"Ctrl+Z để xoá tất cả. Các mặt bằng vẽ tay không bị thay đổi.",
+           "fin": u"Đã đặt %d tag. Bảng thống kê: %s.",
+           "tools": u"Sửa sau này: Views → Công cụ diện tích (Cập nhật, Sửa căn, Xoá căn, Xuất bảng).",
            "h_code": u"Mã căn", "h_m2": u"m²", "h_hand": u"Vẽ tay m²", "h_diff": u"Chênh m²", "h_rooms": u"Phòng"},
 }
 
@@ -69,6 +73,11 @@ try:
     script.save_config()
 except Exception:
     pass
+try:
+    import av_dien_tich_cmd
+    av_dien_tich_cmd.save_lang(LANG)        # the small Area tools follow this language
+except Exception:
+    pass
 
 try:
     res = core.run(doc, uidoc, win.inputs)
@@ -98,7 +107,9 @@ for n in notes:
 text = m(LANG, "done", res.get("view"), len(apts), tot)
 if hand > 0:
     text += u"\n" + m(LANG, "hand", res.get("source_plan") or u"", hand, tot - hand)
-text += u"\n\n" + m(LANG, "undo")
+fin = res.get("finish") or {}
+text += u"\n" + m(LANG, "fin", fin.get("tags", 0), fin.get("schedule") or u"-")
+text += u"\n\n" + m(LANG, "undo") + u"\n" + m(LANG, "tools")
 if notes:
     text += u"\n\n" + m(LANG, "notes", len(notes))
 forms.alert(text, title=TITLE)

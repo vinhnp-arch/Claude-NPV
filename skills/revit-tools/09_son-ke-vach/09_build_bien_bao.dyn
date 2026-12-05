@@ -1,0 +1,89 @@
+{
+  "Uuid": "087247aa-c80d-4796-8fa9-b91a988b7c65",
+  "IsCustomNode": false,
+  "Description": "Build the AV_SKV_Bien bao plan symbol family and save it as .rfa in a new folder",
+  "Name": "09_build_bien_bao",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# 09_build_bien_bao.dyn - Dynamo 3.6 (CPython 3), Revit 2027.\n# Builds the plan symbol family AV_SKV_Bien bao (sign): yellow 1000 x 200 rectangle + D300 circle outline, insertion\n# point = circle centre, 700 mm from the top end (see skv_sign_family.py) and SAVES it as an .rfa in a NEW folder.\n# Does NOT change the open model (nothing is loaded). Then in Revit: Insert > Load Family > pick the new file.\nimport sys, os, importlib\nimport clr\nclr.AddReference(\"RevitServices\")\nfrom RevitServices.Persistence import DocumentManager\nclr.AddReference(\"RevitAPI\")\nfrom Autodesk.Revit.DB import *\n\nFOLDER = r\"E:\\AI\\.claude\\skills\\revit-tools\\09_son-ke-vach\"                    # where skv_sign_family.py is\nOUT_DIR = r\"C:\\Users\\vinhn\\Desktop\\for AI\\Family\\03_bien bao\"                 # new folder; change if you like\n\nif FOLDER not in sys.path:\n    sys.path.append(FOLDER)\nimport skv_fire_families as F\nimportlib.reload(F)\nimport skv_sign_family as SG\nimportlib.reload(SG)                     # always the latest shape\n\napp = DocumentManager.Instance.CurrentUIApplication.Application\npath = os.path.join(OUT_DIR, SG.SIGN_FAMILY + \".rfa\")\nif os.path.exists(path):\n    # never overwrite: rename / move the old file first if you want a new one\n    OUT = \"Not saved: %s already exists\" % path\nelse:\n    if not os.path.isdir(OUT_DIR):\n        os.makedirs(OUT_DIR)\n    fd, rep = SG.build_sign(app)\n    try:\n        F.save(fd, path)                 # Save As .rfa (no overwrite)\n    finally:\n        fd.Close(False)\n    OUT = [\"Saved: \" + path, rep, \"Load it: Insert > Load Family\"]\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "415f56d0865a4b20bb439d7ee9297873",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "df69b8b8334142aa9a6afd5848b092a3",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7e6bb99fbe8649c48a8ee6128c1f3d7b",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    }
+  ],
+  "Connectors": [],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.6.0.0",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "415f56d0865a4b20bb439d7ee9297873",
+        "Name": "Build + save sign family",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 100.0,
+        "Y": 100.0
+      }
+    ],
+    "Annotations": [],
+    "X": 0.0,
+    "Y": 0.0,
+    "Zoom": 1.0
+  }
+}

@@ -29,7 +29,9 @@ except ImportError:
     from pyrevit import DB
 
 FT = 304.8
-VERSION = "0.10"  # 0.10 (2026-11-07, speed): annotations read from the plans' own elements (no visibility
+VERSION = "0.11"  # 0.11 (2026-11-16): skirting notes still reading '[Chờ bổ sung]' get a CHÂN TƯỜNG row (line
+                  #     sample, code and description '[Chờ bổ sung]') instead of being left out
+                  # 0.10 (2026-11-07, speed): annotations read from the plans' own elements (no visibility
                   #     pass), each read once per build; one device search per plan/link; one pass over the
                   #     legends' texts; no regenerate for one-line texts; one sheet regenerate to place
                   # 0.9 (2026-11-06): the user's ACD.04.11 corrections: big device symbols kept and centred,
@@ -298,7 +300,11 @@ def collect(doc, view_ids, near_mm=30.0, skirt_view_ids=None):
                     if best is not None and code and MISSING in code:
                         # a skirting note still reading '[Chờ bổ sung]' has no code to list (2026-11-05: two
                         # such notes on ACD.04.11 made a '[Chờ bổ sung]' row): counted and reported instead
+                        # 2026-11-16 (user: "Show it as [Chờ bổ sung]"): the row is kept with the line sample and
+                        # the placeholder as its code, one row per line style, so the missing code shows
                         placeholders.append(iv(tn.Id))
+                        if (MISSING, best[1]) not in skirts:
+                            skirts.append((MISSING, best[1]))
                     elif best is not None and code and (code, best[1]) not in skirts:
                         skirts.append((code, best[1]))
             except Exception:
@@ -1341,6 +1347,41 @@ def old_legend_names(sheet):
     return [u"GHI CHÚ VLHT - %s" % sheet.SheetNumber, u"GHI CHÚ LÁT SÀN - %s" % sheet.SheetNumber]
 
 
+UNPLACED_SUFFIX = u" (not on a sheet)"
+
+
+def on_any_sheet(doc, view):
+    """2026-11-17: True when `view` is placed on a sheet."""
+    for vp in DB.FilteredElementCollector(doc).OfClass(DB.Viewport):
+        try:
+            if vp.ViewId == view.Id:
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def set_aside_unplaced(doc, view, notes, sheet_no):
+    """2026-11-17: a material legend named for a sheet but placed on none (its sheet was deleted and the number used
+    again): renamed '<name> (not on a sheet)' (or '… 2', '… 3') so this sheet gets a fresh one. Never deleted (it
+    may hold typed descriptions). Inside the caller's transaction. -> True when renamed."""
+    if on_any_sheet(doc, view):
+        return False
+    base = nfc(view.Name)
+    names = set(nfc(v.Name) for v in DB.FilteredElementCollector(doc).OfClass(DB.View) if v.ViewType == DB.ViewType.Legend)
+    new = base + UNPLACED_SUFFIX
+    k = 2
+    while new in names:
+        new = u"%s%s %d" % (base, UNPLACED_SUFFIX, k)
+        k += 1
+    try:
+        view.Name = new
+    except Exception:
+        return False
+    notes.append(u"%s: old legend '%s' was not on any sheet; renamed '%s', a new one made." % (sheet_no, base, new))
+    return True
+
+
 def _keyplan_vp(doc, sheet):
     """The keyplan viewport of the sheet: a view named '... VỊ TRÍ' or with scale >= 1:500."""
     best = None
@@ -1363,6 +1404,10 @@ def make_legend(doc, sheet, view_ids, notes, lang="en", skirt_view_ids=None, wal
     taken = [name] + old_legend_names(sheet)
     for v in DB.FilteredElementCollector(doc).OfClass(DB.View):
         if v.ViewType == DB.ViewType.Legend and nfc(v.Name) in taken:
+            # 2026-11-17 (user, G19 ACD.04 re-run: "the sheets don't have the material legend"): a legend of a
+            # deleted sheet with the same number is not on any sheet: renamed out of the way (kept), a new one made
+            if set_aside_unplaced(doc, v, notes, sheet.SheetNumber):
+                continue
             notes.append(u"%s: legend '%s' already exists, not made again." % (sheet.SheetNumber, nfc(v.Name)))
             return rep
     import time
@@ -1449,9 +1494,9 @@ def build_legend(doc, rep, name, view_ids, notes, label, skirt_view_ids=None, wa
     walls = wall_hatches(doc, wall_view_ids or [])
     tim["collect"] = round(time.time() - t0, 1)
     if got.get("skirt_placeholders"):
-        notes.append(u"%s: %d skirting note(s) still read '%s' (ids %s): left out of the legend; give them their "
-                     u"code." % (label, len(got["skirt_placeholders"]), MISSING,
-                                 u", ".join([str(i) for i in got["skirt_placeholders"]])))
+        notes.append(u"%s: %d skirting note(s) still read '%s' (ids %s): listed as '%s' in the legend; give "
+                     u"them their code." % (label, len(got["skirt_placeholders"]), MISSING,
+                                 u", ".join([str(i) for i in got["skirt_placeholders"]]), MISSING))
     if not (walls or got["walls"] or got["ceilings"] or got["floors"] or got["skirting"]):
         notes.append(u"%s: no wall shown in a TƯỜNG XÂY plan and no finish tag (ceiling, floor) or skirting note "
                      u"on its views, no legend." % label)
@@ -1498,6 +1543,9 @@ def build_legend(doc, rep, name, view_ids, notes, label, skirt_view_ids=None, wa
             rows[kind].append((code, fill, desc))
     rep["codes"] = dict((k, list(got[k])) for k in CODE_KINDS)
     for code, style in got["skirting"]:
+        if code == MISSING:                    # no code yet: no description either (not guessed from the style)
+            rows["skirting"].append((code, style, MISSING))
+            continue
         hit = lk["codes"].get(code.upper())
         desc = hit["desc"] if hit else lk["styles"].get(style)
         if not desc:
@@ -1626,12 +1674,12 @@ def sheet_finish_views(doc, sheet):
             continue
         if not isinstance(v, DB.ViewPlan):
             continue
-        for k in ("lat_san", "tuong_xay", "tran"):
+        for k in AA.KIND_ORDER:       # 2026-11-11: + 'tuong_san' (walls + floors on one plan)
             if AA.view_kind_ok(doc, v, k):
                 ids.append(iv(v.Id))
-                if k == "lat_san":
+                if k in ("lat_san", "tuong_san"):
                     sk.append(iv(v.Id))
-                elif k == "tuong_xay":
+                if k in ("tuong_xay", "tuong_san"):
                     wl.append(iv(v.Id))
                 break
     return ids, sk, wl

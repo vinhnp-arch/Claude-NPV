@@ -1,0 +1,32 @@
+﻿stair,flight,rule,topic,clause,model value,required,result,note,stair id
+X01,Tầng 1 → Tầng 2,Q25,Chiều cao bậc / Riser height,3.4.2 – p56,"173.7 mm (19 risers, height 3300)",50–220 mm,pass,,1194151
+X01,Tầng 1 → Tầng 2,Q24,Chiều rộng mặt bậc / Tread depth,3.4.2 – p56,280 mm,≥ 250 mm,pass,,1194151
+X01,Tầng 1 → Tầng 2,Q05,"Bậc thang theo QCXDVN 05:2008 / Steps, QCVN 05",QCXDVN 05:2008/BXD Bảng 3.1 – p11; 3.3.6 – p10,riser 173.7 mm,"riser ≤ 180 mm (Bảng 3.1 row 1, công trình công cộng)",pass,"use public (default: most office stairs are public, user)",1194151
+X01,Tầng 1 → Tầng 2,Q05,"Bậc thang theo QCXDVN 05:2008 / Steps, QCVN 05",QCXDVN 05:2008/BXD Bảng 3.1 – p11; 3.3.6 – p10,tread 280 mm,"tread ≥ 280 mm (Bảng 3.1 row 1, công trình công cộng)",pass,"use public (default: most office stairs are public, user). Tread = Revit tread depth (going, nosing not counted)",1194151
+X01,Tầng 1 → Tầng 2,Q23,Độ dốc thang / Stair slope,3.4.2 – p56,0.62 (31.8°),≤ 1:1 (45°),pass,,1194151
+X01,Tầng 1 → Tầng 2,Q32,Giật cấp / Level changes (≥ 3 steps),3.3.7 – p55,19 risers,≥ 3 steps,pass,,1194151
+X01,Tầng 1 → Tầng 2,Q27,"Thang cong, bậc rẻ quạt / Curved stairs",3.3.7 – p55; 3.4.4 – p57,all runs straight,no curved / winder runs,pass,Sketched runs drawn as rectangles count as straight,1194151
+X01,Tầng 1 → Tầng 2,VP1,Thông thủy vế thang ≥ 1200 (quy định văn phòng) / Office clear width,Office rule (user 2026-11-27),structure width 1260 mm (margin 60 for handrails),≥ 1200 mm clear,to confirm,"Clear width = between handrails (inner handrail = the 60 strip; wall side to the wall handrail where fitted; user). How far the handrails stand into the flight (RL-02 projection) is [Chờ bổ sung]: with no margin, any handrail inside the flight width makes it < 1200.",1194151
+X01,Tầng 1 → Tầng 2,Q19,Chiều rộng bản thang / Flight width,3.4.1 – p56,"1260 mm (runs: 1260, 1260)",≥ 900 or 1200 mm,pass,Width = Revit run width (structure edge); measuring basis Cần xác nhận lại.,1194151
+X01,Tầng 1 → Tầng 2,Q29,Chiều rộng chiếu thang / Landing width,3.4.3 – p57,landing depth 1260 (in the walking direction of run 1194152),≥ flight width 1260,pass,Turning landing 1194162 (2650 × 1260),1194151
+X01,Tầng 1 → Tầng 2,Q37,Khe hở giữa các vế thang / Gap between flights,6.12 – p97,130 mm,≥ 75 mm,pass,Between the flight edges (structure). Gap between the handrails not read yet.,1194151
+X01,Tầng 1 → Tầng 2,Q33,Lan can tay vịn khi > 45 cm / Handrail over 45 cm,3.3.7 – p55,railing: 1100mm (1100),railing if rise > 450 mm,pass,Railing height not judged: QCVN 06 gives no value for inside stairs (Tài liệu không đề cập),1194151
+X01,Tầng 1 → Tầng 2,Q13,Kích thước cửa thoát nạn / Exit door size,3.2.9 – p51,no fire-rated door found near the stair,,to confirm,Stair door not found (rule: nearest fire-rated door on each level),1194151
+X01,Tầng 1 → Tầng 2,Q26,Bậc đồng đều / Uniform steps,3.3.7 – p55–56,risers: 174 mm × 1 flight(s),same riser within each storey flight,pass,,
+X01,Tầng 1 → Tầng 2,Q26,Bậc đồng đều / Uniform steps,3.3.7 – p55–56,treads: 280 mm × 1 flight(s),same tread within each storey flight,pass,,
+X01,Tầng 1 → Tầng 2,Q50,Buồng thang không nhiễm khói bắt buộc / Smoke-proof required,3.4.13 – p60–61,PCCC height unknown,smoke-proof (N) above 28 m,to confirm,PCCC height not given,
+X02,Tầng 1 → Tầng 2,Q25,Chiều cao bậc / Riser height,3.4.2 – p56,"173.7 mm (15 risers, height 3300)",50–220 mm,pass,,1023717
+X02,Tầng 1 → Tầng 2,Q24,Chiều rộng mặt bậc / Tread depth,3.4.2 – p56,250 mm,≥ 250 mm,pass,,1023717
+X02,Tầng 1 → Tầng 2,Q05,"Bậc thang theo QCXDVN 05:2008 / Steps, QCVN 05",QCXDVN 05:2008/BXD Bảng 3.1 – p11; 3.3.6 – p10,riser 173.7 mm,"riser ≤ 180 mm (Bảng 3.1 row 1, công trình công cộng)",pass,"use public (default: most office stairs are public, user)",1023717
+X02,Tầng 1 → Tầng 2,Q05,"Bậc thang theo QCXDVN 05:2008 / Steps, QCVN 05",QCXDVN 05:2008/BXD Bảng 3.1 – p11; 3.3.6 – p10,tread 250 mm,"tread ≥ 280 mm (Bảng 3.1 row 1, công trình công cộng)",to confirm,"use public (default: most office stairs are public, user). Tread = Revit tread depth (going, nosing not counted); ≥ 250 is allowed only if one floor of the building is < 100 m² (note * of Bảng 3.1): Cần xác nhận lại",1023717
+X02,Tầng 1 → Tầng 2,Q23,Độ dốc thang / Stair slope,3.4.2 – p56,0.69 (34.8°),≤ 1:1 (45°),pass,,1023717
+X02,Tầng 1 → Tầng 2,Q32,Giật cấp / Level changes (≥ 3 steps),3.3.7 – p55,15 risers,≥ 3 steps,pass,,1023717
+X02,Tầng 1 → Tầng 2,Q27,"Thang cong, bậc rẻ quạt / Curved stairs",3.3.7 – p55; 3.4.4 – p57,all runs straight,no curved / winder runs,pass,Sketched runs drawn as rectangles count as straight,1023717
+X02,Tầng 1 → Tầng 2,VP1,Thông thủy vế thang ≥ 1200 (quy định văn phòng) / Office clear width,Office rule (user 2026-11-27),structure width 1000 mm,≥ 1200 mm clear,fail,"Clear width = between handrails (inner handrail = the 60 strip; wall side to the wall handrail where fitted; user). The structure width is already below 1200, so the clear width is too.",1023717
+X02,Tầng 1 → Tầng 2,Q19,Chiều rộng bản thang / Flight width,3.4.1 – p56,1000 mm (runs: 1000),≥ 900 or 1200 mm,to confirm,Width = Revit run width (structure edge); measuring basis Cần xác nhận lại. Needs: > 200 people on any floor except floor 1? (Cần xác nhận lại),1023717
+X02,Tầng 1 → Tầng 2,Q29,Chiều rộng chiếu thang / Landing width,3.4.3 – p57,no landing in the stair,≥ flight width,n.a.,Floor landings belong to the slab and are not read,1023717
+X02,Tầng 1 → Tầng 2,Q33,Lan can tay vịn khi > 45 cm / Handrail over 45 cm,3.3.7 – p55,railing: 1100mm (1100),railing if rise > 450 mm,pass,Railing height not judged: QCVN 06 gives no value for inside stairs (Tài liệu không đề cập),1023717
+X02,Tầng 1 → Tầng 2,Q13,Kích thước cửa thoát nạn / Exit door size,3.2.9 – p51,no fire-rated door found near the stair,,to confirm,Stair door not found (rule: nearest fire-rated door on each level),1023717
+X02,Tầng 1 → Tầng 2,Q26,Bậc đồng đều / Uniform steps,3.3.7 – p55–56,risers: 174 mm × 1 flight(s),same riser within each storey flight,pass,,
+X02,Tầng 1 → Tầng 2,Q26,Bậc đồng đều / Uniform steps,3.3.7 – p55–56,treads: 250 mm × 1 flight(s),same tread within each storey flight,pass,,
+X02,Tầng 1 → Tầng 2,Q50,Buồng thang không nhiễm khói bắt buộc / Smoke-proof required,3.4.13 – p60–61,PCCC height unknown,smoke-proof (N) above 28 m,to confirm,PCCC height not given,

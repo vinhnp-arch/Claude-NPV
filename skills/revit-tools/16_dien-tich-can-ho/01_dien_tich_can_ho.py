@@ -19,13 +19,16 @@ if LIB not in sys.path:
     sys.path.insert(0, LIB)
 
 import av_keyplan
+import av_dien_tich_hoan_thien         # finishing (tags, colours, schedule), from Acvn.BDT (v0.5)
 import av_dien_tich_can_ho
 try:                                   # always use the latest saved version of the modules
     import importlib
     av_keyplan = importlib.reload(av_keyplan)
+    av_dien_tich_hoan_thien = importlib.reload(av_dien_tich_hoan_thien)
     av_dien_tich_can_ho = importlib.reload(av_dien_tich_can_ho)
 except Exception:
     av_keyplan = reload(av_keyplan)                    # noqa: F821  (IronPython 2.7)
+    av_dien_tich_hoan_thien = reload(av_dien_tich_hoan_thien)  # noqa: F821
     av_dien_tich_can_ho = reload(av_dien_tich_can_ho)  # noqa: F821
 
 try:

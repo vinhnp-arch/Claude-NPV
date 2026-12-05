@@ -1,0 +1,4 @@
+title: Setup check
+tooltip: "Setup check (v0.1). READ-ONLY: run once on a new project. Lists what the dàn trang tools need and whether this model has it: Dàn trang presets (title block, view types, templates, templates that lock another scale, keyplan, legends, annotation margin), keyplans, Auto annotate dimension / tag types, finish types for Hoàn thiện phòng, and the sheet parameters. Each problem comes with how to fix it. Changes nothing.\n\nKiểm tra thiết lập (chỉ đọc): chạy một lần cho dự án mới. Liệt kê những gì các công cụ dàn trang cần và mô hình đã có chưa, kèm cách sửa. Không thay đổi gì."
+author: revit-tools (Claude)
+context: doc-project

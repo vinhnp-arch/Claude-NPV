@@ -35,8 +35,12 @@ PRESET_ITEMS = {
     "tran": ["outer", "grids", "steps", "ceil_edges", "lights", "t_ceilings"],
     # user 2026-11-04: no stepped rows on lát sàn plans (all deleted by hand on P5 LT02 TẦNG 1)
     "lat_san": ["outer", "grids", "t_floors", "t_spots", "t_skirting", "t_legend"],
+    # 2026-11-11 (user, Thang máy): MB TƯỜNG, SÀN = walls + floors on one plan: both sets of items.
+    # Stepped rows kept (wall plan); Cần xác nhận lại (lát sàn plans have none)
+    "tuong_san": ["outer", "grids", "rooms", "open", "doors", "steps", "t_doors", "t_windows", "t_walls",
+                  "t_floors", "t_spots", "t_skirting", "t_legend"],
 }
-PRESET_KEYS = ["tuong_xay", "tran", "lat_san", ""]       # order of the built-in plan types ("" = Any, last)
+PRESET_KEYS = ["tuong_xay", "tran", "lat_san", "tuong_san", ""]   # built-in plan types ("" = Any, last)
 DEFAULT_ITEMS = ["outer", "grids", "rooms", "open", "doors", "steps", "t_doors", "t_windows", "t_walls"]
 USER_PREFIX = u"u:"         # plan type key of the user's own presets: "u:" + name (user 2026-11-05)
 USER_CFG = "aa_user_presets"  # config key: JSON list of {"name", "words", "items", "sides"}
@@ -63,6 +67,7 @@ TX = {
     "p_tx": (u"TƯỜNG XÂY", u"TƯỜNG XÂY"),
     "p_tran": (u"TRẦN (ceiling)", u"TRẦN"),
     "p_latsan": (u"LÁT SÀN (floor finish)", u"LÁT SÀN"),
+    "p_tuongsan": (u"TƯỜNG, SÀN (walls + floors)", u"TƯỜNG, SÀN"),
     "t_floors": (u"Floor finishes", u"Hoàn thiện sàn"),
     "t_spots": (u"Spot elevations", u"Cao độ"),
     "tag_floor": (u"Floor finish tag", u"Tag hoàn thiện sàn"),
@@ -559,7 +564,7 @@ class AnnotateWindow(Window):
         for p in self.user_presets:
             if p["words"] and AA.view_kind_ok(self.doc, view, p["words"]):
                 return USER_PREFIX + p["name"]
-        for k in ("lat_san", "tuong_xay", "tran"):
+        for k in AA.KIND_ORDER:
             if AA.view_kind_ok(self.doc, view, k):
                 return k
         return ""
@@ -629,7 +634,7 @@ class AnnotateWindow(Window):
         """(Re)fill the plan type lists' keys / names and select `want` in the This-view list."""
         L = self.lang
         keys = list(PRESET_KEYS[:-1])
-        names = [T(L, "p_tx"), T(L, "p_tran"), T(L, "p_latsan")]
+        names = [T(L, "p_tx"), T(L, "p_tran"), T(L, "p_latsan"), T(L, "p_tuongsan")]
         for p in self.user_presets:
             keys.append(USER_PREFIX + p["name"])
             names.append(T(L, "p_mine", p["name"]))
@@ -1252,7 +1257,7 @@ class AnnotateWindow(Window):
         name = (name or u"").strip()
         if not name:
             return
-        for txt in ("p_tx", "p_tran", "p_latsan", "p_any"):
+        for txt in ("p_tx", "p_tran", "p_latsan", "p_tuongsan", "p_any"):
             if AA.plain(name) in (AA.plain(T("en", txt)), AA.plain(T("vi", txt))):
                 self.status(T(L, "mp_builtin", name), True)
                 return

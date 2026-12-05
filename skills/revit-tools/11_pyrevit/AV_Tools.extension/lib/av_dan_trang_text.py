@@ -261,6 +261,42 @@ TEXT = {
                        u"và đặt tên ví dụ TẦNG 4-19. Tầng lửng được tính là một tầng."),
     "wz_lv_height_info": (u"By level height: %d plans for %d levels (%s).", u"Theo chiều cao tầng: %d mặt bằng cho %d tầng (%s)."),
     "btn_same_lv_h": (u"Same levels by height", u"Cùng tầng theo chiều cao"),
+    # 2026-11-16: layout check inside the runs of equal heights
+    "wz_lv_layout_why": (u"Own plan, layout differs from the level below: %s  (checked in %.1f s)",
+                         u"Mặt bằng riêng, bố trí khác tầng dưới: %s  (kiểm tra %.1f s)"),
+    # 2026-11-17 (user): one summary line of the levels the tool suggests drawing
+    "sg_head": (u"Scanned %d levels (%s → %s)%s. Suggested plans: %d",
+                u"Đã quét %d tầng (%s → %s)%s. Đề xuất %d mặt bằng"),
+    "sg_secs": (u" in %.0f s", u" trong %.0f s"),
+    "sg_layout": (u"layout differs", u"bố trí khác"),
+    # 2026-11-11 annotation margin (room for the dims / tags Auto annotate adds later)
+    "n_margin_off": (u"No annotation margin set: the fit counts the bare views (+ grid bubbles), so the dims / tags "
+                     u"added later may not fit. Set 'Annotation margin' in the preset (measured on P5: %g mm).",
+                     u"Chưa đặt lề ghi chú: kiểm tra vừa sheet chỉ tính view trống (+ đầu trục), kích thước / tag "
+                     u"thêm sau có thể không vừa. Đặt 'Lề ghi chú' trong mẫu (đo trên P5: %g mm)."),
+    "n_margin_fits": (u"Fits with an annotation margin of %g mm around each plan view.",
+                      u"Vừa sheet với lề ghi chú %g mm quanh mỗi mặt bằng."),
+    "n_margin_short": (u"With an annotation margin of %g mm the views are %d mm short: after Auto annotate Sắp xếp "
+                       u"trang will not fit them. Put fewer views / levels on this sheet.",
+                       u"Với lề ghi chú %g mm các view thiếu %d mm: sau Auto annotate, Sắp xếp trang sẽ không xếp vừa. "
+                       u"Giảm số view / số tầng trên sheet này."),
+    "pv_margin_fits": (u"Fits with annotation margin %g mm.", u"Vừa với lề ghi chú %g mm."),
+    "pv_margin_short": (u"%d mm short with annotation margin %g mm.", u"Thiếu %d mm với lề ghi chú %g mm."),
+    "pv_margin_off": (u"No annotation margin (dims / tags not counted).",
+                      u"Chưa có lề ghi chú (chưa tính kích thước / tag)."),
+    "margin_label": (u"Annotation margin (mm):", u"Lề ghi chú (mm):"),
+    "tplcopy_label": (u"Copy templates at the sheet's scale", u"Sao chép template theo tỉ lệ sheet"),
+    "tplcopy_tip": (u"A view template that locks another scale (e.g. TRẦN 1:100 next to 1:50 plans) is always "
+                    u"reported. Ticked: that view gets a copy of the template at the sheet's scale, named "
+                    u"'<template> 1/50' and reused next time. Your original template is never changed.",
+                    u"Template khóa tỉ lệ khác (vd. TRẦN 1:100 cạnh mặt bằng 1:50) luôn được báo. Khi chọn: view "
+                    u"dùng bản sao template theo tỉ lệ sheet, tên '<template> 1/50', dùng lại lần sau. Template "
+                    u"gốc không bị đổi."),
+    "margin_use": (u"Use measured %g", u"Dùng giá trị đo %g"),
+    "margin_tip": (u"Paper mm kept on every side of each plan view for the dims / tags Auto annotate adds later. "
+                   u"Empty = off (as before). Measured on P5 finished 1:50 sheets: %g mm (Cần xác nhận lại).",
+                   u"Số mm trên giấy chừa mỗi phía của mặt bằng cho kích thước / tag Auto annotate thêm sau. "
+                   u"Để trống = tắt (như trước). Đo trên các sheet 1:50 hoàn thiện của P5: %g mm (Cần xác nhận lại)."),
     "n_cells": (u"Layout: cells in %d row(s), %d item(s), dashed lines between them.",
                 u"Bố cục: các ô trong %d hàng, %d mục, nét đứt giữa các ô."),
     "n_cells_full": (u"The views don't fit the sheet: they need %d x %d mm, the drawing area is %d x %d mm. Put fewer "
@@ -335,14 +371,26 @@ TEXT = {
     "n_new_callout": (u"New callout '%s' made on plan '%s' (same area as '%s'; its tags/dimensions are not copied).",
                       u"Đã tạo callout mới '%s' trên mặt bằng '%s' (cùng vùng với '%s'; không chép tag/kích thước)."),
     "n_skipped": (u"Skipped '%s': %s.", u"Bỏ qua '%s': %s."),
+    "n_turned": (u"'%s' turned to %d° so the angled room sits square on the sheet (the callout is unchanged).",
+                 u"'%s' được xoay %d° để phòng xiên nằm thẳng trên sheet (callout gốc giữ nguyên)."),
+    "n_turn_fail": (u"'%s': the angled room could not be turned square; it stays tilted on the sheet.",
+                    u"'%s': không xoay thẳng được phòng xiên; phòng vẫn nằm nghiêng trên sheet."),
     "n_cant_dup": (u"this callout can't be duplicated that way", u"callout này không nhân bản được theo cách đó"),
     "n_tpl_bad": (u"'%s': template '%s' doesn't fit this view type, view kept without template.",
                   u"'%s': template '%s' không hợp loại view này, view giữ không có template."),
     "e_no_views": (u"No views were made (see notes): %s", u"Không tạo được view nào (xem ghi chú): %s"),
     "n_auto_tpl": (u"'%s': Revit gave it the default template '%s'; removed because you chose no template.",
                    u"'%s': Revit tự gán template mặc định '%s'; đã bỏ vì bạn chọn không dùng template."),
-    "n_scale_tpl": (u"'%s': scale 1:%d comes from template '%s' (not 1:%d).",
-                    u"'%s': tỉ lệ 1:%d lấy theo template '%s' (không phải 1:%d)."),
+    "n_scale_tpl": (u"'%s': scale 1:%d comes from template '%s' (not 1:%d). Tick \"Copy templates at the sheet's "
+                    u"scale\" to make every plan on the sheet the same scale.",
+                    u"'%s': tỉ lệ 1:%d lấy theo template '%s' (không phải 1:%d). Chọn \"Sao chép template theo tỉ lệ "
+                    u"sheet\" để mọi mặt bằng trên sheet cùng tỉ lệ."),
+    "n_tpl_copy": (u"'%s': template '%s' locks 1:%d; using a copy '%s' at 1:%d (%s). The original is untouched.",
+                   u"'%s': template '%s' khóa 1:%d; dùng bản sao '%s' tỉ lệ 1:%d (%s). Template gốc giữ nguyên."),
+    "n_tpl_copy_new": (u"made", u"mới tạo"),
+    "n_tpl_copy_old": (u"already there", u"đã có"),
+    "n_tpl_copy_bad": (u"'%s': couldn't copy template '%s' (%s); scale stays 1:%d.",
+                       u"'%s': không sao chép được template '%s' (%s); giữ tỉ lệ 1:%d."),
     "n_param_nf": (u"Sheet parameter '%s' not found, not set.", u"Không có tham số sheet '%s', không điền."),
     "n_param_ro": (u"Sheet parameter '%s' is read-only, not set.", u"Tham số sheet '%s' chỉ đọc, không điền."),
     "n_param_bad": (u"Sheet parameter '%s' couldn't take '%s'.", u"Tham số sheet '%s' không nhận giá trị '%s'."),
@@ -726,6 +774,28 @@ TEXT = {
     "wz3_kp_dwg": (u"Made from a DWG: the mark can't be placed automatically.",
                    u"Tạo từ DWG: không đặt dấu tự động được."),
     "wz3_kp_redraw": (u"  (redraw)", u"  (vẽ lại)"),
+    "n_grid_trim": (u"%s: %d grids cut %g mm past the border (this view only).",
+                    u"%s: cắt %d trục cách đường bao %g mm (chỉ trong view này)."),
+    "n_grid_skip": (u"%s: grids left as they are: %s", u"%s: trục giữ nguyên: %s"),
+    "trim_grids": (u"Trim grids to the border", u"Cắt trục theo đường bao"),
+    "trim_grids_h": (u"Each plan's grids end this many mm (on paper) past its border, with the bubbles there. Only "
+                     u"in the sheet's views; the main plans keep the full grids. 15 mm measured on one hand-trimmed "
+                     u"G19 view (Cần xác nhận lại).",
+                     u"Trục của mỗi mặt bằng kết thúc cách đường bao bấy nhiêu mm (trên giấy), đầu trục ở đó. Chỉ trong "
+                     u"các view của sheet; mặt bằng chính giữ trục đầy đủ. 15 mm đo trên một view G19 cắt tay "
+                     u"(Cần xác nhận lại)."),
+    "n_rcp_shape": (u"Ceiling plan of '%s': the floor plan's border shape couldn't be copied, it keeps the rectangle.",
+                    u"Mặt bằng trần của '%s': không chép được đường bao của mặt bằng sàn, giữ hình chữ nhật."),
+    # 2026-11-17: keyplan in the table window's section 3
+    "tb3_kp_level": (u"Each sheet: its level's keyplan", u"Mỗi sheet: keyplan đúng tầng"),
+    "tb3_kp_level_h": (u"Ticked: each sheet gets the keyplan made for its own level (by the Keyplan tool's level, "
+                       u"else the level name in the legend name); a sheet with no keyplan of its level gets the one "
+                       u"picked here.",
+                       u"Có tick: mỗi sheet dùng keyplan tạo cho đúng tầng của nó (theo tầng trong Keyplan, nếu không "
+                       u"thì theo tên tầng trong tên legend); sheet không có keyplan của tầng thì dùng keyplan chọn ở đây."),
+    "tb3_m_auto": (u"Auto (fill for apartments)", u"Tự động (tô cho căn hộ)"),
+    "v_kp": (u"Location: pick a keyplan (or Make keyplan…), or use the floor plan copy.",
+             u"Mặt bằng vị trí: chọn keyplan (hoặc Tạo keyplan…), hoặc dùng bản sao mặt bằng."),
     "wz3_kp_made": (u"Keyplan made: %s", u"Đã tạo keyplan: %s"),
     "wz3_kp_nothing": (u"No keyplan was made.", u"Không tạo keyplan nào."),
     "wz3_no_kp_tool": (u"The Keyplan tool couldn't be opened from here; use the Keyplan button.",

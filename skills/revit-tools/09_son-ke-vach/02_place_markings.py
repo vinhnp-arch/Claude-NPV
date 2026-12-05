@@ -23,6 +23,32 @@ inputs:
   allow_existing true = place even if 'AV_SKV Ham N' elements already exist on the level (default false)
   group_name     model group holding everything placed (user 2026-10-23), default 'son ke vach B<N>';
                  "" = no group. Stops before placing if a model group type of that name already exists.
+  paint_as       'floor' (default) = paint as 2 mm floors (model, shows in 3D / every plan of the level)
+                 'region' = paint as FILLED REGIONS in one plan view (user 2026-11-19, 254HQV Ham 5: "filled region
+                 for the border and center line, arrows and bump can stay as before"). Region types
+                 AV_SKV_Son vien / tim / tim 1 chieu (solid fill, same colours), boundary lines invisible.
+                 Filled regions are view-specific: everything still goes in ONE model group, the regions as its
+                 ATTACHED detail group (same name), shown in paint_view.
+  paint_view     paint_as 'region': plan view id or name for the regions; default = the view of the export
+  centre_as      'region' (default) = centreline as filled regions (one per dash chain)
+                 'families' (user 2026-11-20, 254HQV Ham 5: "line-based centerline AV_SKV_Vach tim" + one corner
+                 component per curve) = needs paint_as 'region'; every centreline piece is cut into its segments:
+                   straight -> line-based detail item centre_line_family along the segment (its own dashes)
+                   arc      -> detail item centre_curve_family at the arc CENTRE, rotated so its arc (starting at
+                               curve_start_deg, counter-clockwise, sweep curve_sweep_deg) lies on the corner; radius
+                               from the type parameter curve_radius_param (one type 'R<radius>' made per radius,
+                               existing types are reused, never changed). If the family has an instance angle
+                               parameter curve_angle_param, any sweep is placed and the angle is set; otherwise an arc
+                               whose sweep differs from curve_sweep_deg by more than curve_tol_deg stays a solid filled
+                               region and is listed as CHECK.
+  centre_line_family / centre_curve_family   default 'AV_SKV_Vach tim' / 'AV_SKV_Vach tim cong'
+  curve_radius_param 'Ban kinh', curve_angle_param 'Goc', curve_start_deg 90, curve_sweep_deg 90, curve_tol_deg 0.5
+  curve_dash     "1800,1800" (default) = with the angle parameter, a bend longer than one dash is cut into centred
+                 1800 dashes / 1800 gaps like the straights (skv_common.arc_dashes); "" = one piece per bend
+  curve_has_angle 'auto' (default) = read curve_angle_param on an instance already in the model; true / false =
+                 force it (use true right after loading a family that has the angle parameter)
+  cl_parallel_deg 1.0 (default) = a centreline straight within this angle of a border edge is turned about its
+                 midpoint to be exactly parallel to it, so it can be dimensioned to the border; 0 = off
 """
 import importlib, json, math, os
 from pyrevit.api import DB
@@ -52,13 +78,82 @@ if existing and not I.get("allow_existing"):
     raise Exception("level %s already has %d elements tagged '%s' - nothing placed (delete or retag them yourself, "
                     "or pass allow_existing=true)" % (level.Name, len(existing), TAGP))
 
-# model group for everything placed (user 2026-10-23: "group everything ... name the group son ke vach Bx")
+PAINT_AS = (I.get("paint_as") or "floor").lower()
+if PAINT_AS not in ("floor", "region"):
+    raise Exception("paint_as must be 'floor' or 'region'")
+PAINT_VIEW = None
+if PAINT_AS == "region" and "paint" not in skip:
+    pv = str(I.get("paint_view") or exp.get("view_id") or "")
+    try:
+        PAINT_VIEW = doc.GetElement(DB.ElementId(int(pv)))
+    except Exception:
+        for v_ in DB.FilteredElementCollector(doc).OfClass(DB.ViewPlan):
+            if not v_.IsTemplate and (v_.Name == pv or C.norm(v_.Name) == C.norm(pv)):
+                PAINT_VIEW = v_
+    if not isinstance(PAINT_VIEW, DB.ViewPlan):
+        raise Exception("paint_as 'region' needs a plan view (paint_view): %s not found" % pv)
+
+CENTRE_AS = (I.get("centre_as") or "region").lower()
+if CENTRE_AS not in ("region", "families"):
+    raise Exception("centre_as must be 'region' or 'families'")
+LINE_SYM = CURVE_FAMILY = None
+if CENTRE_AS == "families" and "paint" not in skip:
+    if PAINT_AS != "region":
+        raise Exception("centre_as 'families' needs paint_as 'region' (the centreline families are 2D detail items)")
+    _fams = {f.Name: f for f in DB.FilteredElementCollector(doc).OfClass(DB.Family)}
+    _ln = I.get("centre_line_family", u"AV_SKV_Vach tim")
+    _cv = I.get("centre_curve_family", u"AV_SKV_Vach tim cong")
+    for _n in (_ln, _cv):
+        if _n not in _fams:
+            raise Exception("centre_as 'families': family '%s' is not loaded in this model - nothing placed" % _n)
+    LINE_SYM = doc.GetElement(list(_fams[_ln].GetFamilySymbolIds())[0])
+    CURVE_FAMILY = _fams[_cv]
+    CURVE_R_P = I.get("curve_radius_param", u"Ban kinh")
+    CURVE_A_P = I.get("curve_angle_param", u"Goc")
+    CURVE_START = float(I.get("curve_start_deg", 90.0))
+    CURVE_SWEEP = float(I.get("curve_sweep_deg", 90.0))
+    CURVE_TOL = float(I.get("curve_tol_deg", 0.5))
+    # bends cut like the straight family (user 2026-11-20: "can the bend only be 1800mm like the line?"):
+    # "dash,gap" in mm, "" = one piece per bend. Needs the angle parameter.
+    _cd = str(I.get("curve_dash", "1800,1800") or "")
+    CURVE_DASH = tuple(float(v) for v in _cd.split(",")) if _cd else None
+    # centreline straights within this angle of a border edge are turned about their midpoint to be EXACTLY
+    # parallel to it (user 2026-11-20: "some spot that i cant dim the centerline to the border, is it not paralell?";
+    # CAD A-Line / A-line2 are not drawn exactly parallel). 0 = off.
+    CL_PARALLEL = float(I.get("cl_parallel_deg", 1.0) or 0.0)
+    # an instance angle parameter is only visible on an instance: look at one already in the model.
+    # curve_has_angle true / false overrides (needed right after loading the family, when no instance exists yet -
+    # 254HQV Ham 5 re-run after the Revit crash, 2026-11-20); default 'auto'
+    _cha = str(I.get("curve_has_angle", "auto")).lower()
+    CURVE_HAS_ANGLE = _cha in ("true", "1", "yes")
+    if _cha == "auto":
+        _seen = False
+        for _i in DB.FilteredElementCollector(doc).OfClass(DB.FamilyInstance):
+            if _i.Symbol.Family.Id == CURVE_FAMILY.Id:
+                _p = _i.LookupParameter(CURVE_A_P)
+                CURVE_HAS_ANGLE = _p is not None and not _p.IsReadOnly and _p.StorageType == DB.StorageType.Double
+                _seen = True
+                break
+        if not _seen:
+            checks.append("CHECK: no '%s' instance in the model to read '%s' from - bends placed as if the family had "
+                          "no angle parameter (pass curve_has_angle=true if it has one)" % (CURVE_FAMILY.Name, CURVE_A_P))
+
+# model group for everything placed (user 2026-10-23: "group everything ... name the group son ke vach Bx");
+# with paint_as 'region' the filled regions get a DETAIL group of the same name
 GROUP_NAME = I.get("group_name", u"son ke vach B%s" % N)
+MAKES_MODEL = not ("arrows" in skip and "bumps" in skip and (PAINT_AS == "region" or "paint" in skip))
+MAKES_DETAIL = PAINT_AS == "region" and "paint" not in skip
 if GROUP_NAME:
-    for gt in DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_IOSModelGroups).WhereElementIsElementType():
-        if gt.Name == GROUP_NAME:
-            raise Exception("a model group '%s' already exists (id %d) - nothing placed (pass another group_name)"
-                            % (GROUP_NAME, gt.Id.Value))
+    cats = []
+    if MAKES_MODEL:
+        cats.append((DB.BuiltInCategory.OST_IOSModelGroups, "model"))
+    if MAKES_DETAIL:
+        cats.append((DB.BuiltInCategory.OST_IOSDetailGroups, "detail"))
+    for cat, what_ in cats:
+        for gt in DB.FilteredElementCollector(doc).OfCategory(cat).WhereElementIsElementType():
+            if gt.Name == GROUP_NAME:
+                raise Exception("a %s group '%s' already exists (id %d) - nothing placed (pass another group_name)"
+                                % (what_, GROUP_NAME, gt.Id.Value))
 
 # ---------------------------------------------------------------- families + line styles (own transactions)
 fam = F.ensure_families(doc, app)
@@ -280,7 +375,45 @@ def segments(v):
             out.append((a, b, v[i][2]))
     return out
 
+def ensure_region_type(name, rgb):
+    """FilledRegionType by name, else a copy of any existing one: solid fill in rgb, no background, not masking"""
+    rts = list(DB.FilteredElementCollector(doc).OfClass(DB.FilledRegionType))
+    for rt in rts:
+        if C.type_name(rt) == name:
+            return rt.Id
+    rt = rts[0].Duplicate(name)
+    rt.ForegroundPatternId = solid_fill_id()
+    rt.ForegroundPatternColor = DB.Color(rgb[0], rgb[1], rgb[2])
+    rt.BackgroundPatternId = DB.ElementId.InvalidElementId
+    rt.IsMasking = False
+    return rt.Id
+
+def invisible_lines_id():
+    cat = doc.Settings.Categories.get_Item(DB.BuiltInCategory.OST_Lines)
+    for sc in cat.SubCategories:
+        if sc.Id.Value == int(DB.BuiltInCategory.OST_InvisibleLines):
+            return sc.GetGraphicsStyle(DB.GraphicsStyleType.Projection).Id
+    return None
+
+def make_region(loops, rtype_id, what):
+    try:
+        fr = DB.FilledRegion.Create(doc, rtype_id, PAINT_VIEW.Id, netlist(loops))
+    except Exception as ex:
+        checks.append("CHECK floor not created (%s): %s" % (what, str(ex)[:120]))   # same text: fallbacks key on it
+        return None
+    if INVIS is not None:
+        try:
+            fr.SetLineStyleId(INVIS)
+        except Exception:
+            pass
+    cp = fr.get_Parameter(DB.BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
+    if cp and not cp.IsReadOnly:
+        cp.Set(TAG)
+    return fr
+
 def make_floor(loops, ftype_id, what):
+    if PAINT_AS == "region":
+        return make_region(loops, ftype_id, what)
     try:
         fl = DB.Floor.Create(doc, netlist(loops), ftype_id, level.Id)
     except Exception as ex:
@@ -333,6 +466,149 @@ if getattr(builtins, "_AV_SKV_FP_CLASS", None) is None:
     builtins._AV_SKV_FP_CLASS = _AVSKVFailureFilter
 _OffAxisFilter = builtins._AV_SKV_FP_CLASS
 
+# ---------------------------------------------------------------- centreline as detail families (centre_as 'families')
+CURVE_SYMS, CURVE_TYPES_MADE = {}, []
+
+def arc_geom(a, b, bu):
+    """bulged segment -> (centre, radius, sweep_deg, start_deg of the counter-clockwise arc)"""
+    th = 4.0 * math.atan(abs(bu))
+    L = math.hypot(b[0] - a[0], b[1] - a[1])
+    R = L / (2.0 * math.sin(th / 2.0))
+    ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    side = 1.0 if bu > 0 else -1.0                           # bu > 0: counter-clockwise a -> b, centre on the left
+    d = R * math.cos(th / 2.0)
+    c = ((a[0] + b[0]) / 2.0 - uy * d * side, (a[1] + b[1]) / 2.0 + ux * d * side)
+    s = a if bu > 0 else b
+    return c, R, math.degrees(th), math.degrees(math.atan2(s[1] - c[1], s[0] - c[0]))
+
+def _type_param(e, name):
+    p = e.LookupParameter(name)
+    return p if (p is not None and p.StorageType == DB.StorageType.Double) else None
+
+def curve_symbol(R):
+    """type of the corner family whose radius parameter = R (mm); made as 'R<R>' when missing. None = the radius is
+    an instance parameter (set per instance)."""
+    key = int(round(R))
+    if key in CURVE_SYMS:
+        return CURVE_SYMS[key]
+    syms = [doc.GetElement(i) for i in CURVE_FAMILY.GetFamilySymbolIds()]
+    if _type_param(syms[0], CURVE_R_P) is None:
+        CURVE_SYMS[key] = syms[0]
+        return syms[0]
+    for s in syms:
+        if abs(_type_param(s, CURVE_R_P).AsDouble() * C.FT - R) < 0.5:
+            CURVE_SYMS[key] = s
+            return s
+    names = set(C.type_name(s) for s in syms)
+    nm = u"R%d" % key
+    while nm in names:
+        nm += u" AV_SKV"
+    s = syms[0].Duplicate(nm)
+    _type_param(s, CURVE_R_P).Set(R * C.MM)
+    CURVE_TYPES_MADE.append(nm)
+    CURVE_SYMS[key] = s
+    return s
+
+def tag(e):
+    cp = e.get_Parameter(DB.BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
+    if cp and not cp.IsReadOnly:
+        cp.Set(TAG)
+
+def centre_families(segs, kind, what, rtype_id, width):
+    """one centreline piece -> line-based items on straights, corner items on arcs (filled region if no fit)"""
+    out = []
+    for a, b, bu in segs:
+        if abs(bu) < 1e-9:
+            if not LINE_SYM.IsActive:
+                LINE_SYM.Activate(); doc.Regenerate()
+            a, b = parallel_to_border(a, b)
+            inst = doc.Create.NewFamilyInstance(DB.Line.CreateBound(P(*a), P(*b)), LINE_SYM, PAINT_VIEW)
+            tag(inst)
+            n = inst.LookupParameter("Numbers")
+            out.append({"id": inst.Id.Value, "kind": "centre-line", "type": C.type_name(LINE_SYM),
+                        "x": round(a[0]), "y": round(a[1]),
+                        "info": "%d mm, %s dashes" % (round(math.hypot(b[0] - a[0], b[1] - a[1])), n.AsInteger() if n else "?")})
+            continue
+        c, R, sweep, start = arc_geom(a, b, bu)
+        sym = curve_symbol(R)
+        if abs(sweep - CURVE_SWEEP) > CURVE_TOL and not CURVE_HAS_ANGLE:
+            # the corner family has a fixed sweep: keep this corner as a solid filled region
+            lp = chain_outline([(a, b, bu)], width, False)
+            fr = make_region(lp, rtype_id, what + " corner") if lp else None
+            if fr is not None:
+                out.append({"id": fr.Id.Value, "kind": "paint-" + kind, "type": "corner region",
+                            "x": round(a[0]), "y": round(a[1]), "info": "R%d %.1f deg" % (round(R), sweep)})
+            checks.append("CHECK %s: corner R%d %.1f deg is not %g deg - drawn as a filled region"
+                          % (what, round(R), sweep, CURVE_SWEEP))
+            continue
+        pieces = C.arc_dashes(R, start, sweep, *CURVE_DASH) if (CURVE_HAS_ANGLE and CURVE_DASH) else [(start, sweep)]
+        for st, sw in pieces:
+            out.append(place_curve(sym, c, R, st, sw))
+    return out
+
+_BORDERS = None
+PARALLEL_FIXED = []
+
+def parallel_to_border(a, b):
+    """straight centreline a-b (mm) -> turned about its midpoint to be exactly parallel to the border edge closest in
+    angle (within CL_PARALLEL deg, overlapping >= 1 m, <= 9 m away); unchanged when none or already parallel"""
+    global _BORDERS
+    if not CL_PARALLEL:
+        return a, b
+    if _BORDERS is None:
+        _BORDERS = []
+        for _k, pc in pieces_from_csv():
+            if pc["kind"] == "edge":
+                for s in segments(pc["v"]):
+                    if abs(s[2]) < 1e-9 and math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]) > 1500:
+                        _BORDERS.append((s[0], s[1]))
+    L = math.hypot(b[0] - a[0], b[1] - a[1])
+    ux, uy = (b[0] - a[0]) / L, (b[1] - a[1]) / L
+    A = math.degrees(math.atan2(uy, ux)) % 180.0
+    best = None
+    for c, d in _BORDERS:
+        M = math.hypot(d[0] - c[0], d[1] - c[1])
+        vx, vy = (d[0] - c[0]) / M, (d[1] - c[1]) / M
+        da = (math.degrees(math.atan2(vy, vx)) % 180.0 - A + 90.0) % 180.0 - 90.0
+        if abs(da) > CL_PARALLEL:
+            continue
+        t = sorted([(c[0] - a[0]) * ux + (c[1] - a[1]) * uy, (d[0] - a[0]) * ux + (d[1] - a[1]) * uy])
+        if min(L, t[1]) - max(0.0, t[0]) < 1000.0:
+            continue
+        off = abs(vx * (a[1] - c[1]) - vy * (a[0] - c[0])) + abs(vx * (b[1] - c[1]) - vy * (b[0] - c[0]))
+        if off > 18000.0:
+            continue
+        key = (round(abs(da), 6), off)
+        if best is None or key < best[0]:
+            best = (key, da, vx, vy)
+    if best is None or abs(best[1]) < 1e-7:
+        return a, b
+    _, da, vx, vy = best
+    if vx * ux + vy * uy < 0:
+        vx, vy = -vx, -vy
+    m = ((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
+    PARALLEL_FIXED.append(round(da, 4))
+    return (m[0] - vx * L / 2.0, m[1] - vy * L / 2.0), (m[0] + vx * L / 2.0, m[1] + vy * L / 2.0)
+
+def place_curve(sym, c, R, start, sweep):
+    """one corner item: centre c (mm), radius R, counter-clockwise from start (deg) over sweep (deg)"""
+    if not sym.IsActive:
+        sym.Activate(); doc.Regenerate()
+    inst = doc.Create.NewFamilyInstance(P(*c), sym, PAINT_VIEW)
+    if _type_param(sym, CURVE_R_P) is None:
+        rp = inst.LookupParameter(CURVE_R_P)
+        if rp is not None and not rp.IsReadOnly:
+            rp.Set(R * C.MM)
+    if CURVE_HAS_ANGLE:
+        inst.LookupParameter(CURVE_A_P).Set(math.radians(sweep))
+    rot = start - CURVE_START
+    if abs(rot) > 1e-6:
+        DB.ElementTransformUtils.RotateElement(doc, inst.Id, DB.Line.CreateBound(P(*c), P(*c) + DB.XYZ.BasisZ),
+                                               math.radians(rot))
+    tag(inst)
+    return {"id": inst.Id.Value, "kind": "centre-curve", "type": C.type_name(sym),
+            "x": round(c[0]), "y": round(c[1]), "info": "R%d %.1f deg from %.2f" % (round(R), sweep, start)}
+
 # ---------------------------------------------------------------- place (one transaction)
 placed = []
 t = DB.Transaction(doc, u"AV_SKV Ham %s" % N)
@@ -342,7 +618,13 @@ t.SetFailureHandlingOptions(fho)
 t.Start()
 try:
     styles = C.ensure_line_styles(doc)
-    ftypes = {k: ensure_floor_type(v[0], ensure_material(v[1], v[2])) for k, v in PAINT_TYPES.items()}
+    INVIS = None
+    if PAINT_AS == "region":
+        # region types are named like the paint materials (AV_SKV_Son vien / tim / tim 1 chieu)
+        ftypes = {k: ensure_region_type(v[1], v[2]) for k, v in PAINT_TYPES.items()}
+        INVIS = invisible_lines_id()
+    else:
+        ftypes = {k: ensure_floor_type(v[0], ensure_material(v[1], v[2])) for k, v in PAINT_TYPES.items()}
     for s in list(arrow_syms.values()) + list(bump_syms.values()):
         if not s.IsActive:
             s.Activate()
@@ -381,6 +663,9 @@ try:
             if not segs:
                 continue
             what = "paint piece %s (%s)" % (key, kind)
+            if CENTRE_AS == "families" and kind in ("centre", "centre1"):
+                placed += centre_families(segs, kind, what, ftypes[kind], width)
+                continue
             groups = stripe_groups(segs, width, dashed, is_closed(segs), what)
             if not groups:
                 checks.append("CHECK %s: no outline could be built" % what); continue
@@ -435,6 +720,9 @@ try:
                 placed.append({"id": fl.Id.Value, "kind": "crosswalk", "type": PAINT_TYPES["edge"][0], "x": round(float(r["cx"])), "y": round(float(r["cy"])), "info": n})
 
     # one model group with everything placed in this run, named GROUP_NAME
+    # ONE group (user 2026-11-19: "the arrows and borderline are on different groups bro"): with filled regions,
+    # NewGroup on model + view elements together gives a model group with the regions as its ATTACHED detail group
+    # (shown in paint_view); both types get GROUP_NAME. Regions only (arrows / bumps skipped) -> a detail group.
     group_info = None
     if GROUP_NAME and placed:
         from System.Collections.Generic import List
@@ -444,7 +732,15 @@ try:
         grp = doc.Create.NewGroup(gids)
         grp.GroupType.Name = GROUP_NAME
         group_info = {"name": GROUP_NAME, "group_id": grp.Id.Value, "type_id": grp.GroupType.Id.Value,
-                      "members": grp.GetMemberIds().Count}
+                      "category": grp.Category.Name, "members": grp.GetMemberIds().Count}
+        att = [doc.GetElement(i) for i in grp.GroupType.GetAvailableAttachedDetailGroupTypeIds()]
+        for a in att:
+            try:
+                a.Name = GROUP_NAME
+            except Exception:
+                pass
+        if att:
+            group_info["attached_detail_group"] = [(a.Id.Value, C.type_name(a)) for a in att]
     t.Commit()
 except Exception:
     if t.HasStarted() and not t.HasEnded():
@@ -477,6 +773,8 @@ if I.get("dump_geometry"):
         json.dump(_geo, _f)
 from collections import Counter
 result = {"level": level.Name, "tag": TAG, "group": group_info, "families": fam, "line_styles_created": styles,
+          "paint_as": PAINT_AS, "paint_view": PAINT_VIEW.Name if PAINT_VIEW is not None else None,
+          "centre_as": CENTRE_AS, "curve_types_made": CURVE_TYPES_MADE, "centrelines_made_parallel": PARALLEL_FIXED,
           "placed": dict(Counter(p["kind"] for p in placed)), "checks": checks[:40], "n_checks": len(checks),
           "warnings_dismissed": {"off_axis": OFF_AXIS["n"], "own_paint_overlap": OFF_AXIS["overlap"]},
           "first_ids": [p["id"] for p in placed[:5]]}

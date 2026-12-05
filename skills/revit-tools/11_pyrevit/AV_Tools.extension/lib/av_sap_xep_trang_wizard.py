@@ -9,8 +9,9 @@ a window Revit shows closes Revit), no loop variable reuses a window part, no Do
 
 READ-ONLY window: it reads sheets (av_sap_xep_trang.read_sheet) and plans them (plan_sheet, pure) for the
 picture and the summary; the model is changed only by the button after the window closes.
-After ShowDialog: .choice = "apply" with .sheet_ids (the ticked sheets that fit) and .inputs (options for
-av_sap_xep_trang.run) | None (cancelled). .remember = settings to keep. IronPython 2.7, WPF in code.
+After ShowDialog: .choice = "apply" with .sheet_ids (the ticked sheets that fit + the short ones the user
+picked Move / Arrange anyway for) and .inputs (options for av_sap_xep_trang.run, incl. overflow_by_sheet)
+| None (cancelled). Short sheets (2026-11-10): step 3 shows the suggestion and the picks, Skip by default. .remember = settings to keep. IronPython 2.7, WPF in code.
 """
 from System.Windows import (Window, Thickness, WindowStartupLocation, ResizeMode, VerticalAlignment,
                             TextWrapping, FontWeights, CornerRadius, GridLength, GridUnitType,
@@ -61,7 +62,21 @@ TXT = {
            "e_nofit": u"None of the ticked sheets fits: nothing to apply.",
            "e_unread": u"Some ticked sheets are not checked yet: click 'Check ticked' or Next.",
            "status_read": u"Checked %d sheet(s) in %.0f s.", "error": u"Error: %s",
-           "foot": u"%d ticked · %d fit"},
+           "foot": u"%d ticked · %d fit",
+           # 2026-11-10 sheets that don't fit: a suggestion + the user's pick (default Skip)
+           "o_move": u"Move and arrange both", "o_any": u"Arrange anyway", "o_skip": u"Skip",
+           "o_move_tip": u"The listed views go to the sheet named; both sheets are tidied. A new sheet gets the "
+                         u"same title block, name and parameters. Views and sheets are never deleted.",
+           "o_any_tip": u"The views that fit are tidied inside the frame; the short views are parked just right "
+                        u"of the paper (off the sheet) and listed. Nothing goes over the title block.",
+           "o_skip_tip": u"Left as it is (as before).",
+           "sg_move": u"Suggestion: move %s", "sg_to_old": u"to %s (it has room)", "sg_to_new": u"to a new sheet %s",
+           "sg_to_bad": u"to a new sheet %s, but they don't fit there either",
+           "sg_none": u"No set of views can come off to make the rest fit: only Skip.",
+           "sg_park": u"parked beside the sheet: %s", "sg_wait": u"Checking the next sheet of the set…",
+           "e_nothing": u"Nothing to apply: no ticked sheet fits, and no short sheet has Move or Arrange anyway.",
+           "e_noread": u"None of the ticked sheets could be checked.",
+           "summary_o": u"%d short sheet(s): views moved off · %d: arranged anyway."},
     "vi": {"title": u"Sắp xếp trang", "s1": u"1 Sheet", "s2": u"2 Bố cục", "s3": u"3 Áp dụng",
            "search": u"Lọc", "active": u"Sheet đang mở", "untick": u"Bỏ chọn hết", "read": u"Kiểm tra sheet đã chọn",
            "read_tip": u"Đọc các sheet đã chọn mà chưa kiểm tra. Sheet Revit chưa vẽ trong phiên này mất 10-40 s "
@@ -94,7 +109,21 @@ TXT = {
            "e_nofit": u"Không sheet nào vừa: không có gì để áp dụng.",
            "e_unread": u"Còn sheet chưa kiểm tra: bấm 'Kiểm tra sheet đã chọn' hoặc Tiếp.",
            "status_read": u"Đã kiểm tra %d sheet trong %.0f s.", "error": u"Lỗi: %s",
-           "foot": u"đã chọn %d · %d vừa"},
+           "foot": u"đã chọn %d · %d vừa",
+           "o_move": u"Chuyển view và sắp xếp cả hai", "o_any": u"Vẫn sắp xếp", "o_skip": u"Bỏ qua",
+           "o_move_tip": u"Các view liệt kê được chuyển sang sheet nêu tên; cả hai sheet được sắp xếp. Sheet mới có "
+                         u"cùng khung tên, tên và tham số. Không bao giờ xoá view hay sheet.",
+           "o_any_tip": u"Các view vừa được sắp trong khung; view không vừa được để ngay bên phải tờ giấy (ngoài "
+                        u"sheet) và liệt kê. Không đặt gì lên khung tên.",
+           "o_skip_tip": u"Giữ nguyên (như trước).",
+           "sg_move": u"Gợi ý: chuyển %s", "sg_to_old": u"sang %s (còn chỗ)", "sg_to_new": u"sang sheet mới %s",
+           "sg_to_bad": u"sang sheet mới %s, nhưng ở đó cũng không vừa",
+           "sg_none": u"Không bỏ bớt view nào để phần còn lại vừa: chỉ Bỏ qua.",
+           "sg_park": u"để bên cạnh sheet: %s", "sg_wait": u"Đang kiểm tra sheet kế tiếp…",
+           "e_nothing": u"Không có gì để áp dụng: không sheet nào vừa, và không sheet thiếu chỗ nào chọn Chuyển "
+                        u"hoặc Vẫn sắp xếp.",
+           "e_noread": u"Không kiểm tra được sheet nào đã chọn.",
+           "summary_o": u"%d sheet thiếu chỗ: chuyển view · %d: vẫn sắp xếp."},
 }
 
 
@@ -142,6 +171,31 @@ def safe(fn):
     return wrapped
 
 
+def ask_overflow(shorts, lang="en"):
+    """For callers without this window (Dàn trang tự động, 2026-11-10): one small question per short sheet.
+    shorts = [(sheet id, label, report "suggestion" dict)]. -> {sheet id: "move" | "anyway"}; closing the
+    question or picking Skip leaves that sheet as it is (nothing moves without a pick)."""
+    from pyrevit import forms
+    T = TXT.get(lang) or TXT["en"]
+    out = {}
+    for sid, label, sg in shorts:
+        if not sg or not sg.get("ok"):
+            continue
+        opts = []
+        tgt = sg.get("target") or {}
+        if tgt.get("fits"):
+            opts.append(T["o_move"])
+        opts.append(T["o_any"])
+        opts.append(T["o_skip"])
+        msg = u"%s\n%s" % (label, sg.get("text") or u"")
+        pick = forms.CommandSwitchWindow.show(opts, message=msg)
+        if pick == T["o_move"]:
+            out[sid] = "move"
+        elif pick == T["o_any"]:
+            out[sid] = "anyway"
+    return out
+
+
 def sheet_rows(doc):
     """[{"id", "number", "name", "n"}] for real sheets with at least one viewport, in sheet-number order.
     READ-ONLY and cheap (no view outlines read)."""
@@ -164,7 +218,7 @@ def sheet_rows(doc):
 
 class TidyWindow(Window):
     def __init__(self, doc, remembered, icon_path=None, preselect=None, rows=None, reader=None,
-                 active_id=None):
+                 active_id=None, by_num=None):
         import av_sap_xep_trang as SX
         self.SX = SX
         self.doc = doc
@@ -188,6 +242,11 @@ class TidyWindow(Window):
         self.active_id = active_id
         self.infos = {}                         # sheet id -> read_sheet() result (or {"error": text})
         self._plan_cache = {}                   # (sheet id, options) -> (info, plan, short)
+        # 2026-11-10 sheets that don't fit: sheet id -> "skip" | "move" | "anyway" (never remembered: a pick
+        # per run; default skip = as before) and the suggestions (they read the next sheet of the set)
+        self.overflow = {}
+        self._sg_cache = {}
+        self._by_num = by_num
         self.focus = None
         for r in self.rows:
             if r["id"] in self.ticked:
@@ -266,6 +325,61 @@ class TidyWindow(Window):
         res = (info, pl, self.SX.short_of(pl))
         self._plan_cache[key] = res
         return res
+
+    def _is_short(self, sid):
+        """Read, has a frame, doesn't fit."""
+        res = self._plan(sid)
+        return res is not None and not res[1]["fits"] and not res[1].get("skip")
+
+    def _suggest(self, sid):
+        """Overflow suggestion of a short sheet with the current options (cached). Reads the next sheet of the
+        set (10-40 s the first time Revit draws it)."""
+        if not self._is_short(sid):
+            return None
+        inp = self._opts()
+        key = (sid, inp.get("fix_titles"), inp.get("std_titles"), inp.get("margin_mm"), inp.get("gap_mm"))
+        if key in self._sg_cache:
+            return self._sg_cache[key]
+        if self._by_num is None:
+            self._by_num = self.SX.sheet_number_index(self.doc)
+        info = self.infos[sid]
+        nid = self.SX._next_sheet_id(info, self._by_num)
+        nxt = None
+        if nid is not None and nid != sid:
+            if nid not in self.infos:
+                old = self.Cursor
+                self.Cursor = Cursors.Wait
+                try:
+                    self._read([nid])
+                finally:
+                    self.Cursor = old
+            nxt = self.infos.get(nid)
+            if nxt is not None and nxt.get("error"):
+                nxt = None
+        sg = self.SX.overflow_suggestion(info, self.SX.make_opts(inp), nxt, set(self._by_num.keys()))
+        self._sg_cache[key] = sg
+        return sg
+
+    def _choice(self, sid):
+        """The pick that will really run: a pick the suggestion can't do falls back to skip."""
+        c = self.overflow.get(sid, "skip")
+        if c == "skip":
+            return c
+        sg = self._suggest(sid)
+        if sg is None or not sg["ok"]:
+            return "skip"
+        if c == "move" and not sg["target"]["fits"]:
+            return "skip"
+        return c
+
+    def _actionable(self):
+        """Ticked sheets that will change: the ones that fit + short ones with Move / Arrange anyway."""
+        out = list(self._fitting())
+        for r in self.rows:
+            sid = r["id"]
+            if sid in self.ticked and sid not in out and self._is_short(sid) and self._choice(sid) != "skip":
+                out.append(sid)
+        return out
 
     def _state_text(self, sid):
         """(text, brush) for a sheet row / summary."""
@@ -443,7 +557,7 @@ class TidyWindow(Window):
         self.btn_cancel.Content = self.t("cancel")
         self.btn_back.Content = self.t("back")
         self.btn_back.Visibility = self._vis(self.step > 1)
-        n_ok = len(self._fitting())
+        n_ok = len(self._actionable()) if self.step >= 3 else len(self._fitting())
         self.btn_next.Content = self.t("next") if self.step < 3 else (self.t("apply") % n_ok)
         self.foot_note.Text = self._foot_text()
         self.page.Children.Clear()
@@ -664,14 +778,59 @@ class TidyWindow(Window):
             else:
                 state, brush = self._state_text(sid)
                 text = self.t("left") % state.replace(u"✕ ", u"")
-                n_left += 1
+                if self._is_short(sid) and self._choice(sid) != "skip":
+                    text = state
+                else:
+                    n_left += 1
             right = self._text(text, brush, wrap=False, margin=Thickness(10, 0, 0, 0))
             DockPanel.SetDock(right, Dock.Right)
             line.Children.Add(right)
             line.Children.Add(self._text(u"%s   %s" % (r["number"], r["name"]), wrap=False))
             col.Children.Add(line)
+            if self._is_short(sid):
+                self._overflow_block(col, sid)
+        n_mv = len([s for s in self.ticked if self._is_short(s) and self._choice(s) == "move"])
+        n_an = len([s for s in self.ticked if self._is_short(s) and self._choice(s) == "anyway"])
         col.Children.Add(self._text(self.t("summary_n") % (n_ok, n_left), bold=True, margin=Thickness(0, 12, 0, 4)))
+        if n_mv or n_an:
+            col.Children.Add(self._text(self.t("summary_o") % (n_mv, n_an), bold=True))
         col.Children.Add(self._text(self.t("summary_t"), GREY))
+
+    def _sg_lines(self, sg):
+        """Plain lines describing a suggestion."""
+        if sg is None or not sg["ok"]:
+            return [self.t("sg_none")]
+        tg = sg["target"]
+        if tg["kind"] == "existing":
+            to = self.t("sg_to_old") % tg["number"]
+        elif tg["fits"]:
+            to = self.t("sg_to_new") % tg["number"]
+        else:
+            to = self.t("sg_to_bad") % tg["number"]
+        return [(self.t("sg_move") % u", ".join(sg["move_names"])) + u" " + to]
+
+    def _overflow_block(self, col, sid):
+        """Under a short sheet: the suggestion and the three picks (Skip unless the user picks)."""
+        sg = self._suggest(sid)
+        box = StackPanel()
+        box.Margin = Thickness(18, 0, 0, 8)
+        col.Children.Add(box)
+        for s_ in self._sg_lines(sg):
+            box.Children.Add(self._text(s_, ORANGE, 11))
+        chips = StackPanel()
+        chips.Orientation = Orientation.Horizontal
+        box.Children.Add(chips)
+        c = self._choice(sid)
+        can_move = sg is not None and sg["ok"] and sg["target"]["fits"]
+        can_any = sg is not None and sg["ok"]
+        for key, val, can, tip in (("o_move", "move", can_move, "o_move_tip"), ("o_any", "anyway", can_any, "o_any_tip"),
+                                   ("o_skip", "skip", True, "o_skip_tip")):
+            chip = self._chip(self.t(key), c == val, self._on_overflow, self.t(tip))
+            chip.Tag = (sid, val)
+            if not can:
+                chip.IsEnabled = False
+                chip.Opacity = 0.4
+            chips.Children.Add(chip)
 
     # ---- right: sheet picture
     def _fill_side(self):
@@ -694,8 +853,24 @@ class TidyWindow(Window):
         text, brush = self._state_text(sid)
         self.side_panel.Children.Add(self._text(text, brush, bold=True))
         show_after = after and pl["fits"] and not pl.get("skip")
-        self.side_panel.Children.Add(self._picture(info, pl, show_after))
+        hide, extra = (), []
+        c = self._choice(sid) if (self.step >= 3 and self._is_short(sid)) else "skip"
+        if c != "skip":
+            # the short sheet as it will be: the views that stay tidied; moved views gone, parked ones beside
+            sg = self._suggest(sid)
+            pl = sg["keep"]
+            show_after = True
+            if c == "move":
+                hide = set(sg["move"])
+            else:
+                extra = sg["park"]
+        self.side_panel.Children.Add(self._picture(info, pl, show_after, hide, extra))
         notes = []
+        if c != "skip":
+            for s_ in self._sg_lines(sg):
+                notes.append((s_, ORANGE))
+            if c == "anyway":
+                notes.append((self.t("sg_park") % u", ".join([m["name"] for m in sg["park"]]), ORANGE))
         if show_after and pl.get("spacing"):
             notes.append((self.t("used") % (int(pl["spacing"][0]), int(pl["spacing"][1])), GREY))
         if show_after and pl.get("reordered"):
@@ -726,14 +901,18 @@ class TidyWindow(Window):
         for text, brush in notes:
             self.side_panel.Children.Add(self._text(text, brush, 11))
 
-    def _picture(self, info, pl, show_after):
+    def _picture(self, info, pl, show_after, hide=(), extra=()):
         area = info.get("area") or [0.0, 0.0, 841.0, 594.0]
         boxes = []
         after_of = {}
         if show_after:
             for mv in pl["moves"]:
                 after_of[mv["key"]] = mv["after"]
+            for mv in extra:                    # parked views (Arrange anyway)
+                after_of[mv["key"]] = mv["after"]
         for it in info["items"]:
+            if it["key"] in hide:               # moved to another sheet
+                continue
             f = after_of.get(it["key"], it["foot"]) if show_after else it["foot"]
             boxes.append((it, f))
         x0, y0, x1, y1 = area[0] - 15, area[1] - 15, area[2] + 15, area[3] + 15
@@ -791,9 +970,23 @@ class TidyWindow(Window):
             return self.t("e_none")
         if step >= 2 and not self.auto and self._spacing_values()[0] is None:
             return self.t("e_num")
-        if step >= 2 and not self._fitting():
+        if step >= 2 and not self._workable():
             return self.t("e_nofit")
+        if step >= 3 and not self._actionable():
+            return self.t("e_nothing")
         return u""
+
+    def _workable(self):
+        """Ticked sheets that fit or are short (a short sheet now gets a suggestion on step 3, user 2026-11-10)."""
+        out = []
+        for r in self.rows:
+            sid = r["id"]
+            if sid not in self.ticked:
+                continue
+            res = self._plan(sid)
+            if res is not None and not res[1].get("skip"):
+                out.append(sid)
+        return out
 
     # ---------------------------------------------------------------- handlers
     @safe
@@ -912,9 +1105,19 @@ class TidyWindow(Window):
             self._status(self.t("e_num"), RED)
             return
         self._status(u"", Brushes.Black)
-        self.btn_next.Content = self.t("next") if self.step < 3 else (self.t("apply") % len(self._fitting()))
+        self.btn_next.Content = self.t("next") if self.step < 3 else (self.t("apply") % len(self._actionable()))
         self.foot_note.Text = self._foot_text()
         self._fill_side()
+
+    @safe
+    def _on_overflow(self, sender, e):
+        if not sender.IsEnabled:
+            return
+        sid, val = sender.Tag
+        self.overflow[sid] = val
+        self.focus = sid
+        self._status(u"", Brushes.Black)
+        self._refresh()
 
     @safe
     def _on_combo(self, sender, e):
@@ -944,8 +1147,8 @@ class TidyWindow(Window):
                     if r["id"] in self.ticked:
                         self.focus = r["id"]
                         break
-            if not self._fitting():
-                self._refresh()                 # rows now show why each sheet doesn't fit
+            if not self._workable():
+                self._refresh()                 # rows now show why each sheet can't be done
                 self._status(self.t("e_nofit"), RED)
                 return False
         elif self.step == 2:
@@ -967,10 +1170,17 @@ class TidyWindow(Window):
         if msg:
             self._status(msg, RED)
             return
-        self.sheet_ids = self._fitting()
+        self.sheet_ids = self._actionable()
         inp = dict(self._opts())
         inp["cell_lines"] = self.lines_on
         inp["remove_old_lines"] = self.old_on
+        # 2026-11-10: only the short sheets the user picked Move / Arrange anyway for (nothing else changes)
+        picks = {}
+        for sid in self.sheet_ids:
+            if self._is_short(sid):
+                picks[sid] = self._choice(sid)
+        if picks:
+            inp["overflow_by_sheet"] = picks
         self.inputs = inp
         m, g = self._spacing_values()
         self.remember = {"lang": self.lang, "cell_lines": self.lines_on, "fix_titles": self.far_on,

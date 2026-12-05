@@ -307,6 +307,28 @@ Button engine check (IronPython, dry run): ST01 HẦM 3 gives the same 8 chains 
 
 Also seen: P5 sheet ACD.04.03 (LT01 TẦNG 1) holds 13 dims + 2 window tags in `AV_Dim 2.2mm_Cut dim 4mm` that no agent run made (ids 10989677–10989706). Possibly the first real button click: `Cần xác nhận lại` with the user.
 
+### Learnt from the user's corrections on G19 P. QUẠT THẢI 01 HẦM 1 - TƯỜNG, SÀN (2) (ZZ.10.04, 1:50, 2026-11-13)
+Tool output first (8 chains: top `400 | 3825` to grid X1, a lone left `400`, room chains `200 | 4500 | 200` and `200 | 5190 | 400` through the room); the user's fix moved every inner wall to the outer chains. User's answers: inner walls **that reach the outer wall** only; chains inside a room only when no outer chain shows them; outer chains end at the last wall, or at a grid lying further out; **all wall plans**, whole floors included; a one-piece side chain (a lone wall thickness) is **kept**.
+
+| Rule | Change |
+|---|---|
+| Outer row 1 takes every wall square to a facade wall that reaches its body (lands on it from inside or outside, meets its end, or runs through it to the view edge), where that facade wall, or the wall itself, is what this side sees at that point. Hidden behind a column / other wall: left out | `_facade_items` + new `_touches(w, f)`; the old "T-wall must itself be seen" stays as the first test |
+| Room chains inside the room | No code change: `_shown_in_one` already skips a room chain whose points all sit in one chain; now the outer rows hold them |
+| Chain ends | No code change: row 1 runs from the outermost item to the outermost item; grids are items |
+| Duplicate test "same side of the model centre" used the walls' centre; a wall running 67 m out of the callout put it outside, so the left 5790 total blocked the right one | `Builder.is_existing` uses the **crop centre** (`_crop_center`, `b.side_center`) when the crop is on |
+
+Result (dry run): all 8 chains equal the user's (`400 | 1026 | 200 | 2600 | 1900 | 200 | 600` + 6926, `400 | 1026 | 200 | 2600 | 2500 | 200` + 6926, `200 | 5190 | 400` + 5790 both sides, `200 | 100 | 1430 | 90 | 200 | 3370 | 400`); both room chains skipped.
+Old vs new (dry runs, rolled back): P5 ST01 HẦM 1, ZZ.TEST.01, ZZ.TEST.02: identical. P5 TẦNG 2 (1:150): outer rows now also show the 80 mm apartment partitions (`7250` → `3610 | 80 | 3560`), 2 room chains fewer: user OK'd ("all plans"). G19 ZZ.10.01–10.05 rooms: the same pattern as above; P.QUẠT THẢI 02 gets a lone left `200` (kept by choice).
+
+### Learnt from the user's corrections on G19 P.QUẠT THẢI 02 HẦM 1 - TƯỜNG, SÀN (2) (ZZ.10.01, 2026-11-13)
+The bottom concrete wall 495534 (link) is a fraction of a degree off square, so Revit refuses its faces in the left / right strings: the tool made a lone `200` (left) and `350` (right). The user started both rows at **the end of the brick wall standing on it**: left `6040 | 200` + 6240 (end of 3232877), right `6016 | 350` + 6366 (end of 3232874). Along the off-square wall the two ends sit 25 mm apart; each side uses the wall nearest to it.
+
+| Rule | Change |
+|---|---|
+| An off-square wall's faces are replaced by the square end face of ONE wall standing on it: outer rows the wall nearest that side, room chains the wall nearest the chain line | New `_square_subs(items, a, walls, view, pick)`, called in `_do_sides` (after the range filter) and `_do_interior` (before the repeat test; the refused faces are dropped there so the room depth is seen as already shown) |
+
+Result (dry run): all 8 chains equal the user's; both room chains skipped. Old vs new on the other G19 rooms (ZZ.10.01–10.05): identical except P.QUẠT CẤP 02, right row `200 | 4800 | 200` → `746 | 200 | 4800 | 200` (a brick-wall end on an off-square wall, the same case): **`Cần xác nhận lại`** on that sheet.
+
 ## Preset MẶT BẰNG LÁT SÀN (floor finish plans, 2026-11-04)
 User's choice ("Group A" of the proposal): outer chains + grids, a floor finish tag per finish floor, spot elevations; then (user's corrections) skirting lines and **no stepped rows**. Drain dims / slope arrows, tile layout chains and room chains come later.
 
@@ -403,7 +425,7 @@ The current rules in one place, tightened from the history below (user: "tighten
 | L2 | It reads every TƯỜNG XÂY, TRẦN and LÁT SÀN plan on the sheet. | user 2026-11-05 |
 | L3 | Sections, in the sample LT01 order: TƯỜNG XÂY, HOÀN THIỆN TƯỜNG XÂY, CHÂN TƯỜNG, HOÀN THIỆN TRẦN, HOÀN THIỆN SÀN, THIẾT BỊ TRẦN, BẢNG KÝ HIỆU. An empty section is left out. | sample LT01 |
 | L4 | **TƯỜNG XÂY:** every wall shown in the TƯỜNG XÂY plans, one row per cut hatch of the core material; finish cladding is left out. | user "all wall shown", "one per material" |
-| L5 | **Finish codes (wall, ceiling, floor):** tagged only, as printed on the tag (type Keynote only as a fallback). Skirting: notes whose leader ends on a detail line, in LÁT SÀN plans; `[Chờ bổ sung]` notes are left out. | user "Tagged only" |
+| L5 | **Finish codes (wall, ceiling, floor):** tagged only, as printed on the tag (type Keynote only as a fallback). Skirting: notes whose leader ends on a detail line, in LÁT SÀN (and TƯỜNG, SÀN) plans; a note still reading `[Chờ bổ sung]` gets a row with the line sample and `[Chờ bổ sung]` as code and description (one row per line style), and the report names it. | user "Tagged only"; 2026-11-16 "Show it as [Chờ bổ sung]" |
 | L6 | **Descriptions:** the model's legends (this tool's own first, then lát sàn / trần / ghi chú ones), else the type's Description, else `[Chờ bổ sung]`. Never a symbol-key label or a placeholder. | user "P5 legends" |
 | L7 | **Samples:** a fill type named like the code; ceilings the hatch the ceiling shows; else the legend row's fill; else an empty box. | user corrections |
 | L8 | **Devices:** the family types hanging in the TRẦN plans (between the cut plane and the view range top, inside the crop). Symbol and name from a P5 legend row, else the loaded family with `[Chờ bổ sung]`. Big symbols are kept and centred; the row keeps its text height; a divider runs down the rows. | user 2026-11-06 |
@@ -615,7 +637,7 @@ User: "make the overall legend of a bunch of sheets", then "Legend view only".
   - places it on no sheet: you drag it from Project Browser > Legends;
   - one Ctrl+Z ("AV Material legend (overall)").
 - **Where the code lives:** in `av_finish_legend.py`, not the shared `av_auto_annotate.py`, because another chat was editing that file (14:15–14:53 the same day).
-- **Skirting notes still reading `[Chờ bổ sung]`** are left out of every legend and named in the report. ACD.04.11's LÁT SÀN plan has two (ids 11002637–38), made after this chat's last kept run.
+- **Skirting notes still reading `[Chờ bổ sung]`** were left out of every legend and named in the report (until v0.10; since v0.11, 2026-11-16, they get a `[Chờ bổ sung]` row, see L5). ACD.04.11's LÁT SÀN plan has two (ids 11002637–38), made after this chat's last kept run.
 - **Practice run (rolled back), ACD.04.11 + A.CD.14.02 / 14.03 / 14.04:** 10 rows, 96 × 144.6 mm, placed on 0 sheets, ~30–67 s (reading the walls of four plans is the slow part).
   - **Rows:** Tường xây gạch (83 walls), Bê tông cốt thép (15), BT-01, CG-01, CG-02, FP-03, FS-02, FT-01, FT-01C, FT-01E. Picture: scratchpad of session 3bf43bcd `overall_legend.png`.
   - **CG-02's fill is "AV_Hatch Chat long"** because the CG-02 ceiling on A.CD.14.04 shows the "Chat long" surface pattern in the model. Its description is still the usage note. `Cần xác nhận lại`.

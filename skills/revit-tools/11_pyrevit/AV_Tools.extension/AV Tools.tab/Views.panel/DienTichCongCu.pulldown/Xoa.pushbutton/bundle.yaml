@@ -1,0 +1,6 @@
+title: "Xoá căn / Delete"
+tooltip: "Deletes apartments from the open area plan (made by Diện tích căn hộ): pick inside each one (click again to drop it, Esc when done) or select their Areas / tags first. The Area, its tag and its boundary lines go; lines shared with another Area stay. The STT of the schedule is renumbered. Update draws an apartment again if the finder still finds it. One Ctrl+Z undoes it.\n\nXoá căn khỏi mặt bằng diện tích đang mở (do Diện tích căn hộ tạo): pick vào từng căn (pick lại để bỏ, Esc khi xong) hoặc chọn Area / tag trước. Xoá Area, tag và đường bo của căn; đường dùng chung với Area khác được giữ. STT bảng thống kê được đánh lại. Ctrl+Z để hoàn tác."
+author: revit-tools (Claude), from Acvn.BDT
+context: doc-project
+engine:
+  clean: true

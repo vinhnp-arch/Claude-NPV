@@ -1,0 +1,6 @@
+title: "Sửa căn (pick) / Pick-to-fix"
+tooltip: "For an apartment the automatic finder got wrong: click inside every space of that apartment (they light up orange; click again to drop one; Esc when done). Those spaces become one apartment, leave the apartment they were in, and the plan is redrawn. The fix is kept on the plan, so Update keeps it. One Ctrl+Z undoes it.\n\nCho căn bị nhận sai: pick vào từng không gian của căn (sáng màu cam; pick lại để bỏ; Esc khi xong). Các không gian đó thành một căn, rời khỏi căn cũ, và mặt bằng được vẽ lại. Lần sửa được lưu trên mặt bằng nên Cập nhật vẫn giữ. Ctrl+Z để hoàn tác."
+author: revit-tools (Claude), from Acvn.BDT
+context: doc-project
+engine:
+  clean: true

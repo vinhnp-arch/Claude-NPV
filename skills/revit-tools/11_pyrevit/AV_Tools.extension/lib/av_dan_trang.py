@@ -31,6 +31,7 @@ try:
 except ImportError:
     from pyrevit import DB
 
+import math
 import re
 
 from av_dan_trang_text import T
@@ -85,6 +86,10 @@ DEFAULTS = {
     "gap_mm": 15.0,           # space between views
     "title_mm": 12.0,         # room kept under each view for its viewport title
     "annot_mm": 10.0,         # minimum room kept around each crop region for tags / bubbles
+    # 2026-11-11 annotation margin: paper mm kept on EVERY side of each plan view's crop for the dims +
+    # tags Auto annotate adds later (the view's box = crop + 2 x margin, or its outline when bigger).
+    # None = off: the fit counts the bare views as before (+ a note). Measured default: MEASURED_MARGIN_MM.
+    "annot_margin_mm": None,
     "viewport_type": "AV-Title No Line",   # "" = keep Revit's default viewport type
     "duplicate_mode": "detailing",         # detailing | dependent | plain
     "rcp_parent": "",         # ceiling plan to host ceiling callouts; "" = first ceiling plan of the level
@@ -124,6 +129,9 @@ DEFAULTS = {
     # "bottom_level" ("" = the callout's level), "bottom_mm", "top_level" ("" = the
     # level above), "top_mm". They go in a band under the plan views on the same sheet.
     "extra_views": None,
+    # 2026-11-11 (user): a view template that locks a different scale -> warn (always); with this on, use a
+    # copy of the template at the sheet's scale ("<name> 1/50", reused next time). Original never changed.
+    "tpl_scale_copy": False,
     # v2.4, several levels: True = the drawn sections / elevations are made on EVERY level of the
     # sheet (same cut; bottom / top follow each level), placed at the end of that level's row.
     "extra_per_level": False,
@@ -144,6 +152,15 @@ DEFAULTS = {
     "mark_label": True,       # apartment code / callout name next to the mark
     "mark_fill": "",          # filled region type name; "" = first by list_fill_types
     "mark_line": "",          # line style name; "" = first by list_line_styles
+    # v2.15 (user 2026-11-13, technical rooms): `levels` entries may be different callouts on the SAME
+    # level (one row per room); the keyplan then marks every row's callout with its own label
+    "same_level": False,
+    # v2.16 (user 2026-11-13): sheet views of an angled callout (diagonal crop, view not turned) are turned so
+    # the room sits square on the sheet; the callout itself is never changed
+    "square_angled": True,
+    # 2026-11-17 (user): grids cut just past the crop border in each plan view (that view only; GRID_TRIM_MM)
+    "trim_grids": False,
+    "grid_trim_mm": None,     # None = GRID_TRIM_MM (15 mm on paper, Cần xác nhận lại)
 }
 
 # Name parts of the views drawn in the drawing window (office convention from the hand-made P5 views:
@@ -174,6 +191,18 @@ PRESET_KEYS += ["host_floor", "host_ceiling"]      # v2.7
 PRESET_KEYS += ["nm_on", "nm_mid", "nm_gap"]        # v2.9: sheet names by pattern, number gap
 PRESET_KEYS += ["lv_mode", "lv_per_sheet"]          # v2.10: "Same levels for all…" mode
 PRESET_KEYS += ["nm_type"]                          # v2.13: plan-type words of the name ("" = from the views)
+PRESET_KEYS += ["wz_mark", "kp_by_level"]           # 2026-11-17: table window keyplan mark style, keyplan per level
+PRESET_KEYS += ["trim_grids", "grid_trim_mm"]       # 2026-11-17: grids cut just past the border
+PRESET_KEYS += ["annot_margin_mm"]                  # 2026-11-11: annotation margin (mm on paper, None = off)
+PRESET_KEYS += ["tpl_scale_copy"]                   # 2026-11-11: copy scale-locking templates at the sheet scale
+# 2026-11-11 measured on FPT P5_A_Tong (read-only): 24 finished, hand-annotated 1:50 finish views
+# (A.CD.14.01-05, A.CD.13.04, A.CD.08.01-03/06), view outline vs crop: half of the larger of
+# (left + right, bottom + top) per view = 33.0-46.0 mm, median 38.6, 90th percentile ~42. Grid bubbles
+# alone (un-annotated ACD.05 views) reach 38.3 mm on every side. Auto annotate's own output (dry runs,
+# rolled back): LÕI THANG 1 TƯỜNG XÂY x4 = 42.4 (L/R/B 38.3, T 46.5); WC NHÀ TRẺ T1 TƯỜNG XÂY / LÁT SÀN
+# = 50.9 (B 52.9, T 48.8), TRẦN = 38.3. Default 42 = the lift-core value; WC-type views can need ~51:
+# Cần xác nhận lại.
+MEASURED_MARGIN_MM = 42.0
 CELL_SCALES = [20, 25, 30, 40, 50, 75, 100]         # v2.13 best-fit scales (user OK 2026-11-02)
 CELL_LINE_STYLE = u"<Hidden>"                       # v2.13 cell lines (user 2026-11-02)
 SIDE_RESERVE_MM = 120.0   # v2.10 table auto split: width kept for the side column when it is on (Cần xác nhận lại)
@@ -344,6 +373,18 @@ def callout_from_context(doc, uidoc):
     return None
 
 
+def _tag_cell_line(line):
+    """2026-11-13 review (no-delete rule): a cell line this tool draws on a sheet is tagged with the
+    AV_SheetLayout schema (the one Sắp xếp trang uses for its own lines), so a later Sắp xếp trang replaces
+    exactly these lines and never has to guess from the line style, which a user's line can share.
+    Never fails the sheet: an untagged line is only left where it is. -> True when tagged."""
+    try:
+        import av_sap_xep_trang as _sx
+        return bool(_sx._tag(line))
+    except Exception:
+        return False
+
+
 def sheet_number_exists(doc, number):
     return any(s.SheetNumber == number for s in DB.FilteredElementCollector(doc).OfClass(DB.ViewSheet))
 
@@ -399,7 +440,11 @@ def titleblock_area(doc, tb_type):
     full-height line inside the frame (the title panel) ends the area on that side.
     Opens the family in memory (about 1 s, cached per family). Must be called OUTSIDE a
     transaction. None when no frame is found."""
-    key = tb_type.Family.Id.Value
+    # 2026-11-13 review: keyed per model too (the same family id in another open project is another family)
+    try:
+        key = (doc.PathName or doc.Title, tb_type.Family.Id.Value)
+    except Exception:
+        key = (u"", tb_type.Family.Id.Value)
     if key in _area_cache:
         return _area_cache[key]
     area = None
@@ -434,7 +479,7 @@ def titleblock_area(doc, tb_type):
                 if cand[2] - cand[0] > 100 and cand[3] - cand[1] > 100:
                     area = [round(v, 1) for v in cand]
     except Exception:
-        area = None
+        return None         # the family could not be read now (e.g. inside a transaction): not cached, read again
     _area_cache[key] = area
     return area
 
@@ -470,6 +515,207 @@ def crop_element_id(doc, view):
         if i != view.Id:
             return i
     return None
+
+
+ANGLE_MIN_DEG = 1.0      # a crop shape at least this far off square is "angled" (Callout tool 0.16 TECH_ANGLE_MIN)
+
+
+def _view_angle(view):
+    tr = view.CropBox.Transform
+    return math.degrees(math.atan2(tr.BasisX.Y, tr.BasisX.X))
+
+
+ANGLE_MERGE_DEG = 0.5    # edge directions closer than this count as one direction
+
+
+def dominant_angle(edges):
+    """Pure maths: edges [(direction in degrees mod 90, length)] -> the direction (0 <= a < 90) carrying the
+    most length; None when empty. 2026-11-13 review: directions within ANGLE_MERGE_DEG are one group, also
+    across the 90 -> 0 wrap (89.96 and 0.02 are the same direction); they used to be split by rounding to
+    0.1 degree, which could let a minor direction win. A group's angle is that of its longest edge."""
+    groups = []                                 # [angle of the longest edge, its length, total length]
+    for ang, ln in edges:
+        ang = ang % 90.0
+        hit = None
+        for g in groups:
+            d = abs(g[0] - ang)
+            if min(d, 90.0 - d) < ANGLE_MERGE_DEG:
+                hit = g
+                break
+        if hit is None:
+            groups.append([ang, ln, ln])
+        else:
+            hit[2] += ln
+            if ln > hit[1]:
+                hit[0], hit[1] = ang, ln
+    best = None
+    for g in groups:
+        if best is None or g[2] > best[2]:
+            best = g
+    return None if best is None else best[0]
+
+
+def angled_turn(view):
+    """v2.16 (user 2026-11-13): a callout whose crop SHAPE is drawn at an angle (Callout tool: P5 HẦM 1 west wing
+    12°) but whose view is not turned -> (angle of the view's x axis in degrees, crop loop in model space) that
+    puts the shape square on the sheet, the long side across (as the user's own A.CD.29.01 views, turned 78°).
+    None when the crop is a plain rectangle or the view is already square to it."""
+    try:
+        m = view.GetCropRegionShapeManager()
+        if not m.ShapeSet:
+            return None
+        loops = m.GetCropShape()
+    except Exception:
+        return None
+    if loops is None or loops.Count == 0:
+        return None
+    loop = loops[0]
+    pts, edges = [], []
+    for c in loop:
+        a, b = c.GetEndPoint(0), c.GetEndPoint(1)
+        pts.append(a)
+        d = b - a
+        ln = d.GetLength()
+        if ln < 1e-6:
+            continue
+        edges.append((math.degrees(math.atan2(d.Y, d.X)) % 90.0, ln))
+    dom = dominant_angle(edges)
+    if dom is None:
+        return None
+    cur = _view_angle(view) % 90.0
+    off = min(abs(dom - cur), 90.0 - abs(dom - cur))
+    if off < ANGLE_MIN_DEG:
+        return None                             # already square to its shape
+    best = None
+    for phi in (dom, dom - 90.0):
+        r = math.radians(phi)
+        ux, uy = math.cos(r), math.sin(r)
+        xs = [p.X * ux + p.Y * uy for p in pts]
+        ys = [-p.X * uy + p.Y * ux for p in pts]
+        wide = (max(xs) - min(xs)) >= (max(ys) - min(ys))
+        key = (0 if wide else 1, abs(phi))
+        if best is None or key < best[0]:
+            best = (key, phi)
+    return best[1], loop
+
+
+def copy_crop_shape(src, dst):
+    """2026-11-17 (user, G19 ACD.04.00): give plan view `dst` the crop SHAPE of plan view `src` (same area of the
+    model; the loop is moved to `dst`'s height). Inside the caller's transaction.
+    -> 'rect' (src is a plain rectangle: nothing to do) | 'done' | 'failed' (dst keeps its rectangle)."""
+    try:
+        sm = src.GetCropRegionShapeManager()
+        if not sm.ShapeSet:
+            return "rect"
+        loops = sm.GetCropShape()
+        if loops is None or loops.Count == 0:
+            return "rect"
+        loop = loops[0]
+        dm = dst.GetCropRegionShapeManager()
+        if not dm.CanHaveShape:
+            return "failed"
+        first = None
+        for c in loop:
+            first = c.GetEndPoint(0)
+            break
+        dz = 0.0
+        try:
+            dz = dst.Origin.Z - first.Z
+        except Exception:
+            pass
+        if abs(dz) > 1e-9:
+            loop = DB.CurveLoop.CreateViaTransform(loop, DB.Transform.CreateTranslation(DB.XYZ(0, 0, dz)))
+        try:
+            dm.SetCropShape(loop)
+        except Exception:
+            # a ceiling plan looks up: the same loop drawn the other way round
+            rev = DB.CurveLoop()
+            cs = [c for c in loop]
+            for c in reversed(cs):
+                rev.Append(c.CreateReversed())
+            dm.SetCropShape(rev)
+        return "done"
+    except Exception:
+        return "failed"
+
+
+# 2026-11-17 (user): grid ends this far past the crop border, mm on paper. Measured on G19 ACD.04.03 (LÕI THANG 2
+# HẦM 2, 1:75, trimmed by hand): 15.2 mm on one side, 25.6 on the other; one view only -> Cần xác nhận lại.
+# The views' annotation crop is 25.4 mm (G19), so a bubble at 15 mm stays inside it.
+GRID_TRIM_MM = 15.0
+
+
+def trim_grids(doc, view, gap_mm=None):
+    """2026-11-17 (user): grids crossing `view`'s crop get their own length in THIS view only (2D extents), both
+    ends `gap_mm` (paper) past the crop rectangle; the model grid and other views are not changed. Straight grids
+    of this model only; curved / multi-segment grids, grids outside the crop and grids Revit won't change (scope
+    box) are left as they are. Inside the caller's transaction (crop and scale already final).
+    -> {"trimmed": n, "skipped": [(grid name, why)]}."""
+    gap_mm = GRID_TRIM_MM if gap_mm is None else float(gap_mm)
+    out = {"trimmed": 0, "skipped": []}
+    if not view.CropBoxActive:
+        out["skipped"].append((u"*", u"no crop"))
+        return out
+    cb = view.CropBox
+    tf = cb.Transform
+    inv = tf.Inverse
+    g = gap_mm * float(view.Scale) / FT                      # paper mm -> model feet
+    r = [cb.Min.X - g, cb.Min.Y - g, cb.Max.X + g, cb.Max.Y + g]
+    for grid in DB.FilteredElementCollector(doc, view.Id).OfClass(DB.Grid):
+        try:
+            if grid.IsCurved:
+                out["skipped"].append((grid.Name, u"curved"))
+                continue
+            cs = list(grid.GetCurvesInView(DB.DatumExtentType.ViewSpecific, view))
+            if len(cs) != 1 or not isinstance(cs[0], DB.Line):
+                out["skipped"].append((grid.Name, u"several segments"))
+                continue
+            a, b = inv.OfPoint(cs[0].GetEndPoint(0)), inv.OfPoint(cs[0].GetEndPoint(1))
+            s = _clip_seg(a.X, a.Y, b.X, b.Y, r)
+            if s is None or abs(s[2] - s[0]) + abs(s[3] - s[1]) < 1e-6:
+                continue                                    # outside this view's area: leave it
+            p0 = tf.OfPoint(DB.XYZ(s[0], s[1], a.Z))
+            p1 = tf.OfPoint(DB.XYZ(s[2], s[3], b.Z))
+            for end in (DB.DatumEnds.End0, DB.DatumEnds.End1):
+                grid.SetDatumExtentType(end, view, DB.DatumExtentType.ViewSpecific)
+            grid.SetCurveInView(DB.DatumExtentType.ViewSpecific, view, DB.Line.CreateBound(p0, p1))
+            out["trimmed"] += 1
+        except Exception as e:
+            out["skipped"].append((grid.Name, u"%s" % e))
+    return out
+
+
+def turn_view_square(doc, view, phi, loop):
+    """Turn `view` so its x axis is at `phi` degrees, keeping its crop on the same area of the model (`loop`,
+    model space). Inside the caller's transaction. -> True when done.
+    2026-11-13 review: all or nothing. The turn runs in a SubTransaction; when the crop shape can't be set
+    again or the view doesn't end at `phi`, it is rolled back, so the view stays as it was (unturned, its own
+    crop) instead of half turned with the wrong crop. An error is raised again after the rollback."""
+    cid = crop_element_id(doc, view)
+    if cid is None:
+        return False
+    st = DB.SubTransaction(doc)
+    st.Start()
+    ok = False
+    try:
+        bb = view.CropBox
+        c = bb.Transform.OfPoint((bb.Min + bb.Max) * 0.5)
+        ax = DB.Line.CreateBound(c, c + DB.XYZ.BasisZ)
+        DB.ElementTransformUtils.RotateElement(doc, cid, ax, math.radians(phi - _view_angle(view)))
+        doc.Regenerate()
+        view.GetCropRegionShapeManager().SetCropShape(loop)
+        doc.Regenerate()
+        ok = abs(((_view_angle(view) - phi) + 180.0) % 360.0 - 180.0) < 0.5
+    finally:
+        try:
+            if st.HasStarted() and not st.HasEnded():
+                if ok:
+                    st.Commit()
+                else:
+                    st.RollBack()
+        except Exception:
+            ok = False
+    return ok
 
 
 # ---------------------------------------------------------------------------
@@ -934,6 +1180,51 @@ def list_keyplans(doc):
     return out
 
 
+KEYPLAN_WORDS = (u"KEYPLAN", u"KEY PLAN", u"KEY-PLAN", u"ĐỊNH VỊ", u"DINH VI", u"VỊ TRÍ", u"VI TRI")
+
+
+def looks_like_keyplan(name):
+    """2026-11-17: a legend named like a keyplan (KEYPLAN / KEY PLAN / ĐỊNH VỊ / VỊ TRÍ)."""
+    up = (name or u"").upper()
+    return any([w in up for w in KEYPLAN_WORDS])
+
+
+def premade_keyplans(doc, exclude=None):
+    """2026-11-17 (user: "there's no option for premade keyplan legend"): the model's legends that were NOT made by
+    the Keyplan tool, keyplan-like names first, then the rest A-Z. Left out: names in `exclude` (the Keyplan
+    tool's) and Auto annotate's per-sheet material legends ('GHI CHÚ - <sheet>'). Placed as they are; the mark
+    over the callout needs a Keyplan-tool keyplan."""
+    ex = set(exclude or [])
+    names = [n for n in list_legends(doc) if n not in ex and not n.upper().startswith(u"GHI CHÚ - ")]
+    return sorted(names, key=lambda n: (0 if looks_like_keyplan(n) else 1, n))
+
+
+def keyplan_for_level(keyplans, level_name, pick=None, others=None):
+    """2026-11-17 'Each sheet: its level's keyplan' (the table window's rule, shared with Dàn trang tự động):
+    a ready keyplan made for that level (the Keyplan tool's level, else the level name inside the legend name),
+    else `pick`. keyplans = list_keyplans(doc). `others` (2026-11-17, Dàn trang tự động): names of premade legends,
+    tried last by the level name in a keyplan-like name (e.g. 'KEYPLAN HẦM 2')."""
+    import re
+    want = u" ".join((level_name or u"").upper().split())
+    if not want:
+        return pick
+    pat = u"(^|[^0-9A-Z])%s($|[^0-9A-Z])" % re.escape(want)
+    by_name = None
+    for n, i in keyplans or []:
+        if not i.get("ready") or i.get("source") == "dwg":
+            continue
+        if u" ".join((i.get("level") or u"").upper().split()) == want:
+            return n
+        if by_name is None and re.search(pat, n.upper(), re.UNICODE):
+            by_name = n
+    if by_name is None:
+        for n in others or []:
+            if looks_like_keyplan(n) and re.search(pat, n.upper(), re.UNICODE):
+                by_name = n
+                break
+    return by_name or pick
+
+
 def callout_outline_ft(callout, rect=False):
     """Plan outline (model XYZ, feet) of a callout's crop: its real shape, or the rectangle."""
     pts = []
@@ -1143,22 +1434,182 @@ def pattern_sheet_name(mid, code, kinds, level_names, ptype=None):
     return u" ".join([p for p in parts if p])
 
 
-def levels_fit(callout, n_views, scale, area, side=False, most=50):
-    """v2.10: most levels of `callout` (n_views plan views each, one row per level) that fit the drawing
-    area at `scale` (plans only; sections and the exact side column are not counted). At least 1."""
+# ---------------------------------------------------------------------------
+# 2026-11-11 (user, P5 ACD.11.01: TRẦN came out 1:100 next to TƯỜNG XÂY 1:50): same scale for every plan
+# ---------------------------------------------------------------------------
+_SCALE_PIDS = ("VIEW_SCALE_PULLDOWN_METRIC", "VIEW_SCALE_PULLDOWN_IMPERIAL", "VIEW_SCALE")
+
+
+def template_locks_scale(tpl):
+    """True when the view template controls the view scale (its scale box is ticked)."""
+    try:
+        free = set([x.IntegerValue if hasattr(x, "IntegerValue") else x.Value
+                    for x in tpl.GetNonControlledTemplateParameterIds()])
+    except Exception:
+        return True
+    for n in _SCALE_PIDS:
+        bip = getattr(DB.BuiltInParameter, n, None)
+        if bip is not None and int(bip) in free:
+            return False
+    return True
+
+
+def scaled_template_name(name, scale):
+    """'CD.08_MatBangTran_PhongKyThuat_1/75' -> '..._1/50'; other names get ' 1/50' added."""
+    if re.search(u"1/\\d+\\s*$", name or u""):
+        return re.sub(u"1/\\d+\\s*$", u"1/%d" % scale, name)
+    return u"%s 1/%d" % (name, scale)
+
+
+def template_at_scale(doc, tpl, scale, cache):
+    """A copy of `tpl` whose scale is `scale` (inside an open transaction). Reuses a template of that
+    name. Returns (template, new?). The original template is never changed."""
+    name = scaled_template_name(tpl.Name, scale)
+    if name in cache:
+        return cache[name], False
+    for v in DB.FilteredElementCollector(doc).OfClass(DB.View):
+        if v.IsTemplate and v.Name == name and v.ViewType == tpl.ViewType:
+            cache[name] = v
+            return v, False
+    # a template can't be View.Duplicate'd: copy it document-to-document (same document)
+    from System.Collections.Generic import List
+    ids = List[DB.ElementId]()
+    ids.Add(tpl.Id)
+    new_ids = DB.ElementTransformUtils.CopyElements(doc, ids, doc, DB.Transform.Identity, DB.CopyPasteOptions())
+    cp = doc.GetElement(list(new_ids)[0])
+    cp.Name = name
+    cp.Scale = scale
+    cache[name] = cp
+    return cp, True
+
+
+def margin_value(margin):
+    """2026-11-11: the annotation margin as a number (mm on paper), or None when it is off / not set."""
+    if margin is None or margin == u"":
+        return None
+    try:
+        m = float(margin)
+    except (TypeError, ValueError):
+        return None
+    return m if m > 0 else None
+
+
+def margin_box(crop_w, crop_h, out_w, out_h, margin):
+    """(w, h) of a plan view's box on paper: its outline (crop + bubbles), grown to crop + 2 x margin
+    when the margin is bigger (dims / tags come later). margin None = the outline as it is."""
+    m = margin_value(margin)
+    if m is None:
+        return out_w, out_h
+    return max(out_w, crop_w + 2.0 * m), max(out_h, crop_h + 2.0 * m)
+
+
+def grid_short_mm(sizes, L, B, R, T_, gap, title_h, room, cols):
+    """2026-11-11: how far `sizes` in `cols` columns (room `room` around each crop) overflow the area,
+    mm (0.0 = fits). The larger of the width and height overflow."""
+    n = len(sizes)
+    if not n or cols < 1:
+        return 0.0
+    w0 = max([w for w, _ in sizes])
+    h0 = max([h for _, h in sizes])
+    cw = w0 + 2 * room
+    ch = h0 + 2 * room + title_h
+    rows = -(-n // cols)
+    over = max(cols * cw + (cols - 1) * gap - (R - L), rows * ch + (rows - 1) * gap - (T_ - B))
+    return round(max(0.0, over), 1)
+
+
+def _fit_frame(callout, scale, area, side, margin):
+    """Shared by levels_fit / views_fit / group_fit: (L, B, R, T_, gap, title_h, room, (w, h) crop)."""
     a = area or DEFAULT_AREA
     d = DEFAULTS
     mg, gap = float(d["margin_mm"]), float(d["gap_mm"])
     title_h, annot = float(d["title_mm"]), float(d["annot_mm"])
+    m = margin_value(margin)
+    room = max(annot, m) if m is not None else annot
     L, B, R, T_ = mg, mg, a[2] - a[0] - mg, a[3] - a[1] - mg
     if side:
         R -= SIDE_RESERVE_MM + gap
     cb = callout.CropBox
     w, h = (cb.Max.X - cb.Min.X) * FT / float(scale or 50), (cb.Max.Y - cb.Min.Y) * FT / float(scale or 50)
+    return L, B, R, T_, gap, title_h, room, (w, h)
+
+
+def levels_fit(callout, n_views, scale, area, side=False, most=50, margin=None):
+    """v2.10: most levels of `callout` (n_views plan views each, one row per level) that fit the drawing
+    area at `scale` (plans only; sections and the exact side column are not counted). At least 1.
+    2026-11-11 `margin`: annotation margin (mm on paper) kept around each view; None = 10 mm as before."""
+    L, B, R, T_, gap, title_h, room, wh = _fit_frame(callout, scale, area, side, margin)
     n_views = max(1, int(n_views or 1))
     k = 1
     for n in range(1, most + 1):
-        if grid_fits([(w, h)] * (n * n_views), L, B, R, T_, gap, title_h, annot, n_views):
+        # 2026-11-11 (with a margin only; no margin = the v2.10 estimate unchanged): levels may also sit
+        # side by side in a row (the cell layout keeps a level's views together and fills rows left to
+        # right), so try 1 .. n levels per row
+        ok = False
+        for j in range(1, (n if margin_value(margin) is not None else 1) + 1):
+            if grid_fits([wh] * (n * n_views), L, B, R, T_, gap, title_h, room, n_views * j):
+                ok = True
+                break
+        if ok:
+            k = n
+        else:
+            break
+    return k
+
+
+def group_fit(callout, n_levels, n_views, scale, area, side=False, margin=None):
+    """2026-11-11: (fits, short_mm) of one sheet with `n_levels` levels x `n_views` views of `callout`
+    (one row per level; one level: the best number of columns), margin as in levels_fit."""
+    L, B, R, T_, gap, title_h, room, wh = _fit_frame(callout, scale, area, side, margin)
+    n_views = max(1, int(n_views or 1))
+    n_levels = max(1, int(n_levels or 1))
+    if n_levels > 1:
+        best = None
+        for j in range(1, (n_levels if margin_value(margin) is not None else 1) + 1):   # side by side
+            s = grid_short_mm([wh] * (n_levels * n_views), L, B, R, T_, gap, title_h, room, n_views * j)
+            if best is None or s < best:
+                best = s
+        return best <= 0.0, best
+    best = None
+    for cols in range(1, n_views + 1):
+        s = grid_short_mm([wh] * n_views, L, B, R, T_, gap, title_h, room, cols)
+        if best is None or s < best:
+            best = s
+    return best <= 0.0, best
+
+
+PAPER_SCALES = [50, 75, 100, 150, 200]     # 2026-11-17 scales the paper-fit suggestion may offer (finish plans;
+                                          # Cần xác nhận lại: the company standard may allow fewer)
+PAPER_LOW_PCT = 25.0                      # suggest only when the plans cover less than this (estimate)
+
+
+def paper_used(callout, n_levels, n_views, scale, area, side=False):
+    """2026-11-17 (user, G19 ACD.04: 'a lot of empty spaces'): % of the drawing area covered by the plans' crops
+    (n_levels x n_views views of `callout` at `scale`; titles, dims and the side column not counted)."""
+    L, B, R, T_, gap, title_h, room, wh = _fit_frame(callout, scale, area, side, None)
+    full = max(1.0, (R - L) * (T_ - B))
+    return round(100.0 * max(1, n_levels) * max(1, n_views) * wh[0] * wh[1] / full, 1)
+
+
+def paper_scale(callout, n_levels, n_views, scale, area, side=False, margin=None, scales=None):
+    """2026-11-17: the biggest drawing (smallest scale number below `scale`, from PAPER_SCALES) at which the same
+    sheet (n_levels x n_views) still fits with the annotation margin, or None."""
+    best = None
+    for s in sorted(scales or PAPER_SCALES, reverse=True):
+        if s >= int(scale or 0):
+            continue
+        if group_fit(callout, n_levels, n_views, s, area, side, margin)[0]:
+            best = s
+        else:
+            break
+    return best
+
+
+def views_fit(callout, n_views, scale, area, side=False, margin=None):
+    """2026-11-11: most views of ONE level that fit one sheet (any number of columns). At least 1."""
+    k = 1
+    for n in range(1, max(1, int(n_views or 1)) + 1):
+        if group_fit(callout, 1, n, scale, area, side, margin)[0]:
             k = n
         else:
             break
@@ -1732,6 +2183,297 @@ def height_plan(levels, own=None):
 
 
 # ---------------------------------------------------------------------------
+# 2026-11-16 layout check (user: "layout only"): inside a run of equal storey heights, a level whose
+# layout in the callout area differs gets its own plan. Layout = walls, doors, windows, stairs,
+# columns, lifts (rooms left out, see below), in the host model AND the loaded links, cut at plan height. READ-ONLY.
+# ---------------------------------------------------------------------------
+# 2026-11-16 P5 test (LÕI THANG 1, HẦM 3 -> MÁI):
+#  - rooms LEFT OUT: the linked typical floor carries overlapping rooms, so identical floors counted 89-213
+#    rooms and every floor looked different; rooms follow the walls, so walls already cover them.
+#  - lifts on P5 are Casework families "AV_ThangMayCanHoop inox" / "AV_ThangMayRac" (not Specialty
+#    Equipment): "lifts" = Casework / Specialty Equipment / Generic Models whose family name looks like a lift.
+LAYOUT_CATS = [("walls", "OST_Walls"), ("doors", "OST_Doors"), ("windows", "OST_Windows"),
+               ("stairs", "OST_Stairs"), ("columns", "OST_Columns"),
+               ("columns", "OST_StructuralColumns"),
+               ("lifts", "OST_Casework"), ("lifts", "OST_SpecialityEquipment"), ("lifts", "OST_GenericModel")]
+LIFT_WORDS = (u"thangmay", u"thang may", u"thang_may", u"thang máy", u"thangmáy", u"lift", u"elevator")
+LAYOUT_CUT_MM = (1000.0, 1400.0)    # the band above each level that counts as "on this level" (plan cut ~1.2 m)
+LAYOUT_TOL_MM = 50.0                # two items are the same when every coordinate is within this
+LAYOUT_ROOM_BASE_MM = 600.0         # a room belongs to a level when its bottom is within this of the level
+
+
+def _cat_int(cat):
+    """A category's id as an int (Revit 2024+: .Value; older: .IntegerValue)."""
+    i = cat.Id
+    v = getattr(i, "Value", None)
+    return int(v if v is not None else i.IntegerValue)
+
+
+def _clip_seg(x1, y1, x2, y2, r):
+    """Liang-Barsky: the part of segment (x1, y1)-(x2, y2) inside rectangle r = [x0, y0, x1, y1], or None."""
+    dx, dy = x2 - x1, y2 - y1
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, x1 - r[0]), (dx, r[2] - x1), (-dy, y1 - r[1]), (dy, r[3] - y1)):
+        if abs(p) < 1e-12:
+            if q < 0:
+                return None
+            continue
+        t = q / p
+        if p < 0:
+            if t > t1:
+                return None
+            t0 = max(t0, t)
+        else:
+            if t < t0:
+                return None
+            t1 = min(t1, t)
+    return (x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy)
+
+
+def _layout_docs(doc):
+    """[(name, document, transform to host)] = the host model + every loaded link."""
+    out = [(u"host", doc, DB.Transform.Identity)]
+    for li in DB.FilteredElementCollector(doc).OfClass(DB.RevitLinkInstance):
+        try:
+            ld = li.GetLinkDocument()
+        except Exception:
+            ld = None
+        if ld is not None:
+            out.append((ld.Title, ld, li.GetTotalTransform()))
+    return out
+
+
+def _crop_rect_mm(callout):
+    """The callout's crop on plan, model mm [x0, y0, x1, y1]."""
+    cb = callout.CropBox
+    xs, ys = [], []
+    for x, y in ((cb.Min.X, cb.Min.Y), (cb.Max.X, cb.Max.Y), (cb.Min.X, cb.Max.Y), (cb.Max.X, cb.Min.Y)):
+        p = cb.Transform.OfPoint(DB.XYZ(x, y, 0))
+        xs.append(p.X * FT)
+        ys.append(p.Y * FT)
+    return [min(xs), min(ys), max(xs), max(ys)]
+
+
+def layout_items(doc, rect, z_ft, docs=None):
+    """READ-ONLY. The layout items of one level inside `rect` (model mm): [(kind, type name, key)],
+    key = clipped wall ends (x1, y1, x2, y2, sorted) | point (x, y) | footprint (x0, y0, x1, y1), mm."""
+    docs = docs if docs is not None else _layout_docs(doc)
+    items = []
+    lo, hi = z_ft + LAYOUT_CUT_MM[0] / FT, z_ft + LAYOUT_CUT_MM[1] / FT
+    # 2026-11-16 (P5 test): one collector per model for all categories (was one per category: ~5 s a level)
+    kinds, cats = {}, []
+    for kind, bic_name in LAYOUT_CATS:
+        bic = getattr(DB.BuiltInCategory, bic_name, None)
+        if bic is not None:
+            kinds[int(bic)] = kind
+            cats.append(bic)
+    from System.Collections.Generic import List as _List
+    cat_list = _List[DB.BuiltInCategory]()      # filled one by one: CPython (pythonnet) refuses a python list here
+    for c in cats:
+        cat_list.Add(c)
+    mcf = DB.ElementMulticategoryFilter(cat_list)
+    for name, d, tr in docs:
+        inv = tr.Inverse
+        ps = []
+        for x, y in ((rect[0], rect[1]), (rect[2], rect[1]), (rect[0], rect[3]), (rect[2], rect[3])):
+            for zz in (lo, hi):
+                ps.append(inv.OfPoint(DB.XYZ(x / FT, y / FT, zz)))
+        mn = DB.XYZ(min([p.X for p in ps]), min([p.Y for p in ps]), min([p.Z for p in ps]))
+        mx = DB.XYZ(max([p.X for p in ps]), max([p.Y for p in ps]), max([p.Z for p in ps]))
+        flt = DB.BoundingBoxIntersectsFilter(DB.Outline(mn, mx))
+        for e in DB.FilteredElementCollector(d).WherePasses(mcf).WhereElementIsNotElementType().WherePasses(flt):
+            if e.Category is None:
+                continue
+            kind = kinds.get(_cat_int(e.Category))
+            if kind is None:
+                continue
+            if kind == "lifts":
+                try:
+                    fam = (e.Symbol.FamilyName or u"").lower()
+                except Exception:
+                    fam = u""
+                hit = False
+                for w in LIFT_WORDS:
+                    if w in fam:
+                        hit = True
+                        break
+                if not hit:
+                    continue
+            if True:
+                try:
+                    t = d.GetElement(e.GetTypeId())
+                    tname = type_name(t) if t is not None else u""
+                except Exception:
+                    tname = u""
+                key = None
+                loc = getattr(e, "Location", None)
+                if kind == "walls" and isinstance(loc, DB.LocationCurve):
+                    c = loc.Curve
+                    a, b = tr.OfPoint(c.GetEndPoint(0)), tr.OfPoint(c.GetEndPoint(1))
+                    s = _clip_seg(a.X * FT, a.Y * FT, b.X * FT, b.Y * FT, rect)
+                    if s is None:
+                        continue
+                    p1, p2 = sorted([(s[0], s[1]), (s[2], s[3])])
+                    key = (p1[0], p1[1], p2[0], p2[1])
+                elif kind in ("rooms", "stairs") or not isinstance(loc, DB.LocationPoint):
+                    bb = e.get_BoundingBox(None)
+                    if bb is None:
+                        continue
+                    if kind == "rooms":
+                        # 2026-11-16 (P5 test): a room counts only on the level it starts on; tall rooms
+                        # from the floor below reached the cut band and made every floor look different
+                        base = tr.OfPoint(bb.Min).Z
+                        if abs(base - z_ft) * FT > LAYOUT_ROOM_BASE_MM:
+                            continue
+                    xs, ys = [], []
+                    for x, y in ((bb.Min.X, bb.Min.Y), (bb.Max.X, bb.Max.Y), (bb.Min.X, bb.Max.Y), (bb.Max.X, bb.Min.Y)):
+                        p = tr.OfPoint(DB.XYZ(x, y, bb.Min.Z))
+                        xs.append(p.X * FT)
+                        ys.append(p.Y * FT)
+                    key = (max(min(xs), rect[0]), max(min(ys), rect[1]), min(max(xs), rect[2]), min(max(ys), rect[3]))
+                    if key[0] >= key[2] or key[1] >= key[3]:
+                        continue
+                    if kind == "rooms":
+                        tname = u""
+                else:
+                    p = tr.OfPoint(loc.Point)
+                    if not (rect[0] <= p.X * FT <= rect[2] and rect[1] <= p.Y * FT <= rect[3]):
+                        continue
+                    key = (p.X * FT, p.Y * FT)
+                items.append((kind, tname, key))
+    return items
+
+
+def layout_diff(a, b, tol=None):
+    """{kind: [only in a, only in b]} between two layout_items lists (same kind + type, every coordinate
+    within `tol` mm = the same item); {} = the same layout."""
+    tol = LAYOUT_TOL_MM if tol is None else tol
+    left = list(b)
+    out = {}
+    for it in a:
+        hit = -1
+        for j in range(len(left)):
+            o = left[j]
+            if o[0] != it[0] or o[1] != it[1] or len(o[2]) != len(it[2]):
+                continue
+            same = True
+            for u, v in zip(o[2], it[2]):
+                if abs(u - v) > tol:
+                    same = False
+                    break
+            if same:
+                hit = j
+                break
+        if hit >= 0:
+            left.pop(hit)
+        else:
+            out.setdefault(it[0], [0, 0])[0] += 1
+    for o in left:
+        out.setdefault(o[0], [0, 0])[1] += 1
+    return out
+
+
+def layout_diff_text(diff):
+    """{'walls': [2, 1]} -> 'walls +1 -2' (vs the level below: + = new here, - = gone here)."""
+    parts = []
+    for kind in ("walls", "doors", "windows", "rooms", "stairs", "columns", "lifts"):
+        if kind in diff:
+            gone, new = diff[kind]
+            bits = []
+            if new:
+                bits.append(u"+%d" % new)
+            if gone:
+                bits.append(u"-%d" % gone)
+            parts.append(u"%s %s" % (kind, u" ".join(bits)))
+    return u", ".join(parts)
+
+
+def layout_groups(doc, callout, levels, only_ids=None, progress=None):
+    """READ-ONLY. height_groups(levels) with each run cut where the layout in `callout`'s area changes
+    from one level to the next. `only_ids`: level ids that matter (runs not touching them are kept as
+    they are, unread). Returns (groups, reasons {level id: 'walls +1 -2'}, seconds)."""
+    import time as _t
+    t0 = _t.time()
+    rect = _crop_rect_mm(callout)
+    docs = _layout_docs(doc)
+    groups, reasons = [], {}
+    runs = height_groups(levels)
+    todo = 0
+    for g in runs:
+        if len(g) > 1:
+            todo += len(g)
+    k = 0
+    for g in runs:
+        touch = only_ids is None
+        if not touch:
+            for l in g:
+                if l.Id.Value in only_ids:
+                    touch = True
+                    break
+        if len(g) < 2 or not touch:
+            groups.append(list(g))
+            continue
+        cur = [g[0]]
+        prev = layout_items(doc, rect, g[0].ProjectElevation, docs)
+        for l in g[1:]:
+            k += 1
+            if progress is not None:
+                progress(k, todo, l.Name)
+            items = layout_items(doc, rect, l.ProjectElevation, docs)
+            diff = layout_diff(prev, items)
+            if diff:
+                groups.append(cur)
+                cur = [l]
+                reasons[l.Id.Value] = layout_diff_text(diff)
+            else:
+                cur.append(l)
+            prev = items
+        groups.append(cur)
+    return groups, reasons, round(_t.time() - t0, 1)
+
+
+def suggest_text(plan, reasons=None, secs=None, n_levels=None, lang="en"):
+    """2026-11-17 (user): the levels the tool suggests drawing, as one summary:
+    'Scanned 26 levels (HẦM 3 → MÁI) in 15 s. Suggested plans: 14' + newline +
+    'HẦM 3 · … · TẦNG 5 (= TẦNG 5-17) · … · TẦNG 20 (layout differs) · …'.
+    plan = [(level drawn, [first, last] or [], label)] (height_plan / layout_plan / 03 plan_reps);
+    reasons = {level id: 'walls +1'} (layout_groups); a run split off by layout starts at its first level."""
+    reasons = reasons or {}
+    if not plan:
+        return u""
+    ends, parts = [], []
+    for rep, span, lab in plan:
+        ends.append(rep)
+        ends.extend(span or [])
+        bits = []
+        if lab:
+            bits.append(u"= %s" % lab)
+        first = span[0] if span else rep
+        if first.Id.Value in reasons:
+            bits.append(T(lang, "sg_layout"))
+        parts.append(rep.Name + (u" (%s)" % u", ".join(bits) if bits else u""))
+    ends.sort(key=lambda l: l.ProjectElevation)
+    head = T(lang, "sg_head", n_levels or len(plan), ends[0].Name, ends[-1].Name,
+             T(lang, "sg_secs", secs) if secs and secs >= 1 else u"", len(plan))   # "in 0 s" said nothing
+    return head + u"\n" + u" · ".join(parts)
+
+
+def layout_plan(doc, callout, levels, own=None):
+    """Like height_plan, with the runs also cut by layout: ([(level, span, label)], reasons, seconds)."""
+    groups, reasons, secs = layout_groups(doc, callout, levels)
+    out = []
+    for g in groups:
+        rep = g[0]
+        if own is not None:
+            for l in g:
+                if l.Id == own.Id:
+                    rep = l
+        span = [g[0], g[-1]] if len(g) > 1 else []
+        out.append((rep, span, group_label(g) if len(g) > 1 else u""))
+    return out, reasons, secs
+
+
+# ---------------------------------------------------------------------------
 # Sections / elevations drawn in the drawing window (v1.12)
 # ---------------------------------------------------------------------------
 # Elevation marker slot -> where that elevation LOOKS (checked on P5 L4-L18, Revit 2027; Cần xác nhận lại
@@ -1959,7 +2701,11 @@ def run(doc, uidoc, inputs=None, cache=None):
 
     quiet = set()           # v2.13: notes of the old grid layout, not printed when cells are used
 
+    layout_bad = []     # v2.16: the layout did not fit (overlap / outside / cells full), for callers that retry
+
     def note(key, *args, **kw):
+        if key in ("n_overlap", "n_outside", "n_cells_full"):
+            layout_bad.append(key)
         if key in quiet:
             return
         text = T(lang, key, *args)
@@ -2077,6 +2823,11 @@ def run(doc, uidoc, inputs=None, cache=None):
             return None, T(lang, "n_no_rcp", src.GenLevel.Name if src.GenLevel else "?")
         p1, p2 = crop_rect_model(src)
         v = DB.ViewSection.CreateCallout(doc, parent.Id, parent.GetTypeId(), p1, p2)
+        # 2026-11-17 (user, G19 ACD.04.00): the ceiling plan takes the floor plan's real border, not only its
+        # rectangle (a notched lift-core callout showed an extra corner on the ceiling plan)
+        doc.Regenerate()
+        if copy_crop_shape(src, v) == "failed":
+            note("n_rcp_shape", src.Name, important=True)
         note("n_rcp_made", parent.Name)
         return v, None
 
@@ -2258,6 +3009,16 @@ def run(doc, uidoc, inputs=None, cache=None):
         lab = mark_label_for(src.Name) if cfg.get("mark_label", True) else u""
         return style, fill_t, line_s, lab
 
+    def mark_targets(lab):
+        """[(callout, label)] to mark on the keyplan: the sheet's callout; with same_level (v2.15, technical
+        rooms: user 2026-11-13) every row's callout, each with its own label."""
+        if cfg.get("same_level") and len(level_srcs) > 1:
+            out = []
+            for t in level_srcs:
+                out.append((t, mark_label_for(t.Name) if cfg.get("mark_label", True) else u""))
+            return out
+        return [(src, lab)]
+
     def keyplan_copy_with_fill(plan):
         """Filled mark (v2.1): Revit allows no filled region on a sheet, so this sheet gets its own copy
         of the keyplan legend with the area filled inside it (user 2026-10-29). Returns the copy."""
@@ -2265,9 +3026,12 @@ def run(doc, uidoc, inputs=None, cache=None):
         nv = doc.GetElement(kp_view.Duplicate(DB.ViewDuplicateOption.WithDetailing))
         nv.Name = unique_name(u"%s - %s" % (kp_view.Name, mark_label_for(src.Name)), taken_names)
         gx, gy = kp_info["origin"]
-        pts = [DB.XYZ((p.X * FT - gx) / FT, (p.Y * FT - gy) / FT, 0)
-               for p in callout_outline_ft(src, rect=(cfg.get("mark_shape") == "rect"))]
-        done = draw_mark(doc, nv, pts, "fill", fill_t, line_s, lab, text_type, paper_k=float(nv.Scale))
+        done = []
+        for t, lab_t in mark_targets(lab):
+            pts = [DB.XYZ((p.X * FT - gx) / FT, (p.Y * FT - gy) / FT, 0)
+                   for p in callout_outline_ft(t, rect=(cfg.get("mark_shape") == "rect"))]
+            done.extend(draw_mark(doc, nv, pts, "fill", fill_t, line_s, lab_t, text_type,
+                                  paper_k=float(nv.Scale)))
         try:
             import av_keyplan
             av_keyplan.set_origin(nv, (gx, gy), {"source": kp_info.get("source"), "link": kp_info.get("link"),
@@ -2282,11 +3046,13 @@ def run(doc, uidoc, inputs=None, cache=None):
         style, fill_t, line_s, lab = plan
         try:
             f = keyplan_to_sheet(kp_view, kp_info, place[0], place[1])
-            pts = [f(p) for p in callout_outline_ft(src, rect=(cfg.get("mark_shape") == "rect"))]
             st = DB.SubTransaction(doc)
             st.Start()
             try:
-                done = draw_mark(doc, sh, pts, "line", None, line_s, lab, text_type)
+                done = []
+                for t, lab_t in mark_targets(lab):
+                    pts = [f(p) for p in callout_outline_ft(t, rect=(cfg.get("mark_shape") == "rect"))]
+                    done.extend(draw_mark(doc, sh, pts, "line", None, line_s, lab_t, text_type))
                 st.Commit()
             except Exception:
                 st.RollBack()
@@ -2421,7 +3187,7 @@ def run(doc, uidoc, inputs=None, cache=None):
                 cf = h = None
                 lvl = s_.GenLevel
             key = lvl.Id.Value if lvl is not None else None
-            if key is not None and key in seen_lv:
+            if key is not None and key in seen_lv and not cfg.get("same_level"):
                 err("e_level_twice", lvl.Name)
             seen_lv.add(key)
             sources.append((s_, cf, h))
@@ -2594,12 +3360,19 @@ def run(doc, uidoc, inputs=None, cache=None):
             note("n_free_area", int(R - L), int(T_ - B))
     title_h = float(cfg["title_mm"])
     annot = float(cfg["annot_mm"])
+    # 2026-11-11 annotation margin around each PLAN view (sections / side items keep their outline)
+    a_margin = margin_value(cfg.get("annot_margin_mm"))
+    annot_v = max(annot, a_margin) if a_margin is not None else annot
+    fit_info = {"margin_mm": a_margin, "fits": None, "short_mm": None}
+    tpl_copies = {}      # 2026-11-11: name -> template copy at the sheet's scale (tpl_scale_copy)
 
     def make_recipe_views(src, base, k0):
         """The recipe's views of one callout (inside the transaction): copy -> name -> view type ->
         template / scale -> crop border. Returns ([(view, template name)], [layout key k0 + row])."""
         made, keys = [], []
-        for ri, (suffix, tname, kind, vtname) in enumerate(recipe):
+        # v2.16: an angled callout (diagonal crop shape, view not turned) -> its sheet views are turned square
+        turn = angled_turn(src) if cfg.get("square_angled", True) else None
+        for ri, (suffix, tname, kind, vtname) in enumerate(recipe):   # tpl_copies: run-wide, below
             tpl = templates.get(tname) if tname else None
             if not kind:
                 kind = "ceiling" if (tpl is not None and tpl.ViewType == DB.ViewType.CeilingPlan) else "plan"
@@ -2616,9 +3389,29 @@ def run(doc, uidoc, inputs=None, cache=None):
                 v = doc.GetElement(src.Duplicate(mode))
             v.Name = name
             set_view_type(v, vtname)        # e.g. "Floor Plan_Chi Tiet Can Ho"
+            if turn is not None:
+                try:
+                    ok_ = turn_view_square(doc, v, turn[0], turn[1])
+                except Exception as ex:
+                    ok_ = False
+                    log.append(u"%s: %s" % (name, ex))
+                if ok_:
+                    note("n_turned", name, int(round(turn[0])))
+                else:
+                    note("n_turn_fail", name, important=True)
             if tpl is not None:
                 if v.IsValidViewTemplate(tpl.Id):
-                    v.ViewTemplateId = tpl.Id
+                    use = tpl
+                    if (scale and cfg.get("tpl_scale_copy") and int(tpl.Scale) != int(scale)
+                            and template_locks_scale(tpl)):
+                        try:
+                            use, new_ = template_at_scale(doc, tpl, int(scale), tpl_copies)
+                            note("n_tpl_copy", name, tpl.Name, tpl.Scale, use.Name, int(scale),
+                                 T(lang, "n_tpl_copy_new" if new_ else "n_tpl_copy_old"))
+                        except Exception as ex:
+                            use = tpl
+                            note("n_tpl_copy_bad", name, tpl.Name, ex, tpl.Scale, important=True)
+                    v.ViewTemplateId = use.Id
                 else:
                     note("n_tpl_bad", name, tname, important=True)
                     tpl = None
@@ -2646,6 +3439,17 @@ def run(doc, uidoc, inputs=None, cache=None):
                     v.SetElementOverrides(cid, ogs)
                 except Exception:
                     note("n_crop_fail", name, important=True)
+            if cfg.get("trim_grids"):              # 2026-11-17 (user): grids cut just past the border, this view only
+                try:
+                    doc.Regenerate()
+                    tg = trim_grids(doc, v, cfg.get("grid_trim_mm"))
+                    if tg["trimmed"]:
+                        note("n_grid_trim", name, tg["trimmed"],
+                             GRID_TRIM_MM if cfg.get("grid_trim_mm") is None else float(cfg["grid_trim_mm"]))
+                    if tg["skipped"]:
+                        note("n_grid_skip", name, u", ".join([u"%s (%s)" % x for x in tg["skipped"]][:6]))
+                except Exception as ex:
+                    note("n_grid_skip", name, u"%s" % ex, important=True)
             made.append((v, tname or "(none - add later)"))
             keys.append(k0 + ri)
         return made, keys
@@ -2837,7 +3641,8 @@ def run(doc, uidoc, inputs=None, cache=None):
         cells_on = bool(cfg.get("cells", True)) and not layout and ex_sheet is None
         if cells_on:
             quiet.update(["n_side", "n_topbottom", "n_layout", "n_rows_levels", "n_stacked", "n_stack_tall",
-                          "n_stack_wide", "n_extra_band", "n_col_wide", "n_column_full", "n_fit"])
+                          "n_stack_wide", "n_extra_band", "n_col_wide", "n_column_full", "n_fit",
+                          "n_dont_fit"])    # 2026-11-11: the old grid's verdict; the cells give the real one
         Wc, Hc = R - L, T_ - B
         side_items = []          # (key, w, h, kind) of the location plan / legends / schedules
         if cells_on and side:
@@ -2899,13 +3704,18 @@ def run(doc, uidoc, inputs=None, cache=None):
             res["Wv"] = Wv
             return res
 
-        def view_cell_size(v):
+        def view_cell_size(v, plan=False):
             ol = outline_mm(v)
-            return (ol[2] - ol[0], ol[3] - ol[1] + title_h)
+            w_, h_ = ol[2] - ol[0], ol[3] - ol[1]
+            if plan and a_margin is not None:
+                # 2026-11-11: room for the dims / tags added later (crop + 2 x margin when bigger)
+                cr_ = crop_paper_mm(v)
+                w_, h_ = margin_box(cr_[2] - cr_[0], cr_[3] - cr_[1], w_, h_, a_margin)
+            return (w_, h_ + title_h)
 
         if cells_on and extras and not x_sheet:
             # v2.13.1 (guide 04 §5): sections that make the sheet overflow go to their own sheet
-            test_ = cell_plan([view_cell_size(v) for v, _ in new_views], [view_cell_size(v) for v, _ in extras])
+            test_ = cell_plan([view_cell_size(v, True) for v, _ in new_views], [view_cell_size(v) for v, _ in extras])
             if not test_["fits"]:
                 taken_ = set(cfg.get("batch_numbers") or []) | set([cfg["sheet_number"]])
                 num_, k_ = None, 1
@@ -2941,7 +3751,10 @@ def run(doc, uidoc, inputs=None, cache=None):
             e_fixed = [view_cell_size(v) for v, _ in extras]
             pick = None
             for s_ in sorted([x for x in CELL_SCALES if x <= scale]):
-                vs = [(mw / s_ + ew, mh / s_ + eh + title_h) for mw, mh, ew, eh in meas]
+                vs = []
+                for mw, mh, ew, eh in meas:
+                    w_, h_ = margin_box(mw / s_, mh / s_, mw / s_ + ew, mh / s_ + eh, a_margin)
+                    vs.append((w_, h_ + title_h))
                 if cell_plan(vs, e_fixed)["fits"]:
                     pick = s_
                     break
@@ -3028,15 +3841,28 @@ def run(doc, uidoc, inputs=None, cache=None):
                 c_ = (n_lv - 1 - li) * n_cols + ri
                 cell_of_view.append(c_)
                 cell_sizes[c_] = sizes[k]
-            all_slots = grid_layout(cell_sizes, ext, L, Bv, Rp, T_, gap, title_h, annot, n_cols)
+            all_slots = grid_layout(cell_sizes, ext, L, Bv, Rp, T_, gap, title_h, annot_v, n_cols)
             slots = [all_slots[c_] for c_ in cell_of_view]
             note("n_rows_levels", n_lv, n_cols)
         else:
-            slots = grid_layout(sizes, ext, L, Bv, Rp, T_, gap, title_h, annot)
+            slots = grid_layout(sizes, ext, L, Bv, Rp, T_, gap, title_h, annot_v)
+        # 2026-11-11: fit of the plan views with the annotation margin (grid layout; the cell layout
+        # below replaces it with its own result)
+        fit_info = {"margin_mm": a_margin, "fits": None, "short_mm": None}
+        if sizes and not have_all:
+            g_sizes = cell_sizes if rows_mode else sizes
+            g_cols = [n_cols] if rows_mode else range(1, len(sizes) + 1)
+            best_ = None
+            for c_ in g_cols:
+                s_ = grid_short_mm(g_sizes, L, Bv, Rp, T_, gap, title_h, annot_v, c_)
+                if best_ is None or s_ < best_:
+                    best_ = s_
+            fit_info["short_mm"] = best_
+            fit_info["fits"] = best_ <= 0.0
         cell_res, cell_pos = None, {}
         if cells_on:
             # v2.13: replaces the automatic grid / rows / sections band above
-            plan_ = cell_plan([view_cell_size(v) for v, _ in new_views], [view_cell_size(v) for v, _ in extras])
+            plan_ = cell_plan([view_cell_size(v, True) for v, _ in new_views], [view_cell_size(v) for v, _ in extras])
             cell_res = plan_
             for key, x0, y0, x1, y1 in plan_["cells"] + plan_["col"]:
                 if key is None:
@@ -3060,6 +3886,16 @@ def run(doc, uidoc, inputs=None, cache=None):
             if not plan_["fits"]:
                 note("n_cells_full", int(plan_["need"][0]), int(plan_["need"][1]), int(Wc), int(Hc), important=True)
             note("n_cells", len(plan_["rows"]), len([c for c in plan_["cells"] if c[0] is not None]))
+            # 2026-11-11: the fit with the annotation margin (what Sắp xếp trang will see after Auto annotate)
+            short_ = max(0.0, plan_["need"][0] - plan_.get("Wv", Wc), plan_["need"][1] - Hc)
+            fit_info["short_mm"] = round(short_, 1)
+            fit_info["fits"] = bool(plan_["fits"])
+        if a_margin is None:
+            note("n_margin_off", MEASURED_MARGIN_MM)
+        elif fit_info.get("fits") is False:
+            note("n_margin_short", a_margin, int(round(fit_info["short_mm"])), important=True)
+        else:
+            note("n_margin_fits", a_margin)
         mark("layout+sheet")
         doc.Regenerate()
         mark("regenerate 2")
@@ -3168,6 +4004,7 @@ def run(doc, uidoc, inputs=None, cache=None):
                     dc = doc.Create.NewDetailCurve(sh, DB.Line.CreateBound(p1, p2))
                     if gs_ is not None:
                         dc.LineStyle = gs_
+                    _tag_cell_line(dc)
                     n_ln += 1
                 except Exception:
                     pass
@@ -3235,6 +4072,7 @@ def run(doc, uidoc, inputs=None, cache=None):
                         dc2 = doc.Create.NewDetailCurve(sh2, DB.Line.CreateBound(p1, p2))
                         if gs2 is not None:
                             dc2.LineStyle = gs2
+                        _tag_cell_line(dc2)
                     except Exception:
                         pass
             for k, ((v, tname), cr) in enumerate(zip(sheet_extras, x_crops)):
@@ -3315,10 +4153,12 @@ def run(doc, uidoc, inputs=None, cache=None):
         "sheet_id": int(sh.Id.Value),
         "existing_sheet": ex_sheet is not None,
         "extra_sheet": x_sheet_made,        # v2.4: (id, "number  name") of the sections sheet, or None
+        "fit": fit_info,                    # 2026-11-11: {"margin_mm", "fits", "short_mm"} with the margin
         "titleblock": titleblock_label(tb_type),
         "area_mm": area,
         "views_created": created,
         "notes": log,
         "important": important,
         "timing_s": timing,
+        "layout_problems": layout_bad,      # v2.16
     }

@@ -1,0 +1,21 @@
+{
+ "_about": "Project inputs for the 27 stair check, run by 29 Dựng hình thang on TEST PROJECT (test model, 2026-11-27). TEST PROJECT is not a real project: every building fact is null (Cần xác nhận lại, never guessed). Stairs: default escape = yes (27 README rule 16), use = public (user: most stairs are công trình công cộng).",
+ "model": "TEST PROJECT",
+ "group": null,
+ "pccc_height_m": {"min": null, "max": null, "note": "test model: not given"},
+ "fire_degree": null,
+ "structural_class": null,
+ "sprinkler": null,
+ "people_per_floor_over_200": null,
+ "door_types": {},
+ "q26_scope": "flight",
+ "office": {
+  "clear_width_min_mm": 1200,
+  "clear_width_exempt": ["TMDV", "SKT2"],
+  "handrail_deduction_mm": null,
+  "default_use": "public",
+  "floor_under_100m2": null
+ },
+ "stairs": {},
+ "unnamed_stairs": {"escape": true, "note": "new project default: every stair is an escape stair (27 README rule 16)"}
+}

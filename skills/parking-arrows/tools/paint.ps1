@@ -17,7 +17,8 @@ param([string]$paths, [string]$columns, [string]$out, [string]$edgeLayer = 'A-li
       [double]$edgeW = 200, [double]$clW = 150, [string]$preview = '', [string]$noPaint = '', [string]$oneWay = '',
       [string]$network = '', [double]$baseX = 0, [double]$baseY = 0, [double]$stubMaxShift = 500,
       [double]$edgeInset = -1,   # >= 0: fixed boundary stripe offset into the aisle (100 = old 5300 everywhere)
-      [string]$roadMode = 'straight')   # 'straight' (default, user 2026-10-15): whole straight side 5500 or 5300; 'local': step in only at columns
+      [string]$roadMode = 'straight',   # 'straight' (default, user 2026-10-15): whole straight side 5500 or 5300; 'local': step in only at columns
+      [double]$dodgeMax = 0)   # > 0 (straight mode): a side still touching a wall on its outer side moves in to clear it (see StraightChain)
 #        [-network net.json -baseX .. -baseY ..]  dead-end stubs whose stripes hit a column are slid sideways (paint only,
 #                                                 same width) by the smallest shift up to -stubMaxShift mm that clears them
 $STUB_STEP = 5    # mm, shift search step
@@ -26,6 +27,7 @@ $TOL = 5          # mm, end-to-end joining
 $MINPIECE = 50    # mm, drop slivers shorter than this
 $ARCSTEP = 5      # deg, chord step when an arc has to be cut
 $COL_TOL = 15     # mm, a stripe may overlap a column by up to this much without being cut (user 2026-10-15)
+$DODGE_LEN = 1000 # mm, an overlap at least this long along a side counts as a wall alongside (-dodgeMax)
 
 function SegLen($s) { $c = [math]::Sqrt([math]::Pow($s.bx - $s.ax, 2) + [math]::Pow($s.by - $s.ay, 2))
   if ([math]::Abs($s.bu) -lt 1e-9) { return $c }
@@ -67,7 +69,7 @@ function ClipBox([double]$ax, [double]$ay, [double]$ux, [double]$uy, [double]$L,
   $t0 = 1e18; $t1 = -1e18; $s0 = 1e18; $s1 = -1e18
   foreach ($p in $poly) { if ($p[0] -lt $t0) { $t0 = $p[0] }; if ($p[0] -gt $t1) { $t1 = $p[0] }; if ($p[1] -lt $s0) { $s0 = $p[1] }; if ($p[1] -gt $s1) { $s1 = $p[1] } }
   if ($t1 - $t0 -lt 1e-6) { return $null }
-  return , @(($s1 - $s0), $t0, $t1) }
+  return , @(($s1 - $s0), $t0, $t1, $s0, $s1) }   # s0/s1: across the stripe, + = left of the piece
 
 # ---------- read ----------
 $raw = @(Import-Csv $paths)
@@ -382,6 +384,28 @@ function StraightChain($ch, [int]$side) {
         if ($jj -ge 0 -and $jj -lt $n -and -not $isArc[$jj]) { $runFull[$run[$jj]] = $true } } } }
   # inset at each piece's start / end
   $dLine = @(); for ($i = 0; $i -lt $n; $i++) { $dLine += $(if (-not $isArc[$i] -and $runFull[$run[$i]]) { $full } else { 0.0 }) }
+  # dodge (-dodgeMax > 0; user 2026-11-20, 254HQV Ham 5: "this line is not dodging the wall right" - a 5470 mm aisle
+  # between two walls left both 5300 stripes 15 mm on the walls, inside COL_TOL). A straight side that still touches
+  # an obstacle on its OUTER side moves further into the aisle by that overlap + 1 mm so its outer edge clears the
+  # face: overlaps >= DODGE_LEN along the side (a wall alongside) up to -dodgeMax mm, short ones (a column corner) up to
+  # COL_TOL; anything deeper is cut as before. The whole straight side moves (stays straight); arcs follow.
+  if ($dodgeMax -gt 0) {
+    $extra = @{}
+    for ($i = 0; $i -lt $n; $i++) { if ($isArc[$i]) { continue }
+      $sg = $ch[$i]; $Lg = D2 $sg.ax $sg.ay $sg.bx $sg.by; if ($Lg -lt 1e-6) { continue }
+      $ux = ($sg.bx - $sg.ax) / $Lg; $uy = ($sg.by - $sg.ay) / $Lg
+      $gx = $sg.ax - $uy * $side * $dLine[$i]; $gy = $sg.ay + $ux * $side * $dLine[$i]
+      $hx = $gx + $ux * $Lg; $hy = $gy + $uy * $Lg
+      for ($ci = 0; $ci -lt $nCol; $ci++) { $c = $cols[$ci]
+        if ($c[2] -lt [math]::Min($gx, $hx) - $full -or $c[0] -gt [math]::Max($gx, $hx) + $full -or $c[3] -lt [math]::Min($gy, $hy) - $full -or $c[1] -gt [math]::Max($gy, $hy) + $full) { continue }
+        $cb = ClipBox $gx $gy $ux $uy $Lg $c $full
+        if (-not $cb -or $cb[0] -lt 0.5) { continue }
+        if ((($cb[3] + $cb[4]) / 2) * $side -ge 0) { continue }            # on the aisle side: not a wall beyond the edge
+        $lim = $(if (($cb[2] - $cb[1]) -ge $DODGE_LEN) { $dodgeMax } else { $COL_TOL })
+        if ($cb[0] -gt $lim) { continue }
+        $k = $run[$i]; if (-not $extra.ContainsKey($k) -or $extra[$k] -lt $cb[0]) { $extra[$k] = $cb[0] } } }
+    for ($i = 0; $i -lt $n; $i++) { if (-not $isArc[$i] -and $extra.ContainsKey($run[$i])) { $dLine[$i] += [math]::Ceiling($extra[$run[$i]]) + 1 } }
+    foreach ($v in $extra.Values) { $script:dodged++; if ($v -gt $script:dodgeBig) { $script:dodgeBig = $v } } }
   $nbD = { param([int]$j) if ($closedCh) { $j = ($j + $n) % $n }; if ($j -lt 0 -or $j -ge $n) { return $null }
     if ($isArc[$j]) { return $null }; return $dLine[$j] }
   $o = New-Object System.Collections.ArrayList
@@ -412,7 +436,7 @@ function StraightChain($ch, [int]$side) {
     if (-not $hit) { $hit = @((($p.bx + $q.ax) / 2), (($p.by + $q.ay) / 2)) }
     $p.bx = $hit[0]; $p.by = $hit[1]; $q.ax = $hit[0]; $q.ay = $hit[1] }
   return , $o }
-$script:sides5300 = 0; $script:sidesAll = 0
+$script:sides5300 = 0; $script:sidesAll = 0; $script:dodged = 0; $script:dodgeBig = 0.0
 
 $edChains = Chains $edSegs; $clChains = Chains $clSegs
 Write-Host "chains: boundary $($edChains.Count), centreline $($clChains.Count)"
@@ -449,4 +473,5 @@ $np = @($rows | Group-Object piece); $ne = @($np | Where-Object { $_.Group[0].ki
 $n1 = @($np | Where-Object { $_.Group[0].kind -eq 'centre1' }).Count
 if ($edgeInset -lt 0 -and $roadMode -eq 'local') { Write-Host "road width: 5500 road; stepped in to 5300 at $($script:stepIns) column stretch(es)" }
 if ($edgeInset -lt 0 -and $roadMode -ne 'local') { Write-Host "road width: $($script:sides5300) of $($script:sidesAll) straight sides at 5300 because of columns, the rest 5500; changes only on corner arcs" }
+if ($edgeInset -lt 0 -and $roadMode -ne 'local' -and $dodgeMax -gt 0) { Write-Host ("road width: {0} straight sides moved further in to clear a wall / column face (largest {1:N0} mm)" -f $script:dodged, $script:dodgeBig) }
 Write-Host ("paint: {0} polylines ({1} boundary, {2} centreline of which {3} one-way/white); cuts (columns + no-paint zones): boundary {4}x, centreline {5}x -> {6}" -f $np.Count, $ne, ($np.Count - $ne), $n1, $nCut.edge, $nCut.cl, $out)

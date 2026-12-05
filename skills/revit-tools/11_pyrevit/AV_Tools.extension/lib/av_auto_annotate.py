@@ -43,7 +43,11 @@ PRESETS = {
     "tuong_xay": [u"tuong xay", u"tuongxay"],
     "tran": [u"tran"],                       # MẶT BẰNG TRẦN (view or template name, e.g. "... - TRẦN")
     "lat_san": [u"lat san", u"latsan"],      # MẶT BẰNG LÁT SÀN (user 2026-11-04; P5 "... - LÁT SÀN")
+    # 2026-11-11 (user, Thang máy): one plan for walls + floors, view suffix "TƯỜNG, SÀN" -> wall AND floor items
+    "tuong_san": [u"tuong san"],
 }
+# order to test a view's kind: combined first, 'tran' last (its word is the loosest match)
+KIND_ORDER = ("tuong_san", "lat_san", "tuong_xay", "tran")
 
 DEFAULTS = {
     "preset": "tuong_xay",      # "" = any plan view
@@ -222,7 +226,8 @@ def view_kind_ok(doc, view, preset):
 
 
 def preset_label(preset):
-    return {"tuong_xay": u"TƯỜNG XÂY", "tran": u"TRẦN", "lat_san": u"LÁT SÀN"}.get(preset, preset or u"")
+    return {"tuong_xay": u"TƯỜNG XÂY", "tran": u"TRẦN", "lat_san": u"LÁT SÀN",
+            "tuong_san": u"TƯỜNG, SÀN"}.get(preset, preset or u"")
 
 
 def views_on_sheet(doc, sheet, preset=None, selected_ids=None):
@@ -2347,7 +2352,7 @@ def _legends(doc, views, out, guard, lang):
     keyplan. It lists the tagged finish codes of ALL the sheet's TƯỜNG XÂY, TRẦN and LÁT SÀN views (user
     2026-11-05: "add one for ceiling and wall", "Tagged only"); skirting notes only from the lát sàn views.
     Inside the run's TransactionGroup (same Ctrl+Z)."""
-    kinds = ("lat_san", "tuong_xay", "tran")       # 'tran' last: its word is the loosest match
+    kinds = KIND_ORDER       # 'tran' last: its word is the loosest match; 'tuong_san' = walls + floors
     sheets, on_sheet = {}, {}
     for vp in DB.FilteredElementCollector(doc).OfClass(DB.Viewport):
         sheets.setdefault(iv(vp.ViewId), iv(vp.SheetId))
@@ -2368,9 +2373,9 @@ def _legends(doc, views, out, guard, lang):
             for k in kinds:
                 if view_kind_ok(doc, sv, k):
                     ids.append(n)
-                    if k == "lat_san":
+                    if k in ("lat_san", "tuong_san"):
                         sk.append(n)
-                    elif k == "tuong_xay":       # every wall shown -> GHI CHÚ TƯỜNG XÂY (user 2026-11-05)
+                    if k in ("tuong_xay", "tuong_san"):   # every wall shown -> GHI CHÚ TƯỜNG XÂY (user 2026-11-05)
                         wl.append(n)
                     break
         if ids:
@@ -2435,8 +2440,7 @@ def legend_sheets(doc, sheet_ids, replace=False, lang="en", progress=None):
             first = None
             for vid in sheet.GetAllViewports():
                 v = doc.GetElement(doc.GetElement(vid).ViewId)
-                if isinstance(v, DB.ViewPlan) and (view_kind_ok(doc, v, "lat_san") or view_kind_ok(doc, v, "tuong_xay")
-                                                   or view_kind_ok(doc, v, "tran")):
+                if isinstance(v, DB.ViewPlan) and any(view_kind_ok(doc, v, k) for k in KIND_ORDER):
                     first = v
                     break
             if first is None:
@@ -2444,6 +2448,13 @@ def legend_sheets(doc, sheet_ids, replace=False, lang="en", progress=None):
                 continue
             old = existing_legend(doc, sheet)
             old_name = None
+            if old is not None and not FL.on_any_sheet(doc, old):
+                # 2026-11-17: the legend of a deleted sheet with this number: renamed out of the way (kept)
+                t = DB.Transaction(doc, "Legend: set aside")
+                t.Start()
+                FL.set_aside_unplaced(doc, old, out["notes"], sheet.SheetNumber)
+                t.Commit()
+                old = existing_legend(doc, sheet)
             if old is not None:
                 if not replace:
                     out["skipped"].append(u"%s: already has '%s'." % (sheet.SheetNumber, FL.nfc(old.Name)))

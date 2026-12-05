@@ -1,0 +1,534 @@
+{
+ "time_s": 0.02,
+ "host": "TEST PROJECT",
+ "links": [],
+ "stairs": [
+  {
+   "id": 1023717,
+   "type": "Precast Stair : Precast Stair",
+   "mark": null,
+   "comments": null,
+   "base_level": "Tầng 1",
+   "top_level": "Tầng 2",
+   "base_offset_mm": 0.0,
+   "top_offset_mm": 0.0,
+   "base_elev_mm": 0.0,
+   "top_elev_mm": 3300.0,
+   "height_mm": 3300.0,
+   "risers": 15,
+   "treads": 14,
+   "riser_mm": 173.68,
+   "tread_mm": 250.0,
+   "multistorey": false,
+   "stories": 1,
+   "by_component": true,
+   "runs": [
+    {
+     "id": 1023752,
+     "width_mm": 1000.0,
+     "style": "Straight",
+     "risers": 15,
+     "treads": 14,
+     "base_rel_mm": 0.0,
+     "top_rel_mm": 2605.3,
+     "height_mm": 2605.3,
+     "path_start": [
+      -12077.7,
+      10250.9
+     ],
+     "path_end": [
+      -8577.7,
+      10250.9
+     ],
+     "path_len_mm": 3500.0,
+     "width_est_mm": 1000.0,
+     "footprint": [
+      [
+       -8577.7,
+       10750.9
+      ],
+      [
+       -12077.7,
+       10750.9
+      ],
+      [
+       -12077.7,
+       9750.9
+      ],
+      [
+       -8577.7,
+       9750.9
+      ]
+     ],
+     "tread_est_mm": 250.0,
+     "riser_mm": 173.68
+    }
+   ],
+   "landings": [],
+   "railings": [
+    {
+     "id": 1023810,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1023717
+    },
+    {
+     "id": 1023814,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1023717
+    }
+   ],
+   "railings_nearby": [],
+   "rooms": [],
+   "doors": [],
+   "source": "HOST",
+   "placed": [
+    {
+     "link_instance": null,
+     "host_base_level": "Tầng 1",
+     "host_top_level": "Tầng 2",
+     "host_z0_mm": 0,
+     "host_z1_mm": 3300,
+     "host_box": [
+      -12078,
+      9751,
+      -8578,
+      10751
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1194151,
+   "type": "Cast-In-Place Stair : Monolithic Stair",
+   "mark": null,
+   "comments": "29_dung-hinh-thang",
+   "base_level": "Tầng 1",
+   "top_level": "Tầng 2",
+   "base_offset_mm": 0.0,
+   "top_offset_mm": 0.0,
+   "base_elev_mm": 0.0,
+   "top_elev_mm": 3300.0,
+   "height_mm": 3300.0,
+   "risers": 19,
+   "treads": 17,
+   "riser_mm": 173.68,
+   "tread_mm": 280.0,
+   "multistorey": false,
+   "stories": 1,
+   "by_component": true,
+   "runs": [
+    {
+     "id": 1194152,
+     "width_mm": 1260.0,
+     "style": "Straight",
+     "risers": 10,
+     "treads": 9,
+     "base_rel_mm": 0.0,
+     "top_rel_mm": 1736.8,
+     "height_mm": 1736.8,
+     "path_start": [
+      -19370.0,
+      -5900.0
+     ],
+     "path_end": [
+      -19370.0,
+      -3380.0
+     ],
+     "path_len_mm": 2520.0,
+     "width_est_mm": 1260.0,
+     "footprint": [
+      [
+       -20000.0,
+       -3380.0
+      ],
+      [
+       -20000.0,
+       -5900.0
+      ],
+      [
+       -18740.0,
+       -5900.0
+      ],
+      [
+       -18740.0,
+       -3380.0
+      ]
+     ],
+     "tread_est_mm": 280.0,
+     "riser_mm": 173.68
+    },
+    {
+     "id": 1194154,
+     "width_mm": 1260.0,
+     "style": "Straight",
+     "risers": 9,
+     "treads": 8,
+     "base_rel_mm": 1736.8,
+     "top_rel_mm": 3300.0,
+     "height_mm": 1563.2,
+     "path_start": [
+      -17980.0,
+      -3380.0
+     ],
+     "path_end": [
+      -17980.0,
+      -5620.0
+     ],
+     "path_len_mm": 2240.0,
+     "width_est_mm": 1260.0,
+     "footprint": [
+      [
+       -17350.0,
+       -5620.0
+      ],
+      [
+       -17350.0,
+       -3380.0
+      ],
+      [
+       -18610.0,
+       -3380.0
+      ],
+      [
+       -18610.0,
+       -5620.0
+      ]
+     ],
+     "tread_est_mm": 280.0,
+     "riser_mm": 173.68
+    }
+   ],
+   "landings": [
+    {
+     "id": 1194162,
+     "length_mm": 2650.0,
+     "width_mm": 1260.0,
+     "base_rel_mm": 1736.8,
+     "thickness_mm": 300.0,
+     "automatic": false,
+     "footprint": [
+      [
+       -20000.0,
+       -2120.0
+      ],
+      [
+       -20000.0,
+       -3380.0
+      ],
+      [
+       -18740.0,
+       -3380.0
+      ],
+      [
+       -18610.0,
+       -3380.0
+      ],
+      [
+       -17350.0,
+       -3380.0
+      ],
+      [
+       -17350.0,
+       -2120.0
+      ]
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "id": 1194209,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1194151
+    },
+    {
+     "id": 1194213,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1194151
+    }
+   ],
+   "railings_nearby": [
+    {
+     "id": 1194928,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1194900
+    },
+    {
+     "id": 1194932,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1194900
+    }
+   ],
+   "rooms": [],
+   "doors": [],
+   "source": "HOST",
+   "placed": [
+    {
+     "link_instance": null,
+     "host_base_level": "Tầng 1",
+     "host_top_level": "Tầng 2",
+     "host_z0_mm": 0,
+     "host_z1_mm": 3300,
+     "host_box": [
+      -20000,
+      -5900,
+      -17350,
+      -2120
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1194900,
+   "type": "Cast-In-Place Stair : Monolithic Stair",
+   "mark": null,
+   "comments": "29_dung-hinh-thang",
+   "base_level": "Tầng 2",
+   "top_level": "Tầng 3",
+   "base_offset_mm": 0.0,
+   "top_offset_mm": 0.0,
+   "base_elev_mm": 3300.0,
+   "top_elev_mm": 8050.0,
+   "height_mm": 4750.0,
+   "risers": 27,
+   "treads": 25,
+   "riser_mm": 175.93,
+   "tread_mm": 280.0,
+   "multistorey": false,
+   "stories": 1,
+   "by_component": true,
+   "runs": [
+    {
+     "id": 1194901,
+     "width_mm": 1260.0,
+     "style": "Straight",
+     "risers": 14,
+     "treads": 13,
+     "base_rel_mm": 0.0,
+     "top_rel_mm": 2463.0,
+     "height_mm": 2463.0,
+     "path_start": [
+      -19370.0,
+      -5900.0
+     ],
+     "path_end": [
+      -19370.0,
+      -2260.0
+     ],
+     "path_len_mm": 3640.0,
+     "width_est_mm": 1260.0,
+     "footprint": [
+      [
+       -20000.0,
+       -2260.0
+      ],
+      [
+       -20000.0,
+       -5900.0
+      ],
+      [
+       -18740.0,
+       -5900.0
+      ],
+      [
+       -18740.0,
+       -2260.0
+      ]
+     ],
+     "tread_est_mm": 280.0,
+     "riser_mm": 175.93
+    },
+    {
+     "id": 1194903,
+     "width_mm": 1260.0,
+     "style": "Straight",
+     "risers": 13,
+     "treads": 12,
+     "base_rel_mm": 2463.0,
+     "top_rel_mm": 4750.0,
+     "height_mm": 2287.0,
+     "path_start": [
+      -17980.0,
+      -2260.0
+     ],
+     "path_end": [
+      -17980.0,
+      -5620.0
+     ],
+     "path_len_mm": 3360.0,
+     "width_est_mm": 1260.0,
+     "footprint": [
+      [
+       -17350.0,
+       -5620.0
+      ],
+      [
+       -17350.0,
+       -2260.0
+      ],
+      [
+       -18610.0,
+       -2260.0
+      ],
+      [
+       -18610.0,
+       -5620.0
+      ]
+     ],
+     "tread_est_mm": 280.0,
+     "riser_mm": 175.93
+    }
+   ],
+   "landings": [
+    {
+     "id": 1194911,
+     "length_mm": 2650.0,
+     "width_mm": 1260.0,
+     "base_rel_mm": 2463.0,
+     "thickness_mm": 300.0,
+     "automatic": false,
+     "footprint": [
+      [
+       -20000.0,
+       -1000.0
+      ],
+      [
+       -20000.0,
+       -2260.0
+      ],
+      [
+       -18740.0,
+       -2260.0
+      ],
+      [
+       -18610.0,
+       -2260.0
+      ],
+      [
+       -17350.0,
+       -2260.0
+      ],
+      [
+       -17350.0,
+       -1000.0
+      ]
+     ]
+    }
+   ],
+   "railings": [
+    {
+     "id": 1194928,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1194900
+    },
+    {
+     "id": 1194932,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1194900
+    }
+   ],
+   "railings_nearby": [
+    {
+     "id": 1194209,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1194151
+    },
+    {
+     "id": 1194213,
+     "type": "Railing : 1100mm",
+     "top_rail_height_mm": 1100.0,
+     "host_id": 1194151
+    }
+   ],
+   "rooms": [],
+   "doors": [],
+   "source": "HOST",
+   "placed": [
+    {
+     "link_instance": null,
+     "host_base_level": "Tầng 2",
+     "host_top_level": "Tầng 3",
+     "host_z0_mm": 3300,
+     "host_z1_mm": 8050,
+     "host_box": [
+      -20000,
+      -5900,
+      -17350,
+      -1000
+     ]
+    }
+   ]
+  }
+ ],
+ "shafts": [
+  {
+   "box": [
+    -20000,
+    -5900,
+    -17350,
+    -1000
+   ],
+   "members": [
+    {
+     "stair_id": 1194151,
+     "source": "HOST",
+     "link_instance": null,
+     "base": "Tầng 1",
+     "top": "Tầng 2",
+     "z0_mm": 0,
+     "z1_mm": 3300
+    },
+    {
+     "stair_id": 1194900,
+     "source": "HOST",
+     "link_instance": null,
+     "base": "Tầng 2",
+     "top": "Tầng 3",
+     "z0_mm": 3300,
+     "z1_mm": 8050
+    }
+   ],
+   "from": "Tầng 1",
+   "to": "Tầng 3",
+   "height_overlaps": [],
+   "name": "X01",
+   "office_name": null
+  },
+  {
+   "box": [
+    -12078,
+    9751,
+    -8578,
+    10751
+   ],
+   "members": [
+    {
+     "stair_id": 1023717,
+     "source": "HOST",
+     "link_instance": null,
+     "base": "Tầng 1",
+     "top": "Tầng 2",
+     "z0_mm": 0,
+     "z1_mm": 3300
+    }
+   ],
+   "from": "Tầng 1",
+   "to": "Tầng 2",
+   "height_overlaps": [],
+   "name": "X02",
+   "office_name": null
+  }
+ ],
+ "warnings": [
+  "TEST PROJECT: 3 stairs read in 0.0 s",
+  "No stair plan views named like 'ST01_...': shafts keep X-labels"
+ ]
+}

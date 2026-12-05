@@ -1,0 +1,6 @@
+title: "Cập nhật / Update"
+tooltip: "Recalculates every apartment of the open area plan (made by Diện tích căn hộ) after walls, rooms or floors changed, with the settings it was made with, and redraws its boundary lines. Areas stay (number, name, tag, your edits); new apartments get an Area and a tag. Hand-drawn plans are never touched. One Ctrl+Z undoes it.\n\nTính lại mọi căn của mặt bằng diện tích đang mở (do Diện tích căn hộ tạo) sau khi sửa tường, phòng, sàn, theo cài đặt lúc tạo, và vẽ lại đường bo. Area giữ nguyên (số, tên, tag, chỉnh sửa); căn mới được thêm Area và tag. Mặt bằng vẽ tay không bị đụng. Ctrl+Z để hoàn tác."
+author: revit-tools (Claude), from Acvn.BDT
+context: doc-project
+engine:
+  clean: true

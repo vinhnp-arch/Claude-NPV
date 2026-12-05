@@ -228,6 +228,390 @@ def extend_lines(lines, reach=6500.0, min_angle_deg=30.0):
     return [(tuple(a), tuple(b)) for a, b in L], made
 
 
+def _seg_hit(p, q, c, d):
+    """True if segments p-q and c-d cross (mm, strict interior allowance 1 mm)"""
+    def cr(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    d1, d2, d3, d4 = cr(c, d, p), cr(c, d, q), cr(p, q, c), cr(p, q, d)
+    return ((d1 > 1 and d2 < -1) or (d1 < -1 and d2 > 1)) and ((d3 > 1 and d4 < -1) or (d3 < -1 and d4 > 1))
+
+
+def join_centreline(chains, barriers=(), snap=1000.0, reach=6500.0, min_angle_deg=30.0, touch=20.0, weld=60.0):
+    """A centreline drawn as separate LINE / ARC / polyline objects that do not quite meet (254HQV Ham 5 family DWG,
+    2026-11-19: 36 loose ends, gaps 8 mm - 7.7 m) -> the same objects, joined, so build-network finds the junctions
+    and recentre moves neighbouring pieces together (it keys vertices on a 20 mm grid).
+      chains   [[(a, b, bulge), ...], ...]  one list per drawn object, pieces in order (mm)
+      barriers [(a, b)] boundary pieces (chords): an extension never crosses one (no joining through an aisle edge)
+    Only LOOSE ends are touched (an end within `touch` of another object's end or body is already joined):
+      1. snap  : a loose end within `snap` of another object's end -> the two ends meet (a straight piece's end is
+                 moved onto the arc's end; two straight / two arc ends meet halfway); else within `snap` of another
+                 object's straight piece -> the end is moved onto it (T join)
+      2. extend: a loose end of a straight piece runs on along its direction to the first crossing with another
+                 object's straight piece (angle > min_angle) within `reach` (build-network NODE_REACH_MM 6500), the
+                 crossing lying on that piece or within `reach` of its ends (extend_lines), not through a barrier
+    -> (chains, report) ; report = {"snapped": [...], "extended": [...], "loose": [(x, y)]}"""
+    CH = [[[tuple(a), tuple(b), bu] for a, b, bu in ch] for ch in chains]
+    def d2(p, q): return math.hypot(p[0] - q[0], p[1] - q[1])
+    def end_pt(i, e):
+        return CH[i][0][0] if e == 0 else CH[i][-1][1]
+    def set_end(i, e, p):
+        if e == 0:
+            CH[i][0][0] = tuple(p)
+        else:
+            CH[i][-1][1] = tuple(p)
+    def end_piece(i, e):
+        return CH[i][0] if e == 0 else CH[i][-1]
+    def straight(i, e):
+        return abs(end_piece(i, e)[2]) < 1e-9
+    def out_dir(i, e):                                  # unit direction leaving the object at this end (straight)
+        a, b, _ = end_piece(i, e)
+        p, q = (a, b) if e == 0 else (b, a)
+        l = d2(p, q)
+        return ((p[0] - q[0]) / l, (p[1] - q[1]) / l) if l > 1e-6 else None
+    def proj(p, a, b):                                  # (distance, foot, t) of p onto segment a-b
+        l2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
+        if l2 < 1e-9:
+            return d2(p, a), a, 0.0
+        t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l2
+        tc = max(0.0, min(1.0, t))
+        f = (a[0] + (b[0] - a[0]) * tc, a[1] + (b[1] - a[1]) * tc)
+        return d2(p, f), f, t
+    def body_dist(p, j):                                # nearest distance from p to object j (arcs by chords)
+        best = 1e18
+        for a, b, bu in CH[j]:
+            if abs(bu) < 1e-9:
+                best = min(best, proj(p, a, b)[0])
+            else:
+                pts = [seg_point(a, b, bu, k / 8.0) for k in range(9)]
+                for k in range(8):
+                    best = min(best, proj(p, pts[k], pts[k + 1])[0])
+        return best
+    def loose(i, e):
+        p = end_pt(i, e)
+        for j in range(len(CH)):
+            if j == i:
+                if len(CH[i]) > 1 or d2(CH[i][0][0], CH[i][-1][1]) < touch:
+                    if d2(end_pt(i, 1 - e), p) < touch:
+                        return False                    # closed object
+                continue
+            if body_dist(p, j) < touch:
+                return False
+        return True
+    rep = {"welded": 0, "snapped": [], "extended": [], "loose": []}
+    # ---- 0. weld: ends that already touch (within `weld`) are made EXACTLY equal / exactly on the straight piece
+    #         they touch; recentre keys vertices on a 20 mm grid, so 8 mm apart across a grid line came apart (Ham 5)
+    for i in range(len(CH)):
+        for e in (0, 1):
+            p = end_pt(i, e)
+            done = False
+            for j in range(len(CH)):
+                if j == i:
+                    continue
+                for f in (0, 1):
+                    q = end_pt(j, f)
+                    if 1e-6 < d2(p, q) <= weld:
+                        if straight(i, e) or not straight(j, f):
+                            set_end(i, e, q)
+                        else:
+                            set_end(j, f, p)
+                        rep["welded"] += 1; done = True
+                        break
+                    if d2(p, q) <= 1e-6:
+                        done = True
+                        break
+                if done:
+                    break
+            if done or not straight(i, e):
+                continue
+            for j in range(len(CH)):
+                if j == i:
+                    continue
+                for a, b, bu in CH[j]:
+                    if abs(bu) > 1e-9:
+                        continue
+                    dd, foot, t = proj(p, a, b)
+                    if 0.0 < t < 1.0 and 1e-6 < dd <= weld:
+                        set_end(i, e, foot); rep["welded"] += 1; done = True
+                        break
+                if done:
+                    break
+    # ---- 1. snap
+    for i in range(len(CH)):
+        for e in (0, 1):
+            if not loose(i, e):
+                continue
+            p = end_pt(i, e)
+            best = None                                 # (dist, kind, j, f, target)
+            for j in range(len(CH)):
+                if j == i:
+                    continue
+                for f in (0, 1):
+                    dd = d2(p, end_pt(j, f))
+                    if dd <= snap and (best is None or dd < best[0]):
+                        best = (dd, "end", j, f, end_pt(j, f))
+            if best is None:
+                for j in range(len(CH)):
+                    if j == i:
+                        continue
+                    for a, b, bu in CH[j]:
+                        if abs(bu) > 1e-9:
+                            continue
+                        dd, foot, t = proj(p, a, b)
+                        if 0.0 < t < 1.0 and dd <= snap and (best is None or dd < best[0]):
+                            best = (dd, "body", j, None, foot)
+            if best is None:
+                continue
+            dd, kind, j, f, tgt = best
+            if kind == "end":
+                si, sj = straight(i, e), straight(j, f)
+                if si and not sj:
+                    set_end(i, e, tgt)
+                elif sj and not si:
+                    set_end(j, f, p)
+                else:
+                    m = ((p[0] + tgt[0]) / 2.0, (p[1] + tgt[1]) / 2.0)
+                    set_end(i, e, m); set_end(j, f, m)
+            else:
+                set_end(i, e, tgt)
+            rep["snapped"].append((round(p[0]), round(p[1]), round(dd), kind))
+    # ---- 2. extend
+    sin_min = math.sin(math.radians(min_angle_deg))
+    for i in range(len(CH)):
+        for e in (0, 1):
+            if not loose(i, e) or not straight(i, e):
+                continue
+            u = out_dir(i, e)
+            if u is None:
+                continue
+            p = end_pt(i, e)
+            best = None
+            for j in range(len(CH)):
+                if j == i:
+                    continue
+                for a, b, bu in CH[j]:
+                    if abs(bu) > 1e-9:
+                        continue
+                    lj = d2(a, b)
+                    if lj < 1:
+                        continue
+                    v = ((b[0] - a[0]) / lj, (b[1] - a[1]) / lj)
+                    den = u[0] * v[1] - u[1] * v[0]
+                    if abs(den) < sin_min:
+                        continue
+                    t = ((a[0] - p[0]) * v[1] - (a[1] - p[1]) * v[0]) / den
+                    s = ((a[0] - p[0]) * u[1] - (a[1] - p[1]) * u[0]) / den
+                    if 1.0 < t <= reach and -reach <= s <= lj + reach and (best is None or t < best[0]):
+                        best = (t, (p[0] + u[0] * t, p[1] + u[1] * t))
+            if best is None:
+                continue
+            t, X = best
+            if any(_seg_hit(p, X, c, d) for c, d in barriers):
+                continue
+            set_end(i, e, X)
+            rep["extended"].append((round(p[0]), round(p[1]), round(t)))
+    for i in range(len(CH)):
+        for e in (0, 1):
+            if loose(i, e):
+                p = end_pt(i, e)
+                rep["loose"].append((round(p[0]), round(p[1])))
+    return [[(a, b, bu) for a, b, bu in ch] for ch in CH], rep
+
+
+def merge_lane_pairs(chains, barriers=(), lo=1500.0, hi=4000.0, reach=12000.0, min_len=3000.0, leftover=15000.0,
+                     touch=20.0):
+    """Two-lane aisles drawn with one centreline PER LANE (254HQV Ham 5 west, user 2026-11-19: "two lanes, one aisle")
+    -> one centreline down the middle of the aisle, which is what the engine expects (it offsets the lanes itself).
+      pair     two straight pieces of different objects, parallel (< 2 deg), lo..hi apart, overlapping >= half the
+               shorter one, with no boundary (barrier) between them -> replaced by ONE midline over both their spans
+      leftover the pieces that joined the lanes (lane corner arcs, S-bends where the lanes merge): an object that
+               touched a replaced piece and now sits in a group of pieces shorter than `leftover` in total is dropped
+      join     a midline end that touches nothing runs on to the first crossing straight piece within `reach`
+               (merged lanes leave longer gaps than drawn stems), never through a barrier
+    chains as in join_centreline -> (chains, midlines [(a, b)], report)"""
+    def d2(p, q): return math.hypot(p[0] - q[0], p[1] - q[1])
+    S = []                                             # straight pieces: (chain, piece, a, b, len, u)
+    for ci, ch in enumerate(chains):
+        for pi, (a, b, bu) in enumerate(ch):
+            l = d2(a, b)
+            if abs(bu) < 1e-9 and l >= min_len:
+                S.append((ci, pi, a, b, l, ((b[0] - a[0]) / l, (b[1] - a[1]) / l)))
+    sin2 = math.sin(math.radians(2.0))
+    cands = []
+    for x in range(len(S)):
+        ci, pi, a, b, l, u = S[x]
+        n = (-u[1], u[0])
+        for y in range(x + 1, len(S)):
+            cj, pj, c, d, lj, v = S[y]
+            if cj == ci or abs(u[0] * v[1] - u[1] * v[0]) > sin2:
+                continue
+            mq = ((c[0] + d[0]) / 2.0, (c[1] + d[1]) / 2.0)
+            off = (mq[0] - a[0]) * n[0] + (mq[1] - a[1]) * n[1]
+            if not (lo <= abs(off) <= hi):
+                continue
+            t0 = sorted(((c[0] - a[0]) * u[0] + (c[1] - a[1]) * u[1], (d[0] - a[0]) * u[0] + (d[1] - a[1]) * u[1]))
+            ov = min(l, t0[1]) - max(0.0, t0[0])
+            if ov < 0.5 * min(l, lj):
+                continue
+            tm = (max(0.0, t0[0]) + min(l, t0[1])) / 2.0
+            p0 = (a[0] + u[0] * tm, a[1] + u[1] * tm)
+            p1 = (p0[0] + n[0] * off, p0[1] + n[1] * off)
+            if any(_seg_hit(p0, p1, e, f) for e, f in barriers):
+                continue
+            cands.append((abs(off), x, y, off, t0))
+    cands.sort()
+    used, mids, removed, rep = set(), [], set(), {"pairs": [], "dropped": 0, "joined": []}
+    for _, x, y, off, t0 in cands:
+        if x in used or y in used:
+            continue
+        used.update((x, y))
+        ci, pi, a, b, l, u = S[x]
+        n = (-u[1], u[0])
+        o = (a[0] + n[0] * off / 2.0, a[1] + n[1] * off / 2.0)
+        lo_t, hi_t = min(0.0, t0[0]), max(l, t0[1])
+        mids.append([(o[0] + u[0] * lo_t, o[1] + u[1] * lo_t), (o[0] + u[0] * hi_t, o[1] + u[1] * hi_t)])
+        removed.update(((ci, pi), (S[y][0], S[y][1])))
+        rep["pairs"].append((round((a[0] + b[0]) / 2.0), round((a[1] + b[1]) / 2.0), round(abs(off))))
+    # pass 2 - the turn (user 2026-11-20, 254HQV Ham 5 west T, sketch: "this junction should go like this"): where two
+    # paired lanes turn TOGETHER, the short straight bits between their corner arcs (the throat, here 2253 and 132 mm)
+    # are paired too, so the middle line bends with the aisle and meets the crossing aisle square on, instead of
+    # running straight on into it. Pieces >= 100 mm, within near_mm of a pass-1 lane end, parallel, lo..hi apart,
+    # overlapping or at most gap_mm apart along their direction, no boundary between them.
+    near_mm, gap_mm = 4000.0, 1500.0
+    lane_ends = [p for ci, pi in removed for p in (chains[ci][pi][0], chains[ci][pi][1])]
+    S2 = []
+    for ci, ch in enumerate(chains):
+        for pi, (a, b, bu) in enumerate(ch):
+            l = d2(a, b)
+            if (ci, pi) in removed or abs(bu) > 1e-9 or l < 100.0 or l >= min_len:
+                continue
+            if min(d2(e, q) for e in (a, b) for q in lane_ends) > near_mm:
+                continue
+            S2.append((ci, pi, a, b, l, ((b[0] - a[0]) / l, (b[1] - a[1]) / l)))
+    c2 = []
+    for x in range(len(S2)):
+        ci, pi, a, b, l, u = S2[x]
+        n = (-u[1], u[0])
+        for y in range(x + 1, len(S2)):
+            cj, pj, c, d, lj, v = S2[y]
+            if (cj, pj) == (ci, pi) or abs(u[0] * v[1] - u[1] * v[0]) > sin2:
+                continue
+            mq = ((c[0] + d[0]) / 2.0, (c[1] + d[1]) / 2.0)
+            off = (mq[0] - a[0]) * n[0] + (mq[1] - a[1]) * n[1]
+            if not (lo <= abs(off) <= hi):
+                continue
+            t0 = sorted(((c[0] - a[0]) * u[0] + (c[1] - a[1]) * u[1], (d[0] - a[0]) * u[0] + (d[1] - a[1]) * u[1]))
+            gap = max(t0[0] - l, -t0[1], 0.0)
+            if gap > gap_mm:
+                continue
+            tm = min(max((max(0.0, t0[0]) + min(l, t0[1])) / 2.0, 0.0), l)
+            p0 = (a[0] + u[0] * tm, a[1] + u[1] * tm)
+            p1 = (p0[0] + n[0] * off, p0[1] + n[1] * off)
+            if any(_seg_hit(p0, p1, e, f) for e, f in barriers):
+                continue
+            c2.append((abs(off), x, y, off, t0))
+    c2.sort()
+    used2 = set()
+    rep.setdefault("turns", [])
+    for _, x, y, off, t0 in c2:
+        if x in used2 or y in used2:
+            continue
+        used2.update((x, y))
+        ci, pi, a, b, l, u = S2[x]
+        n = (-u[1], u[0])
+        o = (a[0] + n[0] * off / 2.0, a[1] + n[1] * off / 2.0)
+        lo_t, hi_t = min(0.0, t0[0]), max(l, t0[1])
+        mids.append([(o[0] + u[0] * lo_t, o[1] + u[1] * lo_t), (o[0] + u[0] * hi_t, o[1] + u[1] * hi_t)])
+        removed.update(((ci, pi), (S2[y][0], S2[y][1])))
+        rep["turns"].append((round(o[0] + u[0] * (lo_t + hi_t) / 2.0), round(o[1] + u[1] * (lo_t + hi_t) / 2.0), round(abs(off))))
+    if not mids:
+        return chains, [], rep
+    # the rest of each object, split where pieces were removed; note which runs touched a removed piece
+    runs = []                                          # (pieces, touched_removed)
+    for ci, ch in enumerate(chains):
+        cur, touched = [], False
+        for pi, pc in enumerate(ch):
+            if (ci, pi) in removed:
+                if cur:
+                    runs.append((cur, True))
+                cur, touched = [], True
+            else:
+                cur.append(pc)
+        if cur:
+            runs.append((cur, touched))
+    removed_pcs = [chains[ci][pi] for ci, pi in removed]
+    def ends(pcs): return (pcs[0][0], pcs[-1][1])
+    # groups of runs connected end-to-end (or end on body, straight pieces)
+    def touches(p, pcs):
+        for a, b, bu in pcs:
+            if d2(p, a) < touch or d2(p, b) < touch:
+                return True
+            if abs(bu) < 1e-9:
+                l2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2
+                if l2 > 0:
+                    t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l2
+                    if 0 < t < 1 and d2(p, (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)) < touch:
+                        return True
+        return False
+    # a whole object that ENDS on a removed piece (its end, or on the body of a removed straight: 254HQV Ham 5, the
+    # upper lane's corner arc started 250 mm inside the paired throat line) touched it too
+    for k in range(len(runs)):
+        pcs, t = runs[k]
+        if not t and any(touches(e, removed_pcs) for e in ends(pcs)):
+            runs[k] = (pcs, True)
+    par = list(range(len(runs)))
+    def fd(i):
+        while par[i] != i:
+            par[i] = par[par[i]]; i = par[i]
+        return i
+    for i in range(len(runs)):
+        for j in range(i + 1, len(runs)):
+            if any(touches(e, runs[j][0]) for e in ends(runs[i][0])) or any(touches(e, runs[i][0]) for e in ends(runs[j][0])):
+                par[fd(i)] = fd(j)
+    glen, gtouch = {}, {}
+    for i, (pcs, t) in enumerate(runs):
+        g = fd(i)
+        glen[g] = glen.get(g, 0.0) + sum(d2(a, b) for a, b, _ in pcs)
+        gtouch[g] = gtouch.get(g, False) or t
+    kept = []
+    for i, (pcs, t) in enumerate(runs):
+        g = fd(i)
+        if gtouch[g] and glen[g] < leftover:
+            rep["dropped"] += 1
+            continue
+        kept.append(pcs)
+    # join the midlines: loose ends run on to the first crossing straight piece (other midlines included)
+    sin_min = math.sin(math.radians(30.0))
+    targets = [(m[0], m[1]) for m in mids] + [(a, b) for pcs in kept for a, b, bu in pcs if abs(bu) < 1e-9]
+    for k, m in enumerate(mids):
+        for e in (0, 1):
+            p, q = m[e], m[1 - e]
+            others = [mm for kk, mm in enumerate(mids) if kk != k]
+            if any(d2(p, mm[0]) < touch or d2(p, mm[1]) < touch for mm in others) or any(touches(p, pcs) for pcs in kept):
+                continue
+            l = d2(p, q)
+            u = ((p[0] - q[0]) / l, (p[1] - q[1]) / l)
+            best = None
+            for ti, (a, b) in enumerate(targets):
+                if ti == k:
+                    continue
+                lj = d2(a, b)
+                if lj < 1:
+                    continue
+                v = ((b[0] - a[0]) / lj, (b[1] - a[1]) / lj)
+                den = u[0] * v[1] - u[1] * v[0]
+                if abs(den) < sin_min:
+                    continue
+                t = ((a[0] - p[0]) * v[1] - (a[1] - p[1]) * v[0]) / den
+                s = ((a[0] - p[0]) * u[1] - (a[1] - p[1]) * u[0]) / den
+                if -touch <= t <= reach and -reach <= s <= lj + reach and (best is None or t < best[0]):
+                    best = (t, (p[0] + u[0] * t, p[1] + u[1] * t))
+            if best is None or any(_seg_hit(p, best[1], c, d) for c, d in barriers):
+                continue
+            m[e] = best[1]
+            rep["joined"].append((round(p[0]), round(p[1]), round(best[0])))
+    mids_t = [(tuple(m[0]), tuple(m[1])) for m in mids]
+    return kept + [[(a, b, 0.0)] for a, b in mids_t], mids_t, rep
+
+
 def junction_fillets(lines, R=1500.0, max_arm_deg=120.0):
     """Joined straight centrelines (extend_lines) -> centreline PAINT pieces the way the CAD drawings / P5 hand
     layouts draw them, so the engine's fillet step (which only re-rounds turns already drawn as arcs) works:
@@ -279,7 +663,10 @@ def junction_fillets(lines, R=1500.0, max_arm_deg=120.0):
         for k in range(len(arms)):
             a1, a2 = arms[k], arms[(k + 1) % len(arms)]
             phi = (a2[0] - a1[0]) % (2 * math.pi)
-            if len(arms) < 2 or phi < math.radians(20) or phi > math.radians(max_arm_deg):
+            # a plain corner (2 arms) is always rounded, however gentle (254HQV Ham 5 west: the diagonal aisle bends
+            # 43 deg into its throat = arms 137 deg apart); max_arm_deg only limits junction stars
+            lim = 175.0 if len(arms) == 2 else max_arm_deg
+            if len(arms) < 2 or phi < math.radians(20) or phi > math.radians(lim):
                 continue
             T = R / math.tan(phi / 2.0)
             P1 = (X[0] + a1[1][0] * T, X[1] + a1[1][1] * T); P2 = (X[0] + a2[1][0] * T, X[1] + a2[1][1] * T)
@@ -472,3 +859,17 @@ def seg_length(a, b, bulge):
         return d
     th = 4.0 * math.atan(abs(bulge))
     return th * d / (2.0 * math.sin(th / 2.0))
+
+
+def arc_dashes(R, start_deg, sweep_deg, dash=1800.0, gap=1800.0):
+    """dashes along a counter-clockwise arc (radius R mm, from start_deg over sweep_deg) -> [(start_deg, sweep_deg)].
+    User 2026-11-20 (254HQV Ham 5): "can the bend only be 1800mm like the line?" - same rhythm as the straight
+    family AV_SKV_Vach tim (1800 dash / 1800 gap). An arc up to one dash long stays ONE piece; longer arcs get
+    floor((L - dash) / (dash + gap)) + 1 full dashes, CENTRED on the arc (equal bare ends, the corner looks the same
+    from both straights)."""
+    L = R * math.radians(sweep_deg)
+    if L <= dash + 1.0:
+        return [(start_deg, sweep_deg)]
+    n = int((L - dash) // (dash + gap)) + 1
+    off = (L - (n * dash + (n - 1) * gap)) / 2.0
+    return [(start_deg + math.degrees((off + k * (dash + gap)) / R), math.degrees(dash / R)) for k in range(n)]

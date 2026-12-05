@@ -1,0 +1,4 @@
+title: "Xuất bảng / Export"
+tooltip: "Saves the area table of the Diện tích căn hộ plans (this level or the whole project) as a CSV file that opens in Excel: STT, level, code, name, m², with a total row. Sorted by level, then code (CH2 before CH10). Read only: the model is not changed.\n\nLưu bảng diện tích của các mặt bằng Diện tích căn hộ (tầng đang mở hoặc cả dự án) ra file CSV mở bằng Excel: STT, tầng, mã căn, tên, m², có dòng tổng. Xếp theo tầng rồi mã căn (CH2 trước CH10). Chỉ đọc: model không thay đổi."
+author: revit-tools (Claude), from Acvn.BDT
+context: doc-project

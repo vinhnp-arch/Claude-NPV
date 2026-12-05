@@ -633,6 +633,28 @@ class DanTrangWindow(forms.WPFWindow):
             self.cb_loc_txt.SelectedIndex = self.text_types.index(last)
         elif self.text_types:
             self.cb_loc_txt.SelectedIndex = 0
+        self.ck_trim.IsChecked = bool(remembered("trim_grids", False))      # 2026-11-17 grids cut past the border
+        # 2026-11-17 (user): the location can be a keyplan legend (Keyplan tool) with a "you are here" mark
+        # on each sheet, like the step-by-step window. Same remembered keys as that window (wz_*).
+        self.keyplans = core.list_keyplans(doc)
+        self.kp_names = []
+        self.fill_types = core.list_fill_types(doc)
+        self.line_styles = core.list_line_styles(doc)
+        self.rb_loc_kp.IsChecked = remembered("wz_loc_kind", "plan") == "keyplan"
+        self.rb_loc_plan.IsChecked = not self.rb_loc_kp.IsChecked
+        self.fill_keyplans(remembered("wz_keyplan", u"") or u"")
+        self.ck_kp_level.IsChecked = bool(remembered("kp_by_level", True))
+        mk = remembered("wz_mark", "auto")
+        rb = {"fill": self.rb_m_fill, "line": self.rb_m_line, "none": self.rb_m_none}.get(mk, self.rb_m_auto)
+        rb.IsChecked = True
+        self.rb_s_rect.IsChecked = remembered("wz_mark_shape", "outline") == "rect"
+        self.rb_s_out.IsChecked = not self.rb_s_rect.IsChecked
+        self.ck_mark_label.IsChecked = bool(remembered("wz_mark_label", True))
+        for cb, names, key in ((self.cb_mfill, self.fill_types, "wz_mark_fill"),
+                               (self.cb_mline, self.line_styles, "wz_mark_line")):
+            cb.ItemsSource = names
+            last = remembered(key, u"")
+            cb.SelectedIndex = names.index(last) if last in names else (0 if names else -1)
         # legends / schedules: the first one in the fixed combo, more in extra rows (+)
         self.extra = {"legend": [], "sched": []}      # [(row panel, combo)]
         saved_lg = list(remembered("legends", []) or []) or [remembered("legend", u"")]
@@ -996,6 +1018,119 @@ class DanTrangWindow(forms.WPFWindow):
         on = bool(self.ck_loc.IsChecked)
         for c in (self.cb_loc_tpl, self.cb_loc_txt, self.lb_loc_tpl, self.lb_loc_txt, self.cb_loc_vt, self.lb_loc_vt):
             c.IsEnabled = on
+        self.paint_kp()
+        self.refresh_status()
+
+    # --- 2026-11-17 (user): location = keyplan legend + "you are here" mark (as in the step-by-step window)
+    def loc_kind(self):
+        return "keyplan" if self.rb_loc_kp.IsChecked else "plan"
+
+    def loc_keyplan_raw(self):
+        k = self.cb_kp.SelectedIndex
+        return self.kp_names[k] if 0 <= k < len(self.kp_names) else None
+
+    def loc_keyplan(self):
+        """Keyplan legend name when the location is a keyplan (the layout preview asks)."""
+        if self.ck_loc.IsChecked and self.loc_kind() == "keyplan":
+            return self.loc_keyplan_raw()
+        return None
+
+    def kp_info(self, name):
+        for n, i in self.keyplans:
+            if n == name:
+                return i
+        return None
+
+    def fill_keyplans(self, keep):
+        """Keyplans ready for a mark first, then the ones to redraw once in Keyplan."""
+        items = sorted(self.keyplans, key=lambda x: (0 if x[1].get("ready") else 1, x[0]))
+        self.kp_names = [n for n, i in items]
+        labels = [n + (u"" if i.get("ready") else T(self.lang, "wz3_kp_redraw")) for n, i in items]
+        self._kp_busy = True
+        try:
+            self.cb_kp.ItemsSource = labels
+            self.cb_kp.SelectedIndex = self.kp_names.index(keep) if keep in self.kp_names else (0 if labels else -1)
+        finally:
+            self._kp_busy = False
+
+    def mark_choice(self):
+        for rb, v in ((self.rb_m_fill, "fill"), (self.rb_m_line, "line"), (self.rb_m_none, "none")):
+            if rb.IsChecked:
+                return v
+        return "auto"
+
+    def keyplan_for(self, level):
+        """The keyplan of one sheet: with 'each sheet: its level's keyplan' ticked, a ready keyplan made for
+        that level (by the Keyplan tool's level, else the level name inside the legend name); else the one
+        picked."""
+        pick = self.loc_keyplan_raw()
+        if not self.ck_kp_level.IsChecked or level is None:
+            return pick
+        want = u" ".join((level.Name or u"").upper().split())
+        by_name = None
+        for n, i in self.keyplans:
+            if not i.get("ready") or i.get("source") == "dwg":
+                continue
+            if u" ".join((i.get("level") or u"").upper().split()) == want:
+                return n
+            if by_name is None and re.search(u"(^|[^0-9A-Z])%s($|[^0-9A-Z])" % re.escape(want), n.upper(), re.UNICODE):
+                by_name = n
+        return by_name or pick
+
+    def kp_state(self):
+        """'' (fine / not used) or a warning about the picked keyplan."""
+        L = self.lang
+        if not (self.ck_loc.IsChecked and self.loc_kind() == "keyplan"):
+            return u""
+        if not self.kp_names:
+            return T(L, "wz3_kp_none")
+        if self.mark_choice() == "none":
+            return u""
+        i = self.kp_info(self.loc_keyplan_raw())
+        if i is None or not i.get("ready"):
+            return T(L, "wz3_kp_old")
+        if i.get("source") == "dwg":
+            return T(L, "wz3_kp_dwg")
+        return u""
+
+    def paint_kp(self):
+        if not hasattr(self, "kp_names"):           # called before section 3 is set up
+            return
+        on = bool(self.ck_loc.IsChecked)
+        kp = self.loc_kind() == "keyplan"
+        self.sp_loc_kind.Visibility = Visibility.Visible if on else Visibility.Collapsed
+        self.sp_kp.Visibility = Visibility.Visible if (on and kp) else Visibility.Collapsed
+        for c in (self.cb_loc_tpl, self.lb_loc_tpl):          # a keyplan keeps its own look: no template
+            c.IsEnabled = on and not kp
+        msg = self.kp_state()
+        self.lb_kp_state.Text = msg
+        self.lb_kp_state.Visibility = Visibility.Visible if msg else Visibility.Collapsed
+
+    def loc_kind_click(self, sender, args):
+        self.paint_kp()
+        self.refresh_status()
+
+    def kp_changed(self, sender, args):
+        if getattr(self, "_kp_busy", False) or not self.ready:
+            return
+        self.paint_kp()
+        self.refresh_status()
+
+    def make_kp_click(self, sender, args):
+        """Opens the real Keyplan tool (its own undo step); the new keyplan is picked."""
+        try:
+            made = make_keyplan(self) or []
+        except Exception as e:
+            self.lb_kp_state.Text = u"%s" % e
+            self.lb_kp_state.Visibility = Visibility.Visible
+            return
+        self.keyplans = core.list_keyplans(doc)
+        self.fill_keyplans(made[0] if made else self.loc_keyplan_raw())
+        self.paint_kp()
+        if not self.lb_kp_state.Text:
+            self.lb_kp_state.Text = T(self.lang, "wz3_kp_made", u", ".join(made)) if made else \
+                T(self.lang, "wz3_kp_nothing")
+            self.lb_kp_state.Visibility = Visibility.Visible
         self.refresh_status()
 
     def host_choice(self, which):
@@ -1004,6 +1139,11 @@ class DanTrangWindow(forms.WPFWindow):
         if cb is not None and cb.SelectedIndex in (0, 1):
             return "new" if cb.SelectedIndex == 1 else "existing"
         return "new" if (getattr(self, "_host_want", {}) or {}).get(which) == "new" else "existing"
+
+    def margin_mm(self):
+        """2026-11-11 annotation margin (mm on paper) from the applied preset / last run; None = off.
+        Set in the step-by-step window ("More"); the table window and its preview use it as it is."""
+        return core.margin_value(remembered("annot_margin_mm", None))
 
     def vp_choice(self):
         """'' (Revit's default type) or a viewport type name."""
@@ -1069,6 +1209,28 @@ class DanTrangWindow(forms.WPFWindow):
         self.lb_legend.Text = T(L, "legend")
         self.lb_sched.Text = T(L, "schedule")
         self.lb_hint3.Text = T(L, "hint3")
+        self.ck_trim.Content = T(L, "trim_grids")
+        self.ck_trim.ToolTip = T(L, "trim_grids_h")
+        # 2026-11-17: keyplan as the location
+        self.rb_loc_plan.Content = T(L, "wz3_loc_plan")
+        self.rb_loc_kp.Content = T(L, "wz3_loc_kp")
+        self.lb_kp.Text = T(L, "wz3_keyplan")
+        self.bt_make_kp.Content = T(L, "wz3_make_kp")
+        self.ck_kp_level.Content = T(L, "tb3_kp_level")
+        self.ck_kp_level.ToolTip = T(L, "tb3_kp_level_h")
+        self.lb_mark.Text = T(L, "wz3_mark")
+        self.rb_m_auto.Content = T(L, "tb3_m_auto")
+        self.rb_m_fill.Content = T(L, "wz3_m_fill")
+        self.rb_m_line.Content = T(L, "wz3_m_line")
+        self.rb_m_none.Content = T(L, "wz3_m_none")
+        self.lb_shape.Text = T(L, "wz3_shape")
+        self.rb_s_out.Content = T(L, "wz3_s_out")
+        self.rb_s_rect.Content = T(L, "wz3_s_rect")
+        self.ck_mark_label.Content = T(L, "wz3_label")
+        self.lb_mfill.Text = T(L, "wz3_mark_fill")
+        self.lb_mline.Text = T(L, "wz3_mark_line")
+        self.fill_keyplans(self.loc_keyplan_raw())
+        self.paint_kp()
         set_items_keep_index(self.cb_loc_tpl, self.loc_tpl_items())
         combos = [(self.cb_legend, self.legends), (self.cb_sched, self.schedules)]
         combos += [(c, self.legends) for _, c in self.extra["legend"]]
@@ -1231,6 +1393,13 @@ class DanTrangWindow(forms.WPFWindow):
                "loc_tpl": self.cb_loc_tpl.SelectedItem if self.cb_loc_tpl.SelectedIndex > 0 else u"",
                "loc_vt": self.cb_loc_vt.SelectedItem if self.cb_loc_vt.SelectedIndex > 0 else u"",
                "loc_txt": self.cb_loc_txt.SelectedItem or u"",
+               "trim_grids": bool(self.ck_trim.IsChecked), "grid_trim_mm": remembered("grid_trim_mm", None),
+               # 2026-11-17: keyplan as the location (keys shared with the step-by-step window)
+               "wz_loc_kind": self.loc_kind(), "wz_keyplan": self.loc_keyplan_raw() or u"",
+               "wz_mark": self.mark_choice(), "kp_by_level": bool(self.ck_kp_level.IsChecked),
+               "wz_mark_shape": "rect" if self.rb_s_rect.IsChecked else "outline",
+               "wz_mark_label": bool(self.ck_mark_label.IsChecked),
+               "wz_mark_fill": self.cb_mfill.SelectedItem or u"", "wz_mark_line": self.cb_mline.SelectedItem or u"",
                "legends": legends, "schedules": scheds,
                "legend": legends[0] if legends else u"", "schedule": scheds[0] if scheds else u"",
                "layout": self.layout, "same_views": bool(self.ck_views.IsChecked),
@@ -1693,7 +1862,23 @@ class DanTrangWindow(forms.WPFWindow):
                 own = src.GenLevel
                 if by_height:               # v2.12: one level per run of equal storey heights
                     chosen = []
-                    for rep, span, lab in core.height_plan(levels, own):
+                    why_, secs_, parts_ = {}, None, []
+                    try:                    # 2026-11-16: runs also cut where the layout changes (read-only)
+                        plan_, why_, secs_ = core.layout_plan(doc, src, levels, own)
+                        for lv in levels:
+                            if lv.Id.Value in why_:
+                                parts_.append(u"%s (%s)" % (lv.Name, why_[lv.Id.Value]))
+                    except Exception:
+                        plan_ = core.height_plan(levels, own)
+                        why_, secs_ = {}, None
+                    try:                    # 2026-11-17 (user): one summary of the suggested levels
+                        head_, _, rest_ = core.suggest_text(plan_, why_, secs_, len(levels), L).partition(u"\n")
+                        output.print_md(u"**%s - %s**  \n%s" % (src.Name, head_, rest_))
+                    except Exception:
+                        pass
+                    if parts_:
+                        output.print_md(u"- %s: %s" % (src.Name, T(L, "wz_lv_layout_why", u"; ".join(parts_), secs_)))
+                    for rep, span, lab in plan_:
                         chosen.append(rep)
                         if span:
                             self.h_span[rep.Id.Value] = span
@@ -1718,7 +1903,8 @@ class DanTrangWindow(forms.WPFWindow):
                 # together: own level + the others, low to high, cut into sheets of k levels
                 allv = [(own.Elevation if own is not None else 0.0, None)] + [(e[0].Elevation, e) for e in entries]
                 allv.sort(key=lambda x: x[0])
-                k = per if per > 0 else core.levels_fit(src, self.view_count(row), scale, self.area, loc_side)
+                k = per if per > 0 else core.levels_fit(src, self.view_count(row), scale, self.area, loc_side,
+                                                        margin=self.margin_mm())     # 2026-11-11 margin
                 chunks = [allv[i:i + k] for i in range(0, len(allv), k)]
                 for ci, ch in enumerate(chunks):
                     ents = [e for _, e in ch if e is not None]
@@ -1811,6 +1997,13 @@ class DanTrangWindow(forms.WPFWindow):
         scheds, bad = self.side_values("sched")
         for b in bad:
             problems.append(T(L, "v_sched", b))
+        kp_on = loc_on and self.loc_kind() == "keyplan"        # 2026-11-17: keyplan as the location
+        if kp_on and not self.loc_keyplan_raw():
+            problems.append(T(L, "v_kp"))
+        kp_job = {"location_kind": "keyplan", "mark": self.mark_choice(),
+                  "mark_shape": "rect" if self.rb_s_rect.IsChecked else "outline",
+                  "mark_label": bool(self.ck_mark_label.IsChecked),
+                  "mark_fill": self.cb_mfill.SelectedItem or u"", "mark_line": self.cb_mline.SelectedItem or u""}
 
         # section 2
         nums = [text_of(r.tb_number) for r in self.rows]
@@ -1847,7 +2040,14 @@ class DanTrangWindow(forms.WPFWindow):
                    "location": loc_on, "location_template": loc_tpl, "location_text_type": loc_txt,
                    "location_view_type": loc_vt,
                    "legends": legends, "schedules": scheds, "layout": self.layout,
-                   "host_floor": self.host_choice("floor"), "host_ceiling": self.host_choice("ceiling")}
+                   "host_floor": self.host_choice("floor"), "host_ceiling": self.host_choice("ceiling"),
+                   "annot_margin_mm": self.margin_mm(),         # 2026-11-11 (preset value; None = off)
+                   "trim_grids": bool(self.ck_trim.IsChecked),  # 2026-11-17 grids cut past the border
+                   "grid_trim_mm": remembered("grid_trim_mm", None)}
+            if kp_on:
+                lvl = row.level if row.is_level_row() else (src.GenLevel if src is not None else None)
+                job.update(kp_job)
+                job["keyplan"] = self.keyplan_for(lvl) or u""
             if row.ck_extra.IsChecked:
                 if row.extra_views() is None:
                     problems.append(T(L, "v_extra_empty", i))

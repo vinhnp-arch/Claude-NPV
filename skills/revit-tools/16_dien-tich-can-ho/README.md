@@ -4,6 +4,28 @@
 > - Tested with dry runs on FPT P5_A_L4-L18, TẦNG 7 (24 apartments).
 > - Kept in the model: v0.1 (scheme `AV_DIEN TICH CAN HO AUTO`) and **v0.3 thông thủy on TẦNG 7** (scheme `AV_DT THONG THUY`).
 > - **No button yet:** the window is to be sketched for the user first (`references/03_tool-ui-direction.md` D5).
+>
+> **Version 0.5, 2026-11-19: button + finishing from Acvn.BDT** (see "v0.5" below). Button **Views → Diện tích căn hộ (beta)** + pulldown **Công cụ diện tích** (Update, Pick-to-fix, Delete, Export). **Not yet run in Revit:** only offline tests (P5 was not open; the only open model's structure link is on drive A:). `Cần xác nhận lại` on the first P5 run.
+
+## v0.5: what came from the colleague's Acvn.BDT (2026-11-19)
+Acvn.BDT R0.3.5 (a colleague's pyRevit tab, `Desktop\for AI\Example tool\AcvnBDT.extension`, 14–18/11/2026, tested on FPT P5 T7 and HQV tower B) measures one apartment at a time from the rooms you pick or from the hand Areas, and rewrites the boundary lines of the scheme you are in. User's choices (2026-11-19): bring in its rules too and whatever completes the tool; its WC / glass rules as options, off; reuse its BDT_ shared parameters; port the code into our lib (no dependency on its files).
+
+| From Acvn.BDT | Where | Default |
+|---|---|---|
+| Area tag **outside** the apartment, straight leader square to the edge (8 mm on paper off the edge, 9 mm into it; never over another Area / tag / stair / lift / shaft; fewest walls under it; apartments with fewest clean spots first). API tricks kept: the tag is made AT the leader end, then the leader switched on, then the head moved out | `lib/av_dien_tich_hoan_thien.py` `TagPlacer`, `place_tag`, `tag_areas` | on (`tag_outside`); tag type = most used on the hand plan, else `M_Area Tag 2` |
+| Colour scheme by apartment Name (or Number) with pastel colours + colour legend right of the plan | `ensure_colours`, `ensure_legend` | on (`colours`, `colour_scheme` "AV_DT THONG THUY", `colour_by` "name", `legend`) |
+| Schedule STT / TẦNG / MÃ CĂN / TÊN / DIỆN TÍCH (m²) / TỔNG CỘNG, filtered on `BDT_DienTich > 0`, sorted by STT (level, then code with CH2 before CH10) | `ensure_schedule`, `number_stt` | on (`schedule`, name `BẢNG THỐNG KÊ DIỆN TÍCH THÔNG THỦY`); an existing schedule of that name is kept as is |
+| Shared parameters `BDT_DienTich` (Area), `BDT_GhiChu` (Text), `BDT_STT` (Integer), **same GUIDs** (`6f1b8a52-…a11/12/13`); bound to Areas through a temporary file in the Windows temp folder, the user's own shared parameter file is set back | `ensure_params`, `set_values` | on (`bdt_params`) |
+| **WC from the raw wall face − 25 mm** (BDT CAD QC-03): WC = name WC / Vệ sinh / Toilet or a toilet / shower … fixture inside (host + links); its piece = the room at the core boundary shrunk 25 mm, instead of its floors | engine `wc_rooms`, `apartment_pieces(wc=…)` | **off** (`wc_raw`, `wc_raw_mm` 25) |
+| **Curtain walls from the inner mullion face** (QC-12): rooms end on the curtain wall's location line; room × a 400 mm strip from the mullion face is added | engine `glass_bands`, `_mullion_depths` | **off** (`glass_mullion`, `glass_depth_mm` 400) |
+| **Update** (Cập nhật): redraw the tool's plan of a level with the settings stored on it (`read_mark` → `inputs`); every boundary line of that plan deleted and redrawn; old Areas matched by code (Comments), else Number, else position, and kept (number, tag, edits), moved inside their outline when needed; new apartments get an Area + tag; unmatched Areas kept and listed | engine `run(update=True)`, `tool_plan`, `_match_area` | button |
+| **Pick-to-fix** (Sửa căn): click the spaces of one apartment (orange highlight in a rolled-back TransactionGroup, Acvn.BDT `ToSang`); stored on the plan as `overrides` (points, mm), later picks win, Update keeps them; "remove all fixes" too | engine `apply_overrides`, `space_at`, `spaces`; `Highlighter` | button |
+| **Delete** (Xoá căn): Area + its tag + its own boundary lines (lines shared with another Area stay; loose bits inside go), STT renumbered | `delete_apartments` | button |
+| **Export** (Xuất bảng): CSV (UTF-8 BOM, the Windows list separator and decimal sign) of this level or the project, total row | button `XuatBang` + `table_rows` | button |
+
+**Not taken from Acvn.BDT** (on purpose): rewriting the boundary lines of the scheme you are in (ours never touches hand plans); its room-boundary outline (ours follows the finish floors, which match DO DT 98 %); its per-file settings in Project Information (ours keeps the settings on the plan it made); the "raw face − 15 mm" mode (not asked).
+
+**Offline tests (2026-11-19, CPython, no Revit):** overrides (pick 2 of 3 spaces → old apartment keeps 1, later pick wins), wall click finds no space, WC inset 2000 × 1500 → 1950 × 1450, CH2 before CH10, stored inputs skip level / overrides, outline-with-hole test, tag placer (neighbour above → tag below, 0.8 m off the edge at 1:100, leader 0.9 m in; a second tag doesn't overlap the first). **Still to test in Revit (P5 TẦNG 7, dry runs):** build + finishing (tags with leaders, colour scheme: an area scheme copied from Rentable may have no colour scheme to copy → note; legend; schedule; BDT_ binding), Update on the kept v0.3 plan (id 12470194, no stored inputs → defaults), Pick-to-fix highlight, Delete, Export, both Acvn.BDT rules on.
 
 **Logic:** one shared module, `../11_pyrevit/AV_Tools.extension/lib/av_dien_tich_can_ho.py` (Python 2/3; uses the solid helpers of `av_keyplan.py`). `01_dien_tich_can_ho.py` here is the agent entry point (pyRevit agent, CPython).
 

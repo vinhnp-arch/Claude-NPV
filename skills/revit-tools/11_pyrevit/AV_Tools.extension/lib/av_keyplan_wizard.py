@@ -60,7 +60,9 @@ TXT = {
         "intro": u"Each keyplan becomes a legend with plain 2D lines (outline + grid lines), so it can go on many sheets and keeps the file light.",
         "role_basement": u"Basement", "role_ground": u"Ground floor", "role_typical": u"Apartment floor", "role_other": u"Keyplan",
         "on": u"✓ On", "off": u"Off", "name": u"Legend name",
-        "model": u"Model", "dwg": u"DWG file",
+        "model": u"Model", "dwg": u"DWG file", "view": u"Plan view", "pick_view": u"(pick a plan view)",
+        "view_hint": u"Set the view up first (VG, crop, links): everything it shows is copied as lines; fills are left out.",
+        "e_view": u"'%s': pick a plan view.",
         "from": u"From", "level": u"Level", "walls": u"%d walls", "pick_level": u"(pick a level)",
         "this_model": u"This model", "file": u"File", "browse": u"Browse…", "unit": u"Unit",
         "read_layers": u"Read layers", "layers_out": u"Outline from", "layers_grid": u"Grids from",
@@ -116,7 +118,9 @@ TXT = {
         "intro": u"Mỗi keyplan là một legend chỉ gồm nét 2D (đường bao + trục), đặt được trên nhiều sheet và giữ file nhẹ.",
         "role_basement": u"Tầng hầm", "role_ground": u"Tầng 1", "role_typical": u"Tầng căn hộ", "role_other": u"Keyplan",
         "on": u"✓ Bật", "off": u"Tắt", "name": u"Tên legend",
-        "model": u"Mô hình", "dwg": u"File DWG",
+        "model": u"Mô hình", "dwg": u"File DWG", "view": u"Mặt bằng", "pick_view": u"(chọn mặt bằng)",
+        "view_hint": u"Chỉnh view trước (VG, crop, link): mọi thứ view hiển thị được chép thành nét; bỏ qua hatch / fill.",
+        "e_view": u"'%s': chọn một mặt bằng.",
         "from": u"Lấy từ", "level": u"Tầng", "walls": u"%d tường", "pick_level": u"(chọn tầng)",
         "this_model": u"Mô hình này", "file": u"File", "browse": u"Chọn…", "unit": u"Đơn vị",
         "read_layers": u"Đọc layer", "layers_out": u"Đường bao từ", "layers_grid": u"Trục từ",
@@ -554,9 +558,18 @@ class KeyplanWindow(Window):
         src = r.get("source", "model")
         srow = hrow(label(tr(L, "from"), colour="text2", width=70),
                     chip(tr(L, "model"), src == "model", self.make_source_handler(i, "model")),
+                    chip(tr(L, "view"), src == "view", self.make_source_handler(i, "view")),
                     chip(tr(L, "dwg"), src == "dwg", self.make_source_handler(i, "dwg")))
         sp.Children.Add(srow)
-        if src == "model":
+        if src == "view":
+            pv = self.plan_view_names()
+            cb_v = combo([tr(L, "pick_view")] + pv, 400)
+            cb_v.SelectedIndex = (pv.index(r.get("view")) + 1) if r.get("view") in pv else 0
+            cb_v.SelectionChanged += self.make_combo_handler(i, "view", cb_v, [u""] + pv)
+            sp.Children.Add(hrow(label(tr(L, "view"), colour="text2", width=70), cb_v))
+            sp.Children.Add(hrow(label(u"", width=70),
+                                 label(tr(L, "view_hint"), colour="muted", wrap=True, width=430)))
+        elif src == "model":
             labels = []
             seen = {}
             for s in self.sources:
@@ -800,9 +813,25 @@ class KeyplanWindow(Window):
         self.sel = len(self.rows) - 1
         self.rebuild1()
 
+    def plan_view_names(self):
+        if getattr(self, "_pviews", None) is None:
+            try:
+                self._pviews = [n for n, _ in core.plan_views(self.doc)]
+            except Exception:
+                self._pviews = []
+        return self._pviews
+
     @safe
     def set_source(self, i, src):
         self.rows[i]["source"] = src
+        if src == "view" and not self.rows[i].get("view"):
+            # start with the open plan view (the one the user just set up)
+            try:
+                av = self.uidoc.ActiveView if self.uidoc is not None else None
+                if av is not None and av.Name in self.plan_view_names():
+                    self.rows[i]["view"] = av.Name
+            except Exception:
+                pass
         self.sel = i
         self.rebuild1()
 
@@ -903,6 +932,9 @@ class KeyplanWindow(Window):
                     return tr(L, "e_file", n)
                 if not r.get("outline_layers"):
                     return tr(L, "e_layers", n)
+            elif r.get("source") == "view":
+                if not r.get("view"):
+                    return tr(L, "e_view", n)
             elif not r.get("level"):
                 return tr(L, "e_level", n)
         return None
@@ -1106,11 +1138,14 @@ class KeyplanWindow(Window):
         for i, r in on:
             src = (u"%s · %s" % (os.path.basename(r.get("dwg_path") or u""), u", ".join(r.get("outline_layers") or []))
                    if r.get("source") == "dwg" else
+                   u"%s: %s" % (tr(L, "view"), r.get("view")) if r.get("source") == "view" else
                    u"%s · %s" % (self.source_label(r.get("link")), r.get("level")))
             sp = StackPanel()
             sp.Children.Add(label(tr(L, "sum_row", r.get("name"), src), bold=True))
             extra = []
-            if r.get("source") == "dwg":
+            if r.get("source") == "view":
+                pass
+            elif r.get("source") == "dwg":
                 if r.get("detail_layers"):
                     extra.append(tr(L, "layers_detail") + u" " + u", ".join(r.get("detail_layers")))
             else:
@@ -1276,7 +1311,7 @@ class KeyplanWindow(Window):
             return Point(ox + (pt[0] - x0) * k, PANEL_W - (oy + (pt[1] - y0) * k))
         if o.get("grids"):
             gbox = (x0, y0, x1, y1)
-            for gname, (a, bb) in b["grids"]:
+            for gname, (a, bb) in core.thin_grids(b["grids"], o["bubble_mm"] * s)[0]:
                 seg = core.extend_line_to_box(a, bb, gbox)
                 if seg is None:
                     continue
@@ -1384,6 +1419,9 @@ class KeyplanWindow(Window):
                     return tr(L, "e_file", n)
                 if not r.get("outline_layers"):
                     return tr(L, "e_layers", n)
+            elif r.get("source") == "view":
+                if not r.get("view"):
+                    return tr(L, "e_view", n)
             elif not r.get("level"):
                 return tr(L, "e_level", n)
         return None

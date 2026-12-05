@@ -1,0 +1,8 @@
+title: "Công cụ\ndiện tích"
+tooltip: "Area tools for the plans made by Diện tích căn hộ: Update, Pick-to-fix, Delete, Export to Excel.\n\nCông cụ cho mặt bằng do Diện tích căn hộ tạo: Cập nhật, Sửa căn (pick), Xoá căn, Xuất bảng Excel."
+author: revit-tools (Claude), from Acvn.BDT
+layout:
+  - CapNhat
+  - SuaCan
+  - Xoa
+  - XuatBang

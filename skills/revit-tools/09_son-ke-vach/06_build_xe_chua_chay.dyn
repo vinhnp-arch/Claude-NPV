@@ -1,0 +1,89 @@
+{
+  "Uuid": "8d5febbc-8d76-458b-9928-45eea3a8b654",
+  "IsCustomNode": false,
+  "Description": "Build AV_SKV_Bai do xe chua chay + AV_SKV_Vach duong xe chua chay and save them as .rfa",
+  "Name": "06_build_xe_chua_chay",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# 06_build_xe_chua_chay.dyn - Dynamo 3.6 (CPython 3), Revit 2027.\n# Builds the two stretchable fire-truck paint families and SAVES them as .rfa files:\n#   AV_SKV_Bai do xe chua chay      (Parking: place like a rectangle, drag the right / top grips)\n#   AV_SKV_Vach duong xe chua chay  (line-based: draw along the road centreline, dashes on both sides)\n# Does NOT change the open model (nothing is loaded). Rules live in skv_fire_families.py (same folder);\n# the pyRevit agent cannot save files, so Dynamo does it. Existing files are never overwritten.\nimport sys, os, importlib\nimport clr\nclr.AddReference(\"RevitServices\")\nfrom RevitServices.Persistence import DocumentManager\nclr.AddReference(\"RevitAPI\")\nfrom Autodesk.Revit.DB import *\n\nFOLDER = r\"E:\\AI\\.claude\\skills\\revit-tools\\09_son-ke-vach\"          # where skv_fire_families.py is\nOUT_DIR = r\"C:\\Users\\vinhn\\Desktop\\for AI\\Family\"                     # change if you want them elsewhere\n\nif FOLDER not in sys.path:\n    sys.path.append(FOLDER)\nimport skv_fire_families as F\nimportlib.reload(F)                      # always the latest rules\n\napp = DocumentManager.Instance.CurrentUIApplication.Application\nOUT = []\nmark, rep = F.build_mark(app)            # nested rectangle mark, kept inside both families\ntry:\n    for name, build in ((F.PARK_FAMILY, F.build_park), (F.ROAD_FAMILY, F.build_road)):\n        path = os.path.join(OUT_DIR, name + \".rfa\")\n        if os.path.exists(path):\n            # never overwrite: rename / move the old file first if you want a new one\n            OUT.append(\"Not saved: %s already exists\" % path)\n            continue\n        fd, rep = build(app, mark)       # new family document in memory\n        try:\n            F.save(fd, path)             # Save As .rfa (no overwrite)\n        finally:\n            fd.Close(False)              # close the in-memory family\n        OUT.append(\"Saved: %s  %s\" % (path, rep))\nfinally:\n    mark.Close(False)\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "415f56d0865a4b20bb439d7ee9297873",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "df69b8b8334142aa9a6afd5848b092a3",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7e6bb99fbe8649c48a8ee6128c1f3d7b",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    }
+  ],
+  "Connectors": [],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.6.0.0",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "415f56d0865a4b20bb439d7ee9297873",
+        "Name": "Build + save fire-truck paint families",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 100.0,
+        "Y": 100.0
+      }
+    ],
+    "Annotations": [],
+    "X": 0.0,
+    "Y": 0.0,
+    "Zoom": 1.0
+  }
+}

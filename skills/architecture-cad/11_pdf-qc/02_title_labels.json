@@ -1,0 +1,8 @@
+{
+  "_note": "Title-block labels. sheet_number_labels / sheet_name_labels find the sheet number (when no Revit-style number such as ACD.07.01 is on the page) and name. field_labels = name fields that must not be empty: label -> how far below the label (mm, on A1) its value may start. signature_fields = sign-off fields checked for a signature: label -> height (mm, on A1) of the area under the label where the signature sits. other_labels = labels that are never a value. Confirmed on the CT1 / CT23 / CT5 AutoCAD title blocks (2026-11-23); other words are a starter list - Cần xác nhận lại. Back up before editing.",
+  "sheet_number_labels": ["KÝ HIỆU BẢN VẼ", "SỐ BẢN VẼ", "SỐ HIỆU BẢN VẼ", "DRAWING NO", "SHEET NO", "DWG NO"],
+  "sheet_name_labels": ["TÊN BẢN VẼ", "DRAWING TITLE", "SHEET TITLE"],
+  "field_labels": {"CHỦ NHIỆM DỰ ÁN": 14, "CHỦ TRÌ THIẾT KẾ": 14, "THIẾT KẾ, VẼ": 14, "QUẢN LÝ KỸ THUẬT": 14, "TÊN BẢN VẼ": 40},
+  "signature_fields": {"TỔNG GIÁM ĐỐC": 35, "CHỦ NHIỆM DỰ ÁN": 14, "CHỦ TRÌ THIẾT KẾ": 14, "THIẾT KẾ, VẼ": 14, "QUẢN LÝ KỸ THUẬT": 14},
+  "other_labels": ["TỶ LỆ", "GIAI ĐOẠN", "HẠNG MỤC", "CÔNG TRÌNH", "DỰ ÁN", "CHỦ ĐẦU TƯ", "TỔNG THẦU", "TƯ VẤN THIẾT KẾ", "TỔNG GIÁM ĐỐC", "STT", "NGÀY NỘP", "NỘI DUNG"]
+}

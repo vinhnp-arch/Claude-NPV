@@ -1158,14 +1158,18 @@ class Builder(object):
                     pass
 
     def is_existing(self, keys, line_pt, axis):
-        """Same references already dimensioned on the same side of the model centre."""
+        """Same references already dimensioned on the same side of the model centre
+        (the crop centre when the crop is on: a wall running far out of a callout pulled the
+        wall centre outside it, so the left and right totals counted as one side; user, G19
+        P. QUẠT THẢI 01 HẦM 1, 2026-11-13: both 5790 kept)."""
         n = perp(axis)
+        c = getattr(self, "side_center", None) or self.center
         for k, p in self.existing:
             if k != keys:
                 continue
-            if self.center is None:
+            if c is None:
                 return True
-            if (dot(p - self.center, n) >= 0) == (dot(line_pt - self.center, n) >= 0):
+            if (dot(p - c, n) >= 0) == (dot(line_pt - c, n) >= 0):
                 return True
         return False
 
@@ -1584,6 +1588,7 @@ def _run(doc, uidoc, inputs=None):
         b.per_tx = t is not None
         b.warn = warn
         b.center = _center(walls, grids)
+        b.side_center = _crop_center(view)
         b.min_seg = max(DUP_TOL, float(cfg.get("min_seg_mm") or 0) / FT)
         clock = [run_t0]
         timing = report.setdefault("timing", {})
@@ -1794,6 +1799,15 @@ def _center(walls, grids):
                   (min(p.Y for p in pts) + max(p.Y for p in pts)) / 2.0, 0)
 
 
+def _crop_center(view):
+    """Middle of the crop region (XY), None when the crop is off."""
+    r_, u_ = unit(view.RightDirection), unit(view.UpDirection)
+    cr, cu = crop_range(view, r_), crop_range(view, u_)
+    if cr is None or cu is None:
+        return None
+    return r_.Multiply((cr[0] + cr[1]) / 2.0) + u_.Multiply((cu[0] + cu[1]) / 2.0)
+
+
 def _ranges(view, walls, grids, s, a):
     """(range along a, border along s) of the area to dimension: the crop region when
     it is on (callouts!), else the walls (and grids) with a 300 mm margin."""
@@ -1838,6 +1852,23 @@ def _lands_on(w, f):
         if abs(dot(e - f.mid, f.orient)) <= f.width / 2.0 + tol and lo <= dot(e, f.dir) <= hi:
             return True
     return False
+
+
+def _touches(w, f):
+    """Wall w, square to facade wall f, reaches f's body: lands on it from either side, meets
+    its end or runs through it."""
+    if not parallel(w.dir, perp(f.dir)):
+        return False
+    tol = 0.05
+    t = dot(w.mid, f.dir)
+    lo = min(dot(f.p0, f.dir), dot(f.p1, f.dir)) - f.width / 2.0 - tol
+    hi = max(dot(f.p0, f.dir), dot(f.p1, f.dir)) + f.width / 2.0 + tol
+    if not lo <= t <= hi:
+        return False
+    q = dot(f.mid, f.orient)
+    w0, w1 = sorted([dot(w.p0, f.orient), dot(w.p1, f.orient)])
+    reach = f.width / 2.0 + w.width / 2.0 + tol
+    return w0 <= q + reach and w1 >= q - reach
 
 
 def _in_poly(p, poly, tol):
@@ -1902,8 +1933,16 @@ def _facade_items(b, view, cfg, srcs, walls, fac, cols, kind, prof, a, warn, kee
                 if w is not f and not parallel(w.dir, f.dir) and _at_end(w, f, e):
                     add(w)                                   # corner / butt at a visible end
         for w in walls:
-            if w is not f and id(w) in seen and not parallel(w.dir, f.dir) and _lands_on(w, f):
+            if w is f or parallel(w.dir, f.dir):
+                continue
+            if id(w) in seen and _lands_on(w, f):
                 add(w)                                       # T-wall that is itself seen
+            elif _touches(w, f) and first_at(prof, dot(w.mid, a)) in (f, w):
+                # inner wall running up to (or through) the outer wall where that outer wall, or
+                # the wall itself, is what this side sees (user, G19 P. QUẠT THẢI 01 HẦM 1,
+                # 2026-11-13: the 200 brick walls behind the outer wall go in row 1; a wall
+                # hidden behind a column or another wall does not)
+                add(w)
     for c in cols:
         items.extend(c.items(view, a))
         for w in walls:
@@ -2069,6 +2108,8 @@ def _do_sides(b, view, cfg, modes, grids, walls, cols, srcs, off1, gap, warn):
             if "grids" in modes:
                 items.extend(g.item() for g in side_grids)
             items = [it for it in items if _in_range(it, a, rng)]
+            items = [it for it in _square_subs(items, a, walls, view, lambda w, s=s: dot(w.mid, s))
+                     if _in_range(it, a, rng)]
             items = _drop_nested_openings(items, a)
             if cfg.get("outer_within_grids") and "grids" in modes and len(side_grids) >= 2:
                 gp = [dot(g.p0, a) for g in side_grids]
@@ -2091,6 +2132,40 @@ def _do_sides(b, view, cfg, modes, grids, walls, cols, srcs, off1, gap, warn):
             used = list(b.last_used)
             if cfg["grid_overall"] and len(used) > 2:
                 b.chain([used[0], used[-1]], a, line_at(1), "%s row 2 grids sum" % nm)
+
+
+def _square_subs(items, a, walls, view, pick=None):
+    """Faces of a wall that is a fraction of a degree off square can't go in a string along `a`
+    (Revit refuses them). Add, in their place, the square end face of a wall running along `a`
+    whose end stands on that wall (user, G19 P.QUẠT THẢI 02 HẦM 1, 2026-11-13: the left / right
+    rows start at the end of the brick wall on the off-square concrete wall: 6040 | 200, 6016 | 350).
+    Only ONE such wall per off-square wall: the one with the highest pick(wall) (outer rows: the
+    wall nearest that side; the ends of two walls sit 25 mm apart along an off-square wall).
+    The off-square items stay in the list; Builder.chain drops and reports them."""
+    off_labels = set()
+    for it in items:
+        if it.n is not None and abs(it.n.X * a.Y - it.n.Y * a.X) > EXACT_TOL and it.label.startswith("wall"):
+            off_labels.add(it.label.rsplit(" ", 1)[0].replace(" core", ""))
+    if not off_labels:
+        return items
+    out = list(items)
+    for ow in walls:
+        if ow.label() not in off_labels:
+            continue
+        best = None
+        for w in walls:
+            if w is ow or not parallel(w.dir, a) or not _lands_on(w, ow):
+                continue
+            for e in w.end_items(view):
+                if e.n is None or abs(e.n.X * a.Y - e.n.Y * a.X) > EXACT_TOL:
+                    continue
+                if abs(dot(e.pt - ow.mid, ow.orient)) <= ow.width / 2.0 + 0.1:
+                    sc = pick(w) if pick is not None else 0.0
+                    if best is None or sc > best[0]:
+                        best = (sc, e)            # the end standing on the off-square wall
+        if best is not None:
+            out.append(best[1])
+    return out
 
 
 def _drop_nested_openings(items, a):
@@ -3776,6 +3851,13 @@ def _do_interior(b, doc, uidoc, view, cfg, walls, srcs, warn, lap=None):
             lo = cl - nw.width - 1.0 / FT
             hi = cr + pw.width + 1.0 / FT
             items = [it for it in items if it.pt is None or lo <= dot(it.pt, a) <= hi]
+            # off-square bounding wall: its faces can't be used, the end of the wall standing on it
+            # is (same as the outer rows); the repeat test then looks at what can really be drawn
+            sub = _square_subs(items, a, walls, view, lambda w, n=n, s0=s: -abs(dot(w.mid, n) - s0))
+            if len(sub) > len(items):
+                items = [it for it in sub if it.pt is None or lo <= dot(it.pt, a) <= hi]
+                items = [it for it in items if not (it.n is not None and it.label.startswith("wall")
+                                                    and abs(it.n.X * a.Y - it.n.Y * a.X) > EXACT_TOL)]
             # no repeats (user, P5 ACD.04.00): skipped only when EVERY point of this chain, doors
             # included, already sits in one chain (KT. Nước depth on the right row: skipped;
             # Phòng đệm depth with its door: made)

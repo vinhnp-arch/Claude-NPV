@@ -1244,7 +1244,25 @@ class WizardWindow(Window):
     def lv_height_click(self, sender, args):
         """v2.12: tick one level per run of equal storey heights (below and above)."""
         co = self.base_callout_raw()
-        plan = core.height_plan(self.levels, co.GenLevel if co is not None else None)
+        own = co.GenLevel if co is not None else None
+        why_txt = u""
+        why, secs = {}, None
+        try:
+            if co is None:
+                raise ValueError(u"no callout")
+            # 2026-11-16: runs also cut where the layout in the callout area changes (read-only)
+            plan, why, secs = core.layout_plan(self.doc, co, self.levels, own)
+            parts_w = []
+            for lv in self.levels:
+                if lv.Id.Value in why:
+                    parts_w.append(u"%s (%s)" % (lv.Name, why[lv.Id.Value]))
+            if parts_w:
+                why_txt = T(self.lang, "wz_lv_layout_why", u"; ".join(parts_w), secs)
+        except Exception:
+            import traceback
+            LAST_ERROR.append(traceback.format_exc())
+            plan = core.height_plan(self.levels, own)
+            why, secs = {}, None
         self.lv_height_clear()
         want = set()
         parts = []
@@ -1255,8 +1273,11 @@ class WizardWindow(Window):
                 self.h_label[rep.Id.Value] = lab
                 parts.append(lab)
         self.lv_set(lambda i, lr: lr["level"].Id.Value in want)
-        self.lb_lv_height.Text = T(self.lang, "wz_lv_height_info", len(plan), len(self.levels),
-                                   u", ".join(parts) if parts else u"-")
+        try:                                    # 2026-11-17 (user): one summary of the suggested levels
+            head = core.suggest_text(plan, why, secs, len(self.levels), self.lang)
+        except Exception:
+            head = T(self.lang, "wz_lv_height_info", len(plan), len(self.levels), u", ".join(parts) if parts else u"-")
+        self.lb_lv_height.Text = head + (u"\n" + why_txt if why_txt else u"")
 
     def level_labels_job(self):
         """v2.12: {'<level id>': 'TẦNG 4-19'} for core.run (new callouts of a typical run)."""
@@ -1647,6 +1668,28 @@ class WizardWindow(Window):
         if last_vp in self.vp_types:
             self.cb_vp.SelectedIndex = 1 + self.vp_types.index(last_vp)
         more.Children.Add(hrow(label(T(L, "vp_type"), colour="text2", width=W), self.cb_vp))
+        # 2026-11-11 annotation margin (mm on paper, empty = off as before); kept with a preset
+        last_m = core.margin_value(rem("annot_margin_mm", None))
+        self.tb_margin = textbox(u"%g" % last_m if last_m is not None else u"", 60)
+        self.tb_margin.ToolTip = T(L, "margin_tip", core.MEASURED_MARGIN_MM)
+        self.tb_margin.TextChanged += self.live_text_changed
+        bt_m = button(T(L, "margin_use", core.MEASURED_MARGIN_MM), self.margin_use_click, link=True)
+        bt_m.ToolTip = T(L, "margin_tip", core.MEASURED_MARGIN_MM)
+        more.Children.Add(hrow(label(T(L, "margin_label"), colour="text2", width=W), self.tb_margin, bt_m))
+        # 2026-11-11 (user): same scale for every plan - copy a scale-locking template (off = warn only)
+        self.ck_tplcopy = CheckBox()
+        self.ck_tplcopy.Content = T(L, "tplcopy_label")
+        self.ck_tplcopy.ToolTip = T(L, "tplcopy_tip")
+        self.ck_tplcopy.IsChecked = bool(rem("tpl_scale_copy", False))
+        self.ck_tplcopy.Margin = Thickness(W, 2, 0, 6)
+        more.Children.Add(self.ck_tplcopy)
+        # 2026-11-17 (user): grids cut just past each plan's border (that view only)
+        self.ck_trim = CheckBox()
+        self.ck_trim.Content = T(L, "trim_grids")
+        self.ck_trim.ToolTip = T(L, "trim_grids_h")
+        self.ck_trim.IsChecked = bool(rem("trim_grids", False))
+        self.ck_trim.Margin = Thickness(W, 0, 0, 6)
+        more.Children.Add(self.ck_trim)
         self.cb_crop = combo([T(L, "no_change"), T(L, "solid")] + self.patterns, 300)
         last_pat = rem("crop_pattern", u"")
         if last_pat == core.SOLID:
@@ -2379,6 +2422,31 @@ class WizardWindow(Window):
         i = self.cb_vp.SelectedIndex
         return self.vp_types[i - 1] if i >= 1 else u""
 
+    def margin_mm(self):
+        """2026-11-11: the annotation margin typed in "More" (mm on paper), None = off / not a number."""
+        tb = getattr(self, "tb_margin", None)
+        if tb is None:                      # step 3 not built yet: what was remembered
+            return core.margin_value(self.remembered("annot_margin_mm", None))
+        return core.margin_value(text_of(tb).replace(u",", u"."))
+
+    def tpl_copy_on(self):
+        """2026-11-11: "Copy templates at the sheet's scale" ticked (step 3 not built: what was remembered)."""
+        ck = getattr(self, "ck_tplcopy", None)
+        if ck is None:
+            return bool(self.remembered("tpl_scale_copy", False))
+        return bool(ck.IsChecked)
+
+    def trim_on(self):
+        """2026-11-17: "Trim grids to the border" ticked (step 3 not built: what was remembered)."""
+        ck = getattr(self, "ck_trim", None)
+        if ck is None:
+            return bool(self.remembered("trim_grids", False))
+        return bool(ck.IsChecked)
+
+    @safe
+    def margin_use_click(self, sender, args):
+        self.tb_margin.Text = u"%g" % core.MEASURED_MARGIN_MM
+
     def side_values(self, kind):
         cb, names = (self.cb_legend, self.legends) if kind == "legend" else (self.cb_sched, self.schedules)
         if not cb.IsEnabled:                # greyed out: the existing sheet already has one
@@ -2640,7 +2708,7 @@ class WizardWindow(Window):
                     Canvas.SetLeft(m, r[0] * k + (bx.Width - m.Width) / 2.0)
                     Canvas.SetTop(m, (pv.AH - r[3]) * k + (bx.Height - m.Height) / 2.0)
                     c.Children.Add(m)
-            fits = not hit
+            fits = not hit and not getattr(pv, "margin_short", None)    # 2026-11-11: short with the margin = red
             badge = Border()                    # ✓ / ✕ badge in the sheet's top-right corner
             badge.Width = 16.0
             badge.Height = 16.0
@@ -3015,9 +3083,12 @@ class WizardWindow(Window):
         side_w = float(getattr(self, "last_side_w", 0.0) or 0.0)
         if side_w:
             W -= side_w + gap
+        # 2026-11-11: plans keep the annotation margin (dims / tags added later); None = 10 mm as before
+        m = self.margin_mm()
+        room_v = max(annot, m) if m is not None else annot
         groups = []
         for i in range(0, len(cells), max(1, n_cols)):
-            groups.append([(("v", i + j), w + 2 * annot, h + 2 * annot + title_h)
+            groups.append([(("v", i + j), w + 2 * room_v, h + 2 * room_v + title_h)
                            for j, (w, h) in enumerate(cells[i:i + max(1, n_cols)])])
         for k, (w, h) in enumerate(s_sizes):
             groups.append([(("e", k), w + 2 * annot, h + 2 * annot + title_h)])
@@ -3028,7 +3099,7 @@ class WizardWindow(Window):
     def auto_k(self, t):
         """Most levels per sheet that still fit (at least 1)."""
         key = (repr([lr["level"].Name for lr in t]), repr(self.recipe()), self.scale(), self.extra_count(),
-               repr(self.extra_views_job()), self.extra_place,
+               repr(self.extra_views_job()), self.extra_place, self.margin_mm(),
                getattr(self, "last_side_w", 0.0), repr(getattr(self, "area", None)), self.base_callout_raw().Id.Value
                if self.base_callout_raw() is not None else 0)
         if self._auto_key == key:
@@ -3338,6 +3409,10 @@ class WizardWindow(Window):
                 "wz_mark_shape": self.mark_shape, "wz_mark_label": bool(self.ck_mark_label.IsChecked),
                 "wz_mark_fill": self.cb_mfill.SelectedItem or u"",
                 "wz_mark_line": self.cb_mline.SelectedItem or u"",
+                "annot_margin_mm": self.margin_mm(),        # 2026-11-11 (None = off)
+                "tpl_scale_copy": self.tpl_copy_on(),       # 2026-11-11
+                "trim_grids": self.trim_on(),               # 2026-11-17
+                "grid_trim_mm": self.remembered("grid_trim_mm", None),
                 "wz_split": self.split_mode if self.split_mode != "hand" else "auto",   # cuts belong to levels
                 "wz_extra_place": self.extra_place,
                 "nm_on": self.nm_on(), "nm_mid": text_of(self.tb_nm_mid) if hasattr(self, "tb_nm_mid") else
@@ -3401,7 +3476,11 @@ class WizardWindow(Window):
                "host_floor": self.host_choice("floor"), "host_ceiling": self.host_choice("ceiling"),
                "titleblock_id": int(tb.Id.Value), "area_mm": self.area, "viewport_type": self.vp_choice(),
                "location": self.loc_on(), "location_template": loc_tpl,
-               "legends": legends, "schedules": scheds, "layout": self.layout}
+               "legends": legends, "schedules": scheds, "layout": self.layout,
+               "annot_margin_mm": self.margin_mm(),         # 2026-11-11 annotation margin (None = off)
+               "tpl_scale_copy": self.tpl_copy_on(),        # 2026-11-11 copy scale-locking templates
+               "trim_grids": self.trim_on(),                # 2026-11-17 grids cut past the border
+               "grid_trim_mm": self.remembered("grid_trim_mm", None)}
         sh = self.picked_sheet()
         if sh is not None:
             job["sheet_id"] = int(sh.Id.Value)

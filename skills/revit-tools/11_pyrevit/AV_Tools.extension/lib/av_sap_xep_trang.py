@@ -769,6 +769,14 @@ def read_sheet(doc, sheet, opts=None):
         else:
             info["area"] = [a[0] + org[0], a[1] + org[1], a[2] + org[0], a[3] + org[1]]
             info["titleblock"] = core.type_name(tb_type)
+            # 2026-11-10 (overflow): a new sheet gets the same title block; short views park beside the paper
+            info["tb_type_id"] = int(tb_type.Id.Value)
+            info["tb_origin"] = [org[0], org[1]]
+            try:
+                bb = contents.tb.get_BoundingBox(sheet)
+                info["paper"] = [bb.Min.X * FT, bb.Min.Y * FT, bb.Max.X * FT, bb.Max.Y * FT]
+            except Exception:
+                info["paper"] = list(info["area"])
     for si in contents.sched:
         try:
             if si.IsTitleblockRevisionSchedule:
@@ -858,6 +866,9 @@ def plan_sheet(info, opts=None):
             return res
         if res["fits"]:
             return res
+    if o.get("fit_only"):
+        # 2026-11-10: the overflow search only needs "fits or not"; the shortfall report is skipped
+        return res
     # nothing fits: report the tightest level-order try with the smallest shortfall (std or tucked titles)
     m, g = steps[-1]
     best = None
@@ -1035,6 +1046,172 @@ def short_of(pl):
     return [max(0, _r(pl["need"][0] - (reg[2] - reg[0]))), max(0, _r(pl["need"][1] - (reg[3] - reg[1])))]
 
 
+# ===========================================================================
+# Overflow (user 2026-11-10): a sheet that doesn't fit gets a SUGGESTION instead of only "N mm short":
+# which drawing(s) to take off so the rest fits, and where they go (the next sheet of the set if it has room,
+# else a new sheet with the same title block / parameters, numbered after the source). Nothing is moved
+# unless the user picks, per sheet: "move" (move the views off and arrange both sheets) | "anyway" (arrange
+# what fits, park the short views beside the paper, list them) | "skip" / "report" (today's behaviour).
+# ===========================================================================
+OVERFLOW_CHOICES = ("report", "skip", "move", "anyway")
+DRAWING_KINDS = ("plan", "section", "drafting", "3d", "other")   # side items (keyplan, legends, schedules) stay
+PARK_GAP_MM = 20.0           # parked views: a column this far right of the paper, 10 mm apart
+MAX_SPLIT_TRIES = 40
+
+
+def _drawings_in_order(info):
+    """Movable drawings in the packer's order: plans by level (lowest first), then the rest by name."""
+    items = [it for it in info["items"] if not it.get("pinned") and it.get("kind") in DRAWING_KINDS]
+    plans = sorted([it for it in items if it["kind"] == "plan"], key=_sort_key)
+    rest = sorted([it for it in items if it["kind"] != "plan"], key=lambda i: i["name"])
+    return plans + rest
+
+
+def _without(info, keys):
+    d = dict(info)
+    d["items"] = [it for it in info["items"] if it["key"] not in keys]
+    return d
+
+
+def _area_of(it):
+    f = it["foot"]
+    return (f[2] - f[0]) * (f[3] - f[1])
+
+
+def split_views(info, opts=None):
+    """PURE. The fewest drawings to take off `info` so the rest fits. Tries, in order: the last drawing in
+    level order, any other single drawing (biggest first), then the last 2, 3, ... (the higher levels go on
+    to the next sheet, as a set reads). Side items never move off. Returns {"move": [keys], "keep": plan of
+    the rest} or None (nothing fits even with all but one drawing taken off)."""
+    o = dict(OPTS)
+    o.update(opts or {})
+    o["fit_only"] = True
+    dr = _drawings_in_order(info)
+    n = len(dr)
+    cands = []
+    for k in range(1, n):
+        cands.append([it["key"] for it in dr[n - k:]])
+        if k == 1:
+            for it in sorted(dr[:-1], key=lambda i: -_area_of(i)):
+                cands.append([it["key"]])
+    for keys in cands[:MAX_SPLIT_TRIES]:
+        pl = plan_sheet(_without(info, set(keys)), o)
+        if pl.get("skip"):
+            return None
+        if pl["fits"]:
+            return {"move": keys, "keep": pl}
+    return None
+
+
+def _bump(number, k):
+    import re
+    m = re.search(r"(\d+)(?!.*\d)", number or u"")
+    if not m:
+        return None
+    d = m.group(1)
+    return number[:m.start(1)] + str(int(d) + k).zfill(len(d)) + number[m.end(1):]
+
+
+def new_sheet_number(number, taken):
+    """PURE. Number for a new sheet after `number`: the next one in the series when it is free (the last sheet
+    of a set), else the source number + A, B, ... (P5 already uses A.CD.00.07A, A.CD.02.06A / B)."""
+    taken = set(taken or ())
+    if number and number[-1:].isalpha():
+        base, start = number[:-1], number[-1].upper()
+        letters = [c for c in u"ABCDEFGHJKLMNPQRSTUVWXYZ" if c > start]
+    else:
+        nxt = _bump(number, 1)
+        if nxt and nxt not in taken:
+            return nxt
+        base, letters = number, list(u"ABCDEFGHJKLMNPQRSTUVWXYZ")
+    for c in letters:
+        if base + c not in taken:
+            return base + c
+    return None
+
+
+def plan_target(src_info, moved, opts=None, next_info=None, taken=()):
+    """PURE. Where the moved drawings go: `next_info` (the next sheet of the set, read by the caller) when they
+    fit there together with what is on it (both arranged), else a new sheet with the source's title block,
+    numbered by new_sheet_number. {"kind": "existing" | "new", "id", "number", "name", "info", "plan", "fits"}."""
+    o = dict(OPTS)
+    o.update(opts or {})
+    if next_info and not next_info.get("skip") and next_info.get("area") and not next_info.get("error"):
+        ti = dict(next_info)
+        ti["items"] = list(next_info["items"]) + list(moved)
+        pl = plan_sheet(ti, dict(o, fit_only=True))
+        if pl["fits"] and not pl.get("skip"):
+            return {"kind": "existing", "id": next_info["id"], "number": next_info["number"],
+                    "name": next_info["name"], "info": ti, "plan": pl, "fits": True}
+    a = src_info["area"]
+    org = src_info.get("tb_origin") or [0.0, 0.0]
+    # a new sheet has its title block at the origin: plan in that frame, shifted on apply if Revit puts it elsewhere
+    ni = {"id": None, "number": new_sheet_number(src_info["number"], taken), "name": src_info["name"],
+          "area": [a[0] - org[0], a[1] - org[1], a[2] - org[0], a[3] - org[1]], "skip": None,
+          "items": list(moved), "own_lines": [], "old_lines": [], "others": {}, "notes": [], "t": {}}
+    pl = plan_sheet(ni, o)
+    return {"kind": "new", "id": None, "number": ni["number"], "name": ni["name"], "info": ni, "plan": pl,
+            "fits": bool(pl["fits"]) and ni["number"] is not None}
+
+
+def park_moves(info, keys):
+    """PURE. "Arrange anyway": the short views go in a column just right of the paper (off the sheet, never on
+    the title block or in the frame), titles as they are. [{"key", "id", "name", "kind", "dx", "dy",
+    "before", "after"}]."""
+    pp = info.get("paper") or info.get("area") or [0.0, 0.0, 0.0, 0.0]
+    x0, y = pp[2] + PARK_GAP_MM, pp[3]
+    out = []
+    for it in info["items"]:
+        if it["key"] not in keys:
+            continue
+        f = it.get("foot_as_is") or it["foot"]
+        w, h = f[2] - f[0], f[3] - f[1]
+        after = [x0, y - h, x0 + w, y]
+        out.append({"key": it["key"], "id": it["id"], "name": it["name"], "kind": it["kind"],
+                    "dx": after[0] - f[0], "dy": after[1] - f[1], "before": f, "after": after, "fix_title": None})
+        y -= h + 10.0
+    return out
+
+
+def overflow_suggestion(info, opts=None, next_info=None, taken=()):
+    """PURE. Suggestion for a sheet that doesn't fit. {"ok", "reason", "move": [keys], "move_names",
+    "keep": plan of the rest, "target": plan_target result, "park": park_moves result}. ok False with
+    reason "no_split" when no set of drawings can be taken off to make the rest fit."""
+    sp = split_views(info, opts)
+    if sp is None:
+        return {"ok": False, "reason": "no_split", "move": [], "move_names": [], "keep": None, "target": None,
+                "park": []}
+    keys = set(sp["move"])
+    moved = [it for it in info["items"] if it["key"] in keys]
+    tg = plan_target(info, moved, opts, next_info, taken)
+    return {"ok": True, "reason": None, "move": list(sp["move"]), "move_names": [it["name"] for it in moved],
+            "keep": sp["keep"], "target": tg, "park": park_moves(info, keys)}
+
+
+def suggestion_text(sg):
+    """One plain line for reports: 'move A, B -> ACD.05.04 (has room)' / '-> new sheet ACD.05.03A'."""
+    if not sg or not sg.get("ok"):
+        return u"no set of views can be taken off to make the rest fit"
+    tg = sg["target"]
+    where = (u"%s (has room)" % tg["number"]) if tg["kind"] == "existing" else \
+        (u"new sheet %s" % tg["number"]) + (u"" if tg["fits"] else u" (still too big there)")
+    return u"move %s -> %s" % (u", ".join(sg["move_names"]), where)
+
+
+def sheet_number_index(doc):
+    """READ-ONLY, cheap: {sheet number: sheet id} of every sheet (empty ones too: a free next sheet counts)."""
+    DB = _DB()
+    out = {}
+    for x in DB.FilteredElementCollector(doc).OfClass(DB.ViewSheet):
+        out[x.SheetNumber] = int(x.Id.Value)
+    return out
+
+
+def _next_sheet_id(info, by_num):
+    nxt = _bump(info.get("number"), 1)
+    return by_num.get(nxt) if nxt else None
+
+
 def preview_sheet(doc, sheet, inp=None):
     """READ-ONLY, for the window: (info, plan, short_mm) of one sheet with the window's options. Reading a
     sheet Revit has not drawn yet in this session takes 10-40 s (Revit draws its views)."""
@@ -1044,11 +1221,179 @@ def preview_sheet(doc, sheet, inp=None):
     return info, pl, short_of(pl)
 
 
+def _apply_plan(doc, sheet, info, pl, lines_on, remove_old, gs, skip_keys=(), offset=(0.0, 0.0)):
+    """Inside a transaction: titles put back, items moved (riders with them), own (and old) lines replaced by
+    the plan's lines (+ `offset` mm: a new sheet whose title block Revit didn't put at the origin).
+    Moves of `skip_keys` (views coming from another sheet) are left to the caller. -> (moved, titles, gone, drawn)."""
+    DB = _DB()
+    core = _core()
+    moved, titles = 0, 0
+    riders = {}
+    for it in info["items"]:
+        if it.get("riders"):
+            riders[it["key"]] = it["riders"]
+    for m in pl["moves"]:
+        if m["key"] in skip_keys:
+            continue
+        if m.get("fix_title"):                  # title far from its view: back under it first
+            vp = doc.GetElement(core.eid(m["id"]))
+            vp.LabelOffset = DB.XYZ(m["fix_title"][0] / FT, m["fix_title"][1] / FT, 0)
+            titles += 1
+        if abs(m["dx"]) < 0.05 and abs(m["dy"]) < 0.05:
+            continue
+        DB.ElementTransformUtils.MoveElement(doc, core.eid(m["id"]), DB.XYZ(m["dx"] / FT, m["dy"] / FT, 0))
+        moved += 1
+        for rid in riders.get(m["key"], []):   # keyplan mark + label move with the keyplan
+            DB.ElementTransformUtils.MoveElement(doc, core.eid(rid), DB.XYZ(m["dx"] / FT, m["dy"] / FT, 0))
+    gone = 0
+    for i in list(info.get("own_lines") or []) + (list(info.get("old_lines") or []) if remove_old else []):
+        try:
+            doc.Delete(core.eid(i))
+            gone += 1
+        except Exception:
+            pass
+    drawn = 0
+    if lines_on:
+        for x1, y1, x2, y2 in pl["segs"]:
+            p1 = DB.XYZ((x1 + offset[0]) / FT, (y1 + offset[1]) / FT, 0)
+            p2 = DB.XYZ((x2 + offset[0]) / FT, (y2 + offset[1]) / FT, 0)
+            if p1.DistanceTo(p2) < 0.01:
+                continue
+            dc = doc.Create.NewDetailCurve(sheet, DB.Line.CreateBound(p1, p2))
+            if gs is not None:
+                dc.LineStyle = gs
+            _tag(dc)
+            drawn += 1
+    return moved, titles, gone, drawn
+
+
+def _copy_params(src, dst, skip_bips):
+    """Writable instance parameter values src -> dst (text, whole numbers, numbers); element-id ones and
+    `skip_bips` (built-in ids) are left. -> number copied."""
+    DB = _DB()
+    n = 0
+    if src is None or dst is None:
+        return 0
+    for p in src.Parameters:
+        try:
+            if p.IsReadOnly or not p.HasValue or p.StorageType == DB.StorageType.ElementId:
+                continue
+            d = p.Definition
+            bip = getattr(d, "BuiltInParameter", None)
+            if bip is not None and int(bip) in skip_bips:
+                continue
+            q = dst.get_Parameter(d)
+            if q is None or q.IsReadOnly:
+                continue
+            st = p.StorageType
+            if st == DB.StorageType.String:
+                q.Set(p.AsString() or u"")
+            elif st == DB.StorageType.Integer:
+                q.Set(p.AsInteger())
+            elif st == DB.StorageType.Double:
+                q.Set(p.AsDouble())
+            else:
+                continue
+            n += 1
+        except Exception:
+            pass
+    return n
+
+
+def _make_sheet(doc, src_sheet, info, number):
+    """Inside a transaction: a new sheet with the source's title block type, the source's name, sheet and
+    title block parameters copied, number `number`. -> (sheet, title block origin mm, params copied)."""
+    DB = _DB()
+    core = _core()
+    sh = DB.ViewSheet.Create(doc, core.eid(info["tb_type_id"]))
+    sh.SheetNumber = number
+    sh.Name = src_sheet.Name
+    skip = set([int(DB.BuiltInParameter.SHEET_NUMBER), int(DB.BuiltInParameter.SHEET_NAME)])
+    n = _copy_params(src_sheet, sh, skip)
+    doc.Regenerate()
+    new_tb = SheetContents(doc, sh).tb
+    n += _copy_params(SheetContents(doc, src_sheet).tb, new_tb, skip)
+    org = (0.0, 0.0)
+    if new_tb is not None and new_tb.Location is not None:
+        p = new_tb.Location.Point
+        org = (p.X * FT, p.Y * FT)
+    return sh, org, n
+
+
+def _replace_viewport(doc, vp_id, sheet, center_mm, fix_title):
+    """Inside a transaction: a viewport can't change sheet in Revit, so the old placement is removed and the
+    SAME view placed on `sheet` (the view itself is untouched): same viewport type, same title offset (or the
+    standard one), same detail number when free, its box centred on `center_mm`. -> new viewport."""
+    DB = _DB()
+    core = _core()
+    vp = doc.GetElement(core.eid(vp_id))
+    vid, tid, lab = vp.ViewId, vp.GetTypeId(), vp.LabelOffset
+    det = None
+    try:
+        det = vp.get_Parameter(DB.BuiltInParameter.VIEWPORT_DETAIL_NUMBER).AsString()
+    except Exception:
+        det = None
+    doc.Delete(vp.Id)                           # the placement only, never the view
+    c = DB.XYZ(center_mm[0] / FT, center_mm[1] / FT, 0)
+    nv = DB.Viewport.Create(doc, sheet.Id, vid, c)
+    try:
+        if tid != nv.GetTypeId():
+            nv.ChangeTypeId(tid)
+    except Exception:
+        pass
+    nv.LabelOffset = DB.XYZ(fix_title[0] / FT, fix_title[1] / FT, 0) if fix_title else lab
+    if det:
+        try:
+            nv.get_Parameter(DB.BuiltInParameter.VIEWPORT_DETAIL_NUMBER).Set(det)
+        except Exception:
+            pass
+    doc.Regenerate()
+    ol = nv.GetBoxOutline()                     # put the box outline's centre exactly on the planned centre
+    cx = (ol.MinimumPoint.X + ol.MaximumPoint.X) / 2.0
+    cy = (ol.MinimumPoint.Y + ol.MaximumPoint.Y) / 2.0
+    d = DB.XYZ(c.X - cx, c.Y - cy, 0)
+    if d.GetLength() > 1e-6:
+        DB.ElementTransformUtils.MoveElement(doc, nv.Id, d)
+    return nv
+
+
+def _apply_move(doc, s, info, sg, lines_on, remove_old, gs):
+    """Inside the source sheet's transaction: the suggested views go to the target sheet (existing: arranged
+    together with what is on it; new: made first), placed where the target plan puts them."""
+    core = _core()
+    tgt = sg["target"]
+    keys = set(sg["move"])
+    if tgt["kind"] == "new":
+        tsheet, off, n_par = _make_sheet(doc, s, info, tgt["number"])
+    else:
+        tsheet, off, n_par = doc.GetElement(core.eid(tgt["id"])), (0.0, 0.0), 0
+    tm, tt, tg_, td = _apply_plan(doc, tsheet, tgt["info"], tgt["plan"], lines_on, remove_old, gs,
+                                  skip_keys=keys, offset=off)
+    by_key = dict((it["key"], it) for it in info["items"])
+    placed = []
+    for m in tgt["plan"]["moves"]:
+        if m["key"] not in keys:
+            continue
+        b = by_key[m["key"]]["box"]
+        c = ((b[0] + b[2]) / 2.0 + m["dx"] + off[0], (b[1] + b[3]) / 2.0 + m["dy"] + off[1])
+        _replace_viewport(doc, m["id"], tsheet, c, m.get("fix_title"))
+        placed.append(m["name"])
+    return {"moved_off": placed, "to": tsheet.SheetNumber, "to_id": int(tsheet.Id.Value),
+            "new_sheet": tgt["kind"] == "new", "params_copied": n_par, "target_moved": tm,
+            "target_lines": td}
+
+
 def run(doc, uidoc, inputs=None):
     """Agent / button entry. inputs: sheet_ids | sheet_numbers (default: the active sheet),
-    preview_only (default True: read-only), cell_lines (True), remove_old_lines (False), fix_titles (True),
+    preview_only (default True: read-only), cell_lines (True), remove_old_lines (False; remove_old_lines_ids
+    [sheet ids] = only on those sheets), fix_titles (True),
     apply_anyway (False), margin_mm, gap_mm, empty_min_mm, progress (callable(k, n, name) -> False stops). MODIFIES THE MODEL only when preview_only
-    is False: one TransactionGroup "AV Sap xep trang", one transaction per sheet (one Ctrl+Z)."""
+    is False: one TransactionGroup "AV Sap xep trang", one transaction per sheet (one Ctrl+Z).
+    2026-11-10 sheets that don't fit (all off by default = today's behaviour): suggest (False: add the
+    suggestion to the report), overflow ("report" | "skip" | "move" | "anyway") for every short sheet,
+    overflow_by_sheet ({sheet id: choice}, wins). "move" = take the suggested views off and arrange both
+    sheets (next sheet of the set if it has room, else a new sheet); "anyway" = arrange what fits, park the
+    rest right of the paper. Views and sheets are never deleted (a moved view's old viewport is replaced)."""
     import time
     DB = _DB()
     core = _core()
@@ -1058,6 +1403,15 @@ def run(doc, uidoc, inputs=None):
     preview = inp.get("preview_only", True)
     lines_on = inp.get("cell_lines", True)
     remove_old = inp.get("remove_old_lines", False)
+    # 2026-11-13 review (no-delete rule): "remove_old_lines_ids" = [sheet ids] limits the removal of UNTAGGED
+    # <Hidden> lines to those sheets (Dàn trang tự động: only the sheets its own run created). Other sheets,
+    # and an existing sheet that receives moved views, keep every untagged line.
+    remove_ids = set()
+    for x in inp.get("remove_old_lines_ids") or []:
+        try:
+            remove_ids.add(int(x))
+        except Exception:
+            pass
     anyway = inp.get("apply_anyway", False)
     sheets = []
     for x in inp.get("sheet_ids") or []:
@@ -1082,14 +1436,67 @@ def run(doc, uidoc, inputs=None):
     # 2026-11-07 speed: the window passes what it has already read ("infos": {sheet id: read_sheet result});
     # the model can't change while the window is open, so those sheets are not read again
     known = inp.get("infos") or {}
+    # 2026-11-10 overflow: "overflow" = report (default, as before) | skip | move | anyway for every sheet that
+    # doesn't fit; "overflow_by_sheet" = {sheet id: choice} (the window's per-sheet pick) wins over it;
+    # "suggest" True = only add the suggestion to the report (read-only)
+    overflow = inp.get("overflow") or "report"
+    by_sheet = {}
+    for k, v in (inp.get("overflow_by_sheet") or {}).items():
+        try:
+            by_sheet[int(k)] = v
+        except Exception:
+            pass
+    want_sg = bool(inp.get("suggest")) or overflow in ("move", "anyway") or bool(by_sheet)
+    by_num, taken = None, set()
+    cache = dict(known)
+    sgs, handled, used_targets = {}, {}, set()
+    t_sg = 0.0
+
+    def read_id(sid):
+        inf = cache.get(sid)
+        if not inf or inf.get("error") or inf.get("id") != sid:
+            inf = read_sheet(doc, doc.GetElement(core.eid(sid)), opts)
+            cache[sid] = inf
+        return inf
+
     for s in sheets:
-        info = known.get(int(s.Id.Value))
-        if not info or info.get("error") or info.get("id") != int(s.Id.Value):
-            info = read_sheet(doc, s, opts)
+        sid0 = int(s.Id.Value)
+        info = read_id(sid0)
         pl = plan_sheet(info, opts)
         plans.append((s, info, pl))
+        choice = by_sheet.get(sid0, overflow)
+        sg = None
+        if want_sg and not pl["fits"] and not pl.get("skip"):
+            t_a = time.time()
+            if by_num is None:
+                by_num = sheet_number_index(doc)
+                taken = set(by_num.keys())
+            nid = _next_sheet_id(info, by_num)
+            nxt = None
+            if nid is not None and nid not in used_targets and nid != sid0:
+                try:
+                    nxt = read_id(nid)          # the next sheet of the set: 15-30 s if Revit hasn't drawn it yet
+                except Exception:
+                    nxt = None
+            sg = overflow_suggestion(info, opts, nxt, taken)
+            sgs[sid0] = sg
+            if sg["ok"]:
+                tgt = sg["target"]
+                if tgt["kind"] == "new" and tgt["number"]:
+                    taken.add(tgt["number"])
+                elif tgt["kind"] == "existing" and choice == "move":
+                    used_targets.add(tgt["id"])
+                    handled[tgt["id"]] = info["number"]     # that sheet is arranged with this one
+            t_sg += time.time() - t_a
         reports.append({
-            "sheet": u"%s  %s" % (info["number"], info["name"]), "skip": pl.get("skip"), "fits": pl["fits"],
+            "overflow": choice if not pl["fits"] and not pl.get("skip") else None,
+            "suggestion": None if sg is None else {
+                "ok": sg["ok"], "text": suggestion_text(sg), "move": sg["move_names"],
+                "target": None if not sg["ok"] else {"kind": sg["target"]["kind"], "number": sg["target"]["number"],
+                                                    "fits": sg["target"]["fits"]},
+                "park": [m["name"] for m in sg["park"]]},
+            "sheet": u"%s  %s" % (info["number"], info["name"]), "sheet_id": sid0,
+            "skip": pl.get("skip"), "fits": pl["fits"],
             "variant": pl["variant"], "need_mm": [_r(pl["need"][0]), _r(pl["need"][1])],
             "spacing_mm": list(pl.get("spacing") or []), "reordered": pl.get("reordered", False),
             # user 2026-11-05 "just report it": a sheet that doesn't fit is left alone; say by how much
@@ -1106,6 +1513,8 @@ def run(doc, uidoc, inputs=None):
             "titles_far": [it["name"] for it in info["items"] if it.get("fix_title")]})
     result = {"version": VERSION, "preview_only": bool(preview), "sheets": reports,
               "timing_s": {"read_plan": round(time.time() - t0, 2)}}
+    if want_sg:
+        result["timing_s"]["suggest"] = round(t_sg, 2)
     if preview:
         return result
     # ---------------- apply (modifies the model) ----------------
@@ -1124,61 +1533,70 @@ def run(doc, uidoc, inputs=None):
                 return result
             if pl.get("skip"):
                 continue
-            if not pl["fits"] and not anyway:
-                done.append({"sheet": info["number"], "applied": False, "why": "does_not_fit"})
+            sid0 = int(s.Id.Value)
+            if sid0 in handled:
+                # this sheet receives views from a short sheet and is arranged in that sheet's transaction
+                done.append({"sheet": info["number"], "applied": False, "why": "arranged_with",
+                             "source": handled[sid0]})
                 continue
+            choice = by_sheet.get(sid0, overflow)
+            sg = sgs.get(sid0)
+            mode = "plain"
+            if not pl["fits"]:
+                if choice == "move" and sg and sg["ok"] and sg["target"]["fits"]:
+                    mode = "move"
+                elif choice == "anyway" and sg and sg["ok"]:
+                    mode = "anyway"
+                elif not anyway:
+                    why = "does_not_fit"
+                    if choice == "move" and sg and sg["ok"]:
+                        why = "target_does_not_fit"         # the moved views don't fit a new sheet either
+                    elif choice in ("move", "anyway") and sg and not sg["ok"]:
+                        why = "no_split"
+                    done.append({"sheet": info["number"], "applied": False, "why": why,
+                                 "suggestion": suggestion_text(sg) if sg else None})
+                    continue
+            ids = [m["id"] for m in pl["moves"]]
+            if mode in ("move", "anyway"):
+                ids = [m["id"] for m in sg["keep"]["moves"]] + [m["id"] for m in sg["park"]]
+                if mode == "move":
+                    ids += [m["id"] for m in sg["target"]["plan"]["moves"]]
             owned = []
-            for m in pl["moves"]:
-                w = core.owned_by_other(doc, core.eid(m["id"]))
+            for i in ids:
+                w = core.owned_by_other(doc, core.eid(i))
                 if w:
-                    owned.append(u"%s (%s)" % (m["name"], w))
+                    owned.append(u"%s (%s)" % (i, w))
             if owned:
                 done.append({"sheet": info["number"], "applied": False, "why": "owned", "by": owned})
                 continue
-            t = DB.Transaction(doc, "AV Sap xep trang %s" % info["number"])
+            label = info["number"]
+            if mode == "move":
+                label = u"%s -> %s" % (info["number"], sg["target"]["number"])
+            t = DB.Transaction(doc, "AV Sap xep trang %s" % label)
             t.Start()
             try:
-                moved, titles = 0, 0
-                riders = {}
-                for it in info["items"]:
-                    if it.get("riders"):
-                        riders[it["key"]] = it["riders"]
-                for m in pl["moves"]:
-                    if m.get("fix_title"):                  # title far from its view: back under it first
-                        vp = doc.GetElement(core.eid(m["id"]))
-                        vp.LabelOffset = DB.XYZ(m["fix_title"][0] / FT, m["fix_title"][1] / FT, 0)
-                        titles += 1
-                    if abs(m["dx"]) < 0.05 and abs(m["dy"]) < 0.05:
-                        continue
-                    DB.ElementTransformUtils.MoveElement(doc, core.eid(m["id"]),
-                                                         DB.XYZ(m["dx"] / FT, m["dy"] / FT, 0))
-                    moved += 1
-                    for rid in riders.get(m["key"], []):   # keyplan mark + label move with the keyplan
-                        DB.ElementTransformUtils.MoveElement(doc, core.eid(rid),
-                                                             DB.XYZ(m["dx"] / FT, m["dy"] / FT, 0))
-                gone = 0
-                old_ids = list(info["own_lines"]) + (list(info["old_lines"]) if remove_old else [])
-                for i in old_ids:
-                    try:
-                        doc.Delete(core.eid(i))
-                        gone += 1
-                    except Exception:
-                        pass
-                drawn = 0
-                if lines_on:
-                    for x1, y1, x2, y2 in pl["segs"]:
-                        p1, p2 = DB.XYZ(x1 / FT, y1 / FT, 0), DB.XYZ(x2 / FT, y2 / FT, 0)
-                        if p1.DistanceTo(p2) < 0.01:
-                            continue
-                        dc = doc.Create.NewDetailCurve(s, DB.Line.CreateBound(p1, p2))
-                        if gs is not None:
-                            dc.LineStyle = gs
-                        _tag(dc)
-                        drawn += 1
+                ro = bool(remove_old) or sid0 in remove_ids            # this sheet's untagged lines
+                if mode == "plain":
+                    moved, titles, gone, drawn = _apply_plan(doc, s, info, pl, lines_on, ro, gs)
+                    rec = {}
+                else:
+                    moved, titles, gone, drawn = _apply_plan(doc, s, info, sg["keep"], lines_on, ro, gs)
+                    if mode == "anyway":
+                        # short views parked in a column right of the paper (user 2026-11-10), titles as they are
+                        for m in sg["park"]:
+                            DB.ElementTransformUtils.MoveElement(doc, core.eid(m["id"]),
+                                                                 DB.XYZ(m["dx"] / FT, m["dy"] / FT, 0))
+                        rec = {"overflow": "anyway", "parked": [m["name"] for m in sg["park"]]}
+                    else:
+                        # the target sheet has its own flag (an existing next sheet may hold the user's lines)
+                        rt = bool(remove_old) or (sg["target"].get("id") in remove_ids)
+                        rec = _apply_move(doc, s, info, sg, lines_on, rt, gs)
+                        rec["overflow"] = "move"
                 t.Commit()
-                done.append({"sheet": info["number"], "applied": True, "moved": moved, "titles_fixed": titles,
-                             "lines_drawn": drawn,
-                             "lines_removed": gone, "style_found": gs is not None or not lines_on})
+                d = {"sheet": info["number"], "applied": True, "moved": moved, "titles_fixed": titles,
+                     "lines_drawn": drawn, "lines_removed": gone, "style_found": gs is not None or not lines_on}
+                d.update(rec)
+                done.append(d)
             except Exception:
                 if t.HasStarted() and not t.HasEnded():
                     t.RollBack()

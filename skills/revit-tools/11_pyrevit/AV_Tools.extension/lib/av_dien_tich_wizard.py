@@ -37,9 +37,12 @@ LAST_ERROR = []
 STEP_KEYS = ["s1", "s2", "s3"]
 N_STEPS = 3
 PANEL_W = 300.0
-CHIPS = ["area_tags", "room_labels", "logia_walls_out", "cut_shafts", "cut_structs"]
+# what is drawn (doesn't change the outlines) / how it is measured
+OUT_CHIPS = ["area_tags", "tag_outside", "room_labels", "colours", "schedule"]
+RULE_CHIPS = ["logia_walls_out", "cut_shafts", "cut_structs", "wc_raw", "glass_mullion"]
+CHIPS = OUT_CHIPS + RULE_CHIPS
 MORE = [("gap_mm", 150.0), ("calc_height_mm", 100.0), ("floor_prefix", u"FA_FF"), ("entry_family", u"khoa thong minh"),
-        ("entry_type", u"dw05")]
+        ("entry_type", u"dw05"), ("wc_raw_mm", 25.0)]
 SEC_EST = 30
 
 TXT = {
@@ -47,15 +50,20 @@ TXT = {
         "title": u"Apartment area (beta)", "lang": u"Language",
         "s1": u"Level", "s2": u"Rules", "s3": u"Create",
         "back": u"Back", "next": u"Next", "create": u"Create", "cancel": u"Cancel",
-        "intro": u"Draws one Area per apartment on a NEW area plan in its own scheme. Your hand-drawn plans are never changed. One Ctrl+Z undoes the run.",
+        "intro": u"Draws one Area per apartment on a NEW area plan in its own scheme, with area tags, colours and an area schedule. Your hand-drawn plans are never changed. One Ctrl+Z undoes the run.",
         "level": u"Level", "kind": u"Kind of area", "k_tt": u"Thông thủy", "k_tim": u"Tim tường (later)", "k_gross": u"Gross (later)",
         "codes": u"Apartment codes from", "c_auto": u"Auto (hand plan with most apartments)", "c_none": u"None: number 01, 02 …",
         "codes_hint": u"Name and Comments are copied from the hand-drawn Area at the same spot; a repeated Number (e.g. CH) becomes the end of the code (.03 → 03).",
         "kind_hint": u"Thông thủy: finish face to finish face. The outline follows the finish floors (FA_FF…) and the rooms where there is no floor; internal partitions count; the logia's outer wall, technical boxes with their walls, columns and the entrance sill are left out.",
         "c_area_tags": u"Area tag", "c_room_labels": u"Room name + m²", "c_logia_walls_out": u"Logia wall out",
         "c_cut_shafts": u"Technical boxes out", "c_cut_structs": u"Columns out",
+        "c_tag_outside": u"Tag outside + leader", "c_colours": u"Colours + legend", "c_schedule": u"Area schedule",
+        "c_wc_raw": u"WC: raw face − 25", "c_glass_mullion": u"Glass: mullion face",
+        "h_out": u"Draw", "h_rules": u"Measure",
+        "rules_hint": u"The last two are Acvn.BDT rules (BDT CAD QC-03, QC-12), off by default: totals move away from the hand plan when on.",
         "chips_hint": u"Click to switch on / off.",
-        "more": u"More", "more_hint": u"gap, room height, floor types, entrance doors",
+        "more": u"More", "more_hint": u"gap, room height, floor types, entrance doors, WC offset",
+        "m_wc_raw_mm": u"WC offset from the raw face (mm)",
         "changed": u"changed last time",
         "m_gap_mm": u"Internal walls up to (mm, half)", "m_calc_height_mm": u"Room search height (mm)",
         "m_floor_prefix": u"Finish floor types start with", "m_entry_family": u"Entrance door family contains",
@@ -65,7 +73,7 @@ TXT = {
         "sum_time": u"About %d s. Nothing changes until Create; one Ctrl+Z undoes everything.",
         "sum_pv": u"Preview: %d apartments, %.2f m² (hand plan %.2f m²)",
         "sum_nopv": u"Not previewed yet: click Preview on the right (about %d s).",
-        "done_err": u"%s already has Areas in '%s' (plan: %s). Delete them / that plan first, or the run stops.",
+        "done_err": u"%s already has Areas in '%s' (plan: %s). Open that plan and use Update (Views → Area tools) to redraw it, or delete that plan first.",
         "preview": u"Preview", "pv_none": u"No preview yet: click Preview.",
         "pv_busy": u"Reading the level (about %d s) …",
         "pv_info": u"%d apartments · %.2f m²", "pv_hand": u"Hand plan %.2f m² · Δ %+.2f",
@@ -77,15 +85,20 @@ TXT = {
         "title": u"Diện tích căn hộ (beta)", "lang": u"Ngôn ngữ",
         "s1": u"Tầng", "s2": u"Quy tắc", "s3": u"Tạo",
         "back": u"Quay lại", "next": u"Tiếp", "create": u"Tạo", "cancel": u"Huỷ",
-        "intro": u"Vẽ một Area cho mỗi căn hộ trên MẶT BẰNG DIỆN TÍCH MỚI, trong scheme riêng. Mặt bằng vẽ tay không bị thay đổi. Ctrl+Z một lần để hoàn tác.",
+        "intro": u"Vẽ một Area cho mỗi căn hộ trên MẶT BẰNG DIỆN TÍCH MỚI, trong scheme riêng, kèm tag diện tích, tô màu và bảng thống kê. Mặt bằng vẽ tay không bị thay đổi. Ctrl+Z một lần để hoàn tác.",
         "level": u"Tầng", "kind": u"Loại diện tích", "k_tt": u"Thông thủy", "k_tim": u"Tim tường (sau)", "k_gross": u"Gross (sau)",
         "codes": u"Mã căn lấy từ", "c_auto": u"Tự động (MB vẽ tay có nhiều căn nhất)", "c_none": u"Không: đánh số 01, 02 …",
         "codes_hint": u"Tên và Comments lấy từ Area vẽ tay cùng vị trí; Number trùng nhau (vd CH) thành đuôi mã (.03 → 03).",
         "kind_hint": u"Thông thủy: từ mặt hoàn thiện đến mặt hoàn thiện. Đường bo theo sàn hoàn thiện (FA_FF…) và phòng ở chỗ không có sàn; tường ngăn trong căn được tính; tường bao lô gia, hộp kỹ thuật kèm tường, cột và bậc cửa vào không tính.",
         "c_area_tags": u"Tag diện tích", "c_room_labels": u"Tên phòng + m²", "c_logia_walls_out": u"Bỏ tường lô gia",
         "c_cut_shafts": u"Bỏ hộp kỹ thuật", "c_cut_structs": u"Bỏ cột",
+        "c_tag_outside": u"Tag ngoài căn + leader", "c_colours": u"Tô màu + chú giải", "c_schedule": u"Bảng thống kê",
+        "c_wc_raw": u"WC: mặt thô − 25", "c_glass_mullion": u"Kính: mặt đố",
+        "h_out": u"Thể hiện", "h_rules": u"Cách đo",
+        "rules_hint": u"Hai mục cuối là quy tắc của Acvn.BDT (BDT CAD QC-03, QC-12), mặc định tắt: bật lên thì tổng lệch khỏi MB vẽ tay.",
         "chips_hint": u"Bấm để bật / tắt.",
-        "more": u"Thêm", "more_hint": u"khe tường, cao độ tìm phòng, loại sàn, cửa vào",
+        "more": u"Thêm", "more_hint": u"khe tường, cao độ tìm phòng, loại sàn, cửa vào, lùi WC",
+        "m_wc_raw_mm": u"WC lùi từ mặt thô (mm)",
         "changed": u"đã đổi lần trước",
         "m_gap_mm": u"Tường ngăn đến (mm, một nửa)", "m_calc_height_mm": u"Cao độ tìm phòng (mm)",
         "m_floor_prefix": u"Loại sàn hoàn thiện bắt đầu bằng", "m_entry_family": u"Family cửa vào chứa",
@@ -95,7 +108,7 @@ TXT = {
         "sum_time": u"Khoảng %d s. Chưa có gì thay đổi đến khi bấm Tạo; Ctrl+Z một lần để hoàn tác.",
         "sum_pv": u"Xem trước: %d căn, %.2f m² (MB vẽ tay %.2f m²)",
         "sum_nopv": u"Chưa xem trước: bấm Xem trước bên phải (khoảng %d s).",
-        "done_err": u"%s đã có Area trong '%s' (mặt bằng: %s). Xoá chúng / mặt bằng đó trước, nếu không lệnh sẽ dừng.",
+        "done_err": u"%s đã có Area trong '%s' (mặt bằng: %s). Mở mặt bằng đó và dùng Cập nhật (Views → Công cụ diện tích) để vẽ lại, hoặc xoá mặt bằng đó trước.",
         "preview": u"Xem trước", "pv_none": u"Chưa xem trước: bấm Xem trước.",
         "pv_busy": u"Đang đọc tầng (khoảng %d s) …",
         "pv_info": u"%d căn · %.2f m²", "pv_hand": u"MB vẽ tay %.2f m² · Δ %+.2f",
@@ -338,7 +351,8 @@ class DienTichWindow(Window):
 
     def signature(self):
         d = self.inputs_now()
-        for k in ("lang", "area_tags", "room_labels"):      # don't change the outlines
+        d.pop("lang", None)
+        for k in OUT_CHIPS:                                 # don't change the outlines
             d.pop(k, None)
         return json.dumps(d, sort_keys=True, ensure_ascii=False)
 
@@ -535,17 +549,19 @@ class DienTichWindow(Window):
         L = self.lang
         p = self.p2
         p.Children.Clear()
-        sp = StackPanel()
-        sp.Children.Add(label(tr(L, "chips_hint"), colour="text2"))
-        wp = WrapPanel()
-        wp.Margin = Thickness(0, 4, 0, 4)
         self.chip_ctl = {}
-        for key in CHIPS:
-            ch = chip(tr(L, "c_" + key), bool(self.opts.get(key)), self.make_chip_handler(key))
-            self.chip_ctl[key] = ch
-            wp.Children.Add(ch)
-        sp.Children.Add(wp)
-        p.Children.Add(card(sp))
+        for head, keys, hint in (("h_out", OUT_CHIPS, "chips_hint"), ("h_rules", RULE_CHIPS, "rules_hint")):
+            sp = StackPanel()
+            sp.Children.Add(heading(tr(L, head)))
+            wp = WrapPanel()
+            wp.Margin = Thickness(0, 4, 0, 4)
+            for key in keys:
+                ch = chip(tr(L, "c_" + key), bool(self.opts.get(key)), self.make_chip_handler(key))
+                self.chip_ctl[key] = ch
+                wp.Children.Add(ch)
+            sp.Children.Add(wp)
+            sp.Children.Add(label(tr(L, hint), colour="text2", wrap=True))
+            p.Children.Add(card(sp))
         # folded "More"
         mp = StackPanel()
         self.bt_more = button(u"", self.more_click, link=True)

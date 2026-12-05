@@ -1,0 +1,89 @@
+{
+  "Uuid": "8f5300e7-6599-409d-82e7-f617ea03484b",
+  "IsCustomNode": false,
+  "Description": "Build AV_SKV_Thanh chan D60 (parking plan symbol) and save it as .rfa",
+  "Name": "05_build_thanh_chan",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# 05_build_thanh_chan.dyn - Dynamo 3.6 (CPython 3), Revit 2027.\n# Builds the Parking family \"AV_SKV_Thanh chan D60\" (plan symbol of the D60 guard bar between two 120x120 flanges,\n# 4 bolts D8 each, yellow / grey bands) and SAVES it as an .rfa. Does NOT change the open model (nothing is loaded).\n# Drawing rules live in skv_barrier_family.py (same folder); the pyRevit agent cannot save files, so Dynamo does it.\nimport sys, os, importlib\nimport clr\nclr.AddReference(\"RevitServices\")\nfrom RevitServices.Persistence import DocumentManager\nclr.AddReference(\"RevitAPI\")\nfrom Autodesk.Revit.DB import *\n\nFOLDER = r\"E:\\AI\\.claude\\skills\\revit-tools\\09_son-ke-vach\"           # where skv_barrier_family.py is\nOUT_PATH = r\"C:\\Users\\vinhn\\Desktop\\for AI\\Family\\AV_SKV_Thanh chan D60.rfa\"   # change if you want it elsewhere\n\nif FOLDER not in sys.path:\n    sys.path.append(FOLDER)\nimport skv_barrier_family as B\nimportlib.reload(B)                      # always the latest rules\n\napp = DocumentManager.Instance.CurrentUIApplication.Application\nif os.path.exists(OUT_PATH):\n    # never overwrite: rename / move the old file first if you want a new one\n    OUT = \"Not saved: %s already exists\" % OUT_PATH\nelse:\n    fd, rep = B.build(app)               # new family document in memory\n    try:\n        B.save(fd, OUT_PATH)             # Save As .rfa (no overwrite)\n    finally:\n        fd.Close(False)                  # close the in-memory family\n    OUT = [\"Saved: \" + OUT_PATH, \"symbol lines: %d\" % rep[\"lines\"], \"bar bands: %d\" % rep[\"bands\"]] + rep[\"band_list\"]\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "415f56d0865a4b20bb439d7ee9297873",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "df69b8b8334142aa9a6afd5848b092a3",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7e6bb99fbe8649c48a8ee6128c1f3d7b",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    }
+  ],
+  "Connectors": [],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.6.0.0",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "415f56d0865a4b20bb439d7ee9297873",
+        "Name": "Build + save AV_SKV_Thanh chan D60",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 100.0,
+        "Y": 100.0
+      }
+    ],
+    "Annotations": [],
+    "X": 0.0,
+    "Y": 0.0,
+    "Zoom": 1.0
+  }
+}

@@ -126,6 +126,11 @@ class PreviewWindow(Window):
         cfg = core.DEFAULTS
         self.mg, self.gap = float(cfg["margin_mm"]), float(cfg["gap_mm"])
         self.title_h, self.annot = float(cfg["title_mm"]), float(cfg["annot_mm"])
+        # 2026-11-11 annotation margin around the PLAN views (the window's setting; None = off as before)
+        mfun = getattr(win, "margin_mm", None)
+        self.margin = core.margin_value(mfun() if callable(mfun) else None)
+        self.annot_v = max(self.annot, self.margin) if self.margin is not None else self.annot
+        self.margin_short = None    # mm the plan views are short with the margin (set by measure)
         a = win.area or core.DEFAULT_AREA
         self.AW, self.AH = a[2] - a[0], a[3] - a[1]
         # canvas: 1000 px wide, smaller when the screen is (window bars take about 230 px)
@@ -338,6 +343,7 @@ class PreviewWindow(Window):
         self.items = items + side + extras + fixed
 
         # automatic positions (same functions as the run; bubbles taken as the minimum room)
+        self.margin_short = None
         Lm, Bm, Rm, Tm = self.mg, self.mg, self.AW - self.mg, self.AH - self.mg
         self.auto = {}
         for it in fixed:
@@ -378,8 +384,10 @@ class PreviewWindow(Window):
                 if 0 <= c_ < len(cells):
                     cells[c_] = (it["w"], it["h"])
                 where.append((it, c_))
-            all_slots = core.grid_layout_mm(cells, [self.annot, self.annot], Lm, Bm, Rp, Tm, self.gap,
-                                            self.title_h, self.annot, None, n_cols)
+            all_slots = core.grid_layout_mm(cells, [self.annot_v, self.annot_v], Lm, Bm, Rp, Tm, self.gap,
+                                            self.title_h, self.annot_v, None, n_cols)
+            self.margin_short = core.grid_short_mm(cells, Lm, Bm, Rp, Tm, self.gap, self.title_h,
+                                                   self.annot_v, n_cols)
             for it, c_ in where:
                 if 0 <= c_ < len(all_slots):
                     self.auto[it["key"]] = all_slots[c_]
@@ -397,8 +405,15 @@ class PreviewWindow(Window):
             Bv = Bm + band + self.gap
         slots = []
         if items:                                   # grid_layout_mm needs at least one box
-            slots = core.grid_layout_mm([(it["w"], it["h"]) for it in items], [self.annot, self.annot],
-                                        Lm, Bv, Rp, Tm, self.gap, self.title_h, self.annot)
+            sz_ = [(it["w"], it["h"]) for it in items]
+            slots = core.grid_layout_mm(sz_, [self.annot_v, self.annot_v],
+                                        Lm, Bv, Rp, Tm, self.gap, self.title_h, self.annot_v)
+            best_ = None
+            for c_ in range(1, len(sz_) + 1):      # plain loop (no min(<generator>) in IronPython)
+                s_ = core.grid_short_mm(sz_, Lm, Bv, Rp, Tm, self.gap, self.title_h, self.annot_v, c_)
+                if best_ is None or s_ < best_:
+                    best_ = s_
+            self.margin_short = best_
         for it, p in zip(items, slots):
             self.auto[it["key"]] = p
         tops = [(it["key"], it["w"], it["h"]) for it in side if it["kind"] in ("loc", "legend")]
@@ -430,7 +445,7 @@ class PreviewWindow(Window):
         if it["kind"] == "fixed":
             return list(it["box"])
         if it["kind"] in ("view", "extra"):
-            a = self.annot
+            a = self.annot_v if it["kind"] == "view" else self.annot     # 2026-11-11 margin on plans
             return [x - w / 2 - a, y - h / 2 - a - self.title_h, x + w / 2 + a, y + h / 2 + a]
         if it["kind"] in ("loc", "legend"):
             return [x - w / 2, y - h / 2 - self.title_h, x + w / 2, y + h / 2]
@@ -531,7 +546,19 @@ class PreviewWindow(Window):
             msgs.append(T(self.lang, "pv_overlap", u"; ".join(hits[:4])))
         if out:
             msgs.append(T(self.lang, "pv_outside", u"; ".join(out[:4])))
-        self.lb_status.Text = u"  ".join(msgs) if msgs else T(self.lang, "pv_ok")
+        # 2026-11-11: the fit with the annotation margin (room for the dims / tags added later)
+        if self.margin is None:
+            m_txt = T(self.lang, "pv_margin_off")
+        elif self.margin_short:
+            m_txt = T(self.lang, "pv_margin_short", int(round(self.margin_short)), self.margin)
+            msgs.append(m_txt)
+            m_txt = None
+        else:
+            m_txt = T(self.lang, "pv_margin_fits", self.margin)
+        txt = u"  ".join(msgs) if msgs else T(self.lang, "pv_ok")
+        if m_txt:
+            txt += u"  " + m_txt
+        self.lb_status.Text = txt
         self.lb_status.Foreground = Brushes.Firebrick if msgs else Brushes.SeaGreen
 
     # ------------------------------------------------------------------ dragging

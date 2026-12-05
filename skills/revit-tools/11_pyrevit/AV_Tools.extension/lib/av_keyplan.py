@@ -41,7 +41,9 @@ except ImportError:
         DB = None
 
 FT = 304.8  # mm per internal foot
-VERSION = "0.2"   # 0.2: the legend remembers where its drawing sits (set_origin / keyplan_info)
+VERSION = "0.4"   # 0.4: source "view" (copy a set-up plan view as lines)
+_V03 = "0.3"  # 0.2: the legend remembers where its drawing sits (set_origin / keyplan_info)
+#                   0.3: grids on top of each other drawn once; mark_sheet (callout boxes on a sheet)
 MARK = u"AV_KEYPLAN"
 
 SCALES = [100, 150, 200, 250, 300, 400, 500, 600, 750, 1000, 1250, 1500, 2000, 2500, 5000]
@@ -91,6 +93,8 @@ ROW_DEFAULTS = {
     # model source
     "link": "",                  # "" = host model; else (part of) the link instance / document name
     "level": "",                 # level name in that document
+    # view source (v0.4): name of a plan view to copy as lines
+    "view": "",
     # dwg source
     "dwg_path": "",
     "outline_layers": [u"A-WALL", u"A-COLUMN"],
@@ -146,6 +150,17 @@ TXT = {
         "no_lobby": u"Row '%s': lobbies need the apartments and at least one lift or stair; none drawn.",
         "lobby_fail": u"Row '%s': the lobbies could not be worked out (%s).",
         "fill_missing": u"Filled region type '%s' not found; lobbies drawn as outlines.",
+        "no_view": u"Row '%s': plan view '%s' not found.",
+        "mk_not_saved": u"Revit did not keep the marks (transaction %s). See the notes for Revit's message.",
+        "mk_gone": u"%d of %d mark items were removed again right after the run (by Revit or another add-in). Cần xác nhận lại.",
+        "mk_no_sheet": u"Open a sheet first (the marks go on the sheet).",
+        "mk_no_kp": u"Sheet %s has no keyplan legend made by this tool. Place one on the sheet first.",
+        "mk_no_plan": u"Sheet %s has no plan or callout view with a crop box to mark.",
+        "mk_old": u"Keyplan '%s' was made by an older version and doesn't know its position: redraw it once (tick 'update').",
+        "mk_dwg": u"Keyplan '%s' was made from a DWG; its position can't be matched to the model, so it isn't marked.",
+        "mk_nocrop": u"View '%s' has no crop box, so it has no area to mark.",
+        "mk_guess": u"No keyplan on the sheet matches the level of '%s'; marked on '%s'. Cần xác nhận lại.",
+        "grids_merged": u"Row '%s': %d grid(s) lying on top of another were drawn once: %s",
     },
     "vi": {
         "no_rows": u"Chưa có keyplan nào để tạo: thêm ít nhất một dòng.",
@@ -176,6 +191,17 @@ TXT = {
         "no_lobby": u"Dòng '%s': sảnh cần có căn hộ và ít nhất một thang máy / thang bộ; không vẽ sảnh.",
         "lobby_fail": u"Dòng '%s': không xác định được sảnh (%s).",
         "fill_missing": u"Không có kiểu filled region '%s'; sảnh vẽ bằng nét bao.",
+        "no_view": u"Dòng '%s': không tìm thấy mặt bằng '%s'.",
+        "mk_not_saved": u"Revit không giữ lại ký hiệu (transaction %s). Xem ghi chú để biết thông báo của Revit.",
+        "mk_gone": u"%d / %d đối tượng đánh dấu bị xoá ngay sau khi chạy (do Revit hoặc add-in khác). Cần xác nhận lại.",
+        "mk_no_sheet": u"Hãy mở một sheet trước (ký hiệu được vẽ trên sheet).",
+        "mk_no_kp": u"Sheet %s chưa có legend keyplan do công cụ này tạo. Hãy đặt keyplan lên sheet trước.",
+        "mk_no_plan": u"Sheet %s không có mặt bằng / callout nào có crop để đánh dấu.",
+        "mk_old": u"Keyplan '%s' tạo bằng bản cũ nên chưa biết vị trí: vẽ lại một lần (chọn 'cập nhật').",
+        "mk_dwg": u"Keyplan '%s' tạo từ DWG; không khớp được vị trí với mô hình nên không đánh dấu.",
+        "mk_nocrop": u"View '%s' không có crop nên không có vùng để đánh dấu.",
+        "mk_guess": u"Không có keyplan nào trên sheet cùng tầng với '%s'; đã đánh dấu trên '%s'. Cần xác nhận lại.",
+        "grids_merged": u"Dòng '%s': %d trục nằm chồng lên trục khác chỉ vẽ một lần: %s",
     },
 }
 
@@ -835,8 +861,9 @@ def model_prisms(src, level, opts):
     prisms = []
     stats = {"walls": 0, "floors": 0, "columns": 0, "skipped": 0}
     lid = level.Id
+    cut = _cut_z(level)
     for w in DB.FilteredElementCollector(d).OfClass(DB.Wall):
-        if w.LevelId != lid:
+        if not _wall_on(w, lid, cut):
             continue
         lc = w.Location
         if not isinstance(lc, DB.LocationCurve):
@@ -904,6 +931,31 @@ def model_prisms(src, level, opts):
             except Exception:
                 stats["skipped"] += 1
     return prisms, stats
+
+
+CUT_MM = 1200.0      # plan cut height above the level
+
+
+def _cut_z(level):
+    """Cut height (feet, the level's own file coordinates)."""
+    try:
+        return level.ProjectElevation + CUT_MM / FT
+    except Exception:
+        return None
+
+
+def _wall_on(w, lid, cut):
+    """v0.3 (G19 HẦM 1, 2026-11-13): a wall belongs to the level when it is based there OR crosses
+    its cut height (basement retaining walls of the S file start at HẦM 2 and run up past HẦM 1)."""
+    if w.LevelId == lid:
+        return True
+    if cut is None:
+        return False
+    try:
+        bb = w.get_BoundingBox(None)
+        return bb is not None and bb.Min.Z <= cut <= bb.Max.Z
+    except Exception:
+        return False
 
 
 def model_grids(doc):
@@ -1528,9 +1580,10 @@ def walls_on(src, level, min_width_mm=60.0):
     Thin finish layers (< min_width_mm, e.g. P5 WA_F1_10) are left out."""
     d, tf = src["doc"], src["tf"]
     out = []
+    cut = _cut_z(level)
     for w in DB.FilteredElementCollector(d).OfClass(DB.Wall):
         try:
-            if w.LevelId != level.Id or w.Width * FT < min_width_mm:
+            if not _wall_on(w, level.Id, cut) or w.Width * FT < min_width_mm:
                 continue
             lc = w.Location
             if not isinstance(lc, DB.LocationCurve):
@@ -1695,6 +1748,151 @@ def _finish_details(det, row, opts, outline_loops, lang, notes):
     return det
 
 
+# ---------------------------------------------------------------------------
+# v0.4 (user 2026-11-13): source "view" = copy what a plan view the user has set up shows (VG, crop,
+# links) as 2D lines. Revit's 2D CustomExporter hands back every drawn line (dashes already split),
+# read only, no file. Fills / hatches are left out (user: no stair fills).
+# ---------------------------------------------------------------------------
+def plan_views(doc):
+    """[(name, id int)] plan views (not templates) for the picker."""
+    out = []
+    for v in DB.FilteredElementCollector(doc).OfClass(DB.ViewPlan):
+        try:
+            if not v.IsTemplate and v.ViewType in (DB.ViewType.FloorPlan, DB.ViewType.CeilingPlan,
+                                                   DB.ViewType.EngineeringPlan, DB.ViewType.AreaPlan):
+                out.append((v.Name, iv(v.Id)))
+        except Exception:
+            pass
+    out.sort(key=lambda x: x[0])
+    return out
+
+
+def _view_by_name(doc, name):
+    for v in DB.FilteredElementCollector(doc).OfClass(DB.ViewPlan):
+        try:
+            if not v.IsTemplate and v.Name == name:
+                return v
+        except Exception:
+            pass
+    return None
+
+
+def view_lines(doc, view):
+    """Every line `view` draws (model + links, no annotation, no fill patterns): [(a, b)] mm."""
+    segs = []
+
+    class _Ctx(DB.IExportContext2D):
+        def Start(self): return True
+        def Finish(self): pass
+        def IsCanceled(self): return False
+        def OnViewBegin(self, n): return DB.RenderNodeAction.Proceed
+        def OnViewEnd(self, i): pass
+        def OnElementBegin(self, i): return DB.RenderNodeAction.Proceed
+        def OnElementEnd(self, i): pass
+        def OnElementBegin2D(self, n): return DB.RenderNodeAction.Proceed
+        def OnElementEnd2D(self, n): pass
+        def OnInstanceBegin(self, n): return DB.RenderNodeAction.Proceed
+        def OnInstanceEnd(self, n): pass
+        def OnLinkBegin(self, n): return DB.RenderNodeAction.Proceed
+        def OnLinkEnd(self, n): pass
+        def OnLight(self, n): pass
+        def OnRPC(self, n): pass
+        def OnFaceBegin(self, n): return DB.RenderNodeAction.Proceed
+        def OnFaceEnd(self, n): pass
+        def OnMaterial(self, n): pass
+        def OnPolymesh(self, n): pass
+        def OnFaceEdge2D(self, n): return DB.RenderNodeAction.Proceed
+        def OnFaceSilhouette2D(self, n): return DB.RenderNodeAction.Proceed
+        def OnCurve(self, n): return DB.RenderNodeAction.Proceed
+        def OnPolyline(self, n): return DB.RenderNodeAction.Proceed
+        def OnText(self, n): pass
+
+        def OnLineSegment(self, s):
+            a, b = s.StartPoint, s.EndPoint
+            segs.append(((a.X * FT, a.Y * FT), (b.X * FT, b.Y * FT)))
+
+        def OnPolylineSegments(self, s):
+            p = list(s.GetVertices())
+            for i in range(len(p) - 1):
+                segs.append(((p[i].X * FT, p[i].Y * FT), (p[i + 1].X * FT, p[i + 1].Y * FT)))
+
+    ex = DB.CustomExporter(doc, _Ctx())
+    ex.IncludeGeometricObjects = True
+    ex.ShouldStopOnError = False
+    ex.Export2DIncludingAnnotationObjects = False
+    ex.Export2DGeometricObjectsIncludingPatternLines = False
+    ex.Export(view)
+    return segs
+
+
+def merge_segments(segs, min_mm=20.0, ang_tol=0.3, off_tol=3.0, join_mm=1.0):
+    """Drop duplicates and stubs, join collinear pieces that touch / overlap (dashes keep their gaps)."""
+    groups = {}
+    for a, b in segs:
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy)
+        if L < min_mm:
+            continue
+        ang = math.degrees(math.atan2(dy, dx)) % 180.0
+        if ang > 180.0 - ang_tol:
+            ang -= 180.0
+        t = math.radians(ang)
+        ux, uy = math.cos(t), math.sin(t)
+        off = -a[0] * uy + a[1] * ux            # signed distance of the line from (0, 0)
+        key = (int(round(ang / ang_tol)), int(round(off / off_tol)))
+        s0, s1 = a[0] * ux + a[1] * uy, b[0] * ux + b[1] * uy
+        groups.setdefault(key, []).append((min(s0, s1), max(s0, s1), ang, off))
+    out = []
+    for k, items in groups.items():
+        items.sort()
+        cur = list(items[0])
+        for it in items[1:]:
+            if it[0] <= cur[1] + join_mm:
+                cur[1] = max(cur[1], it[1])
+            else:
+                out.append(cur)
+                cur = list(it)
+        out.append(cur)
+    res = []
+    for s0, s1, ang, off in out:
+        if s1 - s0 < min_mm:
+            continue
+        t = math.radians(ang)
+        ux, uy = math.cos(t), math.sin(t)
+        px, py = -uy * off, ux * off
+        res.append([(px + ux * s0, py + uy * s0), (px + ux * s1, py + uy * s1)])
+    return res
+
+
+def build_view_row(doc, row, opts, lang, grids_cache, t0):
+    name = row["name"]
+    notes = []
+    v = _view_by_name(doc, row.get("view") or u"")
+    if v is None:
+        fail(T(lang, "no_view", name, row.get("view") or u"?"))
+    raw = view_lines(doc, v)
+    t1 = time.time()
+    lines = merge_segments(raw)
+    if not lines:
+        fail(T(lang, "nothing", name))
+    pts = [p for s in lines for p in s]
+    box = bbox(pts)
+    mg = grids_cache.get("model")
+    if mg is None:
+        mg = grids_cache["model"] = model_grids(doc)
+    m = 1500.0
+    fbox = (box[0] - m, box[1] - m, box[2] + m, box[3] + m)
+    keep = [(g, ab) for g, ab in mg if extend_line_to_box(ab[0], ab[1], fbox) is not None]
+    det = {"apts": [], "lifts": [], "stairs": [], "lobbies": [], "dwg": lines,
+           "columns": [], "ramps": [], "walls": [], "overlays": []}
+    info = {"name": name, "source": "view", "view": v.Name, "raw_lines": len(raw),
+            "detail_lines": len(lines), "segments": len(lines), "grids": len(keep),
+            "size_m": [round((box[2] - box[0]) / 1000.0, 1), round((box[3] - box[1]) / 1000.0, 1)],
+            "read_s": round(t1 - t0, 2), "total_s": round(time.time() - t0, 2),
+            "apartments": 0, "lifts": 0, "stairs": 0, "lobbies": 0}
+    return {"loops": [], "grids": keep, "box": box, "info": info, "notes": notes, "detail": det}
+
+
 # ===========================================================================
 # 3. One keyplan: source -> loops + grids (read only)
 # ===========================================================================
@@ -1703,6 +1901,8 @@ def build_row(doc, row, opts, lang, grids_cache):
     notes = []
     name = row["name"]
     info = {"name": name, "source": row["source"]}
+    if row["source"] == "view":
+        return build_view_row(doc, row, opts, lang, grids_cache, t0)
     if row["source"] == "dwg":
         path = row.get("dwg_path") or u""
         import os
@@ -1853,6 +2053,26 @@ def _same_line(a, b, p, q, ang_tol=1.0, off_tol=200.0):
         return False
     d = abs((q[0] - p[0]) * (a[1] - p[1]) - (q[1] - p[1]) * (a[0] - p[0])) / L
     return d <= off_tol
+
+
+def thin_grids(grids, tol_mm):
+    """v0.3 (user 2026-11-13): grids lying on top of each other (several link files each with their
+    own grid, e.g. X24 / X13) -> one line. Parallel grids closer than tol_mm (= one bubble width on
+    paper, so bubbles never overlap) are merged; the first one keeps its name (host grids come first).
+    Returns (kept, [(dropped name, kept name)])."""
+    keep, dropped = [], []
+    for g in grids:
+        a, b = g[1]
+        hit = None
+        for k in keep:
+            if _same_line(a, b, k[1][0], k[1][1], ang_tol=1.0, off_tol=tol_mm):
+                hit = k
+                break
+        if hit is None:
+            keep.append(g)
+        else:
+            dropped.append((g[0], hit[0]))
+    return keep, dropped
 
 
 # ===========================================================================
@@ -2043,6 +2263,7 @@ def draw(doc, view, built, opts, scale, styles, ttype):
     box = built["box"]
     shift = ((box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0)
     n_lines = n_grid = n_text = 0
+    n_merged = []
     for lp in built["loops"]:
         n = len(lp)
         for i in range(n):
@@ -2060,7 +2281,8 @@ def draw(doc, view, built, opts, scale, styles, ttype):
         topt = DB.TextNoteOptions(ttype.Id)
         topt.HorizontalAlignment = DB.HorizontalTextAlignment.Center
         topt.VerticalAlignment = DB.VerticalTextAlignment.Middle
-        for gname, (a, b) in built["grids"]:
+        glist, n_merged = thin_grids(built["grids"], opts["bubble_mm"] * scale)
+        for gname, (a, b) in glist:
             seg = extend_line_to_box(a, b, gbox)
             if seg is None:
                 continue
@@ -2094,7 +2316,8 @@ def draw(doc, view, built, opts, scale, styles, ttype):
                 _mark(tn)
                 n_text += 1
     cnt = draw_detail(doc, view, built, opts, styles, ttype, shift)
-    cnt.update({"lines": n_lines, "grid_lines": n_grid, "bubbles": n_text})
+    cnt.update({"lines": n_lines, "grid_lines": n_grid, "bubbles": n_text,
+                "grids_merged": [u"%s->%s" % (d, k) for d, k in n_merged]})
     return cnt
 
 
@@ -2265,7 +2488,7 @@ def text_type_names(doc):
 
 def row_signature(row, o):
     """What a row's outline depends on (window cache key)."""
-    keys = ["source", "link", "level", "dwg_path", "dwg_unit", "min_grid_m", "grid_names",
+    keys = ["source", "view", "link", "level", "dwg_path", "dwg_unit", "min_grid_m", "grid_names",
             "apartments", "area_plan", "apt_label", "cores", "lobbies", "lobby_mode", "ramps", "columns", "walls"]
     parts = [u"%s" % row.get(k) for k in keys]
     parts.append(u",".join(row.get("outline_layers") or []))
@@ -2473,6 +2696,9 @@ def run(doc, uidoc=None, inputs=None, cache=None):
                     view = new_legend(doc, nm, lang, notes, r["name"])
                 view.Scale = b["scale"]
                 cnt = draw(doc, view, b, o, b["scale"], styles, ttype)
+                if cnt.get("grids_merged"):
+                    notes.append(T(lang, "grids_merged", r["name"], len(cnt["grids_merged"]),
+                                   u", ".join(cnt["grids_merged"])))
                 bx = b["box"]
                 set_origin(view, ((bx[0] + bx[2]) / 2.0, (bx[1] + bx[3]) / 2.0), r)
                 st.Commit()
@@ -2493,3 +2719,273 @@ def run(doc, uidoc=None, inputs=None, cache=None):
         raise
     return {"version": VERSION, "rows": out_rows, "notes": notes, "made": made,
             "seconds": round(time.time() - t0, 2)}
+
+
+# ===========================================================================
+# 7. Mark the callouts of a sheet on its keyplan (v0.3, user 2026-11-13)
+# ===========================================================================
+# Run with a sheet open: every plan / callout viewport on the sheet gets a thick red box over the
+# keyplan legend placed on the same sheet, plus its name on a leader. The mark is drawn ON THE SHEET
+# (one keyplan legend sits on many sheets), tagged, and replaced on a re-run.
+MARK_DEFAULTS = {
+    "lang": "en",
+    "mark_line": u"",            # line style name; "" = red override
+    "mark_weight": 8,            # pen weight of the override (thick)
+    "mark_rgb": (255, 0, 0),
+    "mark_label": True,          # name on a leader
+    "text_type": u"",            # "" = keyplan text type, else the default
+    "label_gap_mm": 8.0,         # text this far from the box (paper)
+    "dry_run": False,            # True = only report what would be marked
+}
+PLAN_TYPES = ("FloorPlan", "CeilingPlan", "AreaPlan", "EngineeringPlan")
+
+
+def _norm_lvl(s):
+    return u" ".join((s or u"").upper().split())
+
+
+def _view_title(v):
+    """Room name for the label: title on sheet if set, else the view name; the Dàn trang suffix
+    ('… - TƯỜNG, SÀN (2)' / '… - TRẦN') and a copy number '(2)' are cut off."""
+    import re
+    t = None
+    try:
+        p = v.get_Parameter(DB.BuiltInParameter.VIEW_DESCRIPTION)
+        t = p.AsString() if p is not None else None
+    except Exception:
+        t = None
+    t = (t or u"").strip() or v.Name
+    t = t.split(u" - ")[0]
+    return re.sub(u"\\s*\\(\\d+\\)\\s*$", u"", t).strip() or v.Name
+
+
+def sheet_targets(doc, sheet, lang="en"):
+    """READ-ONLY: (keyplans [(viewport, legend, info)], plans [(viewport, view)], notes)."""
+    kps, plans, notes = [], [], []
+    for vid in sheet.GetAllViewports():
+        vp = doc.GetElement(vid)
+        v = doc.GetElement(vp.ViewId) if vp is not None else None
+        if v is None:
+            continue
+        if v.ViewType == DB.ViewType.Legend:
+            info = keyplan_info(doc, v)
+            if info is None:
+                continue
+            if not info.get("ready"):
+                notes.append(T(lang, "mk_old", v.Name))
+            elif info.get("source") == "dwg":
+                notes.append(T(lang, "mk_dwg", v.Name))
+            else:
+                kps.append((vp, v, info))
+        elif str(v.ViewType) in PLAN_TYPES:
+            if v.CropBoxActive:
+                plans.append((vp, v))
+            else:
+                notes.append(T(lang, "mk_nocrop", v.Name))
+    return kps, plans, notes
+
+
+def _pick_keyplan(kps, view):
+    if len(kps) == 1:
+        return kps[0], True
+    lv = _norm_lvl(view.GenLevel.Name) if view.GenLevel is not None else u""
+    for k in kps:
+        if lv and _norm_lvl(k[2].get("level")) == lv:
+            return k, True
+    return kps[0], False
+
+
+def mark_sheet(doc, sheet, inputs=None, own_tx=True):
+    """Thick box + leader label on `sheet` over its keyplan for each plan/callout viewport.
+    Modifies the model (one transaction) unless dry_run. Old marks of this tool on the sheet are
+    replaced. Returns {"marked": [...], "removed": n, "notes": [...]}."""
+    import av_dan_trang as dt
+    o = dict(MARK_DEFAULTS)
+    o.update(inputs or {})
+    lang = o.get("lang", "en")
+    if sheet is None or not isinstance(sheet, DB.ViewSheet):
+        fail(T(lang, "mk_no_sheet"))
+    kps, plans, notes = sheet_targets(doc, sheet, lang)
+    if not kps:
+        fail(T(lang, "mk_no_kp", sheet.SheetNumber))
+    if not plans:
+        fail(T(lang, "mk_no_plan", sheet.SheetNumber))
+    k_mm = 1.0 / FT                                   # paper mm -> sheet feet
+    jobs = []
+    for vp, v in plans:
+        (kvp, kv, info), sure = _pick_keyplan(kps, v)
+        if not sure:
+            notes.append(T(lang, "mk_guess", v.Name, kv.Name))
+        c = kvp.GetBoxCenter()
+        f = dt.keyplan_to_sheet(kv, info, c.X * FT, c.Y * FT)
+        pts = [f(p) for p in dt.callout_outline_ft(v, rect=True)]
+        xs, ys = [p.X for p in pts], [p.Y for p in pts]
+        box = (min(xs), min(ys), max(xs), max(ys))
+        kb = kvp.GetBoxOutline()
+        # floor + ceiling plan of the same room -> one box (within 1 mm on paper)
+        if [j for j in jobs if max([abs(j["box"][i] - box[i]) for i in range(4)]) * FT < 1.0]:
+            continue
+        jobs.append({"view": v, "legend": kv, "box": box,
+                     "kp_c": ((kb.MinimumPoint.X + kb.MaximumPoint.X) / 2.0,
+                              (kb.MinimumPoint.Y + kb.MaximumPoint.Y) / 2.0),
+                     "label": _view_title(v) if o.get("mark_label") else u""})
+    old = [e.Id for e in DB.FilteredElementCollector(doc, sheet.Id).WhereElementIsNotElementType()
+           if e.OwnerViewId == sheet.Id and is_marked(e)]
+    report = [{"view": j["view"].Name, "keyplan": j["legend"].Name, "label": j["label"],
+               "box_mm": [round(x * FT, 1) for x in j["box"]]} for j in jobs]
+    if o.get("dry_run"):
+        return {"marked": report, "removed": len(old), "notes": notes, "dry_run": True}
+    if not own_tx:
+        made = _draw_marks(doc, sheet, jobs, old, o, notes, lang, dt)
+        return {"marked": report, "removed": len(old), "notes": notes, "ids": made}
+    t = DB.Transaction(doc, "AV Keyplan - mark sheet")
+    _start_logged(t, notes)
+    try:
+        made = _draw_marks(doc, sheet, jobs, old, o, notes, lang, dt)
+        _commit_checked(t, lang)
+    except Exception:
+        if t.HasStarted() and not t.HasEnded():
+            t.RollBack()
+        raise
+    _check_kept(doc, made, lang, notes)
+    return {"marked": report, "removed": len(old), "notes": notes, "ids": made}
+
+
+def _make_preproc(notes):
+    """Failure preprocessor: warnings go to the notes and are dismissed (so Revit can't drop the
+    change on a warning dialog); errors go to the notes and are left to Revit."""
+    class _P(DB.IFailuresPreprocessor):
+        def PreprocessFailures(self, fa):
+            for f in fa.GetFailureMessages():
+                try:
+                    sev = f.GetSeverity()
+                    notes.append(u"Revit: %s" % f.GetDescriptionText())
+                    if sev == DB.FailureSeverity.Warning:
+                        fa.DeleteWarning(f)
+                except Exception:
+                    pass
+            return DB.FailureProcessingResult.Continue
+    return _P()
+
+
+def _start_logged(t, notes):
+    t.Start()
+    try:
+        fo = t.GetFailureHandlingOptions()
+        fo.SetFailuresPreprocessor(_make_preproc(notes))
+        fo.SetClearAfterRollback(True)
+        t.SetFailureHandlingOptions(fo)
+    except Exception:
+        pass
+
+
+def _commit_checked(t, lang):
+    st = t.Commit()
+    if st != DB.TransactionStatus.Committed:
+        fail(T(lang, "mk_not_saved", u"%s" % st))
+
+
+def _check_kept(doc, ids, lang, notes):
+    """v0.4 (user 2026-11-13: marks 'disappear right after'): count what is still there."""
+    gone = 0
+    for i in ids:
+        try:
+            e = doc.GetElement(i)
+            if e is None or not e.IsValidObject:
+                gone += 1
+        except Exception:
+            gone += 1
+    if gone:
+        notes.append(T(lang, "mk_gone", gone, len(ids)))
+
+
+def mark_sheets(doc, sheets, inputs=None):
+    """Many sheets in one transaction (one Ctrl+Z); a sheet that can't be marked is reported and
+    skipped. Returns {"sheets": [{"number", "name", "marked", "removed", "error"}], "notes"}."""
+    o = dict(MARK_DEFAULTS)
+    o.update(inputs or {})
+    lang = o.get("lang", "en")
+    out, notes, made = [], [], []
+    t = DB.Transaction(doc, "AV Keyplan - mark sheets")
+    _start_logged(t, notes)
+    try:
+        for sh in sheets:
+            st = DB.SubTransaction(doc)
+            st.Start()
+            try:
+                r = mark_sheet(doc, sh, dict(o, dry_run=False), own_tx=False)
+                st.Commit()
+                made.extend(r.get("ids") or [])
+                out.append({"number": sh.SheetNumber, "name": sh.Name, "marked": len(r["marked"]),
+                            "removed": r["removed"], "error": u""})
+                notes.extend([u"%s: %s" % (sh.SheetNumber, n) for n in r["notes"]])
+            except Exception as e:
+                st.RollBack()
+                out.append({"number": sh.SheetNumber, "name": sh.Name, "marked": 0, "removed": 0,
+                            "error": u"%s" % e})
+        _commit_checked(t, lang)
+    except Exception:
+        if t.HasStarted() and not t.HasEnded():
+            t.RollBack()
+        raise
+    _check_kept(doc, made, lang, notes)
+    return {"sheets": out, "notes": notes}
+
+
+def _draw_marks(doc, sheet, jobs, old, o, notes, lang, dt):
+    """Boxes + labels on `sheet` (inside an open transaction). Returns the new element ids."""
+    made = []
+    k_mm = 1.0 / FT                                   # paper mm -> sheet feet
+    if True:
+        if old:
+            from System.Collections.Generic import List
+            lst = List[DB.ElementId]()
+            for i in old:
+                lst.Add(i)
+            doc.Delete(lst)
+        style = dt.line_style_by_name(doc, o["mark_line"]) if o.get("mark_line") else None
+        if o.get("mark_line") and style is None:
+            notes.append(T(lang, "style_missing", o["mark_line"], u"red override"))
+        ogs = DB.OverrideGraphicSettings()
+        col = DB.Color(*[int(x) for x in o["mark_rgb"]])
+        ogs.SetProjectionLineColor(col)
+        if style is None:
+            ogs.SetProjectionLineWeight(int(o["mark_weight"]))
+        ogs_t = DB.OverrideGraphicSettings()
+        ogs_t.SetProjectionLineColor(col)
+        ttype = None
+        if o.get("text_type"):
+            ttype = _text_type(doc, o["text_type"], lang, notes)
+        if ttype is None:
+            ttype = _text_type(doc, DEFAULTS["text_type"], lang, [])
+        if ttype is None:
+            ttype = doc.GetElement(doc.GetDefaultElementTypeId(DB.ElementTypeGroup.TextNoteType))
+        gap = float(o["label_gap_mm"]) * k_mm
+        for j in jobs:
+            x0, y0, x1, y1 = j["box"]
+            cs = [DB.XYZ(x0, y0, 0), DB.XYZ(x1, y0, 0), DB.XYZ(x1, y1, 0), DB.XYZ(x0, y1, 0)]
+            for i in range(4):
+                dc = doc.Create.NewDetailCurve(sheet, DB.Line.CreateBound(cs[i], cs[(i + 1) % 4]))
+                if style is not None:
+                    dc.LineStyle = style
+                sheet.SetElementOverrides(dc.Id, ogs)
+                _mark(dc)
+                made.append(dc.Id)
+            if j["label"]:
+                # label away from the keyplan's middle, so it lands outside the drawing
+                mx, my = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+                sx = 1.0 if mx >= j["kp_c"][0] else -1.0
+                sy = 1.0 if my >= j["kp_c"][1] else -1.0
+                attach = DB.XYZ(x1 if sx > 0 else x0, y1 if sy > 0 else y0, 0)
+                pos = DB.XYZ(attach.X + sx * gap, attach.Y + sy * gap, 0)
+                topt = DB.TextNoteOptions(ttype.Id)
+                topt.HorizontalAlignment = (DB.HorizontalTextAlignment.Left if sx > 0
+                                            else DB.HorizontalTextAlignment.Right)
+                tn = DB.TextNote.Create(doc, sheet.Id, pos, j["label"], topt)
+                ld = tn.AddLeader(DB.TextNoteLeaderTypes.TNLT_STRAIGHT_L if sx > 0
+                                  else DB.TextNoteLeaderTypes.TNLT_STRAIGHT_R)
+                ld.End = attach
+                sheet.SetElementOverrides(tn.Id, ogs_t)
+                _mark(tn)
+                made.append(tn.Id)
+    return made

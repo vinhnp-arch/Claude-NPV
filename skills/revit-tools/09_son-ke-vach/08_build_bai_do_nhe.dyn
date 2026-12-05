@@ -1,0 +1,89 @@
+{
+  "Uuid": "2b533ce4-c49e-4264-b0cf-e9ea33641a60",
+  "IsCustomNode": false,
+  "Description": "Build the light AV_SKV_Bai do xe chua chay and save it as .rfa in a new folder",
+  "Name": "08_build_bai_do_nhe",
+  "ElementResolver": {
+    "ResolutionMap": {}
+  },
+  "Inputs": [],
+  "Outputs": [],
+  "Nodes": [
+    {
+      "ConcreteType": "PythonNodeModels.PythonNode, PythonNodeModels",
+      "Code": "# 08_build_bai_do_nhe.dyn - Dynamo 3.6 (CPython 3), Revit 2027.\n# Builds the LIGHT version of AV_SKV_Bai do xe chua chay (same name, parameters and look; one middle mark + a Revit\n# array per long side instead of 40 marks, see build_park_light in skv_fire_families.py) and SAVES it as an .rfa\n# in a NEW folder, so the old .rfa is kept. Does NOT change the open model (nothing is loaded).\n# Then in Revit: Insert > Load Family > pick the new file > \"Overwrite the existing version\" -> every placed\n# parking area keeps its spot, Chieu dai and Chieu rong.\nimport sys, os, importlib\nimport clr\nclr.AddReference(\"RevitServices\")\nfrom RevitServices.Persistence import DocumentManager\nclr.AddReference(\"RevitAPI\")\nfrom Autodesk.Revit.DB import *\n\nFOLDER = r\"E:\\AI\\.claude\\skills\\revit-tools\\09_son-ke-vach\"                    # where skv_fire_families.py is\nOUT_DIR = r\"C:\\Users\\vinhn\\Desktop\\for AI\\Family\\02_bai do nhe\"            # new folder; change if you like\n\nif FOLDER not in sys.path:\n    sys.path.append(FOLDER)\nimport skv_fire_families as F\nimportlib.reload(F)                      # always the latest rules\n\napp = DocumentManager.Instance.CurrentUIApplication.Application\npath = os.path.join(OUT_DIR, F.PARK_FAMILY + \".rfa\")\nif os.path.exists(path):\n    # never overwrite: rename / move the old file first if you want a new one\n    OUT = \"Not saved: %s already exists\" % path\nelse:\n    if not os.path.isdir(OUT_DIR):\n        os.makedirs(OUT_DIR)\n    mark, rep = F.build_mark(app)        # nested rectangle mark\n    try:\n        fd, rep = F.build_park_light(app, mark)\n        try:\n            F.save(fd, path)             # Save As .rfa (no overwrite)\n        finally:\n            fd.Close(False)\n    finally:\n        mark.Close(False)\n    OUT = [\"Saved: \" + path, rep, \"Load it over the old family: Insert > Load Family > Overwrite the existing version\"]\n",
+      "Engine": "CPython3",
+      "EngineName": "CPython3",
+      "VariableInputPorts": true,
+      "Id": "415f56d0865a4b20bb439d7ee9297873",
+      "NodeType": "PythonScriptNode",
+      "Inputs": [
+        {
+          "Id": "df69b8b8334142aa9a6afd5848b092a3",
+          "Name": "IN[0]",
+          "Description": "Input #0",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Outputs": [
+        {
+          "Id": "7e6bb99fbe8649c48a8ee6128c1f3d7b",
+          "Name": "OUT",
+          "Description": "Result of the python script",
+          "UsingDefaultValue": false,
+          "Level": 2,
+          "UseLevels": false,
+          "KeepListStructure": false
+        }
+      ],
+      "Replication": "Disabled",
+      "Description": "Runs an embedded Python script."
+    }
+  ],
+  "Connectors": [],
+  "Dependencies": [],
+  "NodeLibraryDependencies": [],
+  "Bindings": [],
+  "View": {
+    "Dynamo": {
+      "ScaleFactor": 1.0,
+      "HasRunWithoutCrash": false,
+      "IsVisibleInDynamoLibrary": true,
+      "Version": "3.6.0.0",
+      "RunType": "Manual",
+      "RunPeriod": "1000"
+    },
+    "Camera": {
+      "Name": "_Background Preview",
+      "EyeX": -17.0,
+      "EyeY": 24.0,
+      "EyeZ": 50.0,
+      "LookX": 12.0,
+      "LookY": -13.0,
+      "LookZ": -58.0,
+      "UpX": 0.0,
+      "UpY": 1.0,
+      "UpZ": 0.0
+    },
+    "ConnectorPins": [],
+    "NodeViews": [
+      {
+        "Id": "415f56d0865a4b20bb439d7ee9297873",
+        "Name": "Build + save light fire-parking family",
+        "IsSetAsInput": false,
+        "IsSetAsOutput": false,
+        "Excluded": false,
+        "ShowGeometry": true,
+        "X": 100.0,
+        "Y": 100.0
+      }
+    ],
+    "Annotations": [],
+    "X": 0.0,
+    "Y": 0.0,
+    "Zoom": 1.0
+  }
+}

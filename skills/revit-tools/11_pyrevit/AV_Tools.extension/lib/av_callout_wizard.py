@@ -39,6 +39,14 @@ TX = {
     "k_apt": (u"Apartments", u"Căn hộ"),
     "k_core": (u"Cores", u"Lõi thang"),
     "k_stair": (u"Stairs", u"Thang bộ"),
+    "k_room": (u"Technical rooms", u"Phòng kỹ thuật"),
+    "kind_room": (u"Room", u"Phòng"),
+    "pat_room": (u"Room:", u"Phòng:"),
+    "key_room": (u"Technical room callout", u"Callout phòng kỹ thuật"),
+    "rooms_in_core": (u"Include rooms inside cores", u"Gồm cả phòng trong lõi"),
+    "rooms_names": (u"Rooms", u"Phòng"),
+    "rooms_none": (u"No technical room found on these levels.", u"Không thấy phòng kỹ thuật ở các tầng này."),
+    "found4": (u"%d core(s) · %d stair(s) · %d room(s) · %d apartment(s)", u"%d lõi · %d thang bộ · %d phòng · %d căn hộ"),
     "on_plan": (u"On plan", u"Trên mặt bằng"),
     "margin": (u"Margin", u"Lề"),
     "margin_h": (u"mm past the walls, same for all", u"mm ngoài tường, giống nhau cho tất cả"),
@@ -113,8 +121,10 @@ def _rgb(h):
 C = {"accent": _rgb("1E6FD0"), "accent_bg": _rgb("E6F1FB"), "border": _rgb("D0D5DB"), "text2": _rgb("5F6B7A"),
      "muted": _rgb("9AA3AE"), "surface": _rgb("F6F7F9"), "white": Brushes.White, "red": _rgb("D32F2F"),
      "green": _rgb("2E7D32"), "green_bg": _rgb("EAF3DE"), "orange": _rgb("BA7517"), "orange_bg": _rgb("FAEEDA"),
-     "blue_bg": _rgb("E6F1FB")}
-KIND_COL = {"core": ("green", "green_bg"), "stair": ("orange", "orange_bg"), "apt": ("accent", "blue_bg")}
+     "blue_bg": _rgb("E6F1FB"), "purple": _rgb("534AB7"), "purple_bg": _rgb("EEEDFE")}
+KIND_COL = {"core": ("green", "green_bg"), "stair": ("orange", "orange_bg"), "apt": ("accent", "blue_bg"),
+            "room": ("purple", "purple_bg")}
+KIND_KEY = {"apt": "k_apt", "core": "k_core", "stair": "k_stair", "room": "k_room"}
 
 
 def safe(fn):
@@ -243,6 +253,7 @@ class CalloutWindow(Window):
             self.lang = "en"
         self.icon_path = icon_path
         self.kinds = set(remembered("cw_kinds", None) or ["core", "stair"])
+        self.room_skip = set(remembered("cw_room_skip", None) or [])   # 0.14: unticked technical-room names
         self.typed = {}                 # row key -> name typed by the user (kept across refreshes)
         self.rows = []
         self.found_notes = []
@@ -348,12 +359,25 @@ class CalloutWindow(Window):
         # make: chips
         self.chip = {}
         chips_row = hrow(label(T(L, "make"), colour="text2", width=W))
-        for kind, key in (("apt", "k_apt"), ("core", "k_core"), ("stair", "k_stair")):
-            ch = button(T(L, key), self.make_chip_handler(kind))
+        for kind in ("apt", "core", "stair", "room"):
+            ch = button(T(L, KIND_KEY[kind]), self.make_chip_handler(kind))
             ch.Margin = Thickness(0, 0, 6, 0)
             self.chip[kind] = ch
             chips_row.Children.Add(ch)
         body.Children.Add(chips_row)
+        # 0.14: technical rooms: which names, and whether rooms inside a core callout count
+        self.room_panel = StackPanel()
+        self.ck_in_core = CheckBox()
+        self.ck_in_core.Content = T(L, "rooms_in_core")
+        self.ck_in_core.IsChecked = bool(rem("cw_room_in_core", False))
+        self.ck_in_core.VerticalAlignment = VerticalAlignment.Center
+        self.ck_in_core.Checked += self.room_opts_changed
+        self.ck_in_core.Unchecked += self.room_opts_changed
+        self.room_panel.Children.Add(hrow(label(T(L, "rooms_names"), colour="text2", width=W), self.ck_in_core))
+        self.room_names_box = StackPanel()
+        self.room_names_box.Margin = Thickness(W, 0, 0, 4)
+        self.room_panel.Children.Add(self.room_names_box)
+        body.Children.Add(self.room_panel)
         self.cb_plan = combo([u"%s  ·  %s" % (v.Name, v.GenLevel.Name) for v in self.plans], 420)
         self.cb_plan.SelectedIndex = self.plan_i if self.plans else -1
         self.cb_plan.SelectionChanged += self.plan_changed
@@ -432,12 +456,16 @@ class CalloutWindow(Window):
         names_p = StackPanel()
         self.tb_pat_core = textbox(rem("cw_pat_core", core.DEFAULTS["pattern_core"]), 300)
         self.tb_pat_stair = textbox(rem("cw_pat_stair", core.DEFAULTS["pattern_stair"]), 300)
+        self.tb_pat_room = textbox(rem("cw_pat_room", core.DEFAULTS["pattern_room"]), 300)
         self.tb_pat_core.LostFocus += self.pattern_changed
         self.tb_pat_stair.LostFocus += self.pattern_changed
+        self.tb_pat_room.LostFocus += self.pattern_changed
         names_p.Children.Add(hrow(label(T(L, "pat_core"), colour="text2", width=80), self.tb_pat_core))
         names_p.Children.Add(hrow(label(T(L, "pat_stair"), colour="text2", width=80), self.tb_pat_stair))
+        names_p.Children.Add(hrow(label(T(L, "pat_room"), colour="text2", width=80), self.tb_pat_room))
         changed = (self.tb_pat_core.Text != core.DEFAULTS["pattern_core"] or
-                   self.tb_pat_stair.Text != core.DEFAULTS["pattern_stair"])
+                   self.tb_pat_stair.Text != core.DEFAULTS["pattern_stair"] or
+                   self.tb_pat_room.Text != core.DEFAULTS["pattern_room"])
         self.fold_names = Fold(self, T(L, "f_names"), T(L, "f_names_h"), names_p, changed)
         body.Children.Add(self.fold_names.frame)
 
@@ -505,7 +533,7 @@ class CalloutWindow(Window):
         col.Children.Add(self.pic)
         key_row = hrow(margin=Thickness(0, 2, 0, 0))     # line key: words only on hover
         for glyph, colour, key in ((u"■", "green", "key_core"), (u"■", "orange", "key_stair"),
-                                   (u"■", "accent", "key_apt")):
+                                   (u"■", "purple", "key_room"), (u"■", "accent", "key_apt")):
             sample = label(glyph, colour=colour, size=13)
             sample.ToolTip = T(L, key)
             sample.Margin = Thickness(0, 0, 8, 0)
@@ -545,8 +573,62 @@ class CalloutWindow(Window):
             ch.Background = C["accent_bg"] if on else C["white"]
             ch.Foreground = C["accent"] if on else Brushes.Black
             ch.BorderBrush = C["accent"] if on else C["border"]
-            ch.Content = (u"✓ " if on else u"") + T(self.lang, {"apt": "k_apt", "core": "k_core", "stair": "k_stair"}[kind])
+            ch.Content = (u"✓ " if on else u"") + T(self.lang, KIND_KEY[kind])
         self.fold_apt.frame.Visibility = Visibility.Visible if "apt" in self.kinds else Visibility.Collapsed
+        self.room_panel.Visibility = Visibility.Visible if "room" in self.kinds else Visibility.Collapsed
+
+    # ------------------------------------------------------------------ technical rooms (0.14)
+    def room_opts(self):
+        return {"skip": sorted(self.room_skip), "in_core": bool(self.ck_in_core.IsChecked)}
+
+    @safe
+    def room_opts_changed(self, sender, args):
+        if self.ready:
+            self.refresh_found()
+
+    def make_room_name_handler(self, key):
+        def h(sender, args):
+            self.room_name_clicked(key, sender)
+        return h
+
+    @safe
+    def room_name_clicked(self, key, ck):
+        if ck.IsChecked:
+            self.room_skip.discard(key)
+        else:
+            self.room_skip.add(key)
+        if self.ready:
+            self.refresh_found()
+
+    def fill_room_names(self, levels):
+        """One tick box per technical-room name found on `levels` (with how many), in rows of 3."""
+        L = self.lang
+        self.room_names_box.Children.Clear()
+        names = {}
+        for l in levels:
+            try:
+                rooms = core.read_level(self.doc, l, self.level_cache)["rooms"]
+            except Exception:
+                rooms = []
+            for k, (shown, n) in core.tech_names(rooms).items():
+                if k not in names:
+                    names[k] = [shown, 0]
+                names[k][1] += n
+        if not names:
+            self.room_names_box.Children.Add(label(T(L, "rooms_none"), colour="text2"))
+            return
+        row = None
+        for i, k in enumerate(sorted(names, key=lambda x: names[x][0].upper())):
+            if i % 3 == 0:
+                row = hrow(margin=Thickness(0, 1, 0, 1))
+                self.room_names_box.Children.Add(row)
+            ck = CheckBox()
+            ck.Content = u"%s (%d)" % (names[k][0], names[k][1])
+            ck.Width = 210
+            ck.IsChecked = k not in self.room_skip
+            ck.Checked += self.make_room_name_handler(k)
+            ck.Unchecked += self.make_room_name_handler(k)
+            row.Children.Add(ck)
 
     # ------------------------------------------------------------------ inputs
     def margin(self):
@@ -657,7 +739,9 @@ class CalloutWindow(Window):
                 m = self.margin()
                 if m is None:
                     m = core.MARGIN_MM
-                if ("core" in self.kinds or "stair" in self.kinds) and self.many_on():
+                eng = [k for k in ("core", "stair", "room") if k in self.kinds]
+                rooms = self.room_opts() if "room" in self.kinds else None
+                if eng and self.many_on():
                     # 0.7: many levels, one item per group of levels, each on its lowest level's plan
                     pat = self.plan_set()
                     plans = core.level_plans(self.doc, p, pat)
@@ -666,16 +750,19 @@ class CalloutWindow(Window):
                             v = plans.get(core.iv(l.Id))
                             if v is not None and core.plan_pattern(v) != pat:
                                 self.found_notes.append(T(L, "set_missing", pat, l.Name, v.Name))
+                    if rooms is not None:
+                        self.fill_room_names(self.many_range())
                     items, notes = core.find_items_levels(self.doc, self.many_range(), plans, m, L,
-                                                          kinds=[k for k in ("core", "stair") if k in self.kinds],
-                                                          cache=self.level_cache)
+                                                          kinds=eng, cache=self.level_cache, rooms=rooms)
                     self.found_notes.extend(notes)
                     for it in items:
                         # a callout of that name exists already: start unticked (a re-run adds only what's missing)
                         self.found.append(dict(it, key=u"%s:%d:%s" % (it["kind"], it["n"], it.get("range") or u""),
                                                tick=self.auto_name(it) not in self.view_names))
-                elif "core" in self.kinds or "stair" in self.kinds:
-                    items, notes = core.find_items(self.doc, p, m, L, cache=self.level_cache)
+                elif eng:
+                    if rooms is not None:
+                        self.fill_room_names([p.GenLevel])
+                    items, notes = core.find_items(self.doc, p, m, L, cache=self.level_cache, rooms=rooms)
                     self.found_notes.extend(notes)
                     for it in items:
                         if it["kind"] in self.kinds:
@@ -735,11 +822,11 @@ class CalloutWindow(Window):
         L = self.lang
         if it["kind"] == "apt":
             return it["name"]
-        pat = self.tb_pat_core.Text if it["kind"] == "core" else self.tb_pat_stair.Text
+        pat = {"core": self.tb_pat_core, "stair": self.tb_pat_stair, "room": self.tb_pat_room}[it["kind"]].Text
         if it.get("range"):                     # 0.7: many levels
-            return core.auto_name(pat, it["n"], it["range"], it.get("level_name") or u"")
+            return core.auto_name(pat, it["n"], it["range"], it.get("level_name") or u"", it.get("room"))
         p = self.plan()
-        return core.auto_name(pat, it["n"], core.range_of(p.Name, p.GenLevel.Name), p.GenLevel.Name)
+        return core.auto_name(pat, it["n"], core.range_of(p.Name, p.GenLevel.Name), p.GenLevel.Name, it.get("room"))
 
     def build_list(self):
         L = self.lang
@@ -820,10 +907,10 @@ class CalloutWindow(Window):
 
     def update_counts(self):
         L = self.lang
-        n = {"core": 0, "stair": 0, "apt": 0}
+        n = {"core": 0, "stair": 0, "apt": 0, "room": 0}
         for r in self.ticked():
             n[r["it"]["kind"]] += 1
-        self.lb_found.Text = T(L, "found", n["core"], n["stair"], n["apt"])
+        self.lb_found.Text = T(L, "found4", n["core"], n["stair"], n["room"], n["apt"])
         self.lb_notes.Text = u"\n".join(self.found_notes[:4])
         self.bt_create.Content = T(L, "create", len(self.ticked()))
 
@@ -935,6 +1022,7 @@ class CalloutWindow(Window):
                   "outline": r["it"].get("outline"),          # shaped crop (stair + lobby in an L)
                   "parent_id": r["it"].get("parent_id"),      # 0.7: many levels: the group's plan
                   "level_id": r["it"].get("level_id"),        # 0.9: the new set's plan is made on it
+                  "room": r["it"].get("room"),                # 0.14: technical rooms' names
                   "name": (r["tb"].Text or u"").strip()} for r in rows if r["it"]["kind"] != "apt"]
         apts = [r for r in rows if r["it"]["kind"] == "apt"]
         vt_i = self.cb_vtype.SelectedIndex
@@ -943,7 +1031,10 @@ class CalloutWindow(Window):
                "view_type": self.vtype_names[vt_i - 1] if vt_i >= 1 else u"",
                "scale": self.scale_of(self.cb_scale) or 50,
                "template": self.templates[tp_i - 1] if tp_i >= 1 else u"",
-               "apartments": None, "new_set": self.new_set()}
+               "apartments": None, "new_set": self.new_set(),
+               "kinds": ["core", "stair", "room"],                 # 0.14: what to make is the ticked rows
+               "pattern_core": self.tb_pat_core.Text, "pattern_stair": self.tb_pat_stair.Text,
+               "pattern_room": self.tb_pat_room.Text}
         if apts:
             ap = self.area_plan()
             names = {}
@@ -959,6 +1050,8 @@ class CalloutWindow(Window):
                          "cw_pat_core": self.tb_pat_core.Text, "cw_pat_stair": self.tb_pat_stair.Text,
                          "cw_vtype": job["view_type"], "cw_scale": job["scale"], "cw_tpl": job["template"],
                          "cw_many": self.many_on(),
+                         "cw_pat_room": self.tb_pat_room.Text, "cw_room_skip": sorted(self.room_skip),
+                         "cw_room_in_core": bool(self.ck_in_core.IsChecked),
                          "cw_set": u"*new*" if self.new_set_on() else (self.plan_set() or u"")}
         ns = self.new_set()
         if ns is not None:

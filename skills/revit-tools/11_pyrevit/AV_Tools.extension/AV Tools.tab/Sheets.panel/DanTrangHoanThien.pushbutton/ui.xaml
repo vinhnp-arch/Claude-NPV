@@ -131,6 +131,8 @@
                     <StackPanel Orientation="Horizontal">
                         <TextBlock x:Name="lb_crop" Margin="0,0,6,0"/>
                         <ComboBox x:Name="cb_crop" Width="250" IsEditable="True" IsTextSearchEnabled="True"/>
+                        <!-- 2026-11-17 (user): grids cut just past each plan's border -->
+                        <CheckBox x:Name="ck_trim" VerticalAlignment="Center" Margin="12,0,0,0"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
                         <TextBlock x:Name="lb_vp" Margin="0,0,6,0"/>
@@ -213,6 +215,37 @@
                     <ComboBox x:Name="cb_loc_tpl" Width="270"/>
                     <TextBlock x:Name="lb_loc_txt" Margin="10,0,6,0"/>
                     <ComboBox x:Name="cb_loc_txt" Width="220"/>
+                </StackPanel>
+                <!-- 2026-11-17 (user): location = plan copy or a keyplan legend made by the Keyplan tool -->
+                <StackPanel x:Name="sp_loc_kind" Orientation="Horizontal" Margin="170,4,0,0">
+                    <RadioButton x:Name="rb_loc_plan" GroupName="loc_kind" VerticalAlignment="Center" Click="loc_kind_click"/>
+                    <RadioButton x:Name="rb_loc_kp" GroupName="loc_kind" VerticalAlignment="Center" Margin="14,0,0,0" Click="loc_kind_click"/>
+                </StackPanel>
+                <StackPanel x:Name="sp_kp" Margin="170,4,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="lb_kp" Width="90" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="cb_kp" Width="330" SelectionChanged="kp_changed"/>
+                        <Button x:Name="bt_make_kp" Margin="6,0,0,0" Click="make_kp_click"/>
+                        <CheckBox x:Name="ck_kp_level" VerticalAlignment="Center" Margin="14,0,0,0" Click="kp_changed"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <TextBlock x:Name="lb_mark" Width="90" VerticalAlignment="Center"/>
+                        <RadioButton x:Name="rb_m_auto" GroupName="kp_mark" VerticalAlignment="Center" Click="kp_changed"/>
+                        <RadioButton x:Name="rb_m_fill" GroupName="kp_mark" VerticalAlignment="Center" Margin="10,0,0,0" Click="kp_changed"/>
+                        <RadioButton x:Name="rb_m_line" GroupName="kp_mark" VerticalAlignment="Center" Margin="10,0,0,0" Click="kp_changed"/>
+                        <RadioButton x:Name="rb_m_none" GroupName="kp_mark" VerticalAlignment="Center" Margin="10,0,0,0" Click="kp_changed"/>
+                        <TextBlock x:Name="lb_shape" Margin="24,0,6,0" VerticalAlignment="Center"/>
+                        <RadioButton x:Name="rb_s_out" GroupName="kp_shape" VerticalAlignment="Center" Click="kp_changed"/>
+                        <RadioButton x:Name="rb_s_rect" GroupName="kp_shape" VerticalAlignment="Center" Margin="10,0,0,0" Click="kp_changed"/>
+                        <CheckBox x:Name="ck_mark_label" VerticalAlignment="Center" Margin="24,0,0,0"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <TextBlock x:Name="lb_mfill" Width="90" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="cb_mfill" Width="240"/>
+                        <TextBlock x:Name="lb_mline" Margin="14,0,6,0" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="cb_mline" Width="240"/>
+                    </StackPanel>
+                    <TextBlock x:Name="lb_kp_state" Foreground="DarkOrange" TextWrapping="Wrap" Margin="0,4,0,0"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                     <!-- legends: first one + extra rows (built in script.py) -->

@@ -2,6 +2,111 @@
 
 > **Version 2.15, 2026-11-03** (2.13–2.14: 2026-11-02; 2.9–2.12: 2026-11-02; 2.8: 2026-11-01; 2.6–2.7: 2026-10-31; 2.3: 2026-10-30) (v1.0 released 2026-10-23, v1.1–v1.5 2026-10-24, v1.6–v1.10 2026-10-26, v1.12–v1.13 2026-10-28, v2.0–v2.1 2026-10-29, v2.2 2026-10-30).
 
+## New 2026-11-17 (user request): trim grids to the border
+- Job keys `trim_grids` (default False) and `grid_trim_mm` (None = `GRID_TRIM_MM` 15 mm on paper), both in
+  `PRESET_KEYS`. In `make_recipe_views`, after template / scale / crop border: `trim_grids(doc, view, mm)` gives each
+  straight grid of the host model that crosses the crop its own 2D extent in that view (both ends ViewSpecific,
+  line clipped to the crop rectangle + mm × scale). Curved / multi-segment grids, grids outside the crop and grids
+  Revit refuses (e.g. scope box) are left and listed (`n_grid_skip`); linked-model grids are not touched.
+- UI: step-by-step window, More fold, tickbox under "Copy templates…"; table window, section 1 next to Crop border
+  (`ck_trim`). Dàn trang tự động: `03_build_jobs.py` input `trim_grids` > preset.
+- 15 mm: G19 ACD.04.03 (LÕI THANG 2 HẦM 2, 1:75) hand-trimmed X grids end 15.2 / 25.6 mm past the border; one view
+  -> Cần xác nhận lại. Annotation crop of the G19 lift-core callouts = 25.4 mm, so bubbles at 15 mm stay inside.
+- Test G19 2026-11-17 (practice run, rolled back), LÕI THANG 1 HẦM 1 with TC.05 / TC.06: 8 grids per plan, ends 25.6
+  → 15.0 mm. Viewport size unchanged (208 × 416 mm): the annotation crop sets it, not the grids. Time: no change.
+
+## Fix 2026-11-17 (user check, G19 ACD.04.00): ceiling plan border = floor plan border
+- `make_ceiling_callout` made the RCP callout from `crop_rect_model(src)` only, so a shaped (notched) floor callout
+  got a rectangular ceiling callout. Now `copy_crop_shape(src, v)` copies the floor callout's crop shape (loop moved
+  to the ceiling view's height; drawn reversed if Revit refuses it). 'rect' = nothing to copy; 'failed' = the
+  rectangle stays + note `n_rcp_shape`.
+- Test G19 (practice run, rolled back): LÕI THANG 1 HẦM 1 (2) floor callout, 8 corners → new ceiling callout with
+  the same 8 corners. Existing sheets are not changed.
+
+## New 2026-11-17 (user request): keyplan as the location in the table (Multi sheet) window
+- Section 3 (`ui.xaml` + `script.py`): under "Location plan", radio **Floor plan copy / Keyplan**. Keyplan shows:
+  keyplan list (`core.list_keyplans`, ready ones first, "(redraw)" for old ones), **Make keyplan…** (the same
+  `make_keyplan(owner)` the step-by-step window uses: the real Keyplan window, its own undo step), **Each sheet: its
+  level's keyplan** (`keyplan_for(level)`: a ready, non-DWG keyplan whose Keyplan-tool level = the sheet's level, else
+  one whose name holds the level name, else the one picked), mark Auto / Red filled area / Red outline / None
+  (Auto = engine `"mark": "auto"`: fill for apartments, else outline), shape Real outline / Rectangle, Label, mark
+  fill type and line style. Warnings as in the step-by-step window (no keyplan, old keyplan, DWG keyplan).
+- Each job gets `location_kind "keyplan"`, `keyplan` (per sheet), `mark`, `mark_shape`, `mark_label`, `mark_fill`,
+  `mark_line` (engine v2.1, unchanged). The location template is greyed out for a keyplan. A keyplan picked with
+  none chosen stops Create with a message (`v_kp`).
+- Remembered / preset keys: the step-by-step window's `wz_loc_kind`, `wz_keyplan`, `wz_mark_shape`, `wz_mark_label`,
+  `wz_mark_fill`, `wz_mark_line`, plus new `wz_mark` and `kp_by_level` (`PRESET_KEYS`). Old presets: Floor plan copy
+  as before.
+- Test 2026-11-17, G19 (practice run, rolled back): Keyplan tool made a basement keyplan (level HẦM 2); a LÕI THANG 1
+  HẦM 1 sheet built with it as the location: keyplan legend placed, mark "line, label" (8 lines + 1 text). The
+  window itself (layout, buttons) was only checked by loading its layout file; not opened yet.
+
+## New 2026-11-16 (user request "layout only"): floors with a different layout get their own plan
+- Rule: the 2.12 height rule still comes first (`height_groups`). Inside each run of equal storey heights,
+  `layout_groups` / `layout_plan` (lib `av_dan_trang.py`) cut the run where a level's layout in the callout's
+  crop area differs from the level below. READ-ONLY.
+- Layout = walls (centre line clipped to the crop), doors, windows, stairs, columns (arch + structural) and
+  lifts (Casework / Specialty Equipment / Generic Models whose family name looks like a lift: "ThangMay", "lift",
+  "elevator"), from the host model and every loaded link, in the band 1.0–1.4 m above the level. Same item =
+  same kind + type, every coordinate within 50 mm (`LAYOUT_TOL_MM`).
+- Rooms are left out: on P5 the linked typical floor carries overlapping rooms, so identical floors counted
+  89–213 rooms. Walls already cover the room shapes.
+- Where it is used: step-by-step window "Same levels by height" (reason shown under it), table window
+  (reasons in the output), Dàn trang tự động `03_build_jobs.py` (`by_layout`, default True; notes give the
+  reason and the time). If the check fails, the height rule alone is used and a note says so.
+- Test 2026-11-16, P5_A_Tong, LÕI THANG 1 (callout 11024257), HẦM 3 → MÁI, read only:
+  | | by height only | with layout check |
+  |---|---|---|
+  | plans | 13 (+ MÁI) | 14 (+ MÁI): TẦNG 19 and TẦNG 20 split |
+  | reason | – | TẦNG 20: walls +17 -12, doors +2, stairs +1 -1 |
+  | TẦNG 5–17 | one plan | one plan (124 walls, 16 doors, 2 windows, 4 lifts on every floor) |
+  | time | – | ~1 s per level checked, 15 s for this core (IronPython and CPython the same) |
+- Lift detection by family name is Cần xác nhận lại on other projects (P5: `AV_ThangMayCanHoop inox`, `AV_ThangMayRac`).
+- 2026-11-17 (user): summary of the suggested levels, `core.suggest_text(plan, reasons, secs, n_levels, lang)`:
+  `Scanned 26 levels (HẦM 3 → MÁI) in 15 s. Suggested plans: 14` + newline +
+  `HẦM 3 · … · TẦNG 5 (= TẦNG 5-17) · … · TẦNG 20 (layout differs) · …` (texts `sg_head`, `sg_secs`, `sg_layout`;
+  the time only from 1 s). Shown: Dàn trang tự động Preview (top, bold; per group in multi mode), step-by-step
+  window under "Tick by level height" (replaces `wz_lv_height_info`, which stays as the fallback), table window
+  output. `03_build_jobs.py` returns it as `"suggest": {"en", "vi"}` and as `notes[0]` (English, one line).
+  "Scanned" = the levels in the range you picked, not the whole model.
+
+## New 2026-11-11 (user request): annotation margin in the fit check
+- Problem: the fit (auto levels per sheet, `levels_fit`; the grid / cell layout) counted the bare views (10 mm room,
+  or the outline with grid bubbles); Auto annotate then adds dims + tags, the viewports grow, and Sắp xếp trang
+  found the sheet "N mm short".
+- Setting `annot_margin_mm` (mm on paper, every side of each **plan** view; sections / side items unchanged):
+  job input and preset key (`PRESET_KEYS`). Step-by-step window: "More" → "Annotation margin (mm)" with a
+  "Use measured 42" link; the table window and its preview use the preset / last value. Empty / missing =
+  **off = the old behaviour**, plus the note `n_margin_off`.
+- Where it counts: `levels_fit(..., margin=)` (with a margin it also tries levels side by side, as the cells do),
+  new `group_fit` / `views_fit` / `grid_short_mm` / `margin_box`, `run()` cell sizes + best-fit scale + grid
+  fallback, the wizard's `group_fits` (auto split), the preview boxes. Result: `run()` returns
+  `"fit": {"margin_mm", "fits", "short_mm"}` and the notes `n_margin_fits` / `n_margin_short`.
+- Dàn trang tự động (`19_…/03_build_jobs.py`, input `annot_margin_mm` > `overrides` > preset): "auto" puts fewer
+  levels on a sheet; when one level's views don't fit even alone, they are split over more sheets (one sheet per
+  level group × views share). Every planned sheet carries `fit`; the window shows "fits · margin 42 mm" /
+  "N mm short · margin 42 mm" under it. The agent wrapper `01_dan_trang_hoan_thien.py` passes
+  `inputs["annot_margin_mm"]` straight to `run()`.
+- Measured (read-only, FPT P5_A_Tong, 2026-11-11), half of the larger of (left + right, bottom + top) of the
+  view outline beyond the crop:
+
+  | Source | Views | Value (mm) |
+  |---|---|---|
+  | Finished hand-annotated 1:50 finish views: A.CD.14.01–05, A.CD.13.04, A.CD.08.01–03 / 06 | 24 | 33.0–46.0, median 38.6, ~42 at 90 % |
+  | Un-annotated Dàn trang views ACD.05.xx (grid bubbles only) | 6 | 38.3 every side |
+  | Auto annotate output, LÕI THANG 1 HẦM 3–TẦNG 1 TƯỜNG XÂY (dry run) | 4 | 42.4 (L/R/B 38.3, T 46.5) |
+  | Auto annotate output, KHU VỆ SINH NHÀ TRẺ T1 (dry run) | 3 | TƯỜNG XÂY / LÁT SÀN 50.9, TRẦN 38.3 |
+
+  Suggested default `MEASURED_MARGIN_MM = 42` (lift core). WC-type views reached ~51: **Cần xác nhận lại**.
+- Tests (dry runs, rolled back, active view unchanged): LÕI THANG 1 HẦM 3–1 (+ own TẦNG 1), preset Thang máy,
+  title block override "FPT P5_Khung A1 - TKCS" (the preset's P4 frame is not in this model): no margin → 2 sheets,
+  Sắp xếp trang 0 × 28 mm short on both; margin 42 → 4 sheets, all fit (best-fit scale picked 1:40).
+  One-level 4-view job (KHU VỆ SINH NHÀ TRẺ T1 as an apartment stand-in: the model has no apartment callout): 1 sheet, fits.
+- Speed: the check is arithmetic only, no measurable change per sheet (LT01: 10.5–14.7 s per sheet with the
+  margin vs 18.3 s without, warm). More sheets when the margin splits: about 10–15 s each in Dàn trang, plus
+  Sắp xếp trang time per sheet.
+- In cell mode the old grid's "Views don't fit on one sheet" note is now quiet (the cells give the real verdict).
+
 ## New in 2.15 (user 2026-11-03): the section drawing window reaches the stair door
 - User: "can the preview window go to the door of the stair shaft?" (P5 shaft-only stair callouts from Callout engine 0.3 stop at the stair, the door is outside the crop).
 - `read_plan` widens what it reads and shows (`plan["view"]`) to every door **at least 1.2 m wide** (`DOOR_MIN_W_MM`, stair / lobby doors: P5 `D2_ST_OP_TB` / `D2A_ST_OP_TB` 1.42 m; apartment doors 0.8–1.0 m) whose **insertion point** lies within **4 m** of the crop (`DOOR_NEAR_MM`; P5 ST02 TẦNG 7: 3.5 m), plus 1.5 m round it (`DOOR_PAD_MM`). The point, not the box: a P5 smart-lock door family's box is 13.4 m long. Thresholds `Cần xác nhận lại`.

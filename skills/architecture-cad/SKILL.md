@@ -1,6 +1,6 @@
 ---
 name: architecture-cad
-description: Architectural CAD specialist and the office CAD standard (layers, Arial text, `A 1-<scale>` dims, `InA1 - HGC.ctb`) for AutoCAD, AutoLISP, AutoCAD .NET, AutoCAD Architecture (ACA walls, AEC objects) and Revit ↔ DWG. Use whenever the user sends or mentions a DWG/DXF/CTB/LSP or drawing PDF, or asks about "AutoCAD", "LISP", "CAD standard", "layer naming", "purge", "batch plot", "publish PDFs", "export to DWG", "link CAD into Revit", "xref", "title block", "drawing QA". Basement markings have their own skills: parking-arrows, guong-cau-loi-placing, column-paint.
+description: Architectural CAD specialist and the office CAD standard (layers, Arial text, `A 1-<scale>` dims, `InA1 - HGC.ctb`) for AutoCAD, AutoLISP, AutoCAD .NET, AutoCAD Architecture (ACA walls, AEC objects) and Revit ↔ DWG. Use whenever the user sends or mentions a DWG/DXF/CTB/LSP or drawing PDF, or asks about "AutoCAD", "LISP", "CAD standard", "layer naming", "purge", "batch plot", "publish PDFs", "export to DWG", "link CAD into Revit", "xref", "title block", "drawing QA", "autodim", "auto dimension", "dim ceiling fixtures / lights", "đo kích thước đèn trần". Basement markings have their own skills: parking-arrows, guong-cau-loi-placing, column-paint.
 ---
 
 # Architecture CAD
@@ -68,6 +68,8 @@ Not installed: ODA File Converter (by the user's decision) and shapely. Use the 
 | `06_symbols/` | Symbol blocks | none |
 | `08_cleanup/` | Prepare a user's DWG for Claude (run on a copy) | `cleanup-for-claude.lsp` → `CLEANCAD` (ACA check + Export to AutoCAD, purge, audit, summary), `PLANOUT` (one DWG per plan, same coordinates) |
 | `09_grid-viewport/` | Revit-style grid bubbles (`TRUCDV`) at viewport edges, in paper space, from the grid xref; re-run updates them | `grid-viewport.lsp` → `TDV` (asks for the grid xref name) |
+| `10_autodim/` | **AutoDim, ceiling fixtures**: chain dims wall → each downlight / AC cassette / smoke detector / sprinkler column → wall, one horizontal + one vertical per room, into a copy of the DWG (headless). Read its `README.md` first | `tools/run-autodim.ps1 -dwg <plan> -outDir <new folder>` |
+| `11_pdf-qc/` | **PDF QC** of drawing sets (AutoCAD plots and Revit exports), read-only on the PDFs → Excel issue list. Run by the `pdf-qc` agent, which adds a visual page review. Read its `README.md` first | `01_pdf_qc.py -pdf <file or folder> -outDir <new folder>` |
 
 - The setup commands only **add** missing items and **report** differences. They never change or delete existing layers or styles.
 - Sheet names and sheet numbering are **out of scope**.
@@ -83,6 +85,7 @@ Not installed: ODA File Converter (by the user's decision) and shapely. Use the 
 - [ ] **References:** unresolved or absolute-path xrefs, unreferenced images, proxy objects.
 - [ ] **Unused items and audit:** unused blocks, layers, styles, regapps (report only: purging is the user's decision); `AUDIT` errors.
 - [ ] **Sheets:** drawing titles in the two-line VN/EN format with `TL : 1/xx` / `SCALE : 1/xx`; viewports locked at a standard scale; page setup using `InA1 - HGC.ctb`.
+- [ ] **Plotted PDFs:** check the issued set with `11_pdf-qc/` (the `pdf-qc` agent).
 
 ## Quality check before answering
 - [ ] Standard read, nothing invented?

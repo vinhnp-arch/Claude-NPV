@@ -76,10 +76,19 @@ def report(res, lang):
                 line += u", %d title(s) put back" % a["titles_fixed"]
             if a.get("lines_removed"):
                 line += u", %d old line(s) removed" % a["lines_removed"]
+            if a.get("overflow") == "move":
+                line += u"; moved to %s%s: %s" % (a.get("to"), u" (new sheet)" if a.get("new_sheet") else u"",
+                                                   u", ".join(a.get("moved_off") or []))
+                done.append(a.get("to"))
+            elif a.get("overflow") == "anyway":
+                line += u"; too big, parked right of the sheet: %s" % u", ".join(a.get("parked") or [])
             output.print_md(line)
+        elif a.get("why") == "arranged_with":
+            output.print_md(u"- %s: arranged together with %s" % (a["sheet"], a.get("source")))
         else:
             left.append(a["sheet"])
-            output.print_md(u"- %s: left as is (%s)" % (a["sheet"], a.get("why", u"")))
+            output.print_md(u"- %s: left as is (%s)%s" % (a["sheet"], a.get("why", u""),
+                                                            u"; suggestion: " + a["suggestion"] if a.get("suggestion") else u""))
     for s in res.get("sheets") or []:
         num = s["sheet"].split(u"  ")[0]
         if s.get("others_not_moved"):

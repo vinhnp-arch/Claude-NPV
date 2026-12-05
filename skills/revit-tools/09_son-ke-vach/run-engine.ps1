@@ -1,6 +1,7 @@
 # run-engine.ps1 - son ke vach for REVIT: run the parking-arrows rules engine on the CSVs written by 01_export_geometry.py.
 # Read-only on models and drawings: reads/writes CSV + PNG + report.md inside -runDir only.
-# The engine scripts are called IN PLACE from E:\AI\.claude\skills\parking-arrows\tools (never copied or edited), in the
+# The engine scripts are called IN PLACE from E:\AI\.claude\skills\parking-arrows\tools (never copied; options added
+# there are off by default so CAD runs are unchanged, e.g. paint.ps1 -dodgeMax), in the
 # same order as run-basement.ps1 (steps after the AutoCAD export, before the AutoCAD placement):
 #   recentre -> network (+ network-check.png) -> speed bumps -> obstacles -> arrows (raw, lane snap, avoid columns,
 #   ramp/skip filter) -> paint -> fillet R1500.
@@ -13,7 +14,13 @@ param([Parameter(Mandatory)][string]$runDir, [Parameter(Mandatory)][string]$leve
       [string]$clLayer = 'A-Line', [string]$edgeLayer = 'A-line2',
       [string]$rampMouths = '', [string]$noPaint = '', [string]$oneWay = '',
       [string]$bumpSkip = '', [string]$arrowSkip = '', [double]$clRadius = 1500,
-      [switch]$skipArrows, [switch]$skipPaint, [switch]$skipBumps)
+      [switch]$skipArrows, [switch]$skipPaint, [switch]$skipBumps,
+      [double]$chainGap = 1000, [switch]$chainedNotChamfer, [double]$dodgeMax = 100)
+# -dodgeMax 100 (default here; 0 = CAD behaviour): a boundary side that still touches a wall on its outer side moves in
+#   to clear the face (paint.ps1 -dodgeMax, user 2026-11-20 254HQV Ham 5: "this line is not dodging the wall right")
+# -chainGap 2000 -chainedNotChamfer : build-network options for centrelines with big-radius gentle bends and curved
+#   corners (254HQV Ham 5, 2026-11-19); defaults = CAD behaviour
+#   run-engine.ps1 -runDir <run> -level 5 -chainGap 2000 -chainedNotChamfer
 $ErrorActionPreference = 'Stop'
 $T = 'E:\AI\.claude\skills\parking-arrows\tools'
 if (-not (Test-Path "$T\build-network.ps1")) { throw "parking-arrows engine not found in $T" }
@@ -62,6 +69,7 @@ $nb = @{ centreline = "$O\centreline.csv"; baseX = $baseX; baseY = $baseY; x0 = 
          outJson = "$O\network.json"; outNodes = "$O\nodes.csv"; source = "$name, centreline $clLayer" }
 if (Test-Path "$O\ramps.csv") { $nb.ramps = "$O\ramps.csv" }
 if ($rampMouths) { $nb.rampMouths = $rampMouths }
+$nb.chainGap = $chainGap; if ($chainedNotChamfer) { $nb.chainedNotChamfer = $true }
 & "$T\build-network.ps1" @nb *>&1 | ForEach-Object { "$_" } | Where-Object { $_ -match '^(network:|rule 4|ramp|pass-through)' } | ForEach-Object { Say "  $_" }
 & "$T\draw-network.ps1" -lines "$O\nodes-lines.csv" -edges "$O\edges.csv" -nodes "$O\nodes.csv" -out "$O\network-check.png" -x0 $x0 -x1 $x1 -y0 $y0 -y1 $y1 -W $W -edgeLayer $edgeLayer
 
@@ -111,7 +119,7 @@ if (-not $skipArrows) {
 if (-not $skipPaint) {
   Say '4. paint'
   $pp = @{ paths = "$O\paths.csv"; columns = "$O\columns.csv"; out = "$O\paint.csv"; edgeLayer = $edgeLayer; clLayer = $clLayer
-           network = "$O\network.json"; baseX = $baseX; baseY = $baseY }
+           network = "$O\network.json"; baseX = $baseX; baseY = $baseY; dodgeMax = $dodgeMax }
   if ($noPaint) { $pp.noPaint = $noPaint }; if ($oneWay) { $pp.oneWay = $oneWay }
   & "$T\paint.ps1" @pp *>&1 | ForEach-Object { "$_" } | Where-Object { $_ -match '^(stub|road width|paint:)' } | ForEach-Object { Say "  $_" }
   if ($clRadius -gt 0) {

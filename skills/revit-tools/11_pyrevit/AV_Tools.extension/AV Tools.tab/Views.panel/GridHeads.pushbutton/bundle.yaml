@@ -1,0 +1,6 @@
+title: Grid heads
+tooltip: "Grid heads (v0.2). Turns grid heads (bubbles) on or off in the open plan, section or elevation. The window shows the view's grids: click a head to turn it on or off, or drag a box over grids to pick them (Ctrl = add) and use the buttons Show all / Hide all / Top + Left only / Bottom + Right only / Reset. Blue = will show, red = will hide; Apply changes the view. Grids selected in Revit start picked. Only this view changes; grid lines and other views stay as they are. One Ctrl+Z undoes it. Shift+click = repeat the last button at once, no window (on the selected grids, else all grids in the view). Grids of linked models can't be changed.\n\nBật / tắt đầu trục trên mặt bằng, mặt cắt hoặc mặt đứng đang mở. Cửa sổ hiện các trục của view: bấm vào đầu trục để bật / tắt, hoặc kéo khung qua các trục để chọn (giữ Ctrl = chọn thêm) rồi dùng các nút Hiện hết / Ẩn hết / Chỉ Trên + Trái / Chỉ Dưới + Phải / Đặt lại. Xanh = sẽ hiện, đỏ = sẽ ẩn; Áp dụng để đổi view. Trục đang chọn trong Revit được chọn sẵn. Chỉ view này thay đổi; nét trục và các view khác giữ nguyên. Một Ctrl+Z hoàn tác. Shift+click = lặp lại nút lần trước ngay, không mở cửa sổ (trên các trục đang chọn, nếu không thì mọi trục trong view). Trục của file link không đổi được."
+author: revit-tools (Claude)
+context: doc-project
+engine:
+  clean: true

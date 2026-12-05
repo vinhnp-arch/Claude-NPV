@@ -48,7 +48,9 @@ import av_keyplan as kp          # solid helpers: _prism, _band, union_all, soli
 
 FT = 304.8
 FT2 = 0.09290304
-VERSION = "0.4"   # 0.4: names of spaces, doors, thin walls and finish floors from linked models too
+VERSION = "0.5"   # 0.4: names of spaces, doors, thin walls and finish floors from linked models too
+#                   0.5: finishing from the colleague's Acvn.BDT (tags outside + leader, colours, legend,
+#                        schedule, BDT_ parameters), its WC / glass rules as options, Update, pick-to-fix
 
 DEFAULTS = {
     "level": u"",                 # level name or id; "" = level of the active view
@@ -96,6 +98,30 @@ DEFAULTS = {
     "entry_fallbacks": [{"name": u"P4", "entry_family": [], "entry_type": [u"dw04"]}],
     "corridor_min_entries": 2,
     "lang": "en",
+    # ---- finishing, ported from the colleague's Acvn.BDT (user 2026-11-19): see av_dien_tich_hoan_thien
+    "tag_outside": True,          # area tag outside the apartment, straight leader into it (like DO DT)
+    "tag_type": u"",              # "" = the tag type most used on the hand plan, else M_Area Tag 2
+    "tag_gap_mm": 8.0,            # paper mm: apartment edge -> tag box (measured on P5 T7 by Acvn.BDT)
+    "tag_into_mm": 9.0,           # paper mm: leader end inside the apartment
+    "colours": True,              # colour scheme on the plan (+ legend), pastel colours
+    "colour_by": u"name",         # "name" (same type of apartment, same colour) | "number" (each its own)
+    "colour_scheme": u"AV_DT THONG THUY",
+    "legend": True,
+    "schedule": True,             # area schedule of the scheme: STT / TẦNG / MÃ CĂN / TÊN / DIỆN TÍCH / TỔNG CỘNG
+    "schedule_name": u"BẢNG THỐNG KÊ DIỆN TÍCH THÔNG THỦY",
+    "bdt_params": True,           # BDT_DienTich / BDT_GhiChu / BDT_STT (same GUIDs as Acvn.BDT)
+    # ---- Acvn.BDT measuring rules, OFF by default (user 2026-11-19: "as options, off")
+    "wc_raw": False,              # WC: from the RAW wall face, minus wc_raw_mm (BDT CAD QC-03)
+    "wc_raw_mm": 25.0,
+    "wc_names": [u"wc", u"ve sinh", u"toilet"],
+    "wc_fixtures": [u"xi", u"bet", u"toilet", u"bon cau", u"tieu", u"urinal", u"vach tam", u"vach kinh tam",
+                    u"bon tam", u"shower", u"sen tam", u"bath"],
+    "wc_fixtures_not": [u"logia", u"voi rua"],
+    "glass_mullion": False,       # curtain walls: measured from the inner face of the mullions (QC-12)
+    "glass_depth_mm": 400.0,      # ... a strip this deep from that face is added from the room
+    # ---- pick-to-fix and Update
+    "overrides": [],              # [{"pts": [[x, y] mm, ...]}]: these spaces form one apartment (later wins)
+    "update": False,              # True: redraw the tool's existing plan of the level in place
 }
 
 TXT = {
@@ -121,6 +147,13 @@ TXT = {
                       u"or set another scheme.",
                       u"{0} đã có Area trong scheme '{1}' (mặt bằng: {2}). Xóa chúng hoặc mặt bằng trước, "
                       u"hoặc chọn scheme khác."),
+    "no_plan":       (u"{0} has no plan in scheme '{1}' to update: make it first",
+                      u"{0} chưa có mặt bằng trong scheme '{1}' để cập nhật: tạo trước"),
+    "area_left":     (u"Area {0} no longer matches an apartment: kept (delete it with Delete if not needed)",
+                      u"Area {0} không còn khớp căn nào: giữ lại (xoá bằng nút Xoá nếu không cần)"),
+    "fixed":         (u"{0} apartment(s) set by Pick-to-fix", u"{0} căn theo Sửa căn (pick)"),
+    "wc_rule":       (u"WC from the raw wall face − {0} mm: {1} room(s)", u"WC đo từ mặt thô − {0} mm: {1} phòng"),
+    "glass_rule":    (u"Curtain walls from the inner mullion face: {0}", u"Vách kính đo từ mặt trong đố: {0}"),
 }
 
 
@@ -459,6 +492,231 @@ def room_minus_thin(loops, thin, depth):
         return [loops]
 
 
+def intersect_loops(loops, poly):
+    """Region `loops` (outer first, mm) x polygon `poly` -> [loops] pieces (outer first)."""
+    room_in = []
+    for lp in loops:
+        lp = clean(lp)
+        if len(lp) >= 3:
+            room_in.append(lp)
+    if not room_in:
+        return []
+    room_in[0] = _ccw(room_in[0])
+    for i in range(1, len(room_in)):
+        room_in[i] = _cw(room_in[i])
+    try:
+        sol = DB.BooleanOperationsUtils.ExecuteBooleanOperation(
+            _ext(room_in), _ext([_ccw(poly)], -1.0, 3.0), DB.BooleanOperationsType.Intersect)
+        o2, h2 = kp.classify_loops(solid_loops(sol), 0.01, 0.0, True)
+    except Exception:
+        return []
+    out = []
+    for ot in o2:
+        part = [clean(ot)]
+        for hh in h2:
+            if kp.point_in(hh[0], ot):
+                part.append(clean(hh))
+        out.append(part)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Acvn.BDT measuring rules (options, off by default; user 2026-11-19)
+# ---------------------------------------------------------------------------
+def _fixture_points(doc, level, links):
+    """[(name, (x, y) mm)] of the plumbing fixtures of the level, host + links."""
+    out = []
+    srcs = [(doc, None, None)]
+    for li, ld, tr, ids in links:
+        srcs.append((ld, tr, ids))
+    for d, tr, ids in srcs:
+        for e in DB.FilteredElementCollector(d).OfCategory(DB.BuiltInCategory.OST_PlumbingFixtures) \
+                .WhereElementIsNotElementType():
+            try:
+                if tr is None and e.LevelId != level.Id:
+                    continue
+                if tr is not None and iv(e.LevelId) not in ids:
+                    continue
+                if e.Location is not None and hasattr(e.Location, "Point"):
+                    p = e.Location.Point
+                else:
+                    bb = e.get_BoundingBox(None)
+                    p = (bb.Min + bb.Max) * 0.5
+                if tr is not None:
+                    p = tr.OfPoint(p)
+                nm = e.Symbol.FamilyName + u" " + _tname(e.Symbol)
+                out.append((nm, _xy(p)))
+            except Exception:
+                continue
+    return out
+
+
+def wc_rooms(doc, level, rooms, o):
+    """Acvn.BDT QC-03: WC rooms (name WC / Ve sinh / Toilet, or holding a toilet / shower ...
+    fixture) measured from the RAW wall face (core boundary) minus wc_raw_mm.
+    Returns {room key: [inset outer loop]} (mm)."""
+    d = float(o.get("wc_raw_mm", 25.0))
+    names = [plain(w) for w in o.get("wc_names") or []]
+    yes = [plain(w) for w in o.get("wc_fixtures") or []]
+    no = [plain(w) for w in o.get("wc_fixtures_not") or []]
+    fx = []
+    for nm, p in _fixture_points(doc, level, link_sources(doc, level)):
+        n = plain(nm)
+        ok = False
+        for w in yes:
+            if w and w in n:
+                ok = True
+        for w in no:
+            if w and w in n:
+                ok = False
+        if ok:
+            fx.append(p)
+    out = {}
+    for k, r in rooms.items():
+        is_wc = False
+        rn = plain(r.get("name"))
+        for w in names:
+            if w and w in rn:
+                is_wc = True
+        if not is_wc and r["loops"]:
+            x0, y0, x1, y1 = kp.bbox(r["loops"][0])
+            for p in fx:
+                if x0 <= p[0] <= x1 and y0 <= p[1] <= y1 and inside_loops(p, r["loops"]):
+                    is_wc = True
+                    break
+        if not is_wc:
+            continue
+        core = r.get("core") or r["loops"]
+        if not core:
+            continue
+        outer = _ccw(clean(max(core, key=lambda q: abs(kp.signed_area(q)))))
+        inset = kp.offset_loop(outer, d)             # d > 0 shrinks a CCW loop
+        if len(inset) >= 3 and 0 < kp.signed_area(inset) < kp.signed_area(outer):
+            out[k] = [clean(inset)]
+    return out
+
+
+def _mullion_depths(d, w, p0, nrm):
+    """Curtain wall w of document d: (depth to the +normal side, depth to the -normal side) of its
+    mullions from the location line, feet (Acvn.BDT do_sau_do)."""
+    lo, hi = 0.0, 0.0
+    g = w.CurtainGrid
+    if g is None:
+        return 0.0, 0.0
+    op = DB.Options()
+    for mid in g.GetMullionIds():
+        m = d.GetElement(mid)
+        if m is None:
+            continue
+        try:
+            for s in kp_solids(m.get_Geometry(op)):
+                for e in s.Edges:
+                    for p in e.Tessellate():
+                        t = (p.X - p0.X) * nrm.X + (p.Y - p0.Y) * nrm.Y
+                        lo, hi = min(lo, t), max(hi, t)
+        except Exception:
+            pass
+    return hi, -lo
+
+
+def kp_solids(geo, out=None):
+    out = [] if out is None else out
+    if geo is None:
+        return out
+    for g in geo:
+        if isinstance(g, DB.Solid):
+            if g.Volume > 1e-9:
+                out.append(g)
+        elif isinstance(g, DB.GeometryInstance):
+            kp_solids(g.GetInstanceGeometry(), out)
+    return out
+
+
+def glass_bands(doc, level, depth_mm=400.0):
+    """Acvn.BDT QC-12: for every curtain wall (host + links) crossing level + 1 m, a strip on each
+    side from the inner face of its mullions, depth_mm deep (mm polygons). Rooms of Revit end on
+    the curtain wall's location line, so room x strip = the area up to the mullion face."""
+    out = []
+    srcs = [(doc, None, level.Elevation + 1000.0 / FT)]
+    for li, ld, tr, ids in link_sources(doc, level):
+        srcs.append((ld, tr, tr.Inverse.OfPoint(DB.XYZ(0, 0, level.ProjectElevation + 1000.0 / FT)).Z))
+    for d, tr, z in srcs:
+        for w in DB.FilteredElementCollector(d).OfClass(DB.Wall).WhereElementIsNotElementType():
+            try:
+                if w.WallType is None or w.WallType.Kind != DB.WallKind.Curtain:
+                    continue
+                bb = w.get_BoundingBox(None)
+                if bb is None or not (bb.Min.Z <= z <= bb.Max.Z):
+                    continue
+                c = w.Location.Curve
+                if not isinstance(c, DB.Line):
+                    continue
+                p0, p1 = c.GetEndPoint(0), c.GetEndPoint(1)
+                nrm = w.Orientation
+                hi, lo = _mullion_depths(d, w, p0, nrm)
+                if tr is not None:
+                    p0, p1, nrm = tr.OfPoint(p0), tr.OfPoint(p1), tr.OfVector(nrm)
+                a, b = _xy(p0), _xy(p1)
+                n = (nrm.X, nrm.Y)
+                for s0, s1 in ((hi * FT, hi * FT + depth_mm), (-lo * FT, -lo * FT - depth_mm)):
+                    out.append([(a[0] + n[0] * s0, a[1] + n[1] * s0), (b[0] + n[0] * s0, b[1] + n[1] * s0),
+                                (b[0] + n[0] * s1, b[1] + n[1] * s1), (a[0] + n[0] * s1, a[1] + n[1] * s1)])
+            except Exception:
+                continue
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Pick-to-fix: the spaces the user picked form one apartment (later picks win)
+# ---------------------------------------------------------------------------
+def space_at(rooms, pt):
+    """Key of the space holding the point (mm), the smallest when several."""
+    best = None
+    for k, r in rooms.items():
+        if not r["loops"]:
+            continue
+        x0, y0, x1, y1 = kp.bbox(r["loops"][0])
+        if pt[0] < x0 or pt[0] > x1 or pt[1] < y0 or pt[1] > y1:
+            continue
+        if inside_loops(pt, r["loops"]) and (best is None or r["m2"] < rooms[best]["m2"]):
+            best = k
+    return best
+
+
+def apply_overrides(apts, rooms, doors, overrides, o):
+    """Each override {"pts": [[x, y] mm]} = the spaces under those points are ONE apartment; they
+    leave the apartment the finder put them in. Later overrides win. Returns (apts, n fixed)."""
+    claimed = {}
+    groups = []
+    for i in range(len(overrides) - 1, -1, -1):
+        keys = []
+        for p in overrides[i].get("pts") or []:
+            k = space_at(rooms, (float(p[0]), float(p[1])))
+            if k is not None and k not in claimed:
+                claimed[k] = i
+                keys.append(k)
+        if keys:
+            groups.append((i, keys))
+    if not claimed:
+        return apts, 0
+    out = []
+    for a in apts:
+        rest = [k for k in a["rooms"] if k not in claimed]
+        if rest:
+            b = dict(a)
+            b["rooms"] = rest
+            out.append(b)
+    groups.sort()
+    for i, keys in groups:
+        ks = set(keys)
+        ent = []
+        for d in doors:
+            if is_entry(d, o) and (d["a"] in ks or d["b"] in ks):
+                ent.append(d["id"])
+        out.append({"rooms": keys, "entries": sorted(set(ent), key=str), "fixed": True})
+    return out, len(groups)
+
+
 def _floor_in(loops, boxes, pad=300.0):
     """A floor's loops without the separate regions that touch no room of the apartment
     (P4 TẦNG 3 apartment 23: one finish floor element also covers a ledge about 1 m outside the
@@ -485,17 +743,21 @@ def _floor_in(loops, boxes, pad=300.0):
     return out
 
 
-def apartment_pieces(apt, rooms, floors, doors, logias, o):
+def apartment_pieces(apt, rooms, floors, doors, logias, o, wc=None, bands=None, use_floors=True):
     """Pieces of one apartment for the outline: its finish floors (by the room holding them),
     the sills of doors between two INDOOR rooms of the apartment, and, for a room whose
     floors cover less than half of it, the room itself (backup, reported).
+    Acvn.BDT rules (options): wc = {room key: loops} WC rooms measured from the raw wall face
+    minus wc_raw_mm (they replace that room's floors); bands = curtain wall strips from the
+    inner mullion face (room x strip added). use_floors=False: whole rooms (source "rooms").
     Returns (pieces [[loops]], logia flags, rooms without floor [names], sills left out)."""
     members = set(apt["rooms"])
+    wc = wc or {}
     pieces, flags, mine = [], [], []
     boxes = [kp.bbox(rooms[k]["loops"][0]) for k in apt["rooms"] if rooms[k]["loops"]]
-    for f in floors:
+    for f in floors if use_floors else []:
         k = f.get("room")
-        if k in members:
+        if k in members and k not in wc:
             pieces.append(_floor_in(f["loops"], boxes))
             flags.append(is_logia_name(f["type"], o))      # the floor's own type decides
             mine.append(f)
@@ -503,23 +765,41 @@ def apartment_pieces(apt, rooms, floors, doors, logias, o):
     depth = float(o.get("thin_band_mm", 400.0))
     for k in apt["rooms"]:
         r = rooms[k]
-        # covered = the room's point lies on one of the apartment's floors (one wood floor
-        # often runs under several bedrooms) -> only reported when not covered
-        covered = False
-        for f in mine:
-            if inside_loops(r["pt"], f["loops"]):
-                covered = True
-                break
-        if not covered:
-            no_floor.append(u"%s %.2f" % (r["name"] or u"-", r["m2"]))
-        # user 2026-10-29: the ROOM fills the gaps where there is no floor (e.g. under kitchen
-        # cabinets), but next to glazing / cladding (thin walls) the FLOOR edge wins: the room
-        # minus a band along those thin walls; the floors put back what they cover
-        for part in room_minus_thin(r["loops"], r.get("thin", []), depth):
-            pieces.append(part)
+        if k in wc:                          # Acvn.BDT: WC from the raw face - 25 mm
+            pieces.append(wc[k])
+            flags.append(False)
+            continue
+        if not use_floors:
+            pieces.append(r["loops"])
             flags.append(k in logias)
+        else:
+            # covered = the room's point lies on one of the apartment's floors (one wood floor
+            # often runs under several bedrooms) -> only reported when not covered
+            covered = False
+            for f in mine:
+                if inside_loops(r["pt"], f["loops"]):
+                    covered = True
+                    break
+            if not covered:
+                no_floor.append(u"%s %.2f" % (r["name"] or u"-", r["m2"]))
+            # user 2026-10-29: the ROOM fills the gaps where there is no floor (e.g. under kitchen
+            # cabinets), but next to glazing / cladding (thin walls) the FLOOR edge wins: the room
+            # minus a band along those thin walls; the floors put back what they cover
+            for part in room_minus_thin(r["loops"], r.get("thin", []), depth):
+                pieces.append(part)
+                flags.append(k in logias)
+        # Acvn.BDT: curtain walls measured from the inner face of the mullions
+        if bands and r["loops"]:
+            rb = kp.bbox(r["loops"][0])
+            for band in bands:
+                bb = kp.bbox(band)
+                if bb[0] > rb[2] or rb[0] > bb[2] or bb[1] > rb[3] or rb[1] > bb[3]:
+                    continue
+                for part in intersect_loops(r["loops"], band):
+                    pieces.append(part)
+                    flags.append(k in logias)
     sills_out = 0
-    for f in floors:
+    for f in floors if use_floors else []:
         if f.get("room") is not None:
             continue
         d = door_sill(f, doors)
@@ -740,8 +1020,9 @@ def find_phase(doc, want):
     return ph[-1]
 
 
-def scan(doc, level, phase, calc_height_mm=100.0):
-    """Rooms (existing + temporary) and doors of the level. Model untouched afterwards."""
+def scan(doc, level, phase, calc_height_mm=100.0, want_core=False):
+    """Rooms (existing + temporary) and doors of the level. Model untouched afterwards.
+    want_core: also the loops at the raw wall face ("core", Acvn.BDT WC rule)."""
     sep_cat = iv(DB.ElementId(DB.BuiltInCategory.OST_RoomSeparationLines))
     existing = set()
     for r in DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_Rooms).WhereElementIsNotElementType():
@@ -790,6 +1071,13 @@ def scan(doc, level, phase, calc_height_mm=100.0):
             rooms[str(iv(r.Id))] = {"name": name, "temp": temp, "m2": r.Area * FT2,
                                     "pt": _xy(r.Location.Point), "loops": lps,
                                     "seps": sorted(set(seps), key=str), "thin": thin}
+            if want_core:
+                bc = DB.SpatialElementBoundaryOptions()
+                bc.SpatialElementBoundaryLocation = DB.SpatialElementBoundaryLocation.CoreBoundary
+                try:
+                    rooms[str(iv(r.Id))]["core"] = _loops_of(r, bc)
+                except Exception:
+                    pass
         for d in DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_Doors).WhereElementIsNotElementType():
             if d.LevelId != level.Id:
                 continue
@@ -1735,6 +2023,65 @@ def is_tool_plan(v):
         return False
 
 
+def read_mark(e):
+    """The JSON stored on a tool plan ({} when none / older plan without data)."""
+    try:
+        from System import String
+        ent = e.GetEntity(_schema())
+        if ent is None or not ent.IsValid():
+            return {}
+        s = ent.Get[String]("tag")
+        return json.loads(s) if s else {}
+    except Exception:
+        return {}
+
+
+# inputs kept on the plan, so Update / Pick-to-fix redo it with the same settings
+MARK_SKIP = ("level", "view_name", "preview_only", "update", "debug_geo", "overrides")
+
+
+def mark_inputs(o):
+    out = {}
+    for k, v in o.items():
+        if k in MARK_SKIP or k not in DEFAULTS:
+            continue
+        out[k] = v
+    return out
+
+
+def tool_plan(doc, level, scheme):
+    """The tool's area plan of this level in `scheme` (a marked one first), else None."""
+    if scheme is None:
+        return None
+    vs = area_plans(doc, level, scheme)
+    for v in vs:
+        if is_tool_plan(v):
+            return v
+    return vs[0] if vs else None
+
+
+def plan_settings(doc, view):
+    """(inputs, overrides) stored on a tool plan: what Update / Pick-to-fix start from."""
+    m = read_mark(view)
+    o = dict(m.get("inputs") or {})
+    try:
+        o["level"] = view.GenLevel.Name
+    except Exception:
+        pass
+    return o, list(m.get("overrides") or [])
+
+
+def spaces(doc, level_name, o=None):
+    """Every space of the level with its loops (mm), for Pick-to-fix (rolled back scan)."""
+    o2 = dict(DEFAULTS)
+    o2.update(o or {})
+    level = find_level(doc, level_name)
+    if level is None:
+        fail(T(o2.get("lang", "en"), "no_level", level_name))
+    rooms, _doors = scan(doc, level, find_phase(doc, o2.get("phase")), float(o2.get("calc_height_mm", 100.0)))
+    return rooms
+
+
 def _unique_view_name(doc, name):
     names = set()
     for v in DB.FilteredElementCollector(doc).OfClass(DB.View):
@@ -1802,6 +2149,34 @@ def code_tail(comments):
     return u""
 
 
+def _in_outline(a, pt):
+    """pt (mm) inside one of the apartment's outer loops and in none of its holes."""
+    for ot in a.get("outers") or []:
+        if inside_loops(pt, [ot]):
+            for h in a.get("holes") or []:
+                if inside_loops(pt, [h]):
+                    return False
+            return True
+    return False
+
+
+def _match_area(pool, a):
+    """Update: the old Area of this apartment: same code (Comments), else same Number when the
+    apartment has no code, else the old Area whose point lies in the new outline."""
+    if a.get("comments"):
+        for ar in pool:
+            if _p(ar, DB.BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS) == a["comments"]:
+                return ar
+    else:
+        for ar in pool:
+            if (ar.Number or u"") == a["number"]:
+                return ar
+    for ar in pool:
+        if _in_outline(a, _xy(ar.Location.Point)):
+            return ar
+    return None
+
+
 def _curves(pts, z):
     out = []
     pts = clean(square_up(pts))
@@ -1832,7 +2207,7 @@ def run(doc, uidoc=None, inputs=None):
     scheme, _made = get_scheme(doc, o["scheme"], o["scheme_from"], lang, notes, False)   # made at build
 
     # 1-2. find + group
-    rooms, doors = scan(doc, level, phase, float(o.get("calc_height_mm", 1200.0)))
+    rooms, doors = scan(doc, level, phase, float(o.get("calc_height_mm", 1200.0)), bool(o.get("wc_raw")))
     t_scan = time.time() - t0
     if not [d for d in doors if is_entry(d, o)]:
         # no entrance door with this model's words: another project's entrance (P4 DW04)
@@ -1844,7 +2219,12 @@ def run(doc, uidoc=None, inputs=None):
                                u", ".join(o["entry_family"] + o["entry_type"])))
                 break
     gr = group(rooms, doors, o)
-    apts = reading_order(gr["apts"], rooms)
+    apts = gr["apts"]
+    if o.get("overrides"):                   # Pick-to-fix
+        apts, n_fix = apply_overrides(apts, rooms, doors, o["overrides"], o)
+        if n_fix:
+            notes.append(T(lang, "fixed", n_fix))
+    apts = reading_order(apts, rooms)
     if not apts:
         fail(T(lang, "no_apts", u", ".join(o["entry_family"] + o["entry_type"])))
     if gr["left"]:
@@ -1916,14 +2296,35 @@ def run(doc, uidoc=None, inputs=None):
                 kept.append(s)
         shafts = kept
     logias = logia_keys(rooms, doors, o, floors) if o.get("logia_walls_out", True) else set()
+    # Acvn.BDT rules (options, off by default)
+    wcs = {}
+    if o.get("wc_raw"):
+        try:
+            wcs = wc_rooms(doc, level, rooms, o)
+        except Exception as e:
+            notes.append(u"WC rule: %s" % e)
+        n_wc = 0
+        for a in apts:
+            for k in a["rooms"]:
+                if k in wcs:
+                    n_wc += 1
+        notes.append(T(lang, "wc_rule", int(float(o.get("wc_raw_mm", 25.0))), n_wc))
+    bands = []
+    if o.get("glass_mullion"):
+        try:
+            bands = glass_bands(doc, level, float(o.get("glass_depth_mm", 400.0)))
+        except Exception as e:
+            notes.append(u"glass rule: %s" % e)
+        notes.append(T(lang, "glass_rule", len(bands) // 2))
     for a in apts:
         try:
             members = set(a["rooms"])
             flags = [k in logias for k in a["rooms"]]
             pieces = [rooms[k]["loops"] for k in a["rooms"]]
             a["no_floor"], a["sills_out"], a["n_floors"] = [], 0, 0
-            if floors:
-                pieces, flags, a["no_floor"], a["sills_out"] = apartment_pieces(a, rooms, floors, doors, logias, o)
+            if floors or wcs or bands:
+                pieces, flags, a["no_floor"], a["sills_out"] = apartment_pieces(
+                    a, rooms, floors, doors, logias, o, wcs, bands, bool(floors))
                 a["n_floors"] = len(pieces) - len(a["no_floor"])
                 if not o.get("logia_walls_out", True):
                     flags = [False] * len(flags)
@@ -1968,36 +2369,60 @@ def run(doc, uidoc=None, inputs=None):
     report["level_done"] = level_done(doc, level, o["scheme"])     # the window warns before Create
 
     view_name = u""
-    made = {"areas": 0, "lines": 0, "tags": 0, "texts": 0, "room_lines": 0}
+    made = {"areas": 0, "kept": 0, "lines": 0, "lines_removed": 0, "tags": 0, "texts": 0, "room_lines": 0}
+    fin = {}
     if not o["preview_only"]:
+        import av_dien_tich_hoan_thien as ht
         z = level.Elevation
+        upd = bool(o.get("update"))
         tg = DB.TransactionGroup(doc, "AV Dien tich can ho")
         tg.Start()
         try:
             tx = DB.Transaction(doc, "AV Dien tich can ho")
             tx.Start()
             scheme, _made = get_scheme(doc, o["scheme"], o["scheme_from"], lang, notes, True)
-            old = []                    # this level already done in the tool's scheme: report, never delete
-            for v in area_plans(doc, level, scheme):
-                old.append(v.Name)
-            for a0 in DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_Areas):
-                try:
-                    if a0.AreaScheme.Id == scheme.Id and a0.LevelId == level.Id:
-                        fail(T(lang, "level_done", level.Name, o["scheme"], u", ".join(old)))
-                except AttributeError:
-                    pass
-            view = DB.ViewPlan.CreateAreaPlan(doc, scheme.Id, level.Id)
-            view_name = _unique_view_name(doc, o["view_name"] or (u"MẶT BẰNG DIỆN TÍCH THÔNG THỦY CĂN HỘ " + level.Name.upper()))
-            view.Name = view_name
-            if src is not None:
-                try:
-                    if src.ViewTemplateId != DB.ElementId.InvalidElementId:
-                        view.ViewTemplateId = src.ViewTemplateId
-                    else:
-                        view.Scale = src.Scale
-                except Exception:
-                    pass
-            _mark(view, {"tool": "dien_tich_can_ho", "version": VERSION, "level": level.Name})
+            old_areas = []
+            if upd:
+                # Update: the tool's own plan of this level is redrawn in place. Every boundary line
+                # of the tool's scheme on this level is the tool's (hand plans are other schemes).
+                view = tool_plan(doc, level, scheme)
+                if view is None:
+                    fail(T(lang, "no_plan", level.Name, o["scheme"]))
+                view_name = view.Name
+                from System.Collections.Generic import List
+                ids = List[DB.ElementId]()
+                for e in ht.lines_in_view(doc, view):
+                    ids.Add(e.Id)
+                made["lines_removed"] = ids.Count
+                if ids.Count:
+                    doc.Delete(ids)
+                for a0 in ht.scheme_areas(doc, scheme.Id, level.Id, placed=False):
+                    if a0.Location is not None:
+                        old_areas.append(a0)
+            else:
+                old = []                    # this level already done in the tool's scheme: report, never delete
+                for v in area_plans(doc, level, scheme):
+                    old.append(v.Name)
+                for a0 in DB.FilteredElementCollector(doc).OfCategory(DB.BuiltInCategory.OST_Areas):
+                    try:
+                        if a0.AreaScheme.Id == scheme.Id and a0.LevelId == level.Id:
+                            fail(T(lang, "level_done", level.Name, o["scheme"], u", ".join(old)))
+                    except AttributeError:
+                        pass
+                view = DB.ViewPlan.CreateAreaPlan(doc, scheme.Id, level.Id)
+                view_name = _unique_view_name(doc, o["view_name"] or (u"MẶT BẰNG DIỆN TÍCH THÔNG THỦY CĂN HỘ " + level.Name.upper()))
+                view.Name = view_name
+                if src is not None:
+                    try:
+                        if src.ViewTemplateId != DB.ElementId.InvalidElementId:
+                            view.ViewTemplateId = src.ViewTemplateId
+                        else:
+                            view.Scale = src.Scale
+                    except Exception:
+                        pass
+            # settings + Pick-to-fix kept on the plan: Update / Pick-to-fix redo it the same way
+            _mark(view, {"tool": "dien_tich_can_ho", "version": VERSION, "level": level.Name,
+                         "inputs": mark_inputs(o), "overrides": o.get("overrides") or []})
             sp = DB.SketchPlane.Create(doc, DB.Plane.CreateByNormalAndOrigin(DB.XYZ.BasisZ, DB.XYZ(0, 0, z)))
             for a in apts:
                 for lp in a["outers"] + a["holes"]:
@@ -2005,34 +2430,42 @@ def run(doc, uidoc=None, inputs=None):
                         doc.Create.NewAreaBoundaryLine(sp, c, view)
                         made["lines"] += 1
             doc.Regenerate()
-            ttype = _text_type(doc, o["text_type"], lang, notes) if o["room_labels"] else None
-            lstyle = _line_style(doc, o["line_style"]) if o["room_lines"] else None
+            ttype = _text_type(doc, o["text_type"], lang, notes) if (o["room_labels"] and not upd) else None
+            lstyle = _line_style(doc, o["line_style"]) if (o["room_lines"] and not upd) else None
+            pool = list(old_areas)
             for a in apts:
                 a["area_id"] = None
+                a["new"] = False
                 if not a["outers"]:
                     continue
                 pt = a["pt"]
-                ar = doc.Create.NewArea(view, DB.UV(pt[0] / FT, pt[1] / FT))
+                ar = _match_area(pool, a) if pool else None
+                if ar is not None:          # Update: the Area stays (number, tag, user edits)
+                    pool.remove(ar)
+                    made["kept"] += 1
+                    lp0 = ar.Location.Point
+                    if not _in_outline(a, _xy(lp0)):
+                        ar.Location.Move(DB.XYZ(pt[0] / FT - lp0.X, pt[1] / FT - lp0.Y, 0))
+                else:
+                    ar = doc.Create.NewArea(view, DB.UV(pt[0] / FT, pt[1] / FT))
+                    a["new"] = True
+                    made["areas"] += 1
                 a["area_id"] = iv(ar.Id)
-                made["areas"] += 1
                 for bip, val in ((DB.BuiltInParameter.ROOM_NAME, a["name"]),
                                  (DB.BuiltInParameter.ROOM_NUMBER, a["number"]),
                                  (DB.BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS, a["comments"])):
                     p = ar.get_Parameter(bip)
-                    if p is not None and not p.IsReadOnly and val:
+                    if p is not None and not p.IsReadOnly and val and p.AsString() != val:
                         p.Set(val)
-                if o["area_tags"]:
-                    try:
-                        doc.Create.NewAreaTag(view, ar, DB.UV(pt[0] / FT, pt[1] / FT))
-                        made["tags"] += 1
-                    except Exception:
-                        pass
+                if upd:
+                    continue
                 for k in a["rooms"]:
                     r = rooms[k]
                     if o["room_labels"]:
                         txt = (r["name"] + u"\n" if r["name"] else u"") + fmt_m2(r["m2"])
                         rp = r["pt"]
-                        if k == max(a["rooms"], key=lambda kk: rooms[kk]["m2"]) and o["area_tags"]:
+                        if k == max(a["rooms"], key=lambda kk: rooms[kk]["m2"]) and o["area_tags"] \
+                                and not o.get("tag_outside", True):
                             rp = (rp[0], rp[1] - 1200.0)        # keep clear of the area tag
                         try:
                             DB.TextNote.Create(doc, view.Id, _xyz(rp, z), txt, ttype)
@@ -2049,7 +2482,32 @@ def run(doc, uidoc=None, inputs=None):
                                     made["room_lines"] += 1
                                 except Exception:
                                     pass
+            for ar in pool:
+                notes.append(T(lang, "area_left", (_p(ar, DB.BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
+                                                    or ar.Number or iv(ar.Id))))
             tx.Commit()
+            # finishing (Acvn.BDT): BDT_ values, tags, colours + legend, STT, schedule
+            tx2 = DB.Transaction(doc, "AV Dien tich can ho - finishing")
+            tx2.Start()
+            by_id = {}
+            els = []
+            for a in apts:
+                if a.get("area_id"):
+                    by_id[a["area_id"]] = a
+                    e = doc.GetElement(eid(a["area_id"]))
+                    if e is not None:
+                        els.append(e)
+
+            def note_of(ar):
+                a = by_id.get(iv(ar.Id)) or {}
+                s = u"AV %s v%s | %d phòng | %d sàn" % (o["scheme"], VERSION, len(a.get("rooms") or []),
+                                                     a.get("n_floors", 0))
+                if a.get("fixed"):
+                    s += u" | sửa căn (pick)"
+                return s
+            fin = ht.finish(doc, view, els, o, notes, src, note_of)
+            made["tags"] = fin.get("tags", 0)
+            tx2.Commit()
             tg.Assimilate()
         except Exception:
             if tg.HasStarted() and not tg.HasEnded():
@@ -2077,7 +2535,8 @@ def run(doc, uidoc=None, inputs=None):
             "pieces": len(a["outers"]), "holes": len(a["holes"]), "gap_mm": round(a.get("gap", 0)),
             "shafts_cut": a.get("shafts_cut", 0), "cuts": a.get("cuts", {}), "logias": a.get("logias", []),
             "floors_used": a.get("n_floors", 0), "rooms_without_floor": a.get("no_floor", []),
-            "sills_left_out": a.get("sills_out", 0),
+            "sills_left_out": a.get("sills_out", 0), "fixed": bool(a.get("fixed")),
+            "area_id": a.get("area_id"), "new": bool(a.get("new")),
             "entries": a["entries"], "rooms": rr})
         if o.get("debug_geo"):
             report["apartments"][-1]["geo"] = {
@@ -2097,5 +2556,7 @@ def run(doc, uidoc=None, inputs=None):
         report["left_geo"] = lf
     report["view"] = view_name
     report["made"] = made
+    report["finish"] = fin
+    report["update"] = bool(o.get("update"))
     report["sec"] = {"scan": round(t_scan, 1), "outline": round(t_outline, 1), "total": round(time.time() - t0, 1)}
     return report

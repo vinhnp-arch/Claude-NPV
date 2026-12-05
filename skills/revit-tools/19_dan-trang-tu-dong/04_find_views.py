@@ -23,7 +23,8 @@ from pyrevit import DB
 
 VERSION = "0.1"
 # kind key -> words looked for (accents and case ignored), first match wins
-KINDS = [("tran", [u"TRẦN"]), ("lat_san", [u"LÁT SÀN", u"HOÀN THIỆN SÀN"]),
+# 2026-11-11: "tuong_san" = MB TƯỜNG, SÀN (walls + floors on one plan, Thang máy), tested first
+KINDS = [("tuong_san", [u"TƯỜNG, SÀN", u"TƯỜNG SÀN"]), ("tran", [u"TRẦN"]), ("lat_san", [u"LÁT SÀN", u"HOÀN THIỆN SÀN"]),
          ("tuong_xay", [u"TƯỜNG XÂY"]), ("chi_tiet", [u"CHI TIẾT"]), ("vi_tri", [u"VỊ TRÍ"])]
 
 

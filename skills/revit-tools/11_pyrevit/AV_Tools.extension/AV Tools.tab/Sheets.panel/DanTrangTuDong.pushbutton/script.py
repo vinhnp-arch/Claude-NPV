@@ -59,19 +59,91 @@ def report(rep, lang):
             output.print_md(u"```\n%s\n```" % st["trace"])
     for n in rep.get("notes") or []:
         output.print_md(u"- %s" % n)
+    if rep.get("trace"):                        # 2026-11-13: an error between the steps (run_chain)
+        output.print_md(u"**%s**\n```\n%s\n```" % (rep.get("stopped") or u"error", rep["trace"]))
     output.print_md(u"**Total:** %.1f min" % (rep.get("seconds", 0) / 60.0))
+
+
+def draw_rectangle(state):
+    """v2 Custom 'Draw rectangle': the user drags a box in the open plan (read only: nothing is made
+    until Create). The box becomes a new-callout item on that plan. -> state (changed) or None."""
+    from pyrevit import DB
+    from Autodesk.Revit.UI.Selection import PickBoxStyle
+    import av_callout_core as CC
+    v = uidoc.ActiveView
+    if not isinstance(v, DB.ViewPlan) or v.GenLevel is None:
+        return None
+    try:
+        box = uidoc.Selection.PickBox(PickBoxStyle.Directional, u"Drag the callout rectangle")
+    except Exception:
+        return None                              # Esc
+    ft = 304.8
+    x0, x1 = sorted([box.Min.X * ft, box.Max.X * ft])
+    y0, y1 = sorted([box.Min.Y * ft, box.Max.Y * ft])
+    if x1 - x0 < 500 or y1 - y0 < 500:
+        return None
+    kind = "stair" if state.get("kind") == "stair" else "core"
+    pat = CC.DEFAULTS["pattern_stair" if kind == "stair" else "pattern_core"]
+    n = 1 + len([c for c in (state.get("_callouts") or [])])
+    item = {"kind": kind, "box": [x0, y0, x1, y1], "parent_id": int(v.Id.Value) if hasattr(v.Id, "Value")
+            else v.Id.IntegerValue, "name": CC.auto_name(pat, n, v.GenLevel.Name, v.GenLevel.Name)}
+    state.update({"new_mode": True, "callout_id": 0, "items": [item], "item_idx": 0,
+                  "parent_id": item["parent_id"], "lv_from": v.GenLevel.Name, "lv_to": v.GenLevel.Name})
+    return state
+
+
+def pick_callout(state):
+    """v3 Custom 'Pick in view' (agreed sketch 2026-11-11): the user clicks a callout's boundary in the open plan
+    (read only). The clicked boundary is matched to its callout view by name. -> state (changed) or None."""
+    from pyrevit import DB
+    from Autodesk.Revit.UI.Selection import ObjectType
+    try:
+        ref = uidoc.Selection.PickObject(ObjectType.Element, u"Click a callout")
+    except Exception:
+        return None                              # Esc
+    el = doc.GetElement(ref.ElementId)
+    if el is None:
+        return None
+    target = el if (isinstance(el, DB.View) and el.IsCallout) else None
+    if target is None:
+        for v in DB.FilteredElementCollector(doc).OfClass(DB.ViewPlan):
+            if not v.IsTemplate and v.IsCallout and v.Name == el.Name:
+                target = v
+                break
+    if target is None:
+        return None
+    vid = target.Id.Value if hasattr(target.Id, "Value") else target.Id.IntegerValue
+    state.update({"callout_id": int(vid), "new_mode": False, "items": [], "item_idx": -1, "co_mode": "select"})
+    if target.GenLevel is not None:
+        state.update({"lv_from": target.GenLevel.Name, "lv_to": target.GenLevel.Name})
+    return state
 
 
 def main():
     from av_dan_trang_tu_dong_wizard import AutoWindow
-    try:
-        win = AutoWindow(doc, uidoc, remembered)
-    except Exception as err:
-        import traceback
-        output.print_md(u"### %s\n```\n%s\n```" % (TITLE, traceback.format_exc()))
-        forms.alert(u"%s\n\n%s" % (m(remembered("lang", "en"), "win_fail"), err), title=TITLE)
-        return
-    win.ShowDialog()
+    state = None
+    setup = None
+    while True:
+        try:
+            win = AutoWindow(doc, uidoc, remembered, setup=setup, state=state)
+        except Exception as err:
+            import traceback
+            output.print_md(u"### %s\n```\n%s\n```" % (TITLE, traceback.format_exc()))
+            forms.alert(u"%s\n\n%s" % (m(remembered("lang", "en"), "win_fail"), err), title=TITLE)
+            return
+        win.ShowDialog()
+        if win.choice not in ("draw", "pick"):
+            break
+        setup = (win.setup, win.kind_of)        # read the model once
+        state = win.export_state()
+        if win.choice == "pick":                # v3 "Pick in view": click a callout in the open plan
+            got = pick_callout(state)
+        else:
+            state["_callouts"] = [c for c in win._callouts() if c.get("level") == state.get("lv_from")]
+            got = draw_rectangle(state)
+            state.pop("_callouts", None)
+        if got is not None:
+            state = got
     if win.choice != "create" or not win.plan:
         return
     lang = win.lang
